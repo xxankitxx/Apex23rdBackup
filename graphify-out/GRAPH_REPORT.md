@@ -1,115 +1,115 @@
 # Graph Report - ApexOptions  (2026-12-31)
 
 ## Corpus Check
-- 9367 files · ~22,026,102 words
+- 9367 files · ~22,027,884 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3744 file(s) not represented in the graph (top: (none) 2242, .out 444, .gz 293)
 - WARNING: 3744 of 14039 files seen (27%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 143841 nodes · 320834 edges · 5072 communities (3970 shown, 1102 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 18935 edges (avg confidence: 0.85)
+- 143879 nodes · 320904 edges · 4898 communities (3944 shown, 954 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 18941 edges (avg confidence: 0.85)
 - Token cost: 2,656,061 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ff1a9e0d`
+- Built from commit: `38adcff8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- safe15dec/lab.py
+- apex/fastlab.py
 - Conductor
 - learning_01.py
 - Book
-- old/apex/engine/paper.py
+- Ledger
 - old/apex/forecast_lab/core.py
 - old/apex/engine/council/__init__.py
 - nightly.py
 - Indicator panel
-- tests/test_pair_24dec.py
+- old/apex/engine/learning.py
 - observation
-- traceback
+- lt/fix_export/learning_after.py
 - Engine
 - 162 | ApexOptions engineering review
-- os
+- sys
 - old/tests/test_companions_13dec.py
-- io
+- old/apex/quant/greeks_hi.py
 - test_forecast_nightly.py
 - tests/test_fade_14nov.py
 - numpy
 - ref_node_fs
 - patched/apex/engine/paper.py
 - backup_before_install/apex/engine/paper.py
-- threading
+- subprocess
 - check/oracle.mjs
 - lib18.py
 - Companions
 - apex_static_app.js
-- Engine
+- .step
 - apex/engine/cmt_hold.py
 - agent_learn/b3.py
-- Gen2
+- lt2/fix_export/learning_before.py
 - copy2/tests/ideas184_levels.cjs
 - apex/engine/weather4.py
-- is_trading_day
+- pub2.py
 - prev/tests/ideas184_levels.cjs
 - K2/root/tests/ideas184_levels.cjs
 - b04_swap/lib.py
 - mend_card2/copy/tests/ideas184_levels.cjs
-- tests/test_forecast_repairs.py
-- evaluate
+- apex/predict/models.py
+- sgn
 - stat/card.py
 - mend_card/copy/tests/ideas184_levels.cjs
-- Engine
-- BreezeFeed
+- .step
+- old/tests/test_predict.py
 - run_apex.py
 - nine.mjs
 - ref_node_child_process
 - Doc: Changelog
 - mend_page/root/tests/ideas184_levels.cjs
-- math
+- csv
 - Engine
 - tree_before/apex/engine/learning.py
-- old/apex/engine/summit_entry.py
+- tests/test_summit_policy_20dec.py
 - History
 - apex_gateway.py
 - day
-- tests_test_faults_25dec.py
+- mytape.py
 - Engine
 - Basket commentary
 - Engine
 - shadow_pl/static/app.js
-- old/apex/engine/learning.py
+- apex/conductor/score.py
 - Sample
 - Doc 92: Independent Gemini Profitability And Code
 - before_fix/test_oracle.mjs
 - Dashboard panels
 - 21_work/mirror/tests/ideas184_levels.cjs
 - 04_work/copy/apex/static/app.js
-- Tests: forecast lab state
-- apex/engine/decision_commentary.py
+- old/apex/conductor/search.py
+- doc195/04_work/patched/apex/engine_main.py
 - tree1/apex/forecast_lab/live.py
 - Independent audit of Document 162 (ApexOptions, work of 19-21 December 2026)
 - apex_static_panels.js
 - Indicator panel (3)
 - Strategy
-- fplab.py
+- pickle
 - K2/root/tests/sale_line_25dec.cjs
-- day
+- score/tree/tests/ideas184_levels.cjs
 - forecast_core.py
 - apex/conductor/scorecard.py
 - Doc: Resolved
-- evolution.py
+- conductor/ideas.py
 - log
 - Indicator setups
 - apex/static/app.js
 - day
 - mend_card/copy/apex/static/app.js
-- b02_sequence/facts.py
-- Conductor
+- best15dec/akit.py
+- nightly_all.py
 - copy2/static/app.js
 - copy_live/static/app.js
-- check/panels_work/build_panels_all.py
+- re
 - old/apex/static/app.js
 - 07_work/copy/apex/static/app.js
 - copy/static/app.js
@@ -128,8 +128,8 @@
 - sched.py
 - 183 — Independent review of Doc 182 against Doc 181
 - c20 9x
-- try_fill_entry
-- regime_admit
+- test_pin_side_30dec.py
+- pre/apex_engine_conductor.py
 - copy11fix/static/app.js
 - Doc: R07 Microstructure Order Flow
 - Doc: R19 Statistics Overfitting
@@ -161,9 +161,9 @@
 - copy17fix/static/app.js
 - c20 8x
 - writer.py
-- tests/test_conditions_3dec.py
+- fmt
 - Lab
-- Conductor
+- renderPos
 - tree/apex/engine/learning.py
 - copy18fix/static/app.js
 - lt/fix_export/learning_before.py
@@ -175,7 +175,7 @@
 - rigk3.mjs
 - Code Review and Quality
 - copy19fix/static/app.js
-- mend_page/root/apex/forecast_lab/live.py
+- e
 - Lab
 - Trade card voice (2)
 - 181 · Handover to Claude — ApexOptions
@@ -192,7 +192,7 @@
 - mirror/apex/static/app.js
 - copy21/static/app.js
 - pre186/app.js
-- tree2/apex/forecast_lab/core.py
+- Engine
 - flow/card.py
 - copy21fix/static/app.js
 - Context Engineering
@@ -208,7 +208,7 @@
 - Doc 07 - 20-member council report on baseline 85b65ed
 - labNext
 - 178_INDEPENDENT_FORENSIC_AUDIT_PROMPT_22DEC.md
-- score_v/tree/tests/ideas182_writers.cjs
+- tree2/tests/ideas182_writers.cjs
 - Doc: R12 System Voice Commentary
 - Doc: Pre Monday Review
 - shadow_pl/static/insight-model.js
@@ -217,7 +217,7 @@
 - Doc: Cheapness And Regime Spec
 - test_strike_levels_195.py
 - copy8/static/app.js
-- RollingVar
+- tests_before/ideas184_accounts.cjs
 - copy9/static/app.js
 - fmt
 - dk.py
@@ -233,7 +233,7 @@
 - shadow_pl/static/insight-research.js
 - Doc 08: Council 19Oct
 - Doc 21: Live Vs Tape 3Nov
-- bridge_v/copy/research/audits/doc210/live_worker.py
+- ._safe
 - .advise
 - Doc 47 Advanced short-horizon forecasting: research and build plan
 - Doc: Member 07 Architecture
@@ -244,16 +244,16 @@
 - K2/copy3/static/app.js
 - fix/apex/static/panels.js
 - i07 gamma vs theta
-- tree/apex/forecast_lab/core.py
+- lib09.py
 - agent_clock/new.py
 - OptionSwings
 - live_flows.cjs
-- Recorder
+- old/apex/gateway.py
 - Doc 125: Profit Booking And Stop Loss
 - Doc 13: Fable Diagnosis 21Oct
 - Doc 18: Buyer Edge
 - Doc 30: Book Guide
-- _Day
+- a/apex/engine/summit_odds.py
 - Session
 - Doc: Member 03 Statistics
 - Doc: Repos Group B
@@ -298,8 +298,8 @@
 - Doc: R01 C20 Entry Teardown
 - ref_assert
 - ref_path
-- .step
-- old/tests/test_forecast_lab_state.py
+- x
+- tests/test_forecast_lab.py
 - Incremental Implementation
 - Independent forensic audit of ApexOptions — Document 223
 - score/tree/apex/static/app.js
@@ -344,7 +344,7 @@
 - ideas184_surfaces.cjs
 - prob.js
 - dashboard_169.cjs
-- old/apex/engine/moneymap.py
+- old/apex/engine/indpanel.py
 - Security Checklist
 - Doc 17: Council9 22Oct
 - futures/card.py
@@ -369,7 +369,7 @@
 - Doc: R13 Live Reliability
 - Doc: R13 Live Reliability (2)
 - sceptic_lists/snap/static/app.js
-- tree1/apex/forecast_lab/core.py
+- Session
 - fix/apex/static/insight-flows.js
 - mirror/apex/static/insight-flows.js
 - Doc: Advanced Chatgpt
@@ -384,7 +384,7 @@
 - fix/static/app.js
 - K3/snap/static/app.js
 - labNext
-- doc149/report.py
+- Tape
 - page188_cost.cjs
 - fmt
 - Doc 02: Decision Log (4)
@@ -457,7 +457,7 @@
 - Source-Driven Development
 - Gen2
 - 18_work/mirror/apex/static/app.js
-- Evidence
+- view
 - before/app.js
 - ideas184_model.cjs
 - tree2/apex/forecast_lab/live.py
@@ -484,7 +484,7 @@
 - Tape
 - fix/tests/ideas182_writers.cjs
 - Voice
-- Sim
+- old/apex/greeks.py
 - step1/apex/static/app.js
 - Open-interest money panel: what is in it (13 Dec 2026)
 - ManagedSummit
@@ -501,7 +501,7 @@
 - session-panel.js
 - Strategy
 - c/apex/static/app.js
-- nil
+- old/tests/test_live_pick_17dec.py
 - mirror/tests/ideas184_flows.cjs
 - Brief: your desk's part of the live trade panel (13 Dec 2026)
 - page_now/app.js
@@ -518,12 +518,12 @@
 - a01_leaders/findings.md
 - a02_baseline/findings.md
 - app_2307.js
-- .advise
+- .publish
 - create
 - tests/test_pair_failures_24dec.py
 - app_0012.js
 - create
-- .atm
+- LiveDay
 - renderPos
 - setup_size.cjs
 - create
@@ -531,11 +531,11 @@
 - live_session.cjs
 - apex/static/insight-research.js
 - b2_bench.py
-- lib23.py
+- random
 - renderPos
 - renderPos
-- HeldAttribution
-- K2/root/apex/forecast_lab/core.py
+- old/apex/forecast_lab/clock.py
+- .publish
 - Live-only ledger — what actually happened live (built 23 Dec 2026)
 - 04_work/copy/tests/ideas184_flows.cjs
 - nil
@@ -547,7 +547,7 @@
 - fix/apex/static/insights.js
 - Brief for the ten agents: the best way of choosing the live conductor at any moment (15 Dec 2026)
 - 07_work/copy/apex/static/panels.js
-- live_session.cjs
+- test_mem_day_30dec.py
 - old/apex/forecast_lab/live.py
 - mirror/apex/static/insights.js
 - results.md
@@ -558,11 +558,11 @@
 - lib.cjs
 - 167 · What the LIVE dashboard delivered on 22 December
 - a03_pairs findings (13 Dec 2026)
-- Tape
+- LiveEnv
 - tests/anchor_integrity_169.cjs
 - B/fix/tests/anchor_integrity_169.cjs
 - Brief for the ten agents, 13 Dec 2026 (night)
-- old/apex/engine/cmt_basket.py
+- backup_before_install/apex/predict/models.py
 - h.cjs
 - 1. Findings, ranked
 - Repairs and challenges
@@ -581,13 +581,13 @@
 - ref_node_vm
 - nil
 - nil
-- Engine
+- log
 - apex/forecast_lab/core.py
 - pre4/apex/static/session-panel.js
 - nil
 - apex_static_insight-flows.js
-- Basket
-- apex/engine/learning.py
+- apex/breadth_live.py
+- math
 - 148 · Can ApexOptions make money more consistently?
 - ClosedTrade
 - nil
@@ -609,8 +609,8 @@
 - fmt
 - nil
 - Pred
-- old/tests/test_wp2.py
-- CE
+- nil
+- late_take
 - nil
 - old/tests/test_c15_council.py
 - nil
@@ -627,7 +627,7 @@
 - 17_work/e1.py
 - old/apex/static/insight-model.js
 - _Saver
-- Rig
+- tests/test_wp2.py
 - ApexOptions · Requirements, delivery and open findings
 - fix/apex/static/insight-levels.js
 - ref_node_test
@@ -638,7 +638,7 @@
 - 169 · Why the LIVE dashboard failed its acceptance check
 - mirror/apex/static/insight-levels.js
 - nil
-- _BasisWindow
+- apex_engine_main.py
 - labNext
 - levels_grace.js
 - ApexOptions · Requirements, delivery and open findings
@@ -680,12 +680,12 @@
 - nil
 - nil
 - nil
-- K5/drive.mjs
+- prev/apex/static/session-panel.js
 - test_gateway_request_joins_its_children
 - recovered_ideas184_accounts.cjs
 - loop3.py
 - apex_static_voice.js
-- renderPos
+- b01_market/core.py
 - fix/tests/ideas184_accounts.cjs
 - tree_before/apex/config.py
 - mirror/tests/ideas184_accounts.cjs
@@ -694,7 +694,7 @@
 - nil
 - nil
 - nil
-- .panel
+- renderPos
 - nil
 - pre186/ideas184_accounts.cjs
 - 175 · Engine latency at 150 options and under load
@@ -708,15 +708,15 @@
 - Strategy
 - fmt
 - nil
-- fmt
-- .panel
+- profit_retention
+- tests/test_summit_16dec.py
 - 152 | Summit pre-market check and net profit dashboard
 - test_calibration234.py
 - Local evidence links
 - fix/tests/ideas184_surfaces.cjs
 - mirror/tests/ideas184_surfaces.cjs
 - .step
-- rig
+- tests/test172_probes.py
 - e2fix.cjs
 - nil
 - Local evidence links
@@ -740,7 +740,7 @@
 - copy11/static/insights.js
 - copy14fix/static/insights.js
 - mirror/tests/ideas184_model.cjs
-- stop_children
+- apex/conductor/search.py
 - _Saver
 - _books_chunks
 - multi.mjs
@@ -812,7 +812,7 @@
 - copy19/static/insights.js
 - mirror/tests/test_ideas184_avwap_producer.py
 - copy19fix/static/insights.js
-- _BasisWindow
+- score/tree/tests/anchor_integrity_169.cjs
 - copy20/static/insights.js
 - copy20fix/static/insights.js
 - 02 · Review the right version
@@ -850,7 +850,7 @@
 - labAge
 - 07_work/copy/tests/mend_page2_25dec.cjs
 - drawOI
-- root/tests/test_ui_layout.py
+- who.py
 - copy_fix3/static/insights.js
 - copy_fix4/static/insights.js
 - pre186/voice.js
@@ -878,7 +878,7 @@
 - copy8/static/insights.js
 - labNext
 - mirror/tests/ideas182_stocks.cjs
-- tests/test_wp1.py
+- Table
 - ClosedTrade
 - Build map for the 23 Dec evening build (verified by a read-only pass at 13:30; re-check lines before editing)
 - copy9/static/insights.js
@@ -893,11 +893,11 @@
 - labGlance
 - fmt
 - ref_fs
-- snap/tests/test_faults_25dec.py
+- old/tests/test_faults_25dec.py
 - K2/root/apex/static/insight-research.js
-- tests/fuzz_twin.py
+- K2/root/tests/anchor_integrity_169.cjs
 - 05_work/patched/apex/static/insights.js
-- _BasisWindow
+- new/engine_main.py
 - fix_card/insights.js
 - main
 - 22_work/orig/insights.js
@@ -948,13 +948,13 @@
 - copy13fix/static/insight-model.js
 - copy14/static/insight-model.js
 - copy14fix/static/insight-model.js
-- old/tests/test_reach.py
+- mend_card2/copy/tests/anchor_integrity_169.cjs
 - copy15fix/static/insight-model.js
 - copy16/static/insight-model.js
 - rkit.py
 - copy16fix/static/insight-model.js
-- old/tests/test_faults_25dec.py
-- _BasisWindow
+- tests/test_forecast_lab_honesty.py
+- orig/engine_main.py
 - copy17/static/insight-model.js
 - ._safe
 - copy17fix/static/insight-model.js
@@ -986,7 +986,7 @@
 - wf_tables3.md
 - copy2/static/insight-model.js
 - K2/copy3/static/insight-model.js
-- Conductor
+- old/apex/engine/conductor.py
 - Task E — the daily live scorecard
 - ._load
 - copy4/static/insight-model.js
@@ -1007,7 +1007,7 @@
 - copy_fix5/static/insight-model.js
 - copy_fix7/static/insight-model.js
 - vixgrab.sh
-- sweep.py
+- fmt
 - mend_card/copy/tests/ideas184_flows.cjs
 - copy_fix/static/insight-model.js
 - 20. Independent check of the other reports (24 Dec 2026, evening)
@@ -1021,23 +1021,23 @@
 - 09. Opening range (spot_orb45) gives back profit: how its exits work and what could be better (24 Dec 2026)
 - 8863/apex/static/insight-model.js
 - 12. Stops, in every book (24 Dec 2026)
-- patched04/tests/ideas182_queue.cjs
+- 20. Complete findings register
 - HeldAttribution
 - K3/snap2/static/insight-model.js
 - K3/snap/static/insight-model.js
 - 8874/apex/static/insight-model.js
 - K5/copy3/static/insight-model.js
 - copy2/apex/static/insight-model.js
-- B/fix/tests/ideas184_levels.cjs
+- Env
 - mend_card2/copy/apex/static/insight-model.js
 - 05_work/patched/tests/ideas182_queue.cjs
 - 11. Opening range book (spot_orb45): late buys and exits (24 Dec 2026)
 - Agent 15: the Instagram video strategy (24 Dec 2026)
-- view
+- score/tree/tests/ideas184_flows.cjs
 - mend_card/copy/apex/static/insight-model.js
 - root0/apex/static/insight-model.js
 - BRIEF2.md
-- .panel
+- tree1/tests/ideas184_flows.cjs
 - mend_page/root/apex/static/insight-model.js
 - run/8873/apex/static/insight-model.js
 - pre4/apex/static/insight-model.js
@@ -1064,7 +1064,7 @@
 - spot_dc12_t12 (R2): 12-min spot range break, 12-pt spot trail, one trade per swing
 - 19. The surviving leads, tested as the live account (24 Dec 2026)
 - orig/apex/static/insights.js
-- 17_work/chance_reached.py
+- StraddleWatch
 - page_now/insight-model.js
 - 03. Panels that greyed out, blinked, were cut off or went blank, 24 Dec 2026
 - Agent 04: what makes the page hide things, and whether this evening's fix is enough (24 Dec 2026)
@@ -1079,10 +1079,10 @@
 - 18. Were today's fills and charges honest? (24 Dec 2026)
 - patched04/apex/static/insights.js
 - 05_work/patched/apex/static/insight-model.js
-- listen
+- K2/root/tests/ideas184_flows.cjs
 - Document 228: Independent audit of Document 226 (under Document 227)
 - apex/static/insight-stocks.js
-- B/fix/tests/ideas182_queue.cjs
+- mend_page/root/tests/ideas184_flows.cjs
 - nil
 - insight-model.now.js
 - after/insight-model.js
@@ -1090,7 +1090,7 @@
 - fix/s1/insight-model.js
 - fix/s2/insight-model.js
 - tree1/apex/static/insights.js
-- view
+- ._avwap_feed
 - fmt
 - fix/s3/insight-model.js
 - s0/insight-model.js
@@ -1158,7 +1158,7 @@
 - 09_work/judge.py
 - 13_work/a2.py
 - copy11fix/static/panels.js
-- .publish
+- .advise
 - copy12/static/panels.js
 - copy12fix/static/panels.js
 - copy13/static/panels.js
@@ -1166,7 +1166,7 @@
 - copy14/static/panels.js
 - agent_clock/b2.py
 - Agent 13, sold too early. Part A written before any result (only the counts of reasons, config and reports 08, 10, 11 were read).
-- _flat_photo
+- old/apex/engine/agree.py
 - copy14fix/static/panels.js
 - copy15fix/static/panels.js
 - copy16/static/panels.js
@@ -1314,7 +1314,7 @@
 - 06_work/fix/apex/static/insight-model.js
 - 06_work/fix/apex/static/insights.js
 - 07_work/copy/apex/static/insights.js
-- lines
+- test_existing_on_B.py
 - labNext
 - labNext
 - labNext
@@ -1355,7 +1355,7 @@
 - old/apex/static/insights.js
 - renderPos
 - renderPos
-- old/tests/test_page_25dec.py
+- a01_filterB/akit.py
 - agent_exits/mech.py
 - render
 - render
@@ -1402,7 +1402,7 @@
 - render
 - a4_band.py
 - 195N  |  Calculation extracts for independent review
-- nil
+- probHud
 - nil
 - fixed/insight-model.js
 - K2/root/tests/mend_page2_25dec.cjs
@@ -1430,7 +1430,7 @@
 - renderPos
 - renderPos
 - renderPos
-- root/tests/test_page_25dec.py
+- _books_chunks
 - renderPos
 - renderPos
 - renderPos
@@ -1490,16 +1490,16 @@
 - copy_fix/static/insight-research.js
 - copy_live/static/insight-research.js
 - copy/static/insight-research.js
-- 21_work/mirror/tests/observer187.cjs
-- .panel
+- 04_work/copy/tests/ideas182_queue.cjs
+- Lab
 - score/tree/apex/static/insight-model.js
-- snap/tests/test_page_25dec.py
+- 06_work/fix/tests/ideas182_queue.cjs
 - Session
 - renderPos
 - fix2/static/insight-research.js
 - 8863/apex/static/insight-research.js
 - K3/snap2/static/insight-research.js
-- tests/test_page_25dec.py
+- score/tree/tests/ideas182_queue.cjs
 - K5/copy3/static/insight-research.js
 - tree1/apex/static/insight-model.js
 - copy2/apex/static/insight-research.js
@@ -1581,7 +1581,7 @@
 - tests/mend_score2_25dec.cjs
 - 10_work/card.js
 - nil
-- nil
+- probHud
 - renderPos
 - Vibe-Trading and ApexOptions | A research plan grounded in the 30 December books
 - on13/s3/insight-levels.js
@@ -1637,11 +1637,11 @@
 - copy16fix/static/insight-levels.js
 - nil
 - copy17/static/insight-levels.js
-- tests/test_reach.py
+- hh
 - copy17fix/static/insight-levels.js
 - nil
 - copy18fix/static/insight-levels.js
-- Tape
+- old/apex/engine/summit.py
 - copy19/static/insight-levels.js
 - nil
 - copy19fix/static/insight-levels.js
@@ -1699,7 +1699,7 @@
 - sceptic_lists/snap2/static/insight-levels.js
 - sceptic_lists/snap/static/insight-levels.js
 - oracle_1407.mjs
-- Sample
+- observer187_asis.cjs
 - Live
 - 04_work/copy/tests/dashboard_169.cjs
 - copy/tests/js/lab_payload_contract_test.js
@@ -1794,22 +1794,22 @@
 - 8801/apex/static/insight-levels.js
 - renderPos
 - tests/old/apex/static/insight-model.js
-- tests/test171_startup.py
-- analyze.py
+- observer187_strict.cjs
+- years_to_expiry
 - labNext
 - a07_follow/follow.py
 - K2/root/tests/mend_score_25dec.cjs
-- update
+- K2/root/tests/ideas182_queue.cjs
 - copy2/tests/mend_score_25dec.cjs
 - mend_card2/copy/tests/mend_score_25dec.cjs
 - mend_page/root/tests/mend_score2_25dec.cjs
 - mend_page/root/tests/mend_score_25dec.cjs
 - prev/tests/mend_score_25dec.cjs
 - labNext
-- ._safe
+- ._loop_stat
 - 08_work/fix/tests/ideas184_flows.cjs
-- tests/test_tradecard_13dec.py
-- tests/test_conductor.py
+- 3. Each finding
+- mend_card2/copy/tests/ideas182_queue.cjs
 - old/apex/audio.py
 - sgn
 - sgn
@@ -1817,7 +1817,7 @@
 - put
 - _books_chunks
 - 05_work/patched/tests/ideas184_research.cjs
-- check_exit
+- apex_engine_paper.py
 - tests/ideas182_queue.cjs
 - tests/mend_score_25dec.cjs
 - ana_exits.py
@@ -1951,25 +1951,25 @@
 - render
 - root0/apex/static/voice.js
 - mend_page/root/apex/static/voice.js
-- _Suite
+- .__init__
 - pre4/apex/static/voice.js
 - prev/apex/static/voice.js
-- 04_work/copy/tests/ideas184_levels.cjs
+- K2/root/tests/observer187.cjs
 - sceptic_lists/snap2/static/voice.js
 - sceptic_lists/snap/static/voice.js
 - Document 179 · Independent forensic audit of Document 177 and the code behind it
-- 18_work/mirror/tests/ideas184_research.cjs
+- mend_card2/copy/tests/observer187.cjs
 - 04_work/copy/tests/ideas184_pipeline.cjs
 - 06_work/fix/tests/ideas184_pipeline.cjs
 - tree/apex/engine/truefill.py
 - patched/apex/static/voice.js
-- d1_day.mjs
+- mend_card/copy/tests/observer187.cjs
 - old/tests/test_step_time_23dec.py
 - 18_work/mirror/apex/static/voice.js
 - 18_work/mirror/tests/ideas184_flows.cjs
 - 18_work/mirror/tests/ideas184_pipeline.cjs
 - 21_work/mirror/apex/static/voice.js
-- live_fixes
+- score_v/tree/apex/static/dashboard-health.js
 - 22_work/static/voice.js
 - 07_work/copy/tests/ideas184_accounts.cjs
 - copy10/static/insight-flows.js
@@ -2008,7 +2008,7 @@
 - copy_fix/static/insight-flows.js
 - copy_live/static/insight-flows.js
 - copy/static/insight-flows.js
-- old/tests/acceptance171.cjs
+- K2/root/tests/ideas182_writers.cjs
 - score/base/insights.js
 - K2/root/apex/static/insight-flows.js
 - K2/root/tests/ideas184_accounts.cjs
@@ -2047,7 +2047,7 @@
 - main
 - main
 - 18_work/mirror/apex/static/insight-flows.js
-- .panel
+- mend_card2/copy/tests/ideas182_writers.cjs
 - 18_work/mirror/tests/ideas184_accounts.cjs
 - 21_work/mirror/apex/static/insight-flows.js
 - 21_work/mirror/tests/ideas184_accounts.cjs
@@ -2137,7 +2137,7 @@
 - 09_work/real.mjs
 - 18_work/mirror/tests/ideas184_surfaces.cjs
 - 21_work/mirror/tests/ideas184_surfaces.cjs
-- ._chain
+- render
 - main
 - K2/root/tests/ideas184_model.cjs
 - K2/root/tests/live187_panel.cjs
@@ -2159,10 +2159,10 @@
 - prev/tests/ideas184_model.cjs
 - prev/tests/live187_panel.cjs
 - prev/tests/mend_25dec.cjs
-- mend_card/copy/tests/anchor_integrity_169.cjs
+- nil
 - 03_work/copy/tests/live187_panel.cjs
 - 04_work/copy/tests/ideas184_model.cjs
-- _flat_photo
+- losers/an.py
 - 06_work/fix/tests/ideas184_model.cjs
 - fix/tests/live187_panel.cjs
 - main
@@ -2210,7 +2210,7 @@
 - fix/tests/exit_rail_24dec.cjs
 - 06_work/fix/tests/ideas182_avwap.cjs
 - 06_work/fix/tests/ideas182_levels.cjs
-- mend_page/root/apex/forecast_lab/core.py
+- B/mirror/tests/ideas184_research.cjs
 - 07_work/copy/tests/ideas182_avwap.cjs
 - 07_work/copy/tests/ideas182_levels.cjs
 - 07_work/copy/tests/ideas184_surfaces.cjs
@@ -2234,10 +2234,10 @@
 - research/audits/doc205/prefix205.py
 - create
 - renderPos
-- copy2/tests/even_price_195.cjs
+- pre186/challenge171.cjs
 - labAge
 - chart.mjs
-- Lab
+- score/tree/tests/ideas182_avwap.cjs
 - score/tree/apex/static/panels.js
 - tree1/apex/config.py
 - old/tests/test_missed.py
@@ -2263,10 +2263,11 @@
 - tree2/apex/config.py
 - doc195/part2.js
 - nil
-- tests/test_summit_16dec.py
-- Doc 64: First step after the outside review (15 Nov)
+- Env
+- score/tree/tests/ideas182_levels.cjs
 - drawOI
 - tests_before/test174_ui.cjs
+- score/tree/tests/ideas184_stocks.cjs
 - drawOI
 - drawOI
 - drawOI
@@ -2292,14 +2293,13 @@
 - drawOI
 - drawOI
 - drawOI
-- drawOI
-- nil
-- drawOI
+- fmt
 - drawOI
 - drawOI
 - drawOI
 - drawOI
-- render
+- drawOI
+- drawOI
 - drawOI
 - drawOI
 - drawOI
@@ -2319,9 +2319,9 @@
 - K4/cdp.mjs
 - copy2/tests/test174_ui.cjs
 - drawOI
-- bridge_v/copy/research/audits/doc210/check_evidence.py
+- score/tree/tests/ideas184_research.cjs
 - mend_card2/copy/tests/ideas182_model.cjs
-- old/tests/test_conductor.py
+- K2/root/tests/ideas182_avwap.cjs
 - mend_card2/copy/tests/test174_ui.cjs
 - old/tests/test_forecast_lab_honesty.py
 - mend_card/copy/tests/ideas182_model.cjs
@@ -2336,7 +2336,7 @@
 - drawOI
 - 07_work/copy/tests/ideas184_model.cjs
 - prev/tests/ideas182_model.cjs
-- copy2/tests/ideas184_flows.cjs
+- K2/root/tests/ideas182_levels.cjs
 - prev/tests/test174_ui.cjs
 - Minutes
 - Minutes
@@ -2371,13 +2371,13 @@
 - drawOI
 - mend_card2/copy/tests/ideas184_flows.cjs
 - 14_work/events.py
-- agents/14_work/sim.py
-- 198_WELL_SUPPORTED_GRADE_AUDIT_26DEC.md
+- K2/root/tests/ideas184_stocks.cjs
+- 194  |  What the LIVE screen gets wrong and how the trades actually behaved
 - Lab
 - K2/root/tests/panels_25dec.cjs
 - K2/root/tests/trade_view_25dec.cjs
 - K2/root/tests/ui188_glance.cjs
-- tree_before/apex/engine/truefill.py
+- K2/root/tests/ideas184_research.cjs
 - copy2/tests/panels_25dec.cjs
 - copy2/tests/trade_view_25dec.cjs
 - copy2/tests/ui188_glance.cjs
@@ -2385,10 +2385,11 @@
 - mend_card2/copy/tests/panels_25dec.cjs
 - mend_card2/copy/tests/trade_view_25dec.cjs
 - mend_card2/copy/tests/ui188_glance.cjs
+- old/apex/forecast_lab/tape.py
 - mend_card/copy/tests/panels_25dec.cjs
 - mend_card/copy/tests/trade_view_25dec.cjs
 - mend_card/copy/tests/ui188_glance.cjs
-- a06_day_type/run.py
+- mend_card2/copy/tests/ideas182_avwap.cjs
 - drawOI
 - drawOI
 - before/panels_25dec.cjs
@@ -2410,7 +2411,7 @@
 - old/apex/static/panels.js
 - sleep
 - 04_work/copy/tests/ui188_glance.cjs
-- datetime
+- apex/config.py
 - evidence194.cjs
 - labAge
 - labAge
@@ -2422,7 +2423,7 @@
 - 8885/apex/static/insight-flows.js
 - put
 - fmt
-- labNext
+- mend_card2/copy/tests/ideas182_levels.cjs
 - 18_work/mirror/tests/evidence194_25dec.cjs
 - 18_work/mirror/tests/panels_25dec.cjs
 - 18_work/mirror/tests/trade_view_25dec.cjs
@@ -2440,20 +2441,20 @@
 - score_v/base/insight-flows.js
 - _Day
 - renderHeader
-- apex/reach_score.py
-- RLS
+- json
+- mend_card2/copy/tests/ideas184_stocks.cjs
 - 03_work/copy/tests/observer_24dec.cjs
-- OptionSwings
+- _Day
 - _Day
 - new/tests/observer_24dec.cjs
 - render
 - 18_work/mirror/tests/observer_24dec.cjs
 - 22_work/level-scene.js
-- OptionSwings
+- mend_card2/copy/tests/ideas184_research.cjs
 - agent_learn/b7.py
 - ref_node_readline
 - agents/07_work/sim.py
-- tree1/tests/even_price_195.cjs
+- 04_work/copy/tests/ideas184_research.cjs
 - _Day
 - renderPos
 - snap/tests/stocks_queue_25dec.cjs
@@ -2493,11 +2494,11 @@
 - copy_fix3/static/dashboard-health.js
 - Evidence
 - copy_fix4/static/dashboard-health.js
-- _listen
+- clamp
 - copy_fix5/static/dashboard-health.js
-- evaluate_entry
+- apex/engine/ideas/i14_peak_watch.py
 - copy_fix7/static/dashboard-health.js
-- a02_ruleG/g2.py
+- nil
 - copy_fix/static/dashboard-health.js
 - copy_live/static/dashboard-health.js
 - copy/static/dashboard-health.js
@@ -2523,7 +2524,7 @@
 - tests/test_indicators_6dec.py
 - mend_page/root/tests/call_ages_25dec.cjs
 - mend_page/root/tests/doc194_call_order_25dec.cjs
-- mend_card/copy/tests/ideas182_queue.cjs
+- score/tree/tests/giveback_195.cjs
 - prev/tests/call_ages_25dec.cjs
 - prev/tests/doc194_call_order_25dec.cjs
 - 07_work/copy/tests/exit_rail_24dec.cjs
@@ -2552,7 +2553,7 @@
 - doc195/19_work/core.py
 - apex/static/live-card.js
 - quick.py
-- tests/test_forecast_lab_days_23dec.py
+- main
 - agent_today/mech.py
 - labAge
 - trade.js
@@ -2658,14 +2659,14 @@
 - mend_card2/copy/tests/sold_receipt_25dec.cjs
 - mend_card/before/apex/static/live-card.js
 - create
-- old/apex/engine_main.py
+- old/apex/config.py
 - mend_card/cdp.mjs
 - mend_card/copy/apex/static/live-card.js
 - create
 - mend_card/copy/tests/levels_oi_25dec.cjs
 - render
-- _D
-- test_observer_subscribes_only_to_candle_rooms
+- labAge
+- labAge
 - 1. Findings, ranked
 - root0/apex/static/live-card.js
 - create
@@ -2696,7 +2697,7 @@
 - old/tests/test_c5_cmt_basket.py
 - 08_work/fix/tests/ideas182_stocks.cjs
 - sold_receipt_194.cjs
-- _BasisWindow
+- orig_apex/engine_main.py
 - orig_apex/static/live-card.js
 - create
 - _BasisWindow
@@ -2715,7 +2716,7 @@
 - tests/test_ideas184_avwap_producer.py
 - tests/test_forecast_lab_plain.py
 - trade_history219.cjs
-- credential_hits
+- labAge
 - after_a/apex/static/live-card.js
 - after/apex/static/live-card.js
 - 12_work/before/apex/static/live-card.js
@@ -2725,13 +2726,13 @@
 - create
 - 18_work/mirror/tests/ideas182_stocks.cjs
 - 18_work/mirror/tests/levels_oi_25dec.cjs
-- a10_learning_and_audit/learn.py
+- labAge
 - labAge
 - 21_work/mirror/apex/static/live-card.js
 - create
 - mend_card/copy/tests/stocks_queue_25dec.cjs
 - learn_base.py
-- apex/readings_log.py
+- labAge
 - score/tree/tests/mend_score2_25dec.cjs
 - 22_work/orig/live-card.js
 - 22_work/static/live-card.js
@@ -2757,7 +2758,7 @@
 - M/tables.py
 - tree1/tests/mend_score2_25dec.cjs
 - prev/tests/exact_contract_25dec.cjs
-- new/tests/observer187.cjs
+- K2/root/tests/giveback_195.cjs
 - Already mended by the coordinator (read before you mend or report)
 - snap/tests/exact_contract_25dec.cjs
 - fmt
@@ -2789,11 +2790,11 @@
 - drawOI
 - StrikeLevels
 - labAge
-- 18_work/mirror/tests/observer187.cjs
+- mend_card2/copy/tests/giveback_195.cjs
 - zone_sides_25dec.cjs
 - labAge
 - probHud
-- tests/test176_minute.py
+- labAge
 - prEsc
 - 07_work/copy/tests/ideas182_model.cjs
 - score/tree/tests/mend_page2_25dec.cjs
@@ -2802,9 +2803,9 @@
 - tree2/tests/mend_page2_25dec.cjs
 - 192. How could the shadow books have been improved? The last 30 sessions (25 Dec 2026)
 - 193. Every trade of every book: why it lost, whether it was bought dear, and the best conductor (25 Dec 2026)
-- score/tree/tests/mend_page_25dec.cjs
-- History
-- tests/test_restricted_books.py
+- patched/tests/giveback_195.cjs
+- 04_work/patched/tests/ideas184_research.cjs
+- 1. Findings, ranked
 - B/mirror/tests/anchors171.cjs
 - score_v/tree/tests/mend_page2_25dec.cjs
 - 07_work/copy/tests/stocks_queue_25dec.cjs
@@ -2820,16 +2821,16 @@
 - tests_before/ideas186_accounts.cjs
 - old/tests/mend_page2_25dec.cjs
 - 07_work/copy/tests/test174_ui.cjs
-- .update
+- 184 · Response to document 183: every finding checked, fixed where real, with evidence
 - netMarkup
 - copy2/tests/ideas186_accounts.cjs
-- sr_pair_cost230.cjs
-- labGlance
+- score/tree/tests/even_price_195.cjs
+- score/tree/tests/ideas186_levels.cjs
 - mend_card2/copy/tests/ideas186_accounts.cjs
 - old/apex/engine/winchance.py
 - mend_card/copy/tests/ideas186_accounts.cjs
 - mend_card/copy/tests/acceptance171.cjs
-- old/tests/test_ui_layout.py
+- K2/root/tests/ideas186_levels.cjs
 - mend_page/root/tests/ideas186_accounts.cjs
 - agent_clock/b4.py
 - Doc 65: More ways to trade, a check before buying (16 Nov)
@@ -2839,8 +2840,8 @@
 - tree1/tests/acceptance171.cjs
 - 06_work/fix/tests/anchors171.cjs
 - fix/tests/ideas186_accounts.cjs
-- _ShadowWriter
-- old/tests/test171_startup.py
+- K2/root/tests/stocks_queue_25dec.cjs
+- mend_card2/copy/tests/ideas186_levels.cjs
 - Strategy
 - agent_brakes/mech.py
 - 05. Buying cheaper, and the price that gives the money back (document 195, decision point 4 and section 3)
@@ -2860,10 +2861,10 @@
 - tree2/apex/static/insight-research.js
 - agent_today/core.py
 - tree1/tests/stocks_queue_25dec.cjs
-- Domino
+- 04_work/copy/tests/ideas186_levels.cjs
 - tests/ideas186_accounts.cjs
 - old/apex/static/insight-research.js
-- AccountFixtures
+- patched04/tests/even_price_195.cjs
 - t2_check.py
 - shadow30/agents/10_work/ideas.py
 - shadow30/agents/16_work/sim.py
@@ -2882,15 +2883,15 @@
 - 07_work/copy/tests/ui188_glance.cjs
 - K2/root/tests/doc194_missing_cases_25dec.cjs
 - _engine
-- Book
-- counts.mjs
-- a06_counts/a6.py
+- tests/test_c20_9y.py
+- tests/test_tradecard_13dec.py
+- drawTriangle
 - before/doc194_missing_cases_25dec.cjs
-- Gate
+- apex/static/dashboard-health.js
 - main
 - Agent 061 Research Report — `fade20` (`original_book`)
 - check/doc194_missing_cases_25dec.cjs
-- mend_card/copy/tests/ideas182_writers.cjs
+- score/tree/tests/evidence194_25dec.cjs
 - probHud
 - 194 / 06: can the full position be sold? (section 3 item 1, and the depth points of section 1)
 - 21_work/mirror/tests/ideas182_writers.cjs
@@ -2907,7 +2908,7 @@
 - 18. Will a level hold? (document 195: point 7 second half, 6.2 rows 2 and 3, "Defence", "At contact")
 - sma
 - 25. Check of agents 01, 02 and 06 (the account's record, the prices, the other books and the page)
-- run
+- tree2/tests/acceptance171.cjs
 - tests/doc194_missing_cases_25dec.cjs
 - Evidence
 - 13_work/live.py
@@ -2915,7 +2916,7 @@
 - Doc 71: Independent teardown of doc 70 (21 Nov)
 - mend_score2/before/insights.js
 - 18_work/mirror/tests/stocks_queue_25dec.cjs
-- AccountFixtures
+- K2/root/tests/evidence194_25dec.cjs
 - _Wall
 - 01 Pullback family, trade by trade (25 Dec 2026)
 - 02. Opening range family, trade by trade (12 Nov to 24 Dec 2026)
@@ -2949,7 +2950,7 @@
 - board.js
 - K4: every panel, top to bottom (25 Dec, 20:30 to 22:50)
 - renderVerdict
-- feed
+- mend_card2/copy/tests/evidence194_25dec.cjs
 - 01: the top call after a view change, and old readings in a new trade's total
 - Document 194, agent 02: panels that vanish, dead links, and a health check that passes wrong pictures
 - Agent 05 · The word, the kept call, the rounding edge and the call's own record
@@ -2967,7 +2968,7 @@
 - 24. Every claim of document 195, and where it contradicts our other papers
 - 26. A sceptic's check of agents 03, 04, 05 and 20 (document 195), 25 Dec 2026
 - 04_work/copy/tests/anchors171.cjs
-- mend_card/copy/tests/ideas182_avwap.cjs
+- copy/apex/engine/agree.py
 - 07_work/copy/tests/anchors171.cjs
 - 04. Dual and level-trail books, trade by trade (12 Nov to 24 Dec, 30 sessions)
 - Agent 06. t28 books, exits and fillers: trade by trade (11 books, 30 sessions 12 Nov to 24 Dec)
@@ -2986,7 +2987,7 @@
 - Agent 16: Forecast at a glance, Forecast, Indicator count, Indicator breaches (25 Dec 2026)
 - Agent 17: Trigger, Futures 5 minutes, OI money map, Shadow books, Ideas board, Straddle watch
 - Proven and still open, 25 Dec 19:45 (testers K1 and K3, and the sceptic of the lists). Full texts: `faults_all.json` (collect.py makes it anew).
-- mend_card/copy/tests/ideas182_levels.cjs
+- 07_work/copy/tests/acceptance171.cjs
 - agent_market/b5.py
 - collect.js
 - Second mender of the group "score" (25 Dec 2026 22:50 to 26 Dec 00:35)
@@ -3009,9 +3010,9 @@
 - 06_work/a6.py
 - c1_events.py
 - Companions
-- mend_card/copy/tests/ideas184_stocks.cjs
+- main
 - doc195/14_work/stats.py
-- mend_card/copy/tests/ideas184_research.cjs
+- s3b_events.py
 - levels237.cjs
 - 18. Trying to break the nine leads (25 Dec 2026)
 - Agent 02: every way a panel goes grey (F1). Nothing in the app was changed.
@@ -3022,7 +3023,7 @@
 - K3: the numbers on the first screen (25 December, finished 18:45)
 - K5: the owner's eye (25 Dec 2026, page as installed 20:16; the first pictures are of the 18:54 page)
 - Second mender of the card, night of 25 to 26 December (23:00 to 00:55)
-- choose15dec/verify.py
+- test_lab243.py
 - Document 195: check every claim, then say exactly what to correct (25 Dec 2026)
 - The test server: the real screen on a recorded session
 - 04_work/repro.cjs
@@ -3036,11 +3037,11 @@
 - _band
 - backup_before_install/apex/config.py
 - 25_work/grid.py
-- probHud
+- B/mirror/tests/acceptance171.cjs
 - c2_events.py
 - before/tests/resets195_25dec.cjs
 - basket
-- doc195/14_work/sim.py
+- score/tree/tests/observer_24dec.cjs
 - 15_work/after.py
 - 28_work/a2.py
 - e1_madeup.py
@@ -3066,24 +3067,24 @@
 - tree2/tests/dashboard_169.cjs
 - basket
 - 14_work/episodes.py
-- hh
+- S
 - d1_main.py
 - 18_work/luck.py
 - shadow30/agents/10_work/sim.py
 - score_v/tree/tests/dashboard_169.cjs
-- atm_iv
+- s1_price.py
 - basket
-- fixcopy/research/audits/doc203/pricing.py
+- old/apex/engine/sidenow.py
 - fixed/session-panel.js
 - score/base/insight-levels.js
 - 07_work/copy/apex/static/dashboard-health.js
-- Fast
+- Second pass — attempts to disprove failures and concrete repairs
 - tail.md
 - score/tree/apex/static/session-panel.js
 - K6 · Monday morning (25 Dec 2026, 14:40 to 21:00, finished)
 - 21_work/mirror/tests/ideas184_stocks.cjs
 - 21_work/mirror/tests/ideas184_research.cjs
-- research/audits/doc203/pricing.py
+- K2/root/tests/observer_24dec.cjs
 - 07_work/copy/tests/call_ages_25dec.cjs
 - score_v/base/insight-levels.js
 - fixture
@@ -3095,9 +3096,9 @@
 - old/tests/js/lab_payload_contract_test.js
 - score/base/session-panel.js
 - score_v/base/session-panel.js
-- host_perf_fix_copy.py
+- mend_card2/copy/tests/observer_24dec.cjs
 - B/mirror/tests/ideas182_panels.cjs
-- score/tree/tests/ideas182_panels.cjs
+- extremes_extra.cjs
 - loop.sh script
 - Agent 13 plan. Written after the description of the books, before any rule result (24 Dec, night)
 - restart.sh script
@@ -3105,11 +3106,11 @@
 - collect
 - The owner's screen: brief for 30 agents (25 Dec 2026)
 - collect
-- Regime
+- now/apex/engine/summit_odds.py
 - 08_work/run_tests.sh
 - 09_work/run_tests.sh
 - 12_work/run_tests.sh
-- evalx.py
+- 03_work/sim.py
 - 16_work/run_tests.sh
 - run_page_tests.sh
 - B/mirror/tests/ideas182_queue.cjs
@@ -3117,7 +3118,7 @@
 - collect
 - old/tests/test_wp5.py
 - 05_work/patched/tests/live_card_25dec.cjs
-- fam
+- a01_length/lib.py
 - copy2/tests/live_card_25dec.cjs
 - put
 - 04_work/copy/apex/static/session-panel.js
@@ -3129,8 +3130,8 @@
 - tree1/tests/mend_score_25dec.cjs
 - labAge
 - tree2/tests/mend_score_25dec.cjs
-- 1. Findings, ranked
-- fixture
+- serve.py
+- Do the readings behind the LIVE call pick winners?
 - labAge
 - score_v/tree/tests/mend_score_25dec.cjs
 - survey.mjs
@@ -3206,7 +3207,7 @@
 - 22_work/static/panel-state.js
 - 07_work/copy/tests/sold_receipt_25dec.cjs
 - .publish
-- mend_card/copy/tests/giveback_195.cjs
+- Document 196 — The new screen: what is done and what is left (26 Dec 2026)
 - old/tests/mend_score_25dec.cjs
 - Agent 066 Forensic Audit: `fade_switch_r002` (`original_book`)
 - loss30/agents/01_work/PLAN.md
@@ -3275,13 +3276,13 @@
 - checks.sh
 - test_chance.cjs
 - 21_work/mirror/tests/ideas182_levels.cjs
-- backfill_unrecorded
+- 198 · Why “Well supported” appeared zero times
 - research/audits/doc205/shadow_policies.py
 - score_v/tree/tests/ui188_glance.cjs
 - 06_work/fix/tests/anchor_integrity_169.cjs
-- test_stuck_provider_or_disk_cannot_hold_child_cleanup
+- B/fix/tests/flows171.cjs
 - prev/tests/peer171.cjs
-- loss
+- bkit.py
 - old/tests/test_winchance_12dec.py
 - model
 - wscount.mjs
@@ -3334,18 +3335,18 @@
 - score_v/tree/tests/levels_oi_25dec.cjs
 - old/apex/static/commentary.js
 - old/tests/page188_cost.cjs
-- Doc 63: Why ApexOptions is not improving reliably (outside review)
+- Doc 62: ApexOptions Reviewer Brief (15 Nov)
 - tests/test175_parity.py
 - 30 December 2026 · How the paper books traded
 - score_v/tree/tests/even_price_195.cjs
 - create
 - score/tree/apex/static/voice.js
 - tree1/apex/static/voice.js
-- formulas.py
-- K2/root/tests/even_price_195.cjs
+- score/tree/tests/flows171.cjs
+- tree1/tests/peer171.cjs
 - mend_card2/copy/tests/even_price_195.cjs
 - tree2/apex/static/voice.js
-- mend_card/copy/tests/ideas186_levels.cjs
+- tree2/tests/peer171.cjs
 - old/apex/engine_main.py
 - score_v/tree/apex/static/voice.js
 - p1_switch.cjs
@@ -3355,10 +3356,10 @@
 - agent_record/b2.py
 - doc194_call_order.cjs
 - agent_learn/b5.py
-- a01_signals/rules.py
-- 07_work/copy/tests/even_price_195.cjs
+- system_report.py
+- busy_python
 - A10 | Engine performance, concurrency, data integrity and operational reliability
-- _r
+- fixcopy/research/audits/doc205/worker.py
 - t16_record.cjs
 - tests/test_c5_cmt_basket.py
 - new_restart/engine_main.py
@@ -3396,18 +3397,18 @@
 - tree2/apex/static/insight-stocks.js
 - score_v/tree/apex/static/insight-stocks.js
 - Strategy
-- Gen3
+- old/tests/test_gen3.py
 - old/apex/static/insight-stocks.js
 - B/mirror/apex/static/dashboard-health.js
 - tests/test_audio.py
 - Session
 - rate.cjs
 - tree2/tests/sold_receipt_25dec.cjs
-- apex/static/insight-model.js
+- create
 - old/tests/test_forecast_lab_days_23dec.py
 - score_v/tree/tests/sold_receipt_25dec.cjs
 - 18_work/mirror/tests/sold_receipt_25dec.cjs
-- bgb
+- patched/apex/engine/council/__init__.py
 - score_v/tree/tests/stocks_queue_25dec.cjs
 - score/tree/tests/ideas184_surfaces.cjs
 - Agent 052 Audit Report — `conductor_v1` (`original_book`)
@@ -3419,10 +3420,10 @@
 - C
 - prEsc
 - old/tests/ideas184_surfaces.cjs
-- s7_checks.py
+- prEsc
 - bg15dec/report_pdf.py
 - 05_work/patched/apex/static/dashboard-health.js
-- agent_learn/wf.py
+- K2/root/tests/flows171.cjs
 - score/tree/tests/ideas184_model.cjs
 - score/tree/tests/live187_panel.cjs
 - score/tree/tests/mend_25dec.cjs
@@ -3433,7 +3434,7 @@
 - tree2/tests/ideas184_model.cjs
 - tree2/tests/live187_panel.cjs
 - tree2/tests/mend_25dec.cjs
-- mend_card/copy/tests/evidence194_25dec.cjs
+- mend_card2/copy/tests/flows171.cjs
 - create
 - score_v/tree/tests/ideas184_model.cjs
 - score_v/tree/tests/live187_panel.cjs
@@ -3453,15 +3454,15 @@
 - tree1/tests/exit_rail_24dec.cjs
 - tree1/tests/live_view_25dec.cjs
 - Live
-- backfill_unrecorded
+- mend_card2/copy/tests/peer171.cjs
 - tree2/tests/exit_rail_24dec.cjs
 - tree2/tests/live_view_25dec.cjs
 - 21_work/mirror/tests/evidence194_25dec.cjs
 - score_v/tree/tests/exit_rail_24dec.cjs
 - voice
 - flicker_card.mjs
-- Ed
-- labAge
+- labGlance
+- 04_work/patched/apex/static/dashboard-health.js
 - mend_card/copy/tests/sold_receipt_25dec.cjs
 - score_v/tree/tests/live_view_25dec.cjs
 - old/tests/exit_rail_24dec.cjs
@@ -3479,11 +3480,11 @@
 - agent_exits/g2.py
 - attach_quotes
 - apex/awake.py
-- 09_work/rules.py
+- Gen3
 - agent_exits/g3.py
 - connectState
 - sr-history.js
-- tree/tests/test_ideas184_avwap_producer.py
+- day
 - Strategy
 - old/apex/engine/ideas/i14_peak_watch.py
 - Book
@@ -3491,7 +3492,7 @@
 - K4/lag.mjs
 - 21_work/mirror/tests/ui188_glance.cjs
 - dynpool15dec/run.py
-- Chain
+- score/tree/tests/ideas182_stocks.cjs
 - Capped-loss trades held overnight, tested on two years (31 December 2026)
 - Doc 56: Build of 13 Nov evening from the 20-analyst study
 - Doc 57 (review): Profitability, participation, holding decisions
@@ -3499,15 +3500,15 @@
 - drawOI
 - score_v/tree/tests/mend_page_25dec.cjs
 - agent_market/b1.py
-- fixcopy/research/audits/doc210/check_evidence.py
+- score/tree/tests/ideas184_pipeline.cjs
 - score/tree/tests/ideas182_model.cjs
 - score/tree/tests/test174_ui.cjs
 - drawOI
-- Calibrator
+- old/tests/test_dashboard_evidence.py
 - tree1/tests/ideas182_model.cjs
 - tree1/tests/test174_ui.cjs
 - drawOI
-- 06_work/a5.py
+- main
 - tree2/tests/ideas182_model.cjs
 - prEsc
 - apex/engine/council/ch_break.py
@@ -3535,12 +3536,12 @@
 - 197_CHATGPT_HANDOVER_PROMPT_26DEC.md
 - reports/056_ec_noise_brk.md
 - tests/live_card_25dec.cjs
-- ._days
-- B/fix/tests/challenge171.cjs
+- shadow_pl/tests/peer171.cjs
+- day
 - ApexOptions
-- prev/tests/acceptance171.cjs
-- tree1/apex/book_names.py
-- tree2/apex/book_names.py
+- K2/root/tests/ideas182_stocks.cjs
+- K2/root/tests/ideas184_pipeline.cjs
+- day
 - _Strat
 - v_e2_loop.py
 - _Saver
@@ -3556,39 +3557,39 @@
 - tree2/tests/trade_view_25dec.cjs
 - tree2/tests/ui188_glance.cjs
 - score_v/tree/tests/acceptance171.cjs
-- tree/apex/book_names.py
+- mend_card2/copy/tests/ideas182_stocks.cjs
 - score_v/tree/tests/panels_25dec.cjs
 - score_v/tree/tests/trade_view_25dec.cjs
 - apex/engine/ideas/i04_pcr_flow.py
 - Strategy
-- a07_second_filter/a7.py
+- mend_card2/copy/tests/ideas184_pipeline.cjs
 - old/apex/engine/tradecard/dealer.py
-- copy2/tests/challenge171.cjs
-- apex/engine/ideas/i13_straddle_pulse.py
+- mend_card/copy/tests/peer171.cjs
+- lt2/fix_export/test_missing_export.py
 - old/tests/panels_25dec.cjs
 - old/tests/trade_view_25dec.cjs
 - old/tests/ui188_glance.cjs
-- .F_at
-- mend_card/copy/tests/challenge171.cjs
+- apex/conductor/funnel.py
+- probHud
 - after/tests/resets195_25dec.cjs
-- 05_work/rules.py
-- RollingVar
-- mend_card/copy/tests/observer_24dec.cjs
+- tree2/tests/mend_page_25dec.cjs
+- old/apex/companions.py
+- Table
 - fixcopy/research/audits/doc205/prefix205.py
-- old/apex/engine/council/c20_9s.py
+- old/tests/mend_page_25dec.cjs
 - _Wall
 - Features
 - GaussianHMM
-- prev/tests/challenge171.cjs
+- mend_card2/copy/tests/exact_contract_25dec.cjs
 - rounds.py
-- 07_work/copy/tests/challenge171.cjs
-- _BasisWindow
-- _Day
+- mend_card2/copy/tests/mend_page_25dec.cjs
+- pre186/engine_main.py
+- prev/tests/mend_page_25dec.cjs
 - tests/observer_24dec.cjs
 - 07 How honest is each book's record? (24 Dec 2026)
 - ._slow_parts
 - 21_work/mirror/tests/observer_24dec.cjs
-- _r
+- tests/ideas194_stocks_queue.cjs
 - score/tree/tests/call_ages_25dec.cjs
 - score/tree/tests/doc194_call_order_25dec.cjs
 - score/tree/tests/live_card_25dec.cjs
@@ -3602,7 +3603,7 @@
 - score_v/tree/tests/doc194_call_order_25dec.cjs
 - live_transport_221.cjs
 - Strategy
-- tests/challenge171.cjs
+- held_place_195.cjs
 - old/apex/engine/ideas/i15_continuation.py
 - old/apex/engine/tradecard/futures.py
 - old/tests/call_ages_25dec.cjs
@@ -3610,19 +3611,20 @@
 - 4. Establish the actual code changes independently
 - Independent Research Audit — `conductor_g4` (`original_book`, Agent #039)
 - 9. Independently audit all seven ideas against my original requirements
-- old/tests/test_ideas184_avwap_producer.py
+- tests/test_winchance_12dec.py
 - Doc 57 (fastlab): fast lab, silence, days-to-expiry lead
 - Option spreads and capped-loss selling, tested on two years (30 December 2026)
 - Independent Research Report — `conductor_m` (`original_book`)
-- _PhaseCalls
+- s2_oistate.py
 - Agent 044 Forensic Audit — `conductor_pf` (`original_book`)
 - agent_today/b4.py
 - fixcopy/research/audits/doc203/conditional.py
 - research/audits/doc203/conditional.py
-- ChainHist
+- apex/engine/sidewatch_samples.py
 - BackupAnchors
 - score/tree/apex/static/live-card.js
 - create
+- Market
 - Independent Research Audit — `conductor_pl` (`original_book`, Agent #045)
 - score/tree/tests/sold_receipt_25dec.cjs
 - 07_work/copy/tests/ideas186_accounts.cjs
@@ -3637,13 +3639,12 @@
 - score_v/tree/apex/static/live-card.js
 - create
 - 218 · LIVE dashboard issue register
-- dashboard_summary
-- ._feed_step
-- apex/engine/tradecard/stat.py
+- old/apex/engine/edge.py
+- DummyCorruptedFeed
 - score_v/tree/tests/live_card_25dec.cjs
-- Writer
+- tests/test_c5_commentary.py
 - old/apex/interlock.py
-- Account
+- DummyCorruptedFeed
 - old/apex/static/live-card.js
 - create
 - old/tests/levels_oi_25dec.cjs
@@ -3656,16 +3657,16 @@
 - SignalFacts
 - Independent Research Report — Agent #048: `conductor_rt` (`original_book`)
 - check_doc194_missing_cases_25dec.cjs
-- Doc 122: losers, dippers and winners compared
+- 01_work/fix_export/test_missing_export.py
 - 209 · How to improve the individual shadow and live books
 - Findings, worst first (none is grade A; none touches what an account buys or sells)
 - score/tree/tests/exact_contract_25dec.cjs
 - tree1/tests/exact_contract_25dec.cjs
-- score/tree/tests/peer171.cjs
-- tree2/tests/exact_contract_25dec.cjs
+- PART C — alternatives
+- B/fix/tests/ideas182_panels.cjs
 - Independent Research Report #053 — `conductor_wp60` (`original_book`)
 - score_v/tree/tests/exact_contract_25dec.cjs
-- old/apex/engine/council/c20_9v.py
+- Book
 - Agent 054 Forensic Report — `conductor_xs` (`original_book`)
 - FakeBreeze
 - Idea
@@ -3686,7 +3687,7 @@
 - sma
 - 208 · All-in engine comparison across 46 recorded dates
 - Findings (worst first). None changes what an account buys or sells. No crash, no failed start found.
-- Model
+- .__init__
 - Independent Research Audit — `fade60` (`original_book`)
 - Idea
 - lost_ticks_30dec.cjs
@@ -3695,14 +3696,14 @@
 - real_panel.cjs
 - 204 · What survived the shutdown and what the replay evidence supports
 - Forecast shadow books p02_clock, p02_top1, p02_ctl_mom, p05_adaptive, fr_c20_9y, fx_c20_9y
-- Idea
+- score/tree/tests/screen171.cjs
 - Verifier "page_v" — the seven findings of auditor "page" (28 Dec 2026, 03:53 to 04:10)
 - score/tree/tests/ideas186_accounts.cjs
 - 06_work/s2.py
 - Agent 068 Report — `futures_only` (`original_book`)
 - Agent 069 Audit Report — `fx_c20_9y` (`original_book`)
 - labAge
-- agent_exits/fast.py
+- score/tree/tests/thin_call_25dec.cjs
 - before/ideas186_accounts.cjs
 - Independent Research Audit — Agent #071: `gap3_s0.4_r002` (`original_book`)
 - tree2/tests/ideas186_accounts.cjs
@@ -3713,7 +3714,7 @@
 - labAge
 - fresh60.py
 - Agent 074 Research Report — `itm_vw` (`original_book`)
-- 02_work/live2.py
+- tree1/tests/thin_call_25dec.cjs
 - ._feed_fwd
 - old/tests/ideas186_accounts.cjs
 - test_gateway_request_joins_its_children
@@ -3722,22 +3723,22 @@
 - Audit 213 · key "tests_v" · check of the "tests" findings
 - Audit 213, key "worker": the second process of Shadow 24 (28 Dec, 03:10 to 04:10)
 - copy2/tests/peer171.cjs
-- mend_card/copy/tests/flows171.cjs
-- 07_work/copy/tests/peer171.cjs
-- 21_work/mirror/apex/static/dashboard-health.js
-- a10_audit/final.py
+- ._measured_decay_calc
+- old/tests/thin_call_25dec.cjs
+- go
+- K2/root/tests/ideas186_accounts.cjs
 - 18_work/mirror/tests/doc194_call_order_25dec.cjs
 - 18_work/mirror/tests/anchors171.cjs
 - day
 - 21_work/mirror/tests/flows171.cjs
 - FakeBreeze
-- Anchors
+- OptionSwings
 - Independent Research Report #001 — `RAW` (`original_book`)
-- 08_work/two8.py
+- lib8.py
 - 210 · What changed in 24 shadow books and why the live lead stayed the same
 - _ChBreakMixin
 - Agent 002 Audit — `adv_expand` (`original_book`)
-- exit_rules_pdf.py
+- K2/root/tests/screen171.cjs
 - Independent Research Report #003 — `apex_edge` (`original_book`)
 - Audit 213 · launcher (starting the system on Windows, 28 Dec)
 - 8885/apex/static/insight-extremes.js
@@ -3755,68 +3756,69 @@
 - agent_market/b4.py
 - score_v/tree/tests/doc194_missing_cases_25dec.cjs
 - Agent 034 Audit — `conductor_fo` (`original_book`)
-- ._chain
+- copy2/tests/thin_call_25dec.cjs
 - old/apex/static/insight-extremes.js
-- Quiet
+- AccountFixtures
 - tree1/tests/ideas186_accounts.cjs
 - box
-- lb.py
-- copy2/tests/doc194_missing_cases_25dec.cjs
+- mend_card2/copy/tests/screen171.cjs
+- mend_card2/copy/tests/thin_call_25dec.cjs
 - Independent Research Report — Agent #036: `conductor_g1` (`original_book`)
 - Independent Research Report #038 — `conductor_g3` (`original_book`)
 - ui_bench.cjs
 - quote_pulse_30dec.cjs
-- _PhaseCalls
+- mend_card/copy/tests/ideas182_panels.cjs
 - prEsc
 - 213 · Investigating the 16.4066 ms handoff
 - Doc 36 Brief for independent shadow books N01-N08
 - docsB: docs 204 to 209, read in full (documents only, no code audited)
 - 238 · The 150-option pause, two rounds of fixes and the evidence
-- doc162/verify.py
-- rule
+- mend_card/copy/tests/thin_call_25dec.cjs
+- bench.cjs
 - snap/tests/avwap_lights_25dec.cjs
-- walk
+- audioCtx
 - Idea
 - Doc 115: why 27 Nov gave back profit
 - 23_work/a3.py
 - static/level-scene.js
-- rule3_15dec/verify.py
+- 04_work/copy/tests/ideas182_panels.cjs
 - mend_card/before/tests/live_card_25dec.cjs
 - 8. Audit the revised challenger evaluation framework
 - fixcopy/research/audits/doc203/integrity.py
 - fixcopy/research/audits/doc203/ledger.py
 - 230 · Raw and coverage-weighted S/R shadow books
-- dp12.py
-- research/audits/doc203/integrity.py
+- doc194_thin_call.cjs
+- 204_REPLAY_RECOVERY_AND_SHADOW_BOOKS.md
 - research/audits/doc203/ledger.py
-- day
+- onTick
 - reprice
+- 21_work/mirror/tests/thin_call_25dec.cjs
 - Doc 34 Correctness and direction audit for Claude (8 Nov)
 - Doc 42 Forecast audit and champion improvement plan (11 Nov)
 - K2/root/tests/sold_receipt_25dec.cjs
 - Audit 213 / bridge: the engine side of Shadow 24
-- _ShadowWriter
-- mend_card/copy/tests/ideas182_stocks.cjs
+- ._avwap_feed
+- tests/test_sidewatch_samples.py
 - score_v/old_doc194_missing_cases.cjs
 - Audit 213 · key "tests" · tests and tidiness
-- mend_card/copy/tests/ideas184_pipeline.cjs
-- p47.py
+- s3a_predict.py
+- p3_model.py
 - Hawkes
 - TestReplayPower
 - fixcopy/research/audits/doc205/shadow_map.py
 - 22. My own advanced improvement proposals
 - TestReplayPower
 - research/audits/doc205/shadow_map.py
-- 04_work/copy/tests/peer171.cjs
-- ._feed_step
+- evaluate_spot_breakout
+- connectState
 - fixcopy/research/audits/doc205/write_209.py
 - research/audits/doc203/held.py
 - fixcopy/research/audits/doc203/shadow.py
 - research/audits/doc205/write_209.py
 - 7. Independent assessment of all seven ideas
 - fixcopy/research/audits/doc203/held.py
-- 18_work/mirror/apex/static/dashboard-health.js
-- tapeSound
+- score/tree/tests/avwap_lights_25dec.cjs
+- Document 231: handover to ChatGPT, 29 December 2026 (night)
 - 18_work/mirror/tests/peer171.cjs
 - 21_work/mirror/tests/ideas182_stocks.cjs
 - Engine stall: whole books file rewrite on every save (9 Nov)
@@ -3839,26 +3841,26 @@
 - 217 · Live book review and missing dashboard information
 - roster.cjs
 - research/audits/doc205/impact205.py
-- S
-- hashlib
+- score/tree/tests/doc194_missing_cases_25dec.cjs
+- orjson
 - score-trail.test.cjs
-- DashWriter
+- old/tests/doc194_missing_cases_25dec.cjs
 - _ShadowWriter
-- DashWriter
-- all_templates
+- old/tests/test174_writes.py
+- tests/test_c5_cmt_hold.py
 - ._strike_levels
-- if_nifty_195.cjs
-- Live
-- recorder
+- 03_work/srv.py
+- base_srv.py
+- K2/root/tests/avwap_lights_25dec.cjs
 - log
 - mend_card/copy/tests/live_card_25dec.cjs
 - old/tests/test_c5_cmt_entry.py
-- mend_card/copy/tests/mend_page_25dec.cjs
+- K2/root/tests/health_card_25dec.cjs
 - Audit 213 · score_v · check of the seven "score" findings (28 Dec, 03:42 to 04:05 IST)
-- OptionSwings
-- mend_page/root/tests/mend_page_25dec.cjs
+- mend_card2/copy/tests/avwap_lights_25dec.cjs
+- levels.cjs
 - level_order_25dec.cjs
-- rule3_15dec/report_pdf.py
+- 07_work/copy/tests/health_card_25dec.cjs
 - RLS
 - t5_card.mjs
 - 161 · What the LIVE score counts
@@ -3866,15 +3868,15 @@
 - 164 · Handover to ChatGPT / Codex: the independent audit of Documents 148-162
 - Audit 213 - verifier of "books" (key "books_v") - 28 Dec 2026, 03:47-04:06 IST
 - 236 · Eight-option latency and the LIVE held price
-- windays30dec/search.py
-- record_strip_28dec.cjs
+- tests/early_reply_25dec.cjs
+- windays30dec/build.py
 - _trail
 - V
-- RLS
+- report_flat.py
 - 237 · The 48.501 ms pause and the limits of a peak comparison
 - 241 · The 41.251 ms observer peak and the Windows publisher
 - lt/fix_export/test_missing_export.py
-- agent_market/lab.py
+- 1. Part 1: the consolidation
 - Doc 121: c20_9y is back in the account
 - Forecaster
 - Ledger
@@ -3886,15 +3888,15 @@
 - tree2/apex/static/panel-state.js
 - score_v/tree/apex/static/panel-state.js
 - _avwap5
-- old/tests/test_weather_base_running.py
+- pos
 - _te
 - old/apex/static/panel-state.js
 - RULES.md
 - reports/062_fade3x.md
 - patched/tests/ideas186_accounts.cjs
 - 219 · LIVE card and today's paper ledger
-- conductors13dec/common.py
-- loop1.py
+- _ShadowWriter
+- b_geometry.py
 - reports/064_fade60x.md
 - reports/065_fade_switch.md
 - bridge_v.md
@@ -3906,14 +3908,14 @@
 - 10. Entry and exit strategy criticism
 - 23. Prioritised correction roadmap
 - agent_market/b2.py
-- paint
+- GHMM
 - 8. Actual live-market failure reconstruction
-- ._chain
-- 25_work/judge.py
+- new/apex/session_evidence.cjs
+- recorder
 - hot75_30dec/run.py
 - StrikeLevels
 - 153 | Summit dashboard and engine performance
-- label_check.cjs
+- 13. Document 194, sections 6 and 7: buying cheaper, and tests A to E (25 Dec 2026)
 - reports/067_fr_c20_9y.md
 - sr-view.js
 - _PhaseCalls
@@ -3921,29 +3923,31 @@
 - rig
 - Agent 015 Evidence Dossier — `conductor`
 - Agent 043 Evidence Dossier — `conductor_p4`
-- Chain
+- _ShadowWriter
 - Agent 044 Evidence Dossier — `conductor_pf`
 - check_rebuild.mjs
 - Doc 111: 500-agent forensic verification of Docs 106-110
 - Desk
-- Week
+- tests/test_state_fastpath.py
 - labAge
 - Agent 045 Evidence Dossier — `conductor_pl`
 - flicker18.mjs
 - Agent 046 Evidence Dossier — `conductor_pp`
-- D
+- S
+- stat/features.py
 - Agent 055 Evidence Dossier — `conductor_y23`
 - Agent 168 Evidence Dossier — `trial_entry`
 - Agent 169 Evidence Dossier — `trial_plan_pressure`
 - ._held_attr_step
-- old/tests/test_c6_retest.py
+- s4_walls.py
 - fold_freshness_30dec.cjs
 - evolution.js
 - Agent 170 Evidence Dossier — `trial_summit`
 - refused
+- 3. Review of `research/audits/doc154/changes.diff`
 - Independent Research Audit — Agent #008: `c20_9t` (`original_book`)
 - backup_before_install/apex/engine/truefill.py
-- apex/static/insight-levels.js
+- live_levels.cjs
 - 176 · Latency, publication and save integrity
 - OpenLogit
 - Independent Research Audit — `c20_9x_r002` (Agent 011)
@@ -3958,11 +3962,11 @@
 - Agent 020 Forensic Report — `conductor_candidate` (`original_book`)
 - Independent Audit: `conductor_cxe` (`original_book`) — Agent #021
 - reports/033_conductor_fl.md
-- apex/engine/council/ch_break.py
+- 4. The data path added after the 21 Dec close (Docs 157-161)
 - Independent Forensic Audit — `conductor_p1` (Agent 042)
 - reports/073_gap5_s0_4.md
 - mend_card2/copy/tests/doc194_missing_cases_25dec.cjs
-- .update
+- 199 · Market evidence and daily support/resistance records
 - irls
 - Brain
 - a02_baseline/run.py
@@ -3974,33 +3978,33 @@
 - 155 | Why all four accounts took the same two losses
 - discovery234.js
 - Hedge
-- ._feed_step
-- Writer
+- _hist_at
+- H
 - B/fix/tests/anchors171.cjs
 - apex_engine_summit.py
-- AdvExpandTuned
-- score_v/tree/tests/ideas182_panels.cjs
+- _append_jsonl
+- s3c_joint.py
 - sqlite3
 - old/apex/engine/ideas/i09_cheapest_strike.py
-- dumps_part
+- 13_work/lib.py
 - mend_card/copy/tests/doc194_missing_cases_25dec.cjs
 - 26. Final verdict
-- Market
+- _RollWindow
 - Agent 001 Evidence Dossier — `RAW`
-- Hedge
+- apex/engine/ideas/i10_regime.py
 - 156 | Three changes to Summit on recorded sessions
 - 157 · Reading a live trade
-- old/tests/ideas182_panels.cjs
-- old/tests/test172_probes.py
+- 2. Factor B | Nifty stocks (20 points)
+- 200 · What the redesigned scores say about 76,258 saved readings
 - Agent 002 Evidence Dossier — `adv_expand`
 - Agent 003 Evidence Dossier — `apex_edge`
 - tests/test_c6_retest.py
 - Agent 004 Evidence Dossier — `c20_8x`
-- _listen
+- Audit 213 · launcher_v (check of the four launcher findings)
 - agent_today/b3.py
 - Agent 005 Evidence Dossier — `c20_9e`
 - Review 5 · Operations, verification and research time
-- mend_card/copy/tests/screen171.cjs
+- bookFull
 - Agent 006 Evidence Dossier — `c20_9h`
 - Agent 007 Evidence Dossier — `c20_9s`
 - Agent 008 Evidence Dossier — `c20_9t`
@@ -4013,40 +4017,39 @@
 - mend_page/root/tests/ideas182_panels.cjs
 - Agent 012 Evidence Dossier — `c20_9x_r004`
 - Agent 013 Evidence Dossier — `c20_9y`
-- mend_page/root/tests/thin_call_25dec.cjs
+- old/apex/engine/ideas/i10_regime.py
 - Agent 014 Evidence Dossier — `ch_break`
-- old/tests/peer171.cjs
+- host240.py
 - old/tests/test_sidewatch_16dec.py
 - Agent 016 Evidence Dossier — `conductor_alpha`
-- tests/test176_recovery.py
+- ._slow_parts
 - Agent 017 Evidence Dossier — `conductor_alt`
 - Tape
 - Agent 018 Evidence Dossier — `conductor_av`
-- 07_work/copy/tests/ideas182_panels.cjs
-- t2_tests_fixed/peer171.cjs
+- _PublicationStats
+- _Contract
 - Agent 019 Evidence Dossier — `conductor_c9s`
 - Chooser
 - mech_base.py
 - Agent 020 Evidence Dossier — `conductor_candidate`
 - day_now.mjs
-- 18_work/mirror/tests/ideas182_panels.cjs
-- ._feed_step
+- scorecard_after_close
+- 201 · Evidence grades, the 24 December shutdown and new laptop verification
 - 21_work/mirror/tests/screen171.cjs
-- ideas182_panels.before.cjs
+- 01 The scoring system on the LIVE panel (24 Dec 2026, evening)
 - depth243.cjs
-- _Core
-- tests/test_c5_cmt_hold.py
+- S
+- hot75_30dec/more.py
 - Agent 021 Evidence Dossier — `conductor_cxe`
 - Agent 022 Evidence Dossier — `conductor_cy`
 - fmt
 - 242 · First entry, 150-option stalls and processor load
-- tests/thin_call_25dec.cjs
 - Agent 023 Evidence Dossier — `conductor_d1`
 - record-strip.js
 - p07_filter.cjs
 - entry_sound_29dec.cjs
 - Agent 024 Evidence Dossier — `conductor_f1`
-- shadow30/agents/02_work/hist.py
+- books25dec/agents/02_work/hist.py
 - Agent 025 Evidence Dossier — `conductor_f2`
 - Agent 026 Evidence Dossier — `conductor_f3`
 - Agent 027 Evidence Dossier — `conductor_f4`
@@ -4069,7 +4072,7 @@
 - Agent 048 Evidence Dossier — `conductor_rt`
 - Agent 049 Evidence Dossier — `conductor_s17`
 - tests/peer171.cjs
-- sr_level_books_29dec.cjs
+- days.mjs
 - Agent 050 Evidence Dossier — `conductor_sl`
 - Agent 051 Evidence Dossier — `conductor_ts`
 - Agent 052 Evidence Dossier — `conductor_v1`
@@ -4199,9 +4202,9 @@
 - agent_learn/b2.py
 - agent_exits/g1.py
 - d6_20.py
-- fifth.py
-- 15_work/s5.py
-- exits.py
+- at10_profit.py
+- 5. What was bought, what was sold and what the records support
+- _zones
 - apex/engine/cmt_hold.py (team T08 holding and anticipation)
 - Doc 69: 20 Nov losses, shadow evidence, next account experiment
 - Independent Research Report #004: `c20_8x` (`original_book`)
@@ -4214,34 +4217,34 @@
 - Agent #032 Independent Research Report — `conductor_fd` (`original_book`)
 - Independent Research Audit — Agent #035: `conductor_four`
 - Agent 037 Audit: `conductor_g2` (`original_book`)
-- bridge/copy/research/audits/doc210/display.py
-- fixcopy/research/audits/doc210/display.py
-- evaluate_spot_breakout
-- loop6.py
-- 07_work/two.py
-- onTick
+- fixcopy/research/audits/doc203/replay_power.py
+- _RollWindow
+- Breadth
+- Halving
+- OpenLogit
+- W
 - backup_before_install/apex/engine/council/c20_9e.py
-- copy2/tests/early_reply_25dec.cjs
+- day
 - backup_before_install/apex/engine/council/c20_9h.py
-- mend_card/copy/tests/avwap_lights_25dec.cjs
+- agent_brakes/look.py
 - orig/doc194_missing_cases_25dec.cjs
 - prev/tests/sold_receipt_25dec.cjs
 - 06_work/fix/tests/peer171.cjs
 - Hawkes
 - prev/tests/ideas186_accounts.cjs
-- a05_slot_twins/run1.py
-- greeks15dec/report_pdf.py
-- RLS
-- 04_work/core.py
-- _say
+- _trail
+- 17 | Price reactions and seller pressure
+- Missing daily exports and open snapshots
+- ._send_tradecard
+- results
 - 21_work/mirror/tests/levels_oi_25dec.cjs
-- apex/engine/ideas/i00_move_clock.py
+- tests/test173_ideas.py
 - PART I — DASHBOARD AND USER EXPERIENCE
 - PART J — ENGINE LATENCY, PERFORMANCE AND DATA INTEGRITY
 - Idea
-- Doc 62: ApexOptions Reviewer Brief (15 Nov)
+- Borda
 - 240 · Ten-option peaks, processor slowdown and live observer delivery
-- a05_slot_twins/run2.py
+- SimilarGuest
 - prEsc
 - reports/010_c20_9x.md
 - reports/012_c20_9x_r004.md
@@ -4250,39 +4253,39 @@
 - reports/031_conductor_f8.md
 - reports/043_conductor_p4.md
 - prEsc
-- levels_compare.cjs
+- Friends
 - Maturity
-- ._measured_decay_calc
+- OneRule
 - A
 - LearnStop
 - agent_record/lib.py
 - B
-- Basket
+- old/apex/breadth_live.py
 - ref_node_assert
-- _say
+- VolLine
 - 08_work/ideas194_stocks_queue.cjs
-- old/apex/engine/ideas/i00_move_clock.py
+- ._send_tradecard
 - Idea
 - b8.py
-- account_exit_note
-- Doc 119: full-engine replay of every recorded tape
-- B/fix/tests/peer171.cjs
+- latch
+- _te
+- 6. Can this be solved by buying cheaper?
 - probe_page.cjs
-- DashWriter
-- 12_work/rules.py
+- _all_rules_on
+- test_a_summit_account_that_cannot_be_built_leaves_the_plain_account_trading
 - RLS
 - old/tests/test_audio.py
-- old/tests/test_forecast_lab_stand.py
+- old/tests/test_forecast_lab.py
 - prEsc
-- a10_audit/placebo.py
+- Novel
 - Pol
 - V
 - _ShadowWriter
 - C
 - a05_slot_twins/run3.py
-- books25dec/agents/10_work/two.py
-- 09_work/live.py
-- 22_work/gate.py
+- _all_rules_on
+- test_a_summit_account_that_cannot_be_built_leaves_the_plain_account_trading
+- futures/lib.py
 - is_stop_loss
 - 222 · The improvement loop: Round 1 · 28 December 2026
 - Agent 172 Evidence Dossier — Shadow-24 Variant `conductor_alt`
@@ -4309,260 +4312,121 @@
 - Agent 193 Evidence Dossier — Shadow-24 Variant `p05_adaptive`
 - Agent 194 Evidence Dossier — Shadow-24 Variant `spot_dc12_t12_1130`
 - Agent 195 Evidence Dossier — Shadow-24 Variant `spot_dc12_t12_first`
-- _supervise
-- _V9Mixin
+- child
 - Idea
 - Idea
-- Observer
-- old/tests/test_header_atm.py
+- Session
 - forward234.js
-- _ctx
-- books25dec/agents/13_work/two.py
-- _hist_at
-- a10_audit/raw.py
 - old/apex/engine/ideas/i04_pcr_flow.py
-- Pol
-- root/tests/test_header_atm.py
-- _append_jsonl
+- .publish
 - p1_across.py
-- tests/test_header_atm.py
 - AntiWorst
 - agent_vote/b5.py
 - 21_work/mirror/tests/peer171.cjs
-- tests/test_pair_odds_24dec.py
-- research/audits/doc203/current.py
-- mirror.py
-- shadow30/agents/02_work/ana.py
 - Strategy
-- EpisodeLog
 - copy2/tests/mend_page_25dec.cjs
 - 04_work/copy/tests/ideas186_accounts.cjs
 - 07_work/copy/tests/mend_page_25dec.cjs
 - cut
-- 4. The path-counting design: what is derived and what is arbitrary
 - Stub
-- old/apex/engine/ideas/i13_straddle_pulse.py
-- Board
-- _PublicationStats
-- Board
-- research_live23dec
-- bound_contract
-- _flat_photo
-- load_books
 - journal_cannot_be_written
-- 06_work/two.py
 - scopes
 - agent_record/b5.py
-- rig2/observer_shim.cjs
 - 186 · Independent audit of Doc 185: what holds, what regressed, what is still wrong
-- f1_choose.py
 - clockback.py
 - prod.py
-- apex/quant/greeks_hi.py
-- test_pair_decay_195.py
-- ._slow_parts
-- _PublicationStats
-- rig/observer_shim.cjs
-- DayState
-- journal_cannot_be_written
-- bench2.py
+- pytest
 - safe15dec/report_pdf.py
-- agent_brakes/sim.py
 - cue_entry
-- 5. What each desk found
-- 1. Independent derivation and unit audit
-- 4. Statistical validity of "+Rs 37,348.52"
 - mend_page/root/tests/doc194_missing_cases_25dec.cjs
-- 211 · Comparing 24 improved shadow books with their originals during a live session
-- ._days
-- 08_work/rules.py
 - 212 · Windows launch and live shadow checks
 - GoodLive
 - f
-- 17_work/today.py
 - Tape
-- css_fixed.py
 - c1_ideas186_accounts.cjs
 - C
-- old/apex/engine/council/c20_9e.py
-- old/apex/engine/council/c20_9h.py
-- snapshot_of
 - 196_sr_extremes_paper_book.md
 - 197_retired_spot_dc12_t12_first_r002.md
 - 198_execution_fees_and_peak_to_loss.md
 - 199_statistical_governance_and_controls.md
 - 200_architecture_latency_and_evolution.md
-- Linear
-- _Core
+- old/apex/predict/hold.py
 - prev/tests/doc194_missing_cases_25dec.cjs
-- BetaOnline
-- gen_bracket
-- Mins
-- walk
-- css.py
-- css_2246.py
 - agent_market/b6.py
-- css_2307.py
-- t_sf
 - choose15dec/report_pdf.py
 - 244. Fewest losses: which book, group or conductor (30 Dec 2026)
 - Day
 - Day
-- _Contract
 - Maturity
 - s15_testdata.cjs
 - t18_on_level.mjs
-- t_sf
-- Model
 - orx
 - agent_vote/b7.py
 - Day
-- test_windows_snapshot_uses_one_bounded_read_and_releases_before_response
-- Hedge
 - report_fill.py
-- intrade.py
 - agent_brakes/t5.py
 - 07_work/avwap_lights194.cjs
-- jobs.py
-- live4.py
 - research/audits/doc210/check_evidence.py
 - Idea
 - 20. The critic: tonight's changes in the test copy, and the other reports
 - Hedge
-- 2. Why the two Summit controls differ by Rs 14,415.94
 - orx
-- 5. The decision rule
 - side-view.js
 - 214 · Audit of the work of 26 to 28 December, and what was mended
 - f_vote
 - bound_contract
-- 216 · Why the pre-open handoff reached 4.95 ms
-- DashWriter
-- DashWriter
-- tests/test_c6_feed.py
 - Idea
 - Strategy
-- windows_rule
 - report_summit.py
-- fut_at
 - agent_record/b1.py
-- 06_work/gap.py
-- DashWriter
 - agent_brakes/t4.py
 - 172 · Publication latency, interrupted writes and feed continuity
 - 235 · Investigating the 250.630 ms observer pause
 - The search for the sweet spot: 9 agents, 450 mechanisms (30 December 2026)
-- 18_work/two2.py
 - Pause
 - trade-support.js
-- C2
-- P
-- BigLoss
-- Lev
 - PeakStop
-- RLS
-- RLS
 - learn
 - learn
-- f3_single.py
 - Paper dashboard verification · 26 December 2026
-- _BookRecord
-- RLS
-- shadow30/agents/09_work/judge.py
 - research/audits/doc203/shadow.py
 - live_card_context_30dec.cjs
 - agent_learn/b4.py
-- fixcopy/research/audits/doc203/current.py
 - pan
 - report_aw.py
 - agent_brakes/t6.py
 - d2_split.py
 - agent_today/b5.py
 - d2b_other.py
-- day.py
-- _ShadowWriter
 - 154 | Why the engine stalled on bursts of trades
-- 166 · Four-account readiness and remaining findings from Doc 165
 - 202 | Why AVWAP was pending 831 times
-- copy_rows
-- BackupAnchors
-- summit_commentary
-- card
 - panel
-- _PhaseCalls
-- Kalman
-- 203 | Eight-hour replay protocol and decision criteria
-- 215_SHADOW_HANDOFF_TAIL_28DEC.md
-- Nominations
-- Nominations
 - Elo
-- Chain
 - QTable
 - policy2
 - share
-- Kalman
-- lab_put
-- Ranger
-- test_a_reconnect_round_stays_reconnecting_and_the_first_connect_is_connecting
-- old/apex/fastlab.py
-- Adopted
-- Chain
-- Nominations
-- card
+- N
+- tests/test171_latency.py
 - panel
-- Chain
-- compute.py
 - agent_price/fast.py
-- Replay 149
-- HistoryChild
 - ch.py
-- Adopted
-- Nominations
 - agent_exits/sets.py
-- exercise
 - 159 · Swing AVWAPs across eight Nifty option contracts
 - 160 · LIVE AVWAP scoring across eight options and Nifty futures
-- b05_daykind/r3.py
-- old/tests/test_feed_24dec.py
-- _signal_snapshot
 - test_the_launcher_keeps_the_laptop_awake_in_live_only
-- Hedge
-- Hedge
-- Hedge
-- File manifest · 26 December 2026
 - ExitBandit
-- Hedge
-- Log
-- Log
-- Breadth
 - ExitBandit
 - FamilyBayes
 - day_mem
-- why_no_level.py
 - ._send_tradecard
 - agent_brakes/t1.py
-- 18_work/final.py
-- held_day
 - test_cue_is_queued_and_falls_back_15dec
-- test_a_reconnect_round_stays_reconnecting_and_the_first_connect_is_connecting
-- test_the_launcher_keeps_the_laptop_awake_in_live_only
-- 206 · What happened in the first 16 mornings
-- test_straddle_watch_spike_and_roll
-- test_f_straddle_0dte_observer
-- test_a_refill_after_drain_is_refill
-- main
-- Writer
-- auxiliary
-- test_straddle_watch_spike_and_roll
 - counts
 - agent_0/mech.py
 - Cusum
 - Friends
 - Hedger
-- ._feed_step
-- Writer
 - Kalman
-- Writer
 - NextBest
 - SPRT
 - CrowdLine
@@ -4576,17 +4440,14 @@
 - SkipBandit
 - VolLine
 - Uncorr
-- CrowdLine
 - DayMarkov
-- HourGuest
 - px
-- voice_cost.py
 - Day
 - Accounts
 - norest
 - rt.sh
 - rt2.sh script
-- live_conductor
+- ManagedSummit
 - agent_brakes/run2.sh
 - rot
 - ema
@@ -4611,27 +4472,27 @@
 10. `close_trade()` - 127 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `A.3 Event B — 09:58:59 put refused as "cheaper" (98.95 vs 113.95)` --references--> `reentry_check()`  [INFERRED]
-  docs/163_INDEPENDENT_AUDIT_OF_DOC162_22DEC.md → apex/engine/paper.py
-- `A specific execution issue to challenge` --references--> `close_trade()`  [INFERRED]
-  docs/162_APEXOPTIONS_ENGINEERING_REVIEW_19_TO_21_DEC.md → apex/engine/paper.py
-- `10.2 Every exit path and a restart (C-02) — now driven through the publisher and the page` --references--> `close_trade()`  [INFERRED]
-  docs/184_RESPONSE_TO_DOC183_FINDINGS_FIXES_AND_EVIDENCE_23DEC.md → apex/engine/paper.py
-- `4.4 Are the paths comparable to the present state?` --references--> `EntryTape`  [INFERRED]
-  docs/163_INDEPENDENT_AUDIT_OF_DOC162_22DEC.md → apex/engine/summit_entry.py
 - `F. What was built on the evening of 23 Dec (to run from 24 Dec)` --references--> `PairConductor`  [INFERRED]
   docs/187_LIVE_NOTES_23DEC.md → apex/engine/conductor.py
+- `4.4 Are the paths comparable to the present state?` --references--> `EntryTape`  [INFERRED]
+  docs/163_INDEPENDENT_AUDIT_OF_DOC162_22DEC.md → apex/engine/summit_entry.py
+- `F-24 · OBSERVATION · Older refusal rules turned away 9 winners and 11 losers on 22 December` --references--> `regime_admit()`  [INFERRED]
+  docs/179_INDEPENDENT_FORENSIC_AUDIT_OF_DOC177_23DEC.md → apex/engine/conductor.py
+- `F-04 · HIGH · Nothing new protects a trade before its stop or while it gives back profit` --references--> `plan_for()`  [INFERRED]
+  docs/179_INDEPENDENT_FORENSIC_AUDIT_OF_DOC177_23DEC.md → apex/engine/summit_policy.py
+- `1.2 Doc 150 eight-way table (Doc 162 section 05), from `doc150/results/trades.csv`` --references--> `compare()`  [INFERRED]
+  docs/163_INDEPENDENT_AUDIT_OF_DOC162_22DEC.md → research/audits/doc150/metrics.py
 
 ## Import Cycles
 - 2-file cycle: `apex/config.py -> apex/engine/conductor.py -> apex/config.py`
 - 2-file cycle: `apex/engine/paper.py -> apex/engine/weather5.py -> apex/engine/paper.py`
-- 2-file cycle: `research/books25dec/backup_before_install/apex/config.py -> research/books25dec/backup_before_install/apex/engine/conductor.py -> research/books25dec/backup_before_install/apex/config.py`
-- 2-file cycle: `apex/engine/weather.py -> apex/engine/weather4.py -> apex/engine/weather.py`
-- 2-file cycle: `apex/engine/weather.py -> apex/engine/weather5.py -> apex/engine/weather.py`
-- 2-file cycle: `research/audit213/tests/old/apex/config.py -> research/audit213/tests/old/apex/engine/conductor.py -> research/audit213/tests/old/apex/config.py`
 - 2-file cycle: `research/audit213/tests/old/apex/engine/paper.py -> research/audit213/tests/old/apex/engine/weather5.py -> research/audit213/tests/old/apex/engine/paper.py`
+- 2-file cycle: `research/audit213/tests/old/apex/config.py -> research/audit213/tests/old/apex/engine/conductor.py -> research/audit213/tests/old/apex/config.py`
+- 2-file cycle: `research/books25dec/backup_before_install/apex/config.py -> research/books25dec/backup_before_install/apex/engine/conductor.py -> research/books25dec/backup_before_install/apex/config.py`
 - 2-file cycle: `research/audit213/tests/old/apex/engine/weather.py -> research/audit213/tests/old/apex/engine/weather4.py -> research/audit213/tests/old/apex/engine/weather.py`
 - 2-file cycle: `research/audit213/tests/old/apex/engine/weather.py -> research/audit213/tests/old/apex/engine/weather5.py -> research/audit213/tests/old/apex/engine/weather.py`
+- 2-file cycle: `apex/engine/weather.py -> apex/engine/weather4.py -> apex/engine/weather.py`
+- 2-file cycle: `apex/engine/weather.py -> apex/engine/weather5.py -> apex/engine/weather.py`
 - 3-file cycle: `apex/config.py -> apex/engine/conductor.py -> apex/engine/paper.py -> apex/config.py`
 - 3-file cycle: `apex/conductor/search.py -> apex/engine/weather5.py -> apex/engine/weather.py -> apex/conductor/search.py`
 - 3-file cycle: `apex/config.py -> apex/engine/conductor.py -> apex/engine/avwap.py -> apex/config.py`
@@ -4640,9 +4501,9 @@
 - 3-file cycle: `apex/config.py -> apex/engine/conductor.py -> apex/engine/summit_net.py -> apex/config.py`
 - 3-file cycle: `apex/config.py -> apex/engine/conductor.py -> apex/engine/truefill.py -> apex/config.py`
 - 3-file cycle: `research/audit213/tests/old/apex/config.py -> research/audit213/tests/old/apex/engine/conductor.py -> research/audit213/tests/old/apex/engine/avwap.py -> research/audit213/tests/old/apex/config.py`
-- 3-file cycle: `research/audit213/tests/old/apex/config.py -> research/audit213/tests/old/apex/engine/conductor.py -> research/audit213/tests/old/apex/engine/paper.py -> research/audit213/tests/old/apex/config.py`
-- 3-file cycle: `research/audit213/tests/old/apex/config.py -> research/audit213/tests/old/apex/engine/conductor.py -> research/audit213/tests/old/apex/engine/rules.py -> research/audit213/tests/old/apex/config.py`
 - 3-file cycle: `research/audit213/tests/old/apex/config.py -> research/audit213/tests/old/apex/engine/conductor.py -> research/audit213/tests/old/apex/engine/summit.py -> research/audit213/tests/old/apex/config.py`
+- 3-file cycle: `research/audit213/tests/old/apex/config.py -> research/audit213/tests/old/apex/engine/conductor.py -> research/audit213/tests/old/apex/engine/paper.py -> research/audit213/tests/old/apex/config.py`
+- 3-file cycle: `research/audit213/tests/old/apex/config.py -> research/audit213/tests/old/apex/engine/conductor.py -> research/audit213/tests/old/apex/engine/summit_net.py -> research/audit213/tests/old/apex/config.py`
 
 ## Hyperedges (group relationships)
 - **Expiry-day shadow candidates from the 13 Nov study (tp60, xf floor, 13:30 cut, deeper ITM)** — docs_research_13nov_00_master_plan_tp60, docs_research_13nov_00_master_plan_c20_9y_xf, docs_research_13nov_00_master_plan_c20_9y_pm, docs_research_13nov_00_master_plan_c20_9y_x1 [EXTRACTED 0.90]
@@ -4679,111 +4540,111 @@
 - **Conductor shadow-book candidates from the 13 Nov research (none promoted)** — docs_research_13nov_r15_book_universe_ensemble_conf_w300_k1, docs_research_13nov_r16_internet_github_research_vwap_side_gate, docs_research_13nov_r17_loss_avoidance_whipsaw_pause, docs_research_13nov_r18_time_gap_expiry_events_expiry_afternoon_cut, docs_research_13nov_r20_adaptive_meta_controller_side_loss_lock [INFERRED 0.85]
 - **Reach card and stated-probability checks (Docs 116, 118, 119, 123)** — docs_116_why_it_gives_back_first_passage_study_28nov_reach_card, docs_118_reach_card_v2_stop_chance_and_opening_range_28nov_series_bug, docs_119_full_engine_replay_of_every_tape_29nov_reach_card_check, docs_123_stated_probabilities_checked_1dec_reach_card_check [INFERRED 0.85]
 
-## Communities (5072 total, 1102 thin omitted)
+## Communities (4898 total, 954 thin omitted)
 
-### Community 0 - "safe15dec/lab.py"
-Cohesion: 0.03
-Nodes (38): buyer_edge_gate(), account_day(), bidpath(), book_alone(), books_for(), fam(), fell_back(), fl() (+30 more)
+### Community 0 - "apex/fastlab.py"
+Cohesion: 0.01
+Nodes (82): b76(), blackout(), _build(), Day, day_pct(), days(), delta_of(), ema() (+74 more)
 
 ### Community 1 - "Conductor"
 Cohesion: 0.01
-Nodes (385): what(), _exit_in_flight(), live_policy(), simulate(), simulate_day(), refusal(), _trades(), entry_pattern() (+377 more)
+Nodes (473): _book_day(), _exit_in_flight(), live_policy(), main(), report(), simulate(), simulate_day(), refusal() (+465 more)
 
 ### Community 2 - "learning_01.py"
-Cohesion: 0.07
-Nodes (36): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), backfill_unrecorded(), bench_lines(), _betacf(), _betai() (+28 more)
+Cohesion: 0.05
+Nodes (48): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), backfill_unrecorded(), bench_lines(), bench_record(), _betacf() (+40 more)
 
 ### Community 3 - "Book"
 Cohesion: 0.01
-Nodes (302): check_books(), _secs(), var_per_min(), base_gate(), Book, _bracket_exit(), cheap_strike(), check_exit() (+294 more)
+Nodes (419): check_books(), _secs(), DayState, levels_path(), load_prior(), save_day(), candidate_lines(), _opt_defect() (+411 more)
 
-### Community 4 - "old/apex/engine/paper.py"
-Cohesion: 0.02
-Nodes (78): hm(), last_entry(), mins(), session_clock(), session_phase(), build_facts(), signed(), Ledger (+70 more)
+### Community 4 - "Ledger"
+Cohesion: 0.15
+Nodes (8): Ledger, _round(), _account_row(), _entry_observers(), _exit_observers(), _mid(), _num(), _trade_age()
 
 ### Community 5 - "old/apex/forecast_lab/core.py"
-Cohesion: 0.04
-Nodes (44): cases(), finish(), load(), main(), runner(), cases(), finish(), load() (+36 more)
+Cohesion: 0.05
+Nodes (26): band_for(), board(), commentary(), _conf(), crps_normal(), earned(), feed_events(), _half() (+18 more)
 
 ### Community 6 - "old/apex/engine/council/__init__.py"
 Cohesion: 0.02
-Nodes (63): profit_retention(), Strategy, sister_thrust(), _prior(), KitStrategy, Strategy, atm_iv_series(), KitStrategy (+55 more)
+Nodes (48): KitStrategy, Strategy, _XTMixin, _HLMixin, KitStrategy, Strategy, KitStrategy, _SIMixin (+40 more)
 
 ### Community 7 - "nightly.py"
-Cohesion: 0.05
-Nodes (63): archive(), archive_dir(), archive_path(), better(), boot_interval(), brain_var(), clock_var(), collected_days() (+55 more)
+Cohesion: 0.02
+Nodes (96): Brain, features(), ago(), chg(), Kalman, sod(), tod_bucket(), dumps_payload() (+88 more)
 
 ### Community 8 - "Indicator panel"
 Cohesion: 0.06
-Nodes (88): _adl(), _adx(), _alma(), _ao(), _arrival(), _atrp(), _atrx(), _basis() (+80 more)
+Nodes (86): _adl(), _adx(), _alma(), _ao(), _arrival(), _atrp(), _atrx(), _basis() (+78 more)
 
-### Community 9 - "tests/test_pair_24dec.py"
-Cohesion: 0.02
-Nodes (103): climb_goal(), index_move(), pair_late(), pair_rest(), _ctx(), fixes_from_28(), _held(), _old_nifty() (+95 more)
+### Community 9 - "old/apex/engine/learning.py"
+Cohesion: 0.04
+Nodes (54): xs_path(), auto_windows(), _hms(), is_prior_session(), load_declared(), Quarantine, quote_defect(), _secs() (+46 more)
 
 ### Community 10 - "observation"
 Cohesion: 0.01
-Nodes (99): _action(), Comparison, _remember(), _same_close(), Display, pair(), ForecastCoverage, holding() (+91 more)
+Nodes (128): _ew(), Gen2, _plain(), Pred, 211 · Comparing 24 improved shadow books with their originals during a live session, Evidence before the open, Isolation and limitations, Reading the comparison (+120 more)
 
-### Community 11 - "traceback"
-Cohesion: 0.01
-Nodes (155): 203 addendum · tests registered during the campaign, What to test, 203 · Follow-up on the four-book result, cost(), engine(), pct(), race(), tree() (+147 more)
+### Community 11 - "lt/fix_export/learning_after.py"
+Cohesion: 0.05
+Nodes (50): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), backfill_unrecorded(), bench_lines(), bench_record(), _betacf() (+42 more)
 
 ### Community 12 - "Engine"
 Cohesion: 0.03
-Nodes (12): live_books(), _append_jsonl(), _basis_reference(), Engine, work(), work(), work(), save_snapshot() (+4 more)
+Nodes (12): _append_jsonl(), _basis_reference(), Engine, save_snapshot(), _expire_basis(), fnum(), log(), _publish_clock() (+4 more)
 
 ### Community 13 - "162 | ApexOptions engineering review"
 Cohesion: 0.04
-Nodes (57): 01 | What changed, and what it proved, 02 | Scope and evidence trail, 03 | Who can actually change a trade?, 04 | Why the first recommendation changed, 05 | The eight-way Summit experiment, 06 | What the exit improvement really bought, 07 | Advanced Entry, step by step, 09 | What the four accounts actually earned (+49 more)
+Nodes (53): 01 | What changed, and what it proved, 02 | Scope and evidence trail, 03 | Who can actually change a trade?, 04 | Why the first recommendation changed, 05 | The eight-way Summit experiment, 06 | What the exit improvement really bought, 07 | Advanced Entry, step by step, 08 | The full entry decision log (+45 more)
 
-### Community 14 - "os"
+### Community 14 - "sys"
 Cohesion: 0.00
-Nodes (729): check_run(), js(), _log(), parent_open(), _publish(), auto_close_wanted(), close_time(), Helper (+721 more)
+Nodes (249): _preserve(), files_of(), pack(), restore(), sha(), once(), cycles(), _write() (+241 more)
 
 ### Community 15 - "old/tests/test_companions_13dec.py"
-Cohesion: 0.07
-Nodes (27): test_a_fault_in_start_helpers_is_one_line(), start_helpers(), Clock, fake_popen(), FakePopen, far_config(), gone(), H() (+19 more)
+Cohesion: 0.06
+Nodes (27): stop_at(), test_close_time_is_the_session_clock(), Clock, fake_popen(), FakePopen, far_config(), gone(), H() (+19 more)
 
-### Community 16 - "io"
-Cohesion: 0.01
-Nodes (60): _keep_sampler(), main(), _Stages, Boom, direct(), body(), _empty_zip(), FakeBreeze (+52 more)
+### Community 16 - "old/apex/quant/greeks_hi.py"
+Cohesion: 0.04
+Nodes (40): all_greeks(), _d(), delta_s(), forward_for_premium(), price(), _price_delta_s(), price_s(), taylor() (+32 more)
 
 ### Community 17 - "test_forecast_nightly.py"
 Cohesion: 0.09
 Nodes (25): fake_brain(), FakeTrainer, live_hash(), make_lab(), put_brain(), row(), run(), synth_day() (+17 more)
 
 ### Community 18 - "tests/test_fade_14nov.py"
-Cohesion: 0.04
-Nodes (58): day_sigma(), Fade20, _ItmMixin, reading(), Strategy, band_for(), _NoiseMixin, Strategy (+50 more)
+Cohesion: 0.03
+Nodes (85): day_sigma(), Fade20, Fade60, Fade60Expiry, _FadeMixin, _MinuteClock, _ItmMixin, reading() (+77 more)
 
 ### Community 19 - "numpy"
 Cohesion: 0.00
-Nodes (1071): main(), norms_before(), freeze_qty(), atm_iv_series(), main(), minute_arrays(), minute_mean(), blackout() (+1063 more)
+Nodes (730): _arr(), load_bars(), _pct(), minute_arrays(), minute_mean(), bridge_hit(), iv_increments(), iv_sd_at() (+722 more)
 
 ### Community 20 - "ref_node_fs"
 Cohesion: 0.01
-Nodes (316): all, fs, helper, path, prior, src, fs, ids (+308 more)
+Nodes (322): names, names, names, names, names, names, by, ev (+314 more)
 
 ### Community 21 - "patched/apex/engine/paper.py"
 Cohesion: 0.03
-Nodes (68): _account_row(), _account_totals(), amount(), base_gate(), _books_chunks(), _books_text(), _bracket_exit(), check_exit() (+60 more)
+Nodes (55): Adapter, _account_row(), _account_totals(), amount(), base_gate(), _bracket_exit(), check_exit(), clean_stale_tmp() (+47 more)
 
 ### Community 22 - "backup_before_install/apex/engine/paper.py"
 Cohesion: 0.02
-Nodes (67): Adapter, _account_row(), _account_totals(), amount(), base_gate(), _books_chunks(), _books_text(), buyer_edge_gate() (+59 more)
+Nodes (80): hm(), last_entry(), mins(), _account_row(), _account_totals(), amount(), base_gate(), _books_chunks() (+72 more)
 
-### Community 23 - "threading"
-Cohesion: 0.01
-Nodes (322): shared_day(), _display_quantity(), main(), Recorder, NotYet, probe(), ages(), evidence() (+314 more)
+### Community 23 - "subprocess"
+Cohesion: 0.00
+Nodes (530): now_ist(), ring(), Recorder, NotYet, probe(), live_shadow_comparison(), _append(), _counters() (+522 more)
 
 ### Community 24 - "check/oracle.mjs"
 Cohesion: 0.01
-Nodes (327): A, B, r, {Q}, r, r, SHOW, T0 (+319 more)
+Nodes (338): A, B, r, {Q}, r, r, SHOW, T0 (+330 more)
 
 ### Community 25 - "lib18.py"
-Cohesion: 0.04
-Nodes (17): d(), gain(), lodo(), dec(), lodo(), dec(), show(), diff() (+9 more)
+Cohesion: 0.02
+Nodes (22): ed(), rd(), d(), diff(), one(), gain(), lodo(), dec() (+14 more)
 
 ### Community 26 - "Companions"
 Cohesion: 0.11
@@ -4793,77 +4654,77 @@ Nodes (3): Companions, helper_env(), _St
 Cohesion: 0.04
 Nodes (73): accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM, audioCtx() (+65 more)
 
-### Community 28 - "Engine"
-Cohesion: 0.03
-Nodes (7): _append_jsonl(), _basis_reference(), Engine, save_snapshot(), _expire_basis(), fnum(), _publish_clock()
+### Community 28 - ".step"
+Cohesion: 0.05
+Nodes (7): _basis_reference(), DayNotStarted, save_snapshot(), _expire_basis(), forward_ref(), _interp_atm_iv(), _strike_iv_mean()
 
 ### Community 29 - "apex/engine/cmt_hold.py"
 Cohesion: 0.08
-Nodes (29): C(), _common(), _f0(), _f1(), _f2(), _grade(), _honest(), _pct_of() (+21 more)
+Nodes (31): C(), _common(), _ensure_memo(), extend_memo(), _f0(), _f1(), _f2(), _grade() (+23 more)
 
 ### Community 30 - "agent_learn/b3.py"
-Cohesion: 0.08
-Nodes (11): BigLoss, BLR, Boost, Centroid, Forest, LDA, MLP, Novel (+3 more)
+Cohesion: 0.11
+Nodes (9): BigLoss, BLR, Boost, Centroid, Forest, LDA, MLP, Percep (+1 more)
 
-### Community 31 - "Gen2"
-Cohesion: 0.02
-Nodes (73): _ew(), Gen2, evaluate_gen(), gen_bracket(), _gen_exit(), _gen_src(), test_a_quote_age_of_zero_is_a_fresh_quote_for_the_premium_barrier(), test_a_signal_dies_when_its_contract_loses_its_current_forecast() (+65 more)
+### Community 31 - "lt2/fix_export/learning_before.py"
+Cohesion: 0.05
+Nodes (47): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), backfill_unrecorded(), bench_lines(), bench_record(), _betacf() (+39 more)
 
 ### Community 32 - "copy2/tests/ideas184_levels.cjs"
 Cohesion: 0.01
-Nodes (245): a, after, assert, b, backup(), bare(), ce, changed (+237 more)
+Nodes (260): a, after, assert, b, backup(), bare(), ce, changed (+252 more)
 
 ### Community 33 - "apex/engine/weather4.py"
 Cohesion: 0.02
-Nodes (180): item_of(), check(), check_rule(), _coded_photo(), entry_pattern(), _market_open_mins(), _b_bars(), _b_cross() (+172 more)
+Nodes (162): item_of(), check(), _coded_photo(), entry_pattern(), _market_open_mins(), _b_bars(), _b_cross(), _b_flow() (+154 more)
 
-### Community 34 - "is_trading_day"
-Cohesion: 0.03
-Nodes (53): launch(), _fetch_ok(), ready(), holiday_coverage_gaps(), is_trading_day(), _last_tuesday(), monthly_expiry(), monthly_expiry_candidates() (+45 more)
+### Community 34 - "pub2.py"
+Cohesion: 0.04
+Nodes (37): _last(), load(), read(), record(), anchored(), main(), run_vwap(), signals() (+29 more)
 
 ### Community 35 - "prev/tests/ideas184_levels.cjs"
 Cohesion: 0.01
 Nodes (260): a, after, assert, b, backup(), bare(), ce, changed (+252 more)
 
 ### Community 36 - "K2/root/tests/ideas184_levels.cjs"
-Cohesion: 0.01
-Nodes (260): a, after, assert, b, backup(), bare(), ce, changed (+252 more)
+Cohesion: 0.09
+Nodes (19): assert, CALLS, {execFileSync}, fs, fut(), hms(), HOLD, ladder() (+11 more)
 
 ### Community 37 - "b04_swap/lib.py"
 Cohesion: 0.09
 Nodes (11): after_refusal(), chain(), day_move(), dte(), exit_x(), xf(), multi(), _sell() (+3 more)
 
 ### Community 38 - "mend_card2/copy/tests/ideas184_levels.cjs"
-Cohesion: 0.01
-Nodes (245): a, after, assert, b, backup(), bare(), ce, changed (+237 more)
-
-### Community 39 - "tests/test_forecast_repairs.py"
-Cohesion: 0.01
-Nodes (141): _plain(), Pred, dte_days(), Features, chg(), tod_seconds(), score(), _at() (+133 more)
-
-### Community 40 - "evaluate"
-Cohesion: 0.17
-Nodes (6): EntryScenarios, fixture(), evaluate(), _gain(), EntryScenarios, fixture()
-
-### Community 41 - "stat/card.py"
-Cohesion: 0.16
-Nodes (15): book_key(), chance_words(), _against(), _cell(), main(), _share(), _three(), _day() (+7 more)
-
-### Community 42 - "mend_card/copy/tests/ideas184_levels.cjs"
 Cohesion: 0.09
 Nodes (19): assert, CALLS, {execFileSync}, fs, fut(), hms(), HOLD, ladder() (+11 more)
 
-### Community 43 - "Engine"
-Cohesion: 0.01
-Nodes (39): account_basis(), account_entry_note(), account_exit_note(), _append_jsonl(), _basis_reference(), conductor_exit_text(), DayNotStarted, _display_quantity() (+31 more)
+### Community 39 - "apex/predict/models.py"
+Cohesion: 0.03
+Nodes (60): Forecaster, project(), brier(), fit_logit(), logloss(), model_hash(), pinball(), predict() (+52 more)
 
-### Community 44 - "BreezeFeed"
+### Community 40 - "sgn"
+Cohesion: 0.07
+Nodes (66): atmReading(), buysUntil(), clamp(), compute(), dayBest(), delta(), fixedStop(), futNow() (+58 more)
+
+### Community 41 - "stat/card.py"
+Cohesion: 0.24
+Nodes (10): book_key(), chance_words(), _day(), freshness(), _num(), _r_book(), _r_clock(), _r_price() (+2 more)
+
+### Community 42 - "mend_card/copy/tests/ideas184_levels.cjs"
+Cohesion: 0.01
+Nodes (245): a, after, assert, b, backup(), bare(), ce, changed (+237 more)
+
+### Community 43 - ".step"
 Cohesion: 0.04
-Nodes (25): _after_close(), holiday_coverage_gaps(), _last_tuesday(), monthly_expiry(), monthly_expiry_candidates(), now_ist(), rest_expiry(), _roll_back() (+17 more)
+Nodes (5): _basis_reference(), DayNotStarted, _expire_basis(), _interp_atm_iv(), _strike_iv_mean()
+
+### Community 44 - "old/tests/test_predict.py"
+Cohesion: 0.04
+Nodes (40): _held(), held_exit(), held_keep(), auc(), brier(), fit_logit(), logloss(), model_hash() (+32 more)
 
 ### Community 45 - "run_apex.py"
 Cohesion: 0.01
-Nodes (194): roster(), launcher_close(), connect_stream(), credentials_mtime(), drop_stream(), install_trust(), load_credentials(), read_profile() (+186 more)
+Nodes (318): _fetch_ok(), ready(), auto_close_wanted(), close_time(), Helper, launcher_close(), wanted(), holiday_coverage_gaps() (+310 more)
 
 ### Community 46 - "nine.mjs"
 Cohesion: 0.03
@@ -4871,7 +4732,7 @@ Nodes (63): any, box, ctx, Dt, errors, files, has, later (+55 more)
 
 ### Community 47 - "ref_node_child_process"
 Cohesion: 0.00
-Nodes (380): fs, M, path, {spawnSync}, src, test, run(), run_all.sh script (+372 more)
+Nodes (405): fs, M, path, {spawnSync}, src, test, run(), run_all.sh script (+397 more)
 
 ### Community 48 - "Doc: Changelog"
 Cohesion: 0.05
@@ -4879,23 +4740,23 @@ Nodes (45): 15-day replay p41 and account contribution, Afternoon slowdown fixes
 
 ### Community 49 - "mend_page/root/tests/ideas184_levels.cjs"
 Cohesion: 0.01
-Nodes (260): a, after, assert, b, backup(), bare(), ce, changed (+252 more)
+Nodes (245): a, after, assert, b, backup(), bare(), ce, changed (+237 more)
 
-### Community 50 - "math"
-Cohesion: 0.00
-Nodes (518): _f(), _ok(), _ok(), _good(), _classify(), Idea, _recent(), _warm() (+510 more)
+### Community 50 - "csv"
+Cohesion: 0.01
+Nodes (191): option_row(), mean(), check(), native_rows(), qualifies(), rows(), selections(), shadow_rows() (+183 more)
 
 ### Community 52 - "tree_before/apex/engine/learning.py"
 Cohesion: 0.05
-Nodes (45): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), backfill_unrecorded(), bench_lines(), bench_record(), _betacf() (+37 more)
+Nodes (47): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), backfill_unrecorded(), bench_lines(), bench_record(), _betacf() (+39 more)
 
-### Community 53 - "old/apex/engine/summit_entry.py"
-Cohesion: 0.06
-Nodes (35): all_in_lots(), freeze_qty(), slices(), decision(), EntryTape, evidence_row(), fees(), finite() (+27 more)
+### Community 53 - "tests/test_summit_policy_20dec.py"
+Cohesion: 0.05
+Nodes (39): Strategy, liquid(), SpotClock, supports(), §06 (execution part), §09, 10. What ChatGPT did well here, 11. Not verified (+31 more)
 
 ### Community 54 - "History"
-Cohesion: 0.07
-Nodes (8): Board, _champ_tag(), Env, History, _plain(), _plain_val(), _Slot, test_history_and_chain_keep_distinct_missing_values()
+Cohesion: 0.04
+Nodes (19): Idea, _spot_leg(), zigzag(), _classify(), Idea, _recent(), Board, _champ_tag() (+11 more)
 
 ### Community 55 - "apex_gateway.py"
 Cohesion: 0.08
@@ -4903,31 +4764,35 @@ Nodes (24): ages(), attach(), build(), evidence(), hb_frame(), index(), _index_h
 
 ### Community 56 - "day"
 Cohesion: 0.01
-Nodes (273): a, after, assert, b, backup(), bare(), ce, changed (+265 more)
+Nodes (258): a, after, assert, b, backup(), bare(), ce, changed (+250 more)
 
-### Community 57 - "tests_test_faults_25dec.py"
+### Community 57 - "mytape.py"
 Cohesion: 0.01
-Nodes (291): bucket(), chance(), history(), is_voice(), Live, load(), _one_day(), table() (+283 more)
+Nodes (165): Live, _clean(), _panel_scalar(), _rec_book(), shadow_view(), Live, chance(), _chance() (+157 more)
 
 ### Community 58 - "Engine"
-Cohesion: 0.01
-Nodes (39): account_basis(), account_entry_note(), account_exit_note(), _append_jsonl(), _basis_reference(), conductor_exit_text(), DayNotStarted, _display_quantity() (+31 more)
+Cohesion: 0.02
+Nodes (16): atm_iv(), _append_jsonl(), _basis_reference(), Engine, iv_late(), regime(), work(), work() (+8 more)
 
 ### Community 59 - "Basket commentary"
 Cohesion: 0.07
 Nodes (29): _a(), _blank(), _D(), _extend(), extend_facts(), extend_memo(), _f(), _h() (+21 more)
 
 ### Community 60 - "Engine"
-Cohesion: 0.01
-Nodes (39): account_basis(), account_entry_note(), account_exit_note(), _append_jsonl(), _basis_reference(), conductor_exit_text(), DayNotStarted, _display_quantity() (+31 more)
+Cohesion: 0.02
+Nodes (15): _append_jsonl(), _basis_reference(), Engine, iv_late(), regime(), work(), work(), drain() (+7 more)
 
 ### Community 61 - "shadow_pl/static/app.js"
 Cohesion: 0.03
 Nodes (76): accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM, audioCtx() (+68 more)
 
-### Community 62 - "old/apex/engine/learning.py"
-Cohesion: 0.01
-Nodes (233): best_line(), fitted_factor(), markdown(), propose(), add(), load(), luck_line(), next_trading_day() (+225 more)
+### Community 62 - "apex/conductor/score.py"
+Cohesion: 0.03
+Nodes (72): apply(), best_line(), fitted_factor(), main(), markdown(), propose(), add(), load() (+64 more)
+
+### Community 63 - "Sample"
+Cohesion: 0.04
+Nodes (3): Account, Market, Sample
 
 ### Community 64 - "Doc 92: Independent Gemini Profitability And Code"
 Cohesion: 0.08
@@ -4947,47 +4812,47 @@ Nodes (19): assert, CALLS, {execFileSync}, fs, fut(), hms(), HOLD, ladder() (+11
 
 ### Community 68 - "04_work/copy/apex/static/app.js"
 Cohesion: 0.04
-Nodes (76): accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM, audioCtx() (+68 more)
+Nodes (157): accountDebit(), accountINR, acctOf(), acctTag(), ADV, ages, ALARM, alarmBuf (+149 more)
 
-### Community 69 - "Tests: forecast lab state"
-Cohesion: 0.08
-Nodes (19): Explicit test boundaries, check_migrated(), FakeBrain, fut_rows(), step_all(), test_brain_hash_change_resets_kappa_z80(), test_engine_reader_drops_info_after_two_failed_reads(), test_frozen_copy_restored_same_day_and_restart_counted() (+11 more)
+### Community 69 - "old/apex/conductor/search.py"
+Cohesion: 0.06
+Nodes (35): build(), load_rows(), main(), markdown(), _one(), build(), day_type(), entry_pattern() (+27 more)
 
-### Community 70 - "apex/engine/decision_commentary.py"
-Cohesion: 0.03
-Nodes (77): _ask_book(), _clock(), _contract(), _lv(), _num(), _opening_range_wait(), pair_buys_until(), pair_commentary() (+69 more)
+### Community 70 - "doc195/04_work/patched/apex/engine_main.py"
+Cohesion: 0.04
+Nodes (13): account_basis(), account_entry_note(), account_exit_note(), conductor_exit_text(), exit_is_flat(), _finite_number(), forward_ref(), main() (+5 more)
 
 ### Community 71 - "tree1/apex/forecast_lab/live.py"
-Cohesion: 0.05
-Nodes (33): below_normal(), brain_choice(), build_inp(), clear_old_stop(), copy_aside(), dumps_payload(), engine_view(), EngineReader (+25 more)
+Cohesion: 0.04
+Nodes (36): below_normal(), brain_choice(), build_inp(), Chain, clear_old_stop(), copy_aside(), DashWriter, dumps_payload() (+28 more)
 
 ### Community 72 - "Independent audit of Document 162 (ApexOptions, work of 19-21 December 2026)"
-Cohesion: 0.01
-Nodes (149): liquid(), §06 (execution part), §09, 0. The ten facts that matter most, 10. 21 December (A05), 10. Self-challenge of the three strongest findings, 10. What ChatGPT did well here, 11. Advanced Entry teardown (A04) (+141 more)
+Cohesion: 0.07
+Nodes (29): 10. 21 December (A05), 11. Advanced Entry teardown (A04), 12. Exit system teardown (A05), 13. Probability system teardown (A06), 14. The six LIVE factors (A07, A08), 15. Consolidated score (A09), 16. Market microstructure models (A08), 17. UI and commentary (A09) (+21 more)
 
 ### Community 73 - "apex_static_panels.js"
 Cohesion: 0.08
 Nodes (53): CMT, cmtShow(), decorate(), esc(), flashWarn(), itemKey(), renderCard(), renderCommentary() (+45 more)
 
 ### Community 74 - "Indicator panel (3)"
-Cohesion: 0.13
-Nodes (15): _band(), _cam(), _cpr(), _dayagg(), _mp(), _orb(), _pdhl(), _piv() (+7 more)
+Cohesion: 0.07
+Nodes (24): _band(), _cam(), compute(), _cpr(), _dayagg(), _fractal(), _mp(), _orb() (+16 more)
 
 ### Community 75 - "Strategy"
-Cohesion: 0.05
-Nodes (19): _RollWindow, Strategy, DummyCorruptedFeed, test_atm_none_safety(), test_chop_veto_window_isolation(), test_exit_bid_anomalies_and_self_healing(), test_latency_sla_on_live_tape(), test_null_feed_safety() (+11 more)
+Cohesion: 0.16
+Nodes (6): Strategy, test_latency_sla_on_live_tape(), test_council_adv_expand_snapshot_rules_arms(), test_council_adv_expand_snapshot_rules_arms(), test_latency_sla_on_live_tape(), test_council_adv_expand_snapshot_rules_arms()
 
-### Community 76 - "fplab.py"
-Cohesion: 0.02
-Nodes (94): _bar_variance(), _ofi(), _r(), snapshot(), ImpulseWindow, test_edge_windows_match_prior_thresholds(), test_pullback_book_stands_aside_in_range_mode_but_dual_retest_on_expiry_day_does_not(), _Eng (+86 more)
+### Community 76 - "pickle"
+Cohesion: 0.00
+Nodes (160): shape(), null(), run(), book(), run(), f_(), met(), rebuild() (+152 more)
 
 ### Community 77 - "K2/root/tests/sale_line_25dec.cjs"
 Cohesion: 0.01
-Nodes (128): assert, fs, {model}, pack(), path, pos, Q, assert (+120 more)
+Nodes (129): assert, fs, {model}, pack(), path, pos, Q, assert (+121 more)
 
-### Community 78 - "day"
-Cohesion: 0.01
-Nodes (247): a, after, assert, b, backup(), bare(), ce, changed (+239 more)
+### Community 78 - "score/tree/tests/ideas184_levels.cjs"
+Cohesion: 0.09
+Nodes (19): assert, CALLS, {execFileSync}, fs, fut(), hms(), HOLD, ladder() (+11 more)
 
 ### Community 79 - "forecast_core.py"
 Cohesion: 0.05
@@ -4995,43 +4860,43 @@ Nodes (33): b76(), _b76_price(), band_for(), board(), _boot_lb(), commentary(), 
 
 ### Community 80 - "apex/conductor/scorecard.py"
 Cohesion: 0.04
-Nodes (98): missed_days(), shown(), account_day(), _best_from_paths(), build(), _cache_path(), _close_trade(), _code_mark() (+90 more)
+Nodes (97): account_day(), _best_from_paths(), build(), _cache_path(), _close_trade(), _code_mark(), _cost_table(), _costs() (+89 more)
 
 ### Community 81 - "Doc: Resolved"
 Cohesion: 0.09
 Nodes (18): Design council brief: Paper position panel, Designer 1: visual hierarchy and attention, Colour means two things (PE coral vs loss coral), Triangle canvas and white ATM chip win the first glance, Designer 2: the trader's workflow, Trader's five glance questions (up/down, stop distance, trail, time in, next exit), Designer 3: colour, contrast and accessibility, WCAG contrast audit and deuteranopia simulation (+10 more)
 
-### Community 82 - "evolution.py"
-Cohesion: 0.06
-Nodes (37): _attach_trade_evidence(), _clean_day(), _health(), _idle_summary(), _leak_day(), _leaks(), _learning(), _money() (+29 more)
+### Community 82 - "conductor/ideas.py"
+Cohesion: 0.21
+Nodes (8): by_status(), closed(), diagnostics(), followups(), queue(), test_ideas_ledger_ranks_by_measured_cost_and_never_relists_a_closed_idea(), test_idea_retention_and_duplicate_proposal(), test_deterioration_requires_matching_build_and_observations()
 
 ### Community 83 - "log"
-Cohesion: 0.07
-Nodes (5): drain(), emit(), log(), _PhaseCalls, save_books()
+Cohesion: 0.06
+Nodes (5): _append_jsonl(), Engine, log(), save_books(), save_books_async()
 
 ### Community 84 - "Indicator setups"
-Cohesion: 0.14
-Nodes (25): _absorb(), _avwap_reclaim(), _catchup(), compute(), _cross_up(), det(), _double(), _ema_x() (+17 more)
+Cohesion: 0.09
+Nodes (38): _chand(), _chop(), _don(), _fisher(), _half(), hh(), _ichi(), ll() (+30 more)
 
 ### Community 85 - "apex/static/app.js"
 Cohesion: 0.03
-Nodes (253): accountDebit(), accountExact, accountINR, acctOf(), acctTag(), ADV, ages, ALARM (+245 more)
+Nodes (108): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, alarms, alertStrip (+100 more)
 
 ### Community 86 - "day"
 Cohesion: 0.01
-Nodes (273): a, after, assert, b, backup(), bare(), ce, changed (+265 more)
+Nodes (247): a, after, assert, b, backup(), bare(), ce, changed (+239 more)
 
 ### Community 87 - "mend_card/copy/apex/static/app.js"
 Cohesion: 0.03
 Nodes (110): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+102 more)
 
-### Community 88 - "b02_sequence/facts.py"
-Cohesion: 0.27
-Nodes (3): facts(), ret(), table()
+### Community 88 - "best15dec/akit.py"
+Cohesion: 0.03
+Nodes (42): alpha(), _clean(), _filler(), rule(), fut(), _load_new(), path(), run() (+34 more)
 
-### Community 89 - "Conductor"
-Cohesion: 0.06
-Nodes (7): bench_verdict(), benched_member(), Conductor, exit_fill(), may_take_over(), _since(), tier_of()
+### Community 89 - "nightly_all.py"
+Cohesion: 0.07
+Nodes (26): test_failed_ancillary_is_retried_even_when_learning_has_no_missing_day(), test_nightly_cli_uses_days_and_keeps_per_day_output(), runner(), test_a_lab_that_fails_after_its_ledger_line_does_not_lose_the_other_steps(), test_the_evening_report_says_the_live_account_changed_on_24_dec(), last_done(), main(), missing_days() (+18 more)
 
 ### Community 90 - "copy2/static/app.js"
 Cohesion: 0.03
@@ -5041,9 +4906,9 @@ Nodes (107): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+9
 Cohesion: 0.03
 Nodes (107): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+99 more)
 
-### Community 92 - "check/panels_work/build_panels_all.py"
-Cohesion: 0.07
-Nodes (7): place_of(), static_check(), versus(), P, read(), P, read()
+### Community 92 - "re"
+Cohesion: 0.00
+Nodes (290): cluster_for_book(), effective_daily_pnl(), fbool(), fnum(), hold_bucket(), inum(), ist_hms(), load_csv() (+282 more)
 
 ### Community 93 - "old/apex/static/app.js"
 Cohesion: 0.04
@@ -5059,7 +4924,7 @@ Nodes (107): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+9
 
 ### Community 96 - "K3/snap2/static/app.js"
 Cohesion: 0.03
-Nodes (106): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+98 more)
+Nodes (107): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+99 more)
 
 ### Community 97 - "day"
 Cohesion: 0.01
@@ -5070,20 +4935,20 @@ Cohesion: 0.03
 Nodes (105): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, alpha(), anim (+97 more)
 
 ### Community 99 - "labNext"
-Cohesion: 0.10
-Nodes (47): fxFeed(), fxH(), fxLadder(), fxOption(), fxPos(), fxSlots(), labAge(), labBlocks() (+39 more)
+Cohesion: 0.08
+Nodes (65): dmy(), fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots() (+57 more)
 
 ### Community 100 - "Engine"
-Cohesion: 0.02
-Nodes (41): play(), flatten_at(), live_books(), pair_on(), panel_books(), comparison_conductor(), live_conductor(), event_today() (+33 more)
+Cohesion: 0.01
+Nodes (88): play(), voice(), flatten_at(), hm(), last_entry(), live_books(), live_fixes(), mins() (+80 more)
 
 ### Community 101 - "fix2/static/app.js"
 Cohesion: 0.03
-Nodes (107): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+99 more)
+Nodes (103): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+95 more)
 
 ### Community 102 - "apex_engine_learning.py"
 Cohesion: 0.05
-Nodes (47): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), backfill_unrecorded(), bench_lines(), bench_record(), _betacf() (+39 more)
+Nodes (44): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), bench_lines(), bench_record(), _betacf(), _betai() (+36 more)
 
 ### Community 103 - "copy2/apex/static/app.js"
 Cohesion: 0.03
@@ -5091,7 +4956,7 @@ Nodes (102): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+9
 
 ### Community 104 - "old/tests/test_preregistry.py"
 Cohesion: 0.06
-Nodes (23): check(), _good(), rows(), test_checker_flags_bad_values_and_order(), test_checker_flags_falling_count_and_duplicates(), test_checker_flags_late_registration(), test_checker_flags_missing_key_and_bad_kind(), test_checker_flags_zoneless_time() (+15 more)
+Nodes (24): check(), _good(), load(), rows(), test_checker_flags_bad_values_and_order(), test_checker_flags_falling_count_and_duplicates(), test_checker_flags_late_registration(), test_checker_flags_missing_key_and_bad_kind() (+16 more)
 
 ### Community 105 - "mend_card2/copy/apex/static/app.js"
 Cohesion: 0.03
@@ -5106,20 +4971,24 @@ Cohesion: 0.09
 Nodes (24): 7-test promotion standard (docs/28 section 2), R04: FDR survivors are a mirage (trades overlap across 107 books), Group A repo review (options-trader-bot, TradingAgents and others), Bootstrap and jackknife the gated-out set, claude-trading-bot by youcanbuildthings: not found, newsfriend and digoal TradingAgents forks, Grid collector: counterfactual contract telemetry per trigger, IV-smile residual contract switch (_maybe_switch_to_cheaper_contract) (+16 more)
 
 ### Community 108 - "sched.py"
-Cohesion: 0.06
-Nodes (26): Audit 213 · sched · Windows priorities and the feed's read loop, Findings (broken or weak first), Not checked, Tests (APEX_PORT 9489, py -3.13 -B, no cache), The six questions, Verdict, What my work touched outside my folder, astats() (+18 more)
+Cohesion: 0.15
+Nodes (13): card(), key(), lab(), lostt(), roles(), run(), run_day(), admit() (+5 more)
 
 ### Community 109 - "183 — Independent review of Doc 182 against Doc 181"
 Cohesion: 0.07
 Nodes (30): 10. Evidence and version boundaries, 183 — Independent review of Doc 182 against Doc 181, 1. Decision register for Claude, 2. Four corrections that matter most, 3. What the LIVE panel can and cannot tell the owner, 4. Remaining quantitative and interpretation defects, 5. Corrections to the historical record, 6. What the test evidence actually establishes (+22 more)
 
-### Community 111 - "try_fill_entry"
-Cohesion: 0.07
-Nodes (75): _copy_position(), _post_trigger_print(), try_fill_entry(), write_trades_csv(), 2. Which policy the account `conductor` ran on 21 Dec, test_fill_copies_isolate_evidence_and_preserve_internal_aliases(), _book(), _ctx() (+67 more)
+### Community 110 - "c20 9x"
+Cohesion: 0.12
+Nodes (3): atm_iv_series(), LiveStrategy, _R9Mixin
 
-### Community 112 - "regime_admit"
-Cohesion: 0.08
-Nodes (19): AdaptiveConductor, _expiry_of(), flip_ok(), _is_expiry_session(), normal_duo_block(), offline_admit(), sidelock(), whipsaw() (+11 more)
+### Community 111 - "test_pin_side_30dec.py"
+Cohesion: 0.06
+Nodes (18): forward(), levels(), _ok(), Pin, _r(), Reader, _slope(), _q() (+10 more)
+
+### Community 112 - "pre/apex_engine_conductor.py"
+Cohesion: 0.04
+Nodes (40): _accepted_day(), account_books(), acct_items(), activation_decision(), active_entries(), active_guards(), AdaptiveConductor, _bench_file() (+32 more)
 
 ### Community 113 - "copy11fix/static/app.js"
 Cohesion: 0.03
@@ -5134,8 +5003,8 @@ Cohesion: 0.09
 Nodes (24): R14 F6: council day table (121 MB allocation charged to c20_8x), c20 pool (c20_9y, c20_9s, c20_9t, c20_9v, c20_9x), Conductor (one-account pool selector), R15 CONF_W300_K1 confirmation filter (shadow conductor_conf), R16 rejected ideas (ORB, OFI filter, noise area, PCR, OI, mean reversion, IV regime, max-pain toward), R16 trend vote 2-of-3 (c20_tv shadow), R16 VWAP side gate (shadow book c20_vw), R17 account path is chaotic (a block reshuffles which book owns the day) (+16 more)
 
 ### Community 116 - "evolution_round.py"
-Cohesion: 0.04
-Nodes (93): _check_account_card(), _confirm(), _daily(), _decision_rows(), _finish_missed_windows(), _health_day(), _history(), _previous_passed() (+85 more)
+Cohesion: 0.03
+Nodes (110): _attach_trade_evidence(), _check_account_card(), _clean_day(), _confirm(), _dashboard(), _decision_rows(), _finish_missed_windows(), _health() (+102 more)
 
 ### Community 117 - "copy12/static/app.js"
 Cohesion: 0.03
@@ -5146,16 +5015,16 @@ Cohesion: 0.03
 Nodes (99): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+91 more)
 
 ### Community 119 - "Engine"
-Cohesion: 0.01
-Nodes (39): account_basis(), account_entry_note(), account_exit_note(), _append_jsonl(), _basis_reference(), conductor_exit_text(), DayNotStarted, _display_quantity() (+31 more)
+Cohesion: 0.02
+Nodes (16): _append_jsonl(), _basis_reference(), Engine, iv_late(), regime(), work(), work(), drain() (+8 more)
 
 ### Community 120 - "tree/apex/forecast_lab/live.py"
-Cohesion: 0.05
-Nodes (33): below_normal(), brain_choice(), build_inp(), clear_old_stop(), copy_aside(), dumps_payload(), engine_view(), EngineReader (+25 more)
+Cohesion: 0.04
+Nodes (36): below_normal(), brain_choice(), build_inp(), Chain, clear_old_stop(), copy_aside(), DashWriter, dumps_payload() (+28 more)
 
 ### Community 121 - "old/apex/engine/agree.py"
-Cohesion: 0.07
-Nodes (29): chance(), _chance(), features(), load(), load_pair(), predict(), prior(), _account_books() (+21 more)
+Cohesion: 0.05
+Nodes (39): chance(), _chance(), features(), load(), load_pair(), predict(), prior(), _account_books() (+31 more)
 
 ### Community 122 - "copy13/static/app.js"
 Cohesion: 0.03
@@ -5175,23 +5044,23 @@ Nodes (21): all(), assert, C, El, fs, helpers, html, IDS (+13 more)
 
 ### Community 126 - "old/apex/engine/weather.py"
 Cohesion: 0.03
-Nodes (72): Live, view_of(), _b_bars(), _b_cross(), _b_flow(), base4(), _corr(), _hat() (+64 more)
+Nodes (99): item_of(), signed(), _b_bars(), _b_cross(), _b_flow(), base4(), _corr(), _hat() (+91 more)
 
 ### Community 127 - ".view"
 Cohesion: 0.08
-Nodes (14): book_words(), _cash(), _clock(), _f(), _fin(), _hm(), _managed_quote_status(), _mins() (+6 more)
+Nodes (16): D(), days_out(), book_words(), _cash(), _clock(), _f(), _fin(), _hm() (+8 more)
 
 ### Community 129 - "Conductor"
-Cohesion: 0.05
-Nodes (17): _accepted_day(), account_books(), acct_items(), activation_decision(), active_entries(), active_guards(), benched_member(), Conductor (+9 more)
+Cohesion: 0.06
+Nodes (9): bench_verdict(), benched_member(), Conductor, _copy_position(), _live_depth(), may_take_over(), _rr_of(), _since() (+1 more)
 
 ### Community 130 - "copy14/static/app.js"
 Cohesion: 0.03
 Nodes (99): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+91 more)
 
 ### Community 131 - "shadow_pl/tests/test_pair_failures_24dec.py"
-Cohesion: 0.11
-Nodes (30): books_file_cannot_be_written(), both_books_on_one_step_and_on_the_next(), child(), scripted(), contract_missing_from_the_chain(), damaged_learning_state(), desk(), feed_gap_while_holding() (+22 more)
+Cohesion: 0.15
+Nodes (26): books_file_cannot_be_written(), both_books_on_one_step_and_on_the_next(), contract_missing_from_the_chain(), damaged_learning_state(), desk(), feed_gap_while_holding(), half_written_books_file(), killed_before_the_first_save_with_a_torn_journal() (+18 more)
 
 ### Community 132 - "copy15fix/static/app.js"
 Cohesion: 0.03
@@ -5199,7 +5068,7 @@ Nodes (99): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+91
 
 ### Community 133 - "copy16/static/app.js"
 Cohesion: 0.03
-Nodes (91): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+83 more)
+Nodes (99): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+91 more)
 
 ### Community 134 - "tradecard/flow.py"
 Cohesion: 0.29
@@ -5214,7 +5083,7 @@ Cohesion: 0.03
 Nodes (99): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+91 more)
 
 ### Community 137 - "evolution_observations.py"
-Cohesion: 0.06
+Cohesion: 0.07
 Nodes (30): analyze(), _audit(), compact(), _final_ranks(), history(), _Horizon, _leg(), _metrics() (+22 more)
 
 ### Community 138 - ".step"
@@ -5231,35 +5100,35 @@ Nodes (20): Baseline commit 85b65ed (v1.1.1), The council's 20 individual report
 
 ### Community 141 - "copy17fix/static/app.js"
 Cohesion: 0.03
-Nodes (95): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+87 more)
+Nodes (99): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+91 more)
 
 ### Community 143 - "writer.py"
 Cohesion: 0.27
 Nodes (12): _adding_closing(), _blank(), _breakeven(), _cr(), _num(), _own_row(), _pl(), readings() (+4 more)
 
-### Community 144 - "tests/test_conditions_3dec.py"
-Cohesion: 0.16
-Nodes (8): Dy, _day(), test_a_quiet_market_is_mixed(), test_everything_falling_is_against_a_call_and_for_a_put(), test_missing_peers_never_raise_and_read_neither(), test_reads_only_rows_up_to_i(), test_record_needs_twenty_trades(), test_two_readings_are_not_enough()
+### Community 144 - "fmt"
+Cohesion: 0.10
+Nodes (49): buysUntil(), clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fmt(), forecastHeadline(), hhmm() (+41 more)
 
 ### Community 145 - "Lab"
-Cohesion: 0.04
-Nodes (10): b76(), b76_greeks(), _b76_price(), ewma_alpha(), Lab, back(), r1(), sod() (+2 more)
+Cohesion: 0.05
+Nodes (5): ewma_alpha(), Lab, back(), sod(), time_ok()
 
-### Community 146 - "Conductor"
-Cohesion: 0.04
-Nodes (19): acct_items(), Conductor, _copy_position(), delta_block(), exit_fill(), _live_depth(), _rr_of(), _since() (+11 more)
+### Community 146 - "renderPos"
+Cohesion: 0.10
+Nodes (46): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), code() (+38 more)
 
 ### Community 147 - "tree/apex/engine/learning.py"
-Cohesion: 0.05
-Nodes (46): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), backfill_unrecorded(), bench_lines(), bench_record(), _betacf() (+38 more)
+Cohesion: 0.06
+Nodes (42): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), bench_lines(), bench_record(), _betacf(), _betai() (+34 more)
 
 ### Community 148 - "copy18fix/static/app.js"
 Cohesion: 0.03
 Nodes (99): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+91 more)
 
 ### Community 149 - "lt/fix_export/learning_before.py"
-Cohesion: 0.06
-Nodes (41): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), bench_lines(), bench_record(), _betacf(), _betai() (+33 more)
+Cohesion: 0.05
+Nodes (47): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), backfill_unrecorded(), bench_lines(), bench_record(), _betacf() (+39 more)
 
 ### Community 150 - "backup_before_install/apex/engine_main.py"
 Cohesion: 0.02
@@ -5279,7 +5148,7 @@ Nodes (99): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+91
 
 ### Community 154 - "fees"
 Cohesion: 0.01
-Nodes (170): all_in_lots(), slices(), _live_depth(), decision(), fees(), finite(), frame(), fresh() (+162 more)
+Nodes (262): all_in_lots(), slices(), _live_depth(), _at(), Idea, _ok(), decision(), evidence_row() (+254 more)
 
 ### Community 155 - "rigk3.mjs"
 Cohesion: 0.07
@@ -5291,15 +5160,15 @@ Nodes (29): 1. Correctness, 2. Readability & Simplicity, 3. Architecture, 4. Sec
 
 ### Community 157 - "copy19fix/static/app.js"
 Cohesion: 0.03
-Nodes (91): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+83 more)
+Nodes (99): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+91 more)
 
-### Community 158 - "mend_page/root/apex/forecast_lab/live.py"
-Cohesion: 0.05
-Nodes (32): below_normal(), brain_choice(), build_inp(), clear_old_stop(), copy_aside(), dumps_payload(), engine_view(), EngineReader (+24 more)
+### Community 158 - "e"
+Cohesion: 0.02
+Nodes (57): Panel, work(), drain(), emit(), load_iv_sd(), Writer, work(), test_g_build_with_nothing_resolved_exits() (+49 more)
 
 ### Community 159 - "Lab"
-Cohesion: 0.04
-Nodes (7): ewma_alpha(), Lab, back(), r1(), sod(), time_ok(), _up_from_quantiles()
+Cohesion: 0.02
+Nodes (41): b76(), b76_greeks(), _b76_price(), board(), _boot_lb(), commentary(), _conf(), cross_day() (+33 more)
 
 ### Community 160 - "Trade card voice (2)"
 Cohesion: 0.22
@@ -5310,16 +5179,16 @@ Cohesion: 0.05
 Nodes (40): 10. Latency, data integrity and engineering conduct, 11. Audit crosswalk and disputed claims, 12. Direct answers to Claude's 20 questions, 13. What I am asking Claude to own next, 14. Evidence fingerprint and reproduction notes, 181 · Handover to Claude — ApexOptions, 1 · AVWAP — partial, incomplete confirmation, 1. Mandate, evidence and version boundaries (+32 more)
 
 ### Community 162 - "before/apex_engine_conductor.py"
-Cohesion: 0.03
-Nodes (50): _accepted_day(), account_books(), acct_items(), active_entries(), active_guards(), AdaptiveConductor, bench_path(), bench_rows() (+42 more)
+Cohesion: 0.02
+Nodes (55): _accepted_day(), account_books(), acct_items(), activation_decision(), active_entries(), active_guards(), AdaptiveConductor, bench_path() (+47 more)
 
 ### Community 163 - ".step"
 Cohesion: 0.04
 Nodes (3): DayNotStarted, save_snapshot(), _strike_iv_mean()
 
 ### Community 164 - "old/tests/test_companions_13dec.py"
-Cohesion: 0.05
-Nodes (26): stop_at(), Clock, fake_popen(), FakePopen, far_config(), gone(), Rig, rig() (+18 more)
+Cohesion: 0.07
+Nodes (27): Clock, fake_popen(), FakePopen, far_config(), gone(), H(), Rig, rig() (+19 more)
 
 ### Community 166 - "copy20/static/app.js"
 Cohesion: 0.03
@@ -5327,7 +5196,11 @@ Nodes (99): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+91
 
 ### Community 167 - "copy20fix/static/app.js"
 Cohesion: 0.03
-Nodes (91): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+83 more)
+Nodes (99): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+91 more)
+
+### Community 168 - "i08 iv pulse"
+Cohesion: 0.19
+Nodes (3): Idea, _ok(), _warm()
 
 ### Community 169 - "Test-Driven Development"
 Cohesion: 0.07
@@ -5349,9 +5222,9 @@ Nodes (99): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+91
 Cohesion: 0.03
 Nodes (90): accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM, audioCtx() (+82 more)
 
-### Community 175 - "tree2/apex/forecast_lab/core.py"
-Cohesion: 0.06
-Nodes (25): board(), _boot_lb(), commentary(), _conf(), cross_day(), day_summary(), rt(), _day_val() (+17 more)
+### Community 175 - "Engine"
+Cohesion: 0.10
+Nodes (3): Engine, save_snapshot(), log()
 
 ### Community 176 - "flow/card.py"
 Cohesion: 0.29
@@ -5371,11 +5244,11 @@ Nodes (27): runf(), runk(), simf(), simk(), table2(), tally(), w2(), brow() (+19
 
 ### Community 180 - "copy22/static/app.js"
 Cohesion: 0.03
-Nodes (91): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+83 more)
+Nodes (99): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+91 more)
 
 ### Community 181 - "Lab"
-Cohesion: 0.05
-Nodes (7): b76_greeks(), _b76_price(), crps_normal(), ewma_alpha(), iv_newton(), Lab, back()
+Cohesion: 0.02
+Nodes (41): b76(), b76_greeks(), _b76_price(), board(), _boot_lb(), commentary(), _conf(), cross_day() (+33 more)
 
 ### Community 182 - "Doc 100 - genuine 100-agent council, max-profit architecture (23 Nov)"
 Cohesion: 0.15
@@ -5413,7 +5286,7 @@ Nodes (45): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots()
 Cohesion: 0.05
 Nodes (43): 10. Investigate exits, stagnation and profit giveback, 11. Investigate every probability and forecast calculation, 12. Audit profitability claims and historical research integrity, 13. Audit the financial accounting and trading realism, 14. Investigate engine latency and computational architecture, 15. Audit correctness risks introduced by optimizations, 16. Investigate the severe machine slowdown, 17. Audit the UI from the perspective of a professional options buyer (+35 more)
 
-### Community 191 - "score_v/tree/tests/ideas182_writers.cjs"
+### Community 191 - "tree2/tests/ideas182_writers.cjs"
 Cohesion: 0.06
 Nodes (26): assert, comparable(), expected(), fs, inOrder, make(), path, plain() (+18 more)
 
@@ -5442,16 +5315,16 @@ Cohesion: 0.16
 Nodes (9): Volatility arbitrage, premium selling and gamma scalping strategies, Regime as seven axes (B1) and nine labels (B2), Regime fix (B4): rolling windows, hysteresis, dwell, shock override, D-069 market regime classifier and advisor, D-070 candidate ledger, Candidate ledger and evidence tables, Market regime classifier (seven pre-registered states), Open question: may the signal strike be bought when OTM (5.8) (+1 more)
 
 ### Community 198 - "test_strike_levels_195.py"
-Cohesion: 0.07
-Nodes (30): load_prior(), path(), save_day(), StrikeLevels, test_strike_levels_pivots_and_prior_file(), feed(), test_every_old_finished_break_is_kept(), test_old_fields_of_the_view_are_exactly_the_old_ones() (+22 more)
+Cohesion: 0.09
+Nodes (24): StrikeLevels, feed(), test_every_old_finished_break_is_kept(), test_old_fields_of_the_view_are_exactly_the_old_ones(), feed(), _peak(), test_a_price_breaks_again_only_after_the_premium_turned_there_again(), test_a_range_still_forming_only_grows() (+16 more)
 
 ### Community 199 - "copy8/static/app.js"
 Cohesion: 0.03
 Nodes (99): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+91 more)
 
-### Community 200 - "RollingVar"
+### Community 200 - "tests_before/ideas184_accounts.cjs"
 Cohesion: 0.06
-Nodes (7): QuantView, Cusum, KalmanVelocity, KyleLambda, RollingVar, _RollSum, test_cusum_alarms_on_a_drift_and_not_on_noise()
+Nodes (27): all, ch, T, wait, ws, all, ch, T (+19 more)
 
 ### Community 201 - "copy9/static/app.js"
 Cohesion: 0.03
@@ -5462,8 +5335,8 @@ Cohesion: 0.12
 Nodes (42): clockSecs(), connectTicks(), delta(), effectivePlan(), fixedStop(), fmt(), forecastHeadline(), futNow() (+34 more)
 
 ### Community 203 - "dk.py"
-Cohesion: 0.06
-Nodes (13): coin(), at(), clock(), F(), prev(), sgn(), shadow(), static() (+5 more)
+Cohesion: 0.05
+Nodes (14): coin(), at(), clock(), F(), prev(), sgn(), shadow(), static() (+6 more)
 
 ### Community 204 - "Doc 124: Compounded All In Performance Report"
 Cohesion: 0.18
@@ -5490,12 +5363,12 @@ Cohesion: 0.27
 Nodes (12): _adding_closing(), _blank(), _breakeven(), _cr(), _num(), _own_row(), _pl(), readings() (+4 more)
 
 ### Community 210 - "patched/apex/engine_main.py"
-Cohesion: 0.03
-Nodes (19): account_basis(), account_entry_note(), account_exit_note(), conductor_exit_text(), DayNotStarted, _display_quantity(), exit_is_flat(), _finite_number() (+11 more)
+Cohesion: 0.04
+Nodes (14): account_basis(), account_entry_note(), account_exit_note(), conductor_exit_text(), exit_is_flat(), _finite_number(), main(), _money2() (+6 more)
 
 ### Community 211 - "copy_fix/static/app.js"
 Cohesion: 0.03
-Nodes (96): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+88 more)
+Nodes (99): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+91 more)
 
 ### Community 212 - "dealer.py"
 Cohesion: 0.36
@@ -5513,10 +5386,6 @@ Nodes (6): WP-4 paper books durability and exit Greeks observers, WP-7 advisor a
 Cohesion: 0.15
 Nodes (10): c20_9e (expiry give-back trail), c20_9h (half-of-peak floor), apex/quant library, Engine speed fixes 5 Nov, Meta-labelling Model B (not built), Four survival tests (recall, false entries, incremental, out-of-sample), Option momentum (premium + volume already moving), Runner opportunity count (about 2.4 big per normal day) (+2 more)
 
-### Community 216 - "bridge_v/copy/research/audits/doc210/live_worker.py"
-Cohesion: 0.05
-Nodes (40): _consumer(), _cycle_reader(), sample(), _transport(), check(), contention(), dispatch(), sample() (+32 more)
-
 ### Community 218 - "Doc 47 Advanced short-horizon forecasting: research and build plan"
 Cohesion: 0.20
 Nodes (12): Closed-loop forecast design (immutable forecast, matured outcomes, frozen control), apex/predict prediction service (features, targets, models, ledger), Greek translator premium ranges (ranges_v1.json), Finding B: entry line fitted on raw score, runtime uses projected score, model_v2.json (hash 7db140939ea1) and Forecaster.score, Doc 47 Advanced short-horizon forecasting: research and build plan, Decay clock question: calendar vs kit vs trading clock, kappa test, Greek-barrier closed form for +5 % before -5 % (+4 more)
@@ -5530,8 +5399,8 @@ Cohesion: 0.14
 Nodes (37): frame(), state(), awaiting(), basketRows(), bookRows(), changes(), checkAge(), checks() (+29 more)
 
 ### Community 221 - "MissedRecorder"
-Cohesion: 0.11
-Nodes (5): _Episode, MissedRecorder, _photo_safe(), _real_side(), _side_of()
+Cohesion: 0.08
+Nodes (9): enabled(), _Episode, MissedRecorder, _photo_safe(), _real_side(), _side_of(), request_entry(), _signal_snapshot() (+1 more)
 
 ### Community 222 - "Optimization Patterns"
 Cohesion: 0.07
@@ -5549,25 +5418,25 @@ Nodes (96): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+88
 Cohesion: 0.08
 Nodes (53): CMT, cmtShow(), decorate(), esc(), flashWarn(), itemKey(), renderCard(), renderCommentary() (+45 more)
 
-### Community 227 - "tree/apex/forecast_lab/core.py"
+### Community 227 - "lib09.py"
 Cohesion: 0.06
-Nodes (25): board(), _boot_lb(), commentary(), _conf(), cross_day(), day_summary(), rt(), _day_val() (+17 more)
+Nodes (12): bands(), ch_sig(), frame(), jband(), Mins, roll(), seq(), spots() (+4 more)
 
 ### Community 228 - "agent_clock/new.py"
 Cohesion: 0.07
 Nodes (70): accrue(), add(), after_break(), p(), baton(), busy(), p(), c1() (+62 more)
 
 ### Community 229 - "OptionSwings"
-Cohesion: 0.06
-Nodes (41): OptionSwings, prominent(), test_no_common_across_token_or_volume_reset(), feed(), owner(), spike(), test_bounce_from_todays_own_line_is_named(), test_day_packet_stays_small_for_seventy_contracts() (+33 more)
+Cohesion: 0.12
+Nodes (9): OptionSwings, series(), test_all_eight_match_sidewatch_and_independent_trade_sums(), test_all_eight_ordered_windows_match_reference_over_rollover(), test_duplicate_skipped_slot_reconnect_expiry_and_session(), test_first_ordered_sequence_and_intrabar_breach(), test_one_bad_row_does_not_break_other_contracts(), test_real_reader_no_prior_history_required_and_no_writes() (+1 more)
 
 ### Community 230 - "live_flows.cjs"
 Cohesion: 0.05
 Nodes (34): args, assert, changedATM, conflict, context, dupe, file, frame() (+26 more)
 
-### Community 231 - "Recorder"
-Cohesion: 0.10
-Nodes (4): Recorder, NotYet, test_run_logs_an_observer_that_ended_by_itself_with_its_exit_code(), test_snapshot_interval_reaches_the_observer_only_when_it_is_not_one_second()
+### Community 231 - "old/apex/gateway.py"
+Cohesion: 0.03
+Nodes (41): _files(), stamp(), Recorder, NotYet, ages(), attach(), build(), evidence() (+33 more)
 
 ### Community 232 - "Doc 125: Profit Booking And Stop Loss"
 Cohesion: 0.21
@@ -5585,9 +5454,9 @@ Nodes (10): D03 order-flow imbalance, Veto vs chooser test method, D-136 edge fe
 Cohesion: 0.17
 Nodes (9): Vs-normal items (clock_norms.py), Weather photograph (apex/engine/weather.py), Conductor (apex/engine/conductor.py), Opposite-direction switching trial, Flat twin and counterfactual book (apex/engine/missed.py), paper._GT_BUF gain-trail window leak (fixed), c20_9x exit order and exit codes, Council Adapter (apex/engine/council/__init__.py) (+1 more)
 
-### Community 236 - "_Day"
-Cohesion: 0.05
-Nodes (35): clock(), _Day, best(), test(), aligned(), at(), audit(), feed() (+27 more)
+### Community 236 - "a/apex/engine/summit_odds.py"
+Cohesion: 0.08
+Nodes (23): f(), sig(), chance(), _chance(), features(), load(), load_pair(), predict() (+15 more)
 
 ### Community 237 - "Session"
 Cohesion: 0.13
@@ -5603,15 +5472,15 @@ Nodes (8): Group B repo review: LLM trading agents and guardrails, JakeNesler/Cl
 
 ### Community 240 - "ref_node_os"
 Cohesion: 0.01
-Nodes (284): encoder(), key(), object(), overlap(), flush(), variant(), edit(), fs (+276 more)
+Nodes (364): encoder(), key(), object(), flush(), judge(), variant(), edit(), fs (+356 more)
 
 ### Community 241 - "Performance Checklist"
 Cohesion: 0.07
 Nodes (26): API, Backend Checklist, Cache checklist, Caching Strategies, Common Anti-Patterns, Connection pooling, Core Web Vitals Targets, CSS (+18 more)
 
 ### Community 242 - "Voice"
-Cohesion: 0.04
-Nodes (46): short(), what(), _ask_book(), _clock(), _contract(), is_pair(), _lv(), _num() (+38 more)
+Cohesion: 0.03
+Nodes (66): _get(), js(), name(), short(), text(), swap(), what(), _at() (+58 more)
 
 ### Community 243 - "rig/server.mjs"
 Cohesion: 0.07
@@ -5622,20 +5491,20 @@ Cohesion: 0.03
 Nodes (96): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+88 more)
 
 ### Community 245 - "night.py"
-Cohesion: 0.08
+Cohesion: 0.09
 Nodes (12): bs(), build(), chain(), expiry(), rebuild(), vol(), one(), rows_of() (+4 more)
 
 ### Community 246 - "131. Open-interest money, moneyness and market regimes (13 Dec 2026)"
-Cohesion: 0.09
-Nodes (21): 10.1 The result, 10.2 The two rules that had the same sign twice, 10.3 What each desk found in the trades, 10.4 The winners and losers, side by side, 10.5 More trades: would a regime onset have been a new entry?, 10. The Conductor's trades against the regimes, 11. What this means for the system, 12. How to rerun (+13 more)
+Cohesion: 0.07
+Nodes (28): 10.1 The result, 10.2 The two rules that had the same sign twice, 10.3 What each desk found in the trades, 10.4 The winners and losers, side by side, 10.5 More trades: would a regime onset have been a new entry?, 10. The Conductor's trades against the regimes, 11. What this means for the system, 12. How to rerun (+20 more)
 
 ### Community 247 - "mirror/apex/static/panels.js"
 Cohesion: 0.08
 Nodes (53): CMT, cmtShow(), decorate(), esc(), flashWarn(), itemKey(), renderCard(), renderCommentary() (+45 more)
 
 ### Community 248 - "LiveDay"
-Cohesion: 0.13
-Nodes (3): LiveDay, shared_day(), key()
+Cohesion: 0.08
+Nodes (7): Adapter, LiveDay, shared_day(), _held(), held_exit(), held_keep(), key()
 
 ### Community 249 - "Doc 128: Which Books And Which Pool"
 Cohesion: 0.22
@@ -5650,8 +5519,8 @@ Cohesion: 0.03
 Nodes (96): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+88 more)
 
 ### Community 252 - "01_work/fix_export/learning_before.py"
-Cohesion: 0.07
-Nodes (37): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), backfill_unrecorded(), bench_lines(), _betacf(), _betai() (+29 more)
+Cohesion: 0.05
+Nodes (47): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), backfill_unrecorded(), bench_lines(), bench_record(), _betacf() (+39 more)
 
 ### Community 253 - "Doc: Member 06 Ipc"
 Cohesion: 0.24
@@ -5678,16 +5547,16 @@ Cohesion: 0.10
 Nodes (45): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots(), labBlocks() (+37 more)
 
 ### Community 259 - "labNext"
-Cohesion: 0.07
-Nodes (65): dmy(), fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots() (+57 more)
+Cohesion: 0.10
+Nodes (49): fxFeed(), fxH(), fxLadder(), fxOption(), fxPos(), fxSlots(), labAge(), labBlocks() (+41 more)
 
 ### Community 260 - "copy_fix3/static/app.js"
 Cohesion: 0.03
 Nodes (96): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+88 more)
 
 ### Community 261 - "bridge_v/copy/research/audits/doc210/observations.py"
-Cohesion: 0.05
-Nodes (18): _FadeAdapter, _ledger(), _PaperEntries, _private_context(), _Suite, LiveEvidence, _Sample, _NoFilter (+10 more)
+Cohesion: 0.11
+Nodes (11): LiveEvidence, _Sample, Evidence, _Frame, _fresh(), _index(), _price(), _stamp() (+3 more)
 
 ### Community 262 - "render"
 Cohesion: 0.13
@@ -5698,8 +5567,8 @@ Cohesion: 0.10
 Nodes (21): _after_close(), all_in_lots(), flatten_at(), freeze_qty(), hm(), holiday_coverage_gaps(), is_trading_day(), last_entry() (+13 more)
 
 ### Community 264 - "apex/static/insights.js"
-Cohesion: 0.06
-Nodes (72): frame(), spin(), rest(), announce(), awaiting(), basketRows(), bidNow(), bookRows() (+64 more)
+Cohesion: 0.07
+Nodes (69): frame(), rest(), announce(), awaiting(), basketRows(), bidNow(), bookRows(), changes() (+61 more)
 
 ### Community 265 - "create"
 Cohesion: 0.12
@@ -5723,15 +5592,15 @@ Nodes (10): c20_8x (subject of the teardown reviews), P0: profit locks not guara
 
 ### Community 270 - "copy_fix7/static/app.js"
 Cohesion: 0.03
-Nodes (94): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+86 more)
+Nodes (96): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+88 more)
 
 ### Community 271 - "Doc 19: C20 8X Strategy Spec"
 Cohesion: 0.20
 Nodes (7): lvl_trail_re, c20_08 (council member 08), c20_8x, t28_gap (champion then), Theta convention open question, Defect F1 retest filler traded after cut-off (fixed 7 Nov), t28 family (20 books) and level-trail family (6)
 
 ### Community 272 - "01_work/fix_export/learning_after.py"
-Cohesion: 0.08
-Nodes (34): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), bench_lines(), bench_record(), brake_lines(), cas_lines() (+26 more)
+Cohesion: 0.05
+Nodes (48): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), backfill_unrecorded(), bench_lines(), bench_record(), _betacf() (+40 more)
 
 ### Community 273 - "K5/copy3/static/app.js"
 Cohesion: 0.03
@@ -5765,13 +5634,13 @@ Nodes (109): a, assert, b, forecastHeadline, fs, src, t, a (+101 more)
 Cohesion: 0.01
 Nodes (291): fs, map, path, assert, cut(), cx, F, fs (+283 more)
 
-### Community 281 - ".step"
-Cohesion: 0.05
-Nodes (35): _ctx_common(), _hist(), leg_exit(), note_exit(), sell_now(), want_reentry(), _held(), held_exit() (+27 more)
+### Community 281 - "x"
+Cohesion: 0.29
+Nodes (10): book_rows(), day_chart(), fam(), main(), pct(), pool(), prow(), rs() (+2 more)
 
-### Community 282 - "old/tests/test_forecast_lab_state.py"
-Cohesion: 0.08
-Nodes (16): check_migrated(), FakeBrain, fut_rows(), step_all(), test_brain_hash_change_resets_kappa_z80(), test_engine_reader_drops_info_after_two_failed_reads(), test_frozen_copy_restored_same_day_and_restart_counted(), test_heavyweight_list_change_resets() (+8 more)
+### Community 282 - "tests/test_forecast_lab.py"
+Cohesion: 0.11
+Nodes (26): slow(), test_option_rows_kept_between_simulations_equal_rows_built_afresh(), test_the_cleaning_walk_runs_only_when_a_number_is_bad(), test_the_payload_text_is_what_the_cleaned_payload_gives(), run(), _score(), slow(), test_option_rows_kept_between_simulations_equal_rows_built_afresh() (+18 more)
 
 ### Community 283 - "Incremental Implementation"
 Cohesion: 0.09
@@ -5783,7 +5652,7 @@ Nodes (43): 10. Audit the missed-opportunity analysis, 11. Audit each of the sev
 
 ### Community 285 - "score/tree/apex/static/app.js"
 Cohesion: 0.03
-Nodes (118): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, announce() (+110 more)
+Nodes (137): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, announce() (+129 more)
 
 ### Community 286 - ".view"
 Cohesion: 0.09
@@ -5791,7 +5660,7 @@ Nodes (12): book_words(), _clock(), _f(), _fin(), _hm(), _managed_quote_status()
 
 ### Community 288 - "score_v/tree/apex/static/app.js"
 Cohesion: 0.03
-Nodes (114): accountDebit(), accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim (+106 more)
+Nodes (84): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+76 more)
 
 ### Community 289 - "root0/apex/static/app.js"
 Cohesion: 0.03
@@ -5858,8 +5727,8 @@ Cohesion: 0.09
 Nodes (21): 1. Preserve Behavior Exactly, 2. Follow Project Conventions, 3. Prefer Clarity Over Cleverness, 4. Maintain Balance, 5. Scope to What Changed, Code Simplification, Common Rationalizations, Language-Specific Guidance (+13 more)
 
 ### Community 305 - "A02 | Historical profitability and replay methodology (Doc 162 sections 04, 05, 06; Docs 148, 149, 150)"
-Cohesion: 0.10
-Nodes (21): 0. The short version, 10. What ChatGPT did well (in my area), 11. What I could not verify, 1.1 Doc 149 (Doc 162 section 04 table), from `doc149/results/trades.csv`, `status == scored`, 41 dates, 1.2 Doc 150 eight-way table (Doc 162 section 05), from `doc150/results/trades.csv`, 1. Reproduction of the published tables, 3.1 Doc 150: control and seven challengers (41 dates, net = ask/bid + fees), 3.2 Doc 149: Summit, Pair, Trio (41 dates) (+13 more)
+Cohesion: 0.06
+Nodes (32): 0. The short version, 10. What ChatGPT did well (in my area), 11. What I could not verify, 1.1 Doc 149 (Doc 162 section 04 table), from `doc149/results/trades.csv`, `status == scored`, 41 dates, 1.2 Doc 150 eight-way table (Doc 162 section 05), from `doc150/results/trades.csv`, 1. Reproduction of the published tables, 2.1 What actually differs, 2.2 The mechanism (verified in code and in the decision logs) (+24 more)
 
 ### Community 306 - "mend_page/root/apex/static/app.js"
 Cohesion: 0.03
@@ -5875,7 +5744,7 @@ Nodes (21): Build Failure Triage, Common Rationalizations, Debugging and Error R
 
 ### Community 309 - "tree1/apex/static/app.js"
 Cohesion: 0.03
-Nodes (95): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, announce() (+87 more)
+Nodes (93): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+85 more)
 
 ### Community 310 - "Doc: Oi Acceleration Vwap Spec"
 Cohesion: 0.25
@@ -5894,8 +5763,8 @@ Cohesion: 0.36
 Nodes (8): No entry fact marks a losing trade, Report 130: Every Probability on the Screen Checked, and the One That Replaces Them (12 Dec), Conviction score (0-100) and HIGHER/LOWER ODDS badge: verdict wrong, Corrected entry chips (CORRECTED ON 344 TAPED TRADES), Entry-chance methods tested on unseen days (none beats a flat number), Forecast chance (pT) and who-agrees win chance: leans only, Reach card chances (+10%, +20% first, +30%, stop first), Win chance while held (ENDS IN PROFIT NOW: N IN 100)
 
 ### Community 314 - "nil"
-Cohesion: 0.07
-Nodes (109): accountDebit(), acctOf(), acctTag(), bandChips(), bandTemplate(), bookFull(), buysUntil(), checkStale() (+101 more)
+Cohesion: 0.06
+Nodes (107): accountDebit(), acctOf(), acctTag(), bandChips(), bandTemplate(), buysUntil(), clamp(), clockSecs() (+99 more)
 
 ### Community 315 - "Doc: Member 05 Feed"
 Cohesion: 0.25
@@ -5945,9 +5814,9 @@ Nodes (17): prDist(), prEsc(), prGaugeSet(), prGaugeSvg(), prInt(), prLbl(), pro
 Cohesion: 0.07
 Nodes (12): app, assert, CheckClock, fs, model(), w, panel(), panels (+4 more)
 
-### Community 327 - "old/apex/engine/moneymap.py"
-Cohesion: 0.08
-Nodes (9): book_step(), Live, load_book(), pain_curve(), test_feed_open_interest_wins_over_a_stale_chain(), test_minute_numbers_by_hand(), test_quotes_of_reads_one_second(), test_wired_as_a_picture_only() (+1 more)
+### Community 327 - "old/apex/engine/indpanel.py"
+Cohesion: 0.03
+Nodes (43): _anchor_day(), _arr(), band(), card(), _contract(), levels(), load_bars(), load_prior() (+35 more)
 
 ### Community 328 - "Security Checklist"
 Cohesion: 0.11
@@ -5967,7 +5836,7 @@ Nodes (73): down, ist(), one(), rig(), t(), up, z400(), A (+65 more)
 
 ### Community 332 - "copy10/static/app.js"
 Cohesion: 0.03
-Nodes (100): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+92 more)
+Nodes (106): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, alpha(), anim (+98 more)
 
 ### Community 333 - "Doc: Cheapness And Regime Spec (2)"
 Cohesion: 0.33
@@ -6019,7 +5888,7 @@ Nodes (5): LEARN_DECIDE = False (record-only learning loop), D-066 Bonferroni ch
 
 ### Community 347 - "pre4/apex/static/app.js"
 Cohesion: 0.03
-Nodes (91): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+83 more)
+Nodes (99): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+91 more)
 
 ### Community 348 - "Doc 83: One Hundred Agents Ui Holding"
 Cohesion: 0.50
@@ -6037,9 +5906,9 @@ Nodes (5): R13 Idea 2: hard CPU cap for research jobs via job object, R13 late-f
 Cohesion: 0.03
 Nodes (91): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, announce() (+83 more)
 
-### Community 352 - "tree1/apex/forecast_lab/core.py"
-Cohesion: 0.05
-Nodes (30): b76(), _b76_price(), board(), _boot_lb(), commentary(), _conf(), cross_day(), crps_normal() (+22 more)
+### Community 352 - "Session"
+Cohesion: 0.13
+Nodes (5): hms(), ist(), Observer, Session, Tape
 
 ### Community 353 - "fix/apex/static/insight-flows.js"
 Cohesion: 0.10
@@ -6063,7 +5932,7 @@ Nodes (94): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+86
 
 ### Community 358 - "lib.mjs"
 Cohesion: 0.01
-Nodes (277): got, load(), M, NEW, OLD, out, require, secs (+269 more)
+Nodes (233): atm, c, D, ex, c, D, dc, ex (+225 more)
 
 ### Community 359 - "Doc: Grok Review"
 Cohesion: 0.67
@@ -6087,15 +5956,11 @@ Nodes (87): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+79
 
 ### Community 365 - "K3/snap/static/app.js"
 Cohesion: 0.03
-Nodes (87): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+79 more)
+Nodes (84): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+76 more)
 
 ### Community 366 - "labNext"
 Cohesion: 0.10
 Nodes (45): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots(), labBlocks() (+37 more)
-
-### Community 367 - "doc149/report.py"
-Cohesion: 0.14
-Nodes (12): compare(), group(), reconcile(), stats_for(), summarize(), evaluate(), time_ist(), days3() (+4 more)
 
 ### Community 368 - "page188_cost.cjs"
 Cohesion: 0.10
@@ -6161,9 +6026,9 @@ Nodes (12): Common Rationalizations, Overview, Red Flags, Retrieval Safety: Trea
 Cohesion: 0.03
 Nodes (84): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+76 more)
 
-### Community 469 - "Evidence"
+### Community 469 - "view"
 Cohesion: 0.05
-Nodes (15): _FadeAdapter, _ledger(), _PaperEntries, _private_context(), _Suite, LiveEvidence, _Sample, _NoFilter (+7 more)
+Nodes (37): _current(), _dated(), _number(), _peer(), view(), F-20 · MEDIUM · "Agreement" means co-holding, LiveEvidence, _Sample (+29 more)
 
 ### Community 470 - "before/app.js"
 Cohesion: 0.03
@@ -6174,8 +6039,8 @@ Cohesion: 0.10
 Nodes (7): assert, E(), fs, {model,fakeDOM,data,pos,panel,source,packet}, others, para(), path
 
 ### Community 472 - "tree2/apex/forecast_lab/live.py"
-Cohesion: 0.05
-Nodes (33): below_normal(), brain_choice(), build_inp(), clear_old_stop(), copy_aside(), dumps_payload(), engine_view(), EngineReader (+25 more)
+Cohesion: 0.04
+Nodes (36): below_normal(), brain_choice(), build_inp(), Chain, clear_old_stop(), copy_aside(), DashWriter, dumps_payload() (+28 more)
 
 ### Community 473 - "a05 step-by-step pool search: findings"
 Cohesion: 0.18
@@ -6183,7 +6048,7 @@ Nodes (10): 1. Starting from today's four (Rs 33,91,32,844; 257 trades, 115 lost
 
 ### Community 474 - "old/apex/conductor/scorecard.py"
 Cohesion: 0.06
-Nodes (54): account_day(), _best_from_paths(), build(), _close_trade(), _cost_table(), _costs(), _earlier_day(), enough_to_tell() (+46 more)
+Nodes (60): account_day(), _best_from_paths(), build(), _cache_path(), _close_trade(), _cost_table(), _costs(), default_data_dir() (+52 more)
 
 ### Community 475 - "labNext"
 Cohesion: 0.08
@@ -6194,8 +6059,8 @@ Cohesion: 0.13
 Nodes (43): clamp(), clockSecs(), connectTicks(), dayPnlHtml(), delta(), fmt(), forecastHeadline(), futNow() (+35 more)
 
 ### Community 477 - "K2/root/apex/forecast_lab/live.py"
-Cohesion: 0.05
-Nodes (32): below_normal(), brain_choice(), build_inp(), clear_old_stop(), copy_aside(), dumps_payload(), engine_view(), EngineReader (+24 more)
+Cohesion: 0.04
+Nodes (36): below_normal(), brain_choice(), build_inp(), Chain, clear_old_stop(), copy_aside(), DashWriter, dumps_payload() (+28 more)
 
 ### Community 478 - "Agent-First CLI Support Criteria"
 Cohesion: 0.18
@@ -6222,12 +6087,12 @@ Cohesion: 0.03
 Nodes (82): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+74 more)
 
 ### Community 484 - "backup_before_install/apex/engine/tradecard/leaders.py"
-Cohesion: 0.17
-Nodes (16): _account_books(), _closed(), _day(), family_of(), _first(), from_engine(), _int(), is_voice() (+8 more)
+Cohesion: 0.15
+Nodes (17): account_books(), _account_books(), _closed(), _day(), family_of(), _first(), from_engine(), _int() (+9 more)
 
 ### Community 485 - "180 · Independent Forensic Audit of ApexOptions"
-Cohesion: 0.03
-Nodes (69): availability(), day(), describe(), guardNote(), report(), schedule(), B.1 Every exit mechanism, by book, with owner, B.2 What the archive says (Summit control, 237 scored trades, 41 days, ask/bid with fees) (+61 more)
+Cohesion: 0.06
+Nodes (34): 12. Profitability and Historical Research Integrity, 13. Financial Accounting and Execution Realism, 14. Performance and Latency Investigation (Docs 172–176), 15. Tick Integrity and Persistence Investigation, 16. UI and Decision-Support Criticism, 180 · Independent Forensic Audit of ApexOptions, 18. Assessment of ChatGPT's Engineering Conduct, 19. Verified Strengths (+26 more)
 
 ### Community 486 - "Session"
 Cohesion: 0.13
@@ -6250,12 +6115,12 @@ Cohesion: 0.04
 Nodes (74): _account(), analyze(), _basis(), _case(), _compare(), _control_matches(), _coverage(), _empty() (+66 more)
 
 ### Community 491 - "Book"
-Cohesion: 0.04
-Nodes (51): _rec_book(), shadow_view(), Book, _books_chunks(), _books_text(), ClosedTrade, _readable(), save_books_async() (+43 more)
+Cohesion: 0.02
+Nodes (75): _rec_book(), shadow_view(), _account_totals(), amount(), Book, _books_chunks(), _books_text(), ClosedTrade (+67 more)
 
 ### Community 492 - "pre186/paper.py"
-Cohesion: 0.03
-Nodes (58): _account_row(), base_gate(), _bracket_exit(), buyer_edge_gate(), cheap_strike(), check_exit(), clean_stale_tmp(), close_trade() (+50 more)
+Cohesion: 0.04
+Nodes (48): _account_row(), base_gate(), _bracket_exit(), buyer_edge_gate(), check_exit(), clean_stale_tmp(), close_trade(), _daily_brake() (+40 more)
 
 ### Community 494 - "fix/tests/ideas182_writers.cjs"
 Cohesion: 0.06
@@ -6263,11 +6128,11 @@ Nodes (26): assert, comparable(), expected(), fs, inOrder, make(), path, plain()
 
 ### Community 496 - "Voice"
 Cohesion: 0.01
-Nodes (181): _get(), short(), _anchor_day(), _arr(), band(), card(), _contract(), gap() (+173 more)
+Nodes (151): _get(), name(), short(), text(), swap(), what(), pair_account(), _ask_book() (+143 more)
 
-### Community 497 - "Sim"
-Cohesion: 0.07
-Nodes (7): GexMap, Recorder, Inst, log(), Sim, mk(), years_to_expiry()
+### Community 497 - "old/apex/greeks.py"
+Cohesion: 0.02
+Nodes (44): _gamma(), GexMap, _ever(), _expiry_day(), _f(), first_passage(), _log_phi(), _minutes_to() (+36 more)
 
 ### Community 498 - "step1/apex/static/app.js"
 Cohesion: 0.03
@@ -6278,8 +6143,8 @@ Cohesion: 0.25
 Nodes (7): Aggregates (minute.parquet, and `agg_<name>` in the npz), Grid, Load, Measured, and how well, Modelled (say so whenever you use it), Open-interest money panel: what is in it (13 Dec 2026), Per strike (strike.parquet; arrays [minute, K, side] in the npz, side 0 = CE, 1 = PE)
 
 ### Community 500 - "ManagedSummit"
-Cohesion: 0.08
-Nodes (6): comparison_conductor(), ManagedSummit, Peers, plan_for(), SpotClock, supports()
+Cohesion: 0.07
+Nodes (7): ManagedSummit, Peers, plan_for(), SpotClock, supports(), _check_first_start(), check_restored()
 
 ### Community 501 - "mirror/tests/ideas182_writers.cjs"
 Cohesion: 0.06
@@ -6291,7 +6156,7 @@ Nodes (81): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+73
 
 ### Community 504 - "old/apex/engine/indicators.py"
 Cohesion: 0.06
-Nodes (83): _adl(), _alma(), _ao(), _arrival(), _atrp(), _atrx(), _basis(), _bbw() (+75 more)
+Nodes (82): _adl(), _adx(), _alma(), _ao(), _arrival(), _atrp(), _atrx(), _basis() (+74 more)
 
 ### Community 505 - "create"
 Cohesion: 0.12
@@ -6306,8 +6171,8 @@ Cohesion: 0.07
 Nodes (29): 1. Every book as the whole account, 1a. Ranked by smallest share of losing days (144 books with 15+ days and 10+ trades; top 30), 1b. Ranked by 1 lakh compounded at rule prices (top 30), 1c. The same ranking with the cost stand-in (top 15), 1d. The books named in the brief, on the 30 days the live account traded (9 Nov-22 Dec), 2. The honest walk-forward, 2a. Benchmarks on the same days, 2b. All 72 recipes, out of sample, ranked by 1 lakh compounded at rule prices (+21 more)
 
 ### Community 508 - "fix/tests/ideas184_flows.cjs"
-Cohesion: 0.11
-Nodes (15): assert, base(), bounded(), fs, make(), near(), oiUp, path (+7 more)
+Cohesion: 0.06
+Nodes (26): assert, base(), bounded(), fs, make(), near(), oiUp, path (+18 more)
 
 ### Community 509 - "a/apex/static/app.js"
 Cohesion: 0.03
@@ -6318,8 +6183,8 @@ Cohesion: 0.03
 Nodes (80): accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM, audioCtx() (+72 more)
 
 ### Community 511 - "lt2/fix_export/learning_after.py"
-Cohesion: 0.08
-Nodes (34): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), bench_lines(), bench_record(), brake_lines(), cas_lines() (+26 more)
+Cohesion: 0.05
+Nodes (48): already_learned(), _apply_owner_champion(), apply_record_only(), _atomic_write_lines(), backfill_unrecorded(), bench_lines(), bench_record(), _betacf() (+40 more)
 
 ### Community 512 - "session-panel.js"
 Cohesion: 0.09
@@ -6329,9 +6194,9 @@ Nodes (28): activity(), candidateMap(), choose(), clear(), dayPremium(), detail(
 Cohesion: 0.03
 Nodes (80): accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM, audioCtx() (+72 more)
 
-### Community 515 - "nil"
-Cohesion: 0.14
-Nodes (35): clamp(), dur(), effectivePlan(), fixedStop(), futNow(), fxPct(), idOf(), labSpreadPts() (+27 more)
+### Community 515 - "old/tests/test_live_pick_17dec.py"
+Cohesion: 0.11
+Nodes (24): _acct(), _admit_regime_part(), _as_shipped(), _Book, live(), _lost(), test_a_missing_or_bad_index_level_never_stops_the_step(), test_breakout_rests_an_hour_after_its_own_loss_either_side() (+16 more)
 
 ### Community 517 - "mirror/tests/ideas184_flows.cjs"
 Cohesion: 0.06
@@ -6362,8 +6227,8 @@ Cohesion: 0.13
 Nodes (37): clamp(), fixedStop(), futNow(), getClientLiveStatus(), idOf(), labImplied(), labStrip(), laptopAlert() (+29 more)
 
 ### Community 525 - "backup_before_install/apex/engine/conductor.py"
-Cohesion: 0.04
-Nodes (45): pair_on(), _accepted_day(), account_books(), activation_decision(), active_entries(), active_guards(), AdaptiveConductor, bench_path() (+37 more)
+Cohesion: 0.02
+Nodes (55): live_books(), pair_on(), _accepted_day(), acct_items(), activation_decision(), active_entries(), active_guards(), AdaptiveConductor (+47 more)
 
 ### Community 526 - "03_work/copy/apex/static/app.js"
 Cohesion: 0.04
@@ -6374,8 +6239,8 @@ Cohesion: 0.05
 Nodes (7): b76_greeks(), ewma_alpha(), Lab, back(), r1(), sod(), time_ok()
 
 ### Community 528 - "old/tests/test_c20_9y.py"
-Cohesion: 0.06
-Nodes (25): KitStrategy, wall_ahead(), _YMixin, test_iv_siblings_only_sort_strikes_on_active_computation(), _Core, _D, _run(), _S (+17 more)
+Cohesion: 0.18
+Nodes (9): _Core, _D, _run(), _S, test_call_wall_just_ahead_refuses_a_ce_buy_on_normal_days_only(), test_calm_iv_and_no_wall_lets_the_buy_through(), test_counter_range_veto_on_0dte(), test_iv_spike_refuses_the_buy() (+1 more)
 
 ### Community 529 - "apex_static_insight-levels.js"
 Cohesion: 0.14
@@ -6397,17 +6262,17 @@ Nodes (7): 1-2. The four walks, 3. Can the offline walk be trusted? On the live 
 Cohesion: 0.03
 Nodes (73): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+65 more)
 
-### Community 534 - ".advise"
-Cohesion: 0.09
-Nodes (5): iv_late(), regime(), bound_contract(), choose_contract(), spike_leg()
+### Community 534 - ".publish"
+Cohesion: 0.05
+Nodes (6): _display_quantity(), iv_late(), regime(), fnum(), _PublicationStats, _publish_clock()
 
 ### Community 538 - "create"
 Cohesion: 0.12
 Nodes (35): assess(), brief(), consistent(), context(), create(), balanced(), before(), decide() (+27 more)
 
 ### Community 539 - "tests/test_pair_failures_24dec.py"
-Cohesion: 0.11
-Nodes (30): books_file_cannot_be_written(), both_books_on_one_step_and_on_the_next(), child(), scripted(), contract_missing_from_the_chain(), damaged_learning_state(), desk(), feed_gap_while_holding() (+22 more)
+Cohesion: 0.04
+Nodes (58): _generate(), sample(), wait(), launcher(), launch(), tick(), test_log_failure_does_not_carry_over(), test_minute_and_simultaneous_minimum() (+50 more)
 
 ### Community 540 - "app_0012.js"
 Cohesion: 0.03
@@ -6417,9 +6282,9 @@ Nodes (73): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+65
 Cohesion: 0.12
 Nodes (35): assess(), brief(), consistent(), context(), create(), balanced(), before(), decide() (+27 more)
 
-### Community 542 - ".atm"
-Cohesion: 0.08
-Nodes (8): Adapter, LiveDay, shared_day(), entry_wait_s(), _post_trigger_print(), request_exit(), try_fill_entry(), try_fill_exit()
+### Community 542 - "LiveDay"
+Cohesion: 0.07
+Nodes (4): heroes(), heroes(), LiveDay, shared_day()
 
 ### Community 543 - "renderPos"
 Cohesion: 0.15
@@ -6434,24 +6299,24 @@ Cohesion: 0.12
 Nodes (35): assess(), brief(), consistent(), context(), create(), balanced(), before(), decide() (+27 more)
 
 ### Community 546 - "06. The power cut (12:33:28) and the restart (12:50:33), 24 Dec 2026"
-Cohesion: 0.22
-Nodes (6): 06. The power cut (12:33:28) and the restart (12:50:33), 24 Dec 2026, 1. In one line, 2. What was measured, 3. Real recovery bugs, 4. What to do, smallest first, 5. Unsure or not checked
+Cohesion: 0.33
+Nodes (5): 06. The power cut (12:33:28) and the restart (12:50:33), 24 Dec 2026, 1. In one line, 2. What was measured, 4. What to do, smallest first, 5. Unsure or not checked
 
 ### Community 547 - "live_session.cjs"
-Cohesion: 0.02
-Nodes (94): assert, fs, path, vm, assert, fs, path, report() (+86 more)
+Cohesion: 0.01
+Nodes (137): assert, fs, path, vm, assert, fs, path, report() (+129 more)
 
 ### Community 548 - "apex/static/insight-research.js"
-Cohesion: 0.05
-Nodes (79): affordable(), bidLadder(), bookEvents(), capped(), contextSources(), costContext(), costRows(), create() (+71 more)
+Cohesion: 0.08
+Nodes (53): affordable(), bidLadder(), bookEvents(), capped(), contextSources(), costContext(), costRows(), create() (+45 more)
 
 ### Community 549 - "b2_bench.py"
-Cohesion: 0.06
-Nodes (37): go(), X(), f1(), f2(), f3(), f3n(), f3o(), fee() (+29 more)
+Cohesion: 0.02
+Nodes (62): main(), walk(), fit(), mk(), f(), platt(), f(), shift() (+54 more)
 
-### Community 550 - "lib23.py"
-Cohesion: 0.04
-Nodes (22): run(), say(), day_stat(), split(), state(), cmp(), rg(), look() (+14 more)
+### Community 550 - "random"
+Cohesion: 0.01
+Nodes (112): compare(), group(), reconcile(), stats_for(), summarize(), evaluate(), time_ist(), days3() (+104 more)
 
 ### Community 551 - "renderPos"
 Cohesion: 0.14
@@ -6461,9 +6326,13 @@ Nodes (27): accountDebit(), acctOf(), acctTag(), announce(), bandTemplate(), bin
 Cohesion: 0.12
 Nodes (37): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), buysUntil() (+29 more)
 
-### Community 554 - "K2/root/apex/forecast_lab/core.py"
-Cohesion: 0.08
-Nodes (21): b76(), _b76_price(), board(), commentary(), _conf(), earned(), _half(), _hyst() (+13 more)
+### Community 553 - "old/apex/forecast_lab/clock.py"
+Cohesion: 0.06
+Nodes (17): _as_date(), be_per_min(), bridge_hit(), _covered_years(), dte_bucket(), HeldAttribution, implied_move_per_min(), implied_var_per_trade_s() (+9 more)
+
+### Community 554 - ".publish"
+Cohesion: 0.07
+Nodes (5): _display_quantity(), iv_late(), regime(), fnum(), _publish_clock()
 
 ### Community 555 - "Live-only ledger — what actually happened live (built 23 Dec 2026)"
 Cohesion: 0.07
@@ -6482,8 +6351,8 @@ Cohesion: 0.03
 Nodes (50): assert, base(), bounded(), fs, make(), near(), oiUp, path (+42 more)
 
 ### Community 559 - "12_work/app.js"
-Cohesion: 0.03
-Nodes (120): S(), accountINR, ADV, ages, ALARM, alarmBuf, alpha(), anim (+112 more)
+Cohesion: 0.04
+Nodes (70): accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM, audioCtx() (+62 more)
 
 ### Community 560 - "app_2217.js"
 Cohesion: 0.04
@@ -6491,7 +6360,7 @@ Nodes (69): accountExact, accountINR, ADV, ages, ALARM, alarmBuf, anim, ATM (+61
 
 ### Community 561 - "nil"
 Cohesion: 0.10
-Nodes (45): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots(), labBlocks() (+37 more)
+Nodes (45): fxFeed(), fxH(), fxLadder(), fxOption(), fxPos(), fxSlots(), labAge(), labBlocks() (+37 more)
 
 ### Community 562 - "a07 - Follow the leading books (13 Dec)"
 Cohesion: 0.29
@@ -6509,13 +6378,13 @@ Nodes (7): Already tested, do not repeat, Brief for the ten agents: the best way
 Cohesion: 0.11
 Nodes (47): agList(), agPath(), agSteps(), bar(), chance(), drawLights(), foldMore(), get() (+39 more)
 
-### Community 567 - "live_session.cjs"
-Cohesion: 0.04
-Nodes (40): a, after, assert, b, boot, browser, calc, chosen (+32 more)
+### Community 567 - "test_mem_day_30dec.py"
+Cohesion: 0.13
+Nodes (22): work(), _hhmm(), _levels(), read_record(), record(), _trades(), view(), _day() (+14 more)
 
 ### Community 568 - "old/apex/forecast_lab/live.py"
-Cohesion: 0.04
-Nodes (36): below_normal(), brain_choice(), build_inp(), Chain, clear_old_stop(), copy_aside(), dumps_payload(), engine_view() (+28 more)
+Cohesion: 0.03
+Nodes (46): below_normal(), brain_choice(), build_inp(), Chain, clear_old_stop(), copy_aside(), DashWriter, dumps_payload() (+38 more)
 
 ### Community 569 - "mirror/apex/static/insights.js"
 Cohesion: 0.14
@@ -6535,7 +6404,7 @@ Nodes (31): cov, nets, r, win, line(), pad(), bs(), build() (+23 more)
 
 ### Community 573 - "evolution_evidence.py"
 Cohesion: 0.05
-Nodes (82): analyze(), section(), _clock(), _closed_units(), _forecasts(), _guard(), _journal(), _lab() (+74 more)
+Nodes (85): analyze(), section(), _clock(), _closed_units(), _forecasts(), _guard(), _journal(), _lab() (+77 more)
 
 ### Community 574 - "labNext"
 Cohesion: 0.10
@@ -6553,9 +6422,9 @@ Nodes (22): 167 · What the LIVE dashboard delivered on 22 December, 1 · What w
 Cohesion: 0.40
 Nodes (4): a03: every two-book conductor (7,140 pairs), 1,00,000 start, under the live rules, a03_pairs findings (13 Dec 2026), Findings, Limits
 
-### Community 578 - "Tape"
-Cohesion: 0.03
-Nodes (23): _offline_summit(), admit(), crowd_of(), LiveEnv, OfflineEnv, prev_ranges(), _prior_values(), Tape (+15 more)
+### Community 578 - "LiveEnv"
+Cohesion: 0.05
+Nodes (23): chain_iv(), crowd_of(), LiveEnv, _mid(), OfflineEnv, parity_forward(), prev_ranges(), _prior_values() (+15 more)
 
 ### Community 579 - "tests/anchor_integrity_169.cjs"
 Cohesion: 0.01
@@ -6569,9 +6438,9 @@ Nodes (22): a, after, assert, b, bare(), ce, changed, end (+14 more)
 Cohesion: 0.40
 Nodes (4): Brief for the ten agents, 13 Dec 2026 (night), Data and money (use common.py; it reproduces docs/128 exactly), House rules (binding), What to hand back
 
-### Community 582 - "old/apex/engine/cmt_basket.py"
+### Community 582 - "backup_before_install/apex/predict/models.py"
 Cohesion: 0.08
-Nodes (26): _a(), _blank(), _D(), _extend(), extend_facts(), extend_memo(), _f(), _h() (+18 more)
+Nodes (13): band_for(), _NoiseMixin, Strategy, auc(), brier(), fit_logit(), logloss(), model_hash() (+5 more)
 
 ### Community 583 - "h.cjs"
 Cohesion: 0.06
@@ -6631,7 +6500,7 @@ Nodes (34): affordable(), bidLadder(), bookEvents(), capped(), contextSources(),
 
 ### Community 598 - "ref_node_vm"
 Cohesion: 0.00
-Nodes (372): assert, fs, hold(), key(), make(), path, vm, warm() (+364 more)
+Nodes (367): assert, bounded(), deep(), fs, hold(), key(), ladder(), leaves() (+359 more)
 
 ### Community 599 - "nil"
 Cohesion: 0.08
@@ -6641,41 +6510,45 @@ Nodes (75): bandTemplate(), buysUntil(), clamp(), delta(), dmy(), effectivePlan(
 Cohesion: 0.08
 Nodes (75): bandTemplate(), buysUntil(), clamp(), delta(), dmy(), effectivePlan(), exitClock(), fixedStop() (+67 more)
 
+### Community 601 - "log"
+Cohesion: 0.09
+Nodes (3): log(), _MinuteWorker, _strike_iv_mean()
+
 ### Community 602 - "apex/forecast_lab/core.py"
-Cohesion: 0.01
-Nodes (298): Brain, features(), ago(), chg(), sod(), tod_bucket(), b76(), b76_greeks() (+290 more)
+Cohesion: 0.02
+Nodes (118): b76(), b76_greeks(), band_for(), board(), commentary(), _conf(), earned(), _half() (+110 more)
 
 ### Community 603 - "pre4/apex/static/session-panel.js"
-Cohesion: 0.06
-Nodes (46): activity(), candidateMap(), choose(), clear(), detail(), draw(), Health(), identity() (+38 more)
+Cohesion: 0.12
+Nodes (23): activity(), candidateMap(), choose(), clear(), detail(), draw(), Health(), identity() (+15 more)
 
 ### Community 604 - "nil"
-Cohesion: 0.10
-Nodes (68): clamp(), clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fixedStop(), fmt(), futNow() (+60 more)
+Cohesion: 0.08
+Nodes (75): bandTemplate(), buysUntil(), clamp(), delta(), dmy(), effectivePlan(), exitClock(), fixedStop() (+67 more)
 
 ### Community 605 - "apex_static_insight-flows.js"
 Cohesion: 0.19
 Nodes (22): before(), chain(), drift(), evaluate(), heroRows(), interrupt(), ivResponse(), judge() (+14 more)
 
-### Community 606 - "Basket"
-Cohesion: 0.07
-Nodes (29): Basket, publication_path(), ReaderGuard, basket(), test_confirmed_disconnect_can_restart_once(), test_dead_reader_cannot_wait_for_disconnect_forever(), test_progress_independent_of_publication_and_ticks(), test_guard_excludes_overlap_without_starting_any_worker() (+21 more)
-
-### Community 607 - "apex/engine/learning.py"
+### Community 606 - "apex/breadth_live.py"
 Cohesion: 0.01
-Nodes (329): build(), load_rows(), main(), markdown(), _one(), build(), day_type(), family() (+321 more)
+Nodes (149): Basket, _keep_sampler(), launch(), listen(), _log(), main(), ordered(), parent_open() (+141 more)
+
+### Community 607 - "math"
+Cohesion: 0.01
+Nodes (263): build(), day_type(), main(), _sec(), evidence(), _ok_trades(), xs_path(), auto_windows() (+255 more)
 
 ### Community 608 - "148 · Can ApexOptions make money more consistently?"
 Cohesion: 0.11
 Nodes (19): 148 · Can ApexOptions make money more consistently?, 1 · Evidence and the policy actually running, 2 · Where the account loses, 3 · Execution can turn green days red, 4 · How I tested the alternatives, 5 · A +20% touch, a profitable exit and a +20% close are three different outcomes, 6 · Why the 34-green-day result has not become daily consistency, 7 · Changes I would prioritize, in order (+11 more)
 
 ### Community 609 - "ClosedTrade"
-Cohesion: 0.02
-Nodes (120): challengers(), _books_chunks(), _books_text(), clean_stale_tmp(), ClosedTrade, load_books(), save_books(), save_books_async() (+112 more)
+Cohesion: 0.01
+Nodes (186): _ShadowWriter, _books_chunks(), _books_text(), clean_stale_tmp(), ClosedTrade, _flat_photo(), _freeze_head(), _head_text() (+178 more)
 
 ### Community 610 - "nil"
-Cohesion: 0.11
-Nodes (39): clamp(), dmy(), dur(), labAge(), labAttr(), labChips(), labCls(), labDay() (+31 more)
+Cohesion: 0.17
+Nodes (31): clamp(), fixedStop(), futNow(), laptopAlert(), nil(), pct(), prDist(), prGaugeSet() (+23 more)
 
 ### Community 611 - "Lab"
 Cohesion: 0.05
@@ -6691,7 +6564,7 @@ Nodes (31): assess(), brief(), consistent(), context(), create(), before(), deci
 
 ### Community 614 - "itertools"
 Cohesion: 0.01
-Nodes (110): base(), lead_iv(), line(), row(), run_jobs(), store(), bands_rule(), dte_rule() (+102 more)
+Nodes (116): Audit 213 · sched · Windows priorities and the feed's read loop, Findings (broken or weak first), Not checked, Tests (APEX_PORT 9489, py -3.13 -B, no cache), The six questions, Verdict, What my work touched outside my folder, r3() (+108 more)
 
 ### Community 615 - "nil"
 Cohesion: 0.08
@@ -6707,7 +6580,7 @@ Nodes (18): 167 · Live-session teardown: what is broken on the dashboard and wh
 
 ### Community 618 - "nil"
 Cohesion: 0.08
-Nodes (75): bandTemplate(), buysUntil(), clamp(), delta(), dmy(), effectivePlan(), exitClock(), fixedStop() (+67 more)
+Nodes (70): bandTemplate(), clamp(), connectTicks(), dmy(), effectivePlan(), exitClock(), fixedStop(), fmt() (+62 more)
 
 ### Community 619 - "test174_ui.cjs"
 Cohesion: 0.12
@@ -6741,25 +6614,25 @@ Nodes (66): buysUntil(), clamp(), clockSecs(), dayPnlHtml(), delta(), effectiveP
 Cohesion: 0.10
 Nodes (65): accountDebit(), bandTemplate(), clamp(), clockSecs(), delta(), effectivePlan(), exitClock(), fixedStop() (+57 more)
 
-### Community 630 - "old/tests/test_wp2.py"
-Cohesion: 0.06
-Nodes (25): _interp_atm_iv(), _feed(), test_a_frozen_index_with_a_moving_future_is_refused(), test_a_quiet_but_alive_market_is_never_flagged(), test_a_wild_print_is_refused_and_everything_recovers(), test_an_open_position_falls_back_to_the_futures_stop_when_spot_is_untrusted(), _fake_episode(), Rig (+17 more)
+### Community 630 - "nil"
+Cohesion: 0.17
+Nodes (31): clamp(), fixedStop(), futNow(), laptopAlert(), nil(), pct(), prDist(), prGaugeSet() (+23 more)
 
-### Community 631 - "CE"
-Cohesion: 0.09
-Nodes (31): name(), text(), swap(), Book, Eng, held(), pos(), row() (+23 more)
+### Community 631 - "late_take"
+Cohesion: 0.07
+Nodes (28): B.1 Every exit mechanism, by book, with owner, B.2 What the archive says (Summit control, 237 scored trades, 41 days, ask/bid with fees), B.3 Structural answers, PART B — the exit system as a whole, 10. Entry and Exit Strategy Criticism, Advanced Entry v1.2 ([summit_entry.py](../apex/engine/summit_entry.py)), Exits, Plan, Pressure & Source Rules, 1. Executive Verdict & Key Metrics Table (+20 more)
 
 ### Community 632 - "nil"
 Cohesion: 0.10
 Nodes (65): accountDebit(), bandTemplate(), clamp(), clockSecs(), delta(), effectivePlan(), exitClock(), fixedStop() (+57 more)
 
 ### Community 633 - "old/tests/test_c15_council.py"
-Cohesion: 0.09
-Nodes (27): Strategy, _adapter(), _ctx(), _D, _Eng, _hold_ce(), _level_path(), _noisy() (+19 more)
+Cohesion: 0.04
+Nodes (55): KitStrategy, Strategy, _V9Mixin, _adapter(), _ctx(), _D, _Eng, _hold_ce() (+47 more)
 
 ### Community 634 - "nil"
-Cohesion: 0.12
-Nodes (49): bandTemplate(), clamp(), effectivePlan(), exitClock(), fixedStop(), fmt(), futNow(), getClientLiveStatus() (+41 more)
+Cohesion: 0.10
+Nodes (65): accountDebit(), bandTemplate(), clamp(), clockSecs(), delta(), effectivePlan(), exitClock(), fixedStop() (+57 more)
 
 ### Community 635 - "168 · LIVE evidence, entry review and session continuity"
 Cohesion: 0.12
@@ -6787,7 +6660,7 @@ Nodes (12): app, assert, CheckClock, fs, model(), w, panel(), panels (+4 more)
 
 ### Community 641 - "ref_node_events"
 Cohesion: 0.01
-Nodes (346): assert, clock(), disk, {EventEmitter}, fs, path, script, send() (+338 more)
+Nodes (345): assert, clock(), disk, {EventEmitter}, fs, path, pos, read() (+337 more)
 
 ### Community 642 - "Second pass · counterexamples that change the verdict"
 Cohesion: 0.12
@@ -6802,7 +6675,7 @@ Cohesion: 0.09
 Nodes (19): assert, CALLS, {execFileSync}, fs, fut(), hms(), HOLD, ladder() (+11 more)
 
 ### Community 645 - "17_work/e1.py"
-Cohesion: 0.33
+Cohesion: 0.29
 Nodes (5): sh(), mk(), f(), pair(), rep()
 
 ### Community 646 - "old/apex/static/insight-model.js"
@@ -6813,9 +6686,9 @@ Nodes (26): assess(), brief(), consistent(), context(), create(), merge(), merge
 Cohesion: 0.12
 Nodes (5): _replace_retry(), _Saver, _write_books(), _write_stamp(), _write_tmp()
 
-### Community 648 - "Rig"
+### Community 648 - "tests/test_wp2.py"
 Cohesion: 0.01
-Nodes (146): years_to_expiry(), 12. The nine earlier test failures (document 181 section 2 asked for them), 10.5 Tests after the second pass, 8. Evidence that can be rerun, Existing assertions changed on purpose, _engine(), _hold(), _options_only() (+138 more)
+Nodes (165): _interp_atm_iv(), Tape, test_a_gap_drops_every_open_episode_and_nothing_is_stitched(), test_a_stale_stock_is_invalid_at_the_old_end_of_the_window_too(), test_absorbed_buying_then_a_turn_fires_the_reversal_once(), test_absorbed_buying_then_offers_pulled_fires_the_release(), test_decay_follows_real_elapsed_seconds(), test_depth_fallback_is_tagged_and_never_read_as_a_release() (+157 more)
 
 ### Community 649 - "ApexOptions · Requirements, delivery and open findings"
 Cohesion: 0.12
@@ -6857,6 +6730,10 @@ Nodes (21): addPivots(), anchor(), basket(), facts(), fit(), pairOf(), rolling()
 Cohesion: 0.09
 Nodes (65): clamp(), clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fixedStop(), fmt(), forecastHeadline() (+57 more)
 
+### Community 664 - "apex_engine_main.py"
+Cohesion: 0.02
+Nodes (23): account_basis(), account_entry_note(), account_exit_note(), _BasisWindow, conductor_exit_text(), DayNotStarted, _display_quantity(), exit_is_flat() (+15 more)
+
 ### Community 665 - "labNext"
 Cohesion: 0.07
 Nodes (65): dmy(), fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots() (+57 more)
@@ -6894,8 +6771,8 @@ Cohesion: 0.11
 Nodes (64): clamp(), dayPnlHtml(), delta(), dur(), effectivePlan(), fixedStop(), fmt(), futNow() (+56 more)
 
 ### Community 677 - "renderPos"
-Cohesion: 0.15
-Nodes (29): acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), code(), exitClock() (+21 more)
+Cohesion: 0.12
+Nodes (39): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), bookFull() (+31 more)
 
 ### Community 678 - "extremes.cjs"
 Cohesion: 0.10
@@ -6923,15 +6800,15 @@ Nodes (24): bs(), build(), cdf(), clock(), f(), fs, hhmm(), implied() (+16 more)
 
 ### Community 684 - "old/tests/test_pair_failures_24dec.py"
 Cohesion: 0.05
-Nodes (44): _call(), hold(), release(), load_books(), _quarantine(), save_flush(), save_status(), books_file_cannot_be_written() (+36 more)
+Nodes (46): _call(), hold(), release(), live_name(), save_flush(), books_file_cannot_be_written(), both_books_on_one_step_and_on_the_next(), child() (+38 more)
 
 ### Community 685 - "ClosedTrade"
 Cohesion: 0.12
 Nodes (3): Book, ClosedTrade, _readable()
 
 ### Community 686 - "score/base/insight-research.js"
-Cohesion: 0.13
-Nodes (34): affordable(), bidLadder(), bookEvents(), capped(), contextSources(), costContext(), create(), sample() (+26 more)
+Cohesion: 0.05
+Nodes (51): availability(), day(), describe(), flush(), guardNote(), report(), schedule(), affordable() (+43 more)
 
 ### Community 687 - "fix/apex/static/session-panel.js"
 Cohesion: 0.13
@@ -7021,9 +6898,9 @@ Nodes (63): dmy(), fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fx
 Cohesion: 0.11
 Nodes (58): clamp(), clockSecs(), corners(), councilText(), dayPnlHtml(), delta(), effectivePlan(), fixedStop() (+50 more)
 
-### Community 709 - "K5/drive.mjs"
-Cohesion: 0.09
-Nodes (24): api(), chrome, errs, HERE, hm(), JOBS, LOOK, one() (+16 more)
+### Community 709 - "prev/apex/static/session-panel.js"
+Cohesion: 0.12
+Nodes (23): activity(), candidateMap(), choose(), clear(), detail(), draw(), Health(), identity() (+15 more)
 
 ### Community 710 - "test_gateway_request_joins_its_children"
 Cohesion: 0.11
@@ -7034,24 +6911,24 @@ Cohesion: 0.11
 Nodes (17): acct(), assert, book(), file, fs, m0(), m2(), none() (+9 more)
 
 ### Community 712 - "loop3.py"
-Cohesion: 0.07
-Nodes (31): cut(), main(), part1(), part2(), show(), vnum(), day_pct(), filt() (+23 more)
+Cohesion: 0.06
+Nodes (24): main(), day_pct(), filt(), _last(), main(), r_alt(), r_big(), f() (+16 more)
 
 ### Community 713 - "apex_static_voice.js"
 Cohesion: 0.31
 Nodes (17): BOOK_NAME, bookName(), HOLD_PILL, labStand(), renderVoice(), vesc(), vheld(), vnum() (+9 more)
 
-### Community 714 - "renderPos"
-Cohesion: 0.14
-Nodes (28): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), code() (+20 more)
+### Community 714 - "b01_market/core.py"
+Cohesion: 0.08
+Nodes (8): build(), any_of(), mk(), rule(), name(), static(), _day(), feats()
 
 ### Community 715 - "fix/tests/ideas184_accounts.cjs"
 Cohesion: 0.11
 Nodes (17): acct(), assert, book(), file, fs, m0(), m2(), none() (+9 more)
 
 ### Community 716 - "tree_before/apex/config.py"
-Cohesion: 0.08
-Nodes (23): _after_close(), flatten_at(), freeze_qty(), hm(), holiday_coverage_gaps(), is_trading_day(), last_entry(), _last_tuesday() (+15 more)
+Cohesion: 0.05
+Nodes (30): _after_close(), all_in_lots(), flatten_at(), freeze_qty(), hm(), holiday_coverage_gaps(), is_trading_day(), last_entry() (+22 more)
 
 ### Community 717 - "mirror/tests/ideas184_accounts.cjs"
 Cohesion: 0.11
@@ -7077,9 +6954,9 @@ Nodes (62): bandTemplate(), clamp(), clockSecs(), delta(), effectivePlan(), exit
 Cohesion: 0.10
 Nodes (62): bandTemplate(), clamp(), clockSecs(), delta(), effectivePlan(), exitClock(), fixedStop(), fmt() (+54 more)
 
-### Community 723 - ".panel"
-Cohesion: 0.07
-Nodes (8): b76(), band_for(), feed_events(), pick(), r1(), sod(), time_ok(), _up_from_quantiles()
+### Community 723 - "renderPos"
+Cohesion: 0.14
+Nodes (29): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), code() (+21 more)
 
 ### Community 724 - "nil"
 Cohesion: 0.10
@@ -7111,39 +6988,39 @@ Nodes (22): before(), chain(), drift(), evaluate(), heroRows(), interrupt(), ivR
 
 ### Community 731 - "panel"
 Cohesion: 0.02
-Nodes (42): rest(), rest(), rest(), rest(), rest(), rest(), rest(), rest() (+34 more)
+Nodes (46): rest(), rest(), rest(), rest(), rest(), rest(), rest(), rest() (+38 more)
 
 ### Community 732 - "agent_learn/b1.py"
-Cohesion: 0.13
-Nodes (11): CapDay, Chooser, daysum(), Kelly, LCB, Recent, SoloCap, SoloKelly (+3 more)
+Cohesion: 0.06
+Nodes (23): CapDay, Chooser, daysum(), Gate, irls(), Kelly, KNN, LCB (+15 more)
 
 ### Community 733 - "fmt"
 Cohesion: 0.09
 Nodes (60): buysUntil(), clamp(), clockSecs(), dayPnlHtml(), delta(), effectivePlan(), exitClock(), fixedStop() (+52 more)
 
 ### Community 735 - "fmt"
-Cohesion: 0.09
-Nodes (60): buysUntil(), clamp(), clockSecs(), dayPnlHtml(), delta(), effectivePlan(), exitClock(), fixedStop() (+52 more)
+Cohesion: 0.08
+Nodes (66): buysUntil(), clamp(), clockSecs(), dayPnlHtml(), delta(), effectivePlan(), exitClock(), fixedStop() (+58 more)
 
 ### Community 736 - "nil"
 Cohesion: 0.09
 Nodes (60): bandTemplate(), clamp(), dmy(), effectivePlan(), exitClock(), fixedStop(), fmt(), futNow() (+52 more)
 
-### Community 737 - "fmt"
+### Community 737 - "profit_retention"
 Cohesion: 0.12
-Nodes (40): clockSecs(), delta(), fmt(), forecastHeadline(), hdrNum(), hhmm(), hide(), hms() (+32 more)
+Nodes (18): profit_retention(), Strategy, profit_retention(), Strategy, test_duplicate_time_cannot_mature_smoothing(), test_expiry_and_original_exits_take_precedence(), test_gap_keeps_peak_but_does_not_hide_current_loss(), test_giveback_triggers_after_smoothed_gain_without_peak_lookahead() (+10 more)
 
-### Community 738 - ".panel"
-Cohesion: 0.06
-Nodes (7): b76(), band_for(), pick(), r1(), sod(), time_ok(), _up_from_quantiles()
+### Community 738 - "tests/test_summit_16dec.py"
+Cohesion: 0.19
+Nodes (20): _bump(), _chain(), _ctx(), _enter(), _mid_tape(), _pool(), _rig(), _rows() (+12 more)
 
 ### Community 739 - "152 | Summit pre-market check and net profit dashboard"
 Cohesion: 0.22
 Nodes (9): 152 | Summit pre-market check and net profit dashboard, Before opening the app, Final restart and fault checks · 03:51 IST, How the new estimate is calculated, Reproduction and evidence, What changed on screen, What should appear after launch, What the data supports (+1 more)
 
 ### Community 740 - "test_calibration234.py"
-Cohesion: 0.11
-Nodes (25): compact(), _estimate(), _fill_rate(), _net_error(), _number(), present(), _regimes(), review() (+17 more)
+Cohesion: 0.10
+Nodes (29): compact(), _error(), _estimate(), _fill_rate(), _net_error(), _number(), present(), _rates() (+21 more)
 
 ### Community 741 - "Local evidence links"
 Cohesion: 0.22
@@ -7159,11 +7036,11 @@ Nodes (16): assert, block, dur(), esc(), fs, line, nil(), note (+8 more)
 
 ### Community 744 - ".step"
 Cohesion: 0.04
-Nodes (7): _basis_reference(), save_snapshot(), _expire_basis(), forward_ref(), _interp_atm_iv(), _strike_iv_mean(), prior()
+Nodes (6): _basis_reference(), DayNotStarted, Engine, _expire_basis(), forward_ref(), _interp_atm_iv()
 
-### Community 745 - "rig"
-Cohesion: 0.50
-Nodes (3): rig(), phase(), write()
+### Community 745 - "tests/test172_probes.py"
+Cohesion: 0.09
+Nodes (13): Dashboard, generators, tests and repair log, File manifest · 26 December 2026, Graphify output, Review scripts and evidence, job(), look(), rig(), phase() (+5 more)
 
 ### Community 746 - "e2fix.cjs"
 Cohesion: 0.17
@@ -7171,7 +7048,7 @@ Nodes (7): show(), show(), assert, F, fs, path, T
 
 ### Community 747 - "nil"
 Cohesion: 0.11
-Nodes (58): clamp(), clockSecs(), corners(), councilText(), dayPnlHtml(), delta(), effectivePlan(), fixedStop() (+50 more)
+Nodes (59): bandTemplate(), clamp(), clockSecs(), delta(), effectivePlan(), exitClock(), fixedStop(), fmt() (+51 more)
 
 ### Community 748 - "Local evidence links"
 Cohesion: 0.22
@@ -7190,24 +7067,24 @@ Cohesion: 0.12
 Nodes (15): 23 Dec, four trades (true fills from that day), actual exits (journal), All rules, AT LAST PRICE (rule watched and sold on the last traded price), All rules, AT THE BID (rule watched and sold on the best bid of that second), At the bid, sold 2 seconds after the rule fires, By source book (at the bid), floor: arm +10, floor +3, floor: arm +15, floor +5 (+7 more)
 
 ### Community 752 - "A08 · Order flow, open interest, seller pressure and the microstructure models"
-Cohesion: 0.04
-Nodes (74): before(), chain(), drift(), evaluate(), heldEndpoint(), heroRows(), interrupt(), ivResponse() (+66 more)
+Cohesion: 0.05
+Nodes (40): 10. What I could not verify, 11. References, 1. Short answers, 2. What the feed actually delivers (measured, 21 December tape), 3.2 Why this is not order-flow imbalance, 3.3 What the tape says (single day, exploratory), 3.4 The 40 / 35 / 25 split, 3.5 Two coverage defects that affect this factor (+32 more)
 
 ### Community 753 - "Engine"
-Cohesion: 0.01
-Nodes (40): account_basis(), account_entry_note(), account_exit_note(), _append_jsonl(), _append_rows(), _basis_reference(), conductor_exit_text(), DayNotStarted (+32 more)
+Cohesion: 0.02
+Nodes (15): _append_jsonl(), _basis_reference(), Engine, iv_late(), regime(), work(), work(), drain() (+7 more)
 
 ### Community 754 - "nil"
 Cohesion: 0.11
 Nodes (58): clamp(), clockSecs(), corners(), councilText(), dayPnlHtml(), delta(), effectivePlan(), fixedStop() (+50 more)
 
 ### Community 755 - "A04 | Advanced Entry, option mathematics and Greeks — independent audit of Doc 162 §07, §08, §10, §12"
-Cohesion: 0.10
-Nodes (21): 0. Bottom line, 10. Attempts to disprove my three strongest findings, 11. What ChatGPT did well here, 12. What I could not verify, 2. Break-even and +3 % formulas, 3.1 How much do the Greeks move? (Black-76, K 25600 CE, F 25650), 3.2 The clamp to delta ∈ [0, 1], 3.3 Neglected terms for a 20-point move with ±0.3 vol-point IV change over 3 minutes (+13 more)
+Cohesion: 0.05
+Nodes (39): 0. Bottom line, 10. Attempts to disprove my three strongest findings, 11. What ChatGPT did well here, 12. What I could not verify, 1.1 Premium change, 1.2 Units, traced to source, 1.3 Futures versus the option's forward, 1.4 Theta: trading-minute convention, a double count, and expiry day (LOW–MEDIUM) (+31 more)
 
 ### Community 756 - "nil"
-Cohesion: 0.08
-Nodes (63): buysUntil(), clamp(), clockSecs(), dayPnlHtml(), delta(), fixedStop(), forecastHeadline(), futNow() (+55 more)
+Cohesion: 0.09
+Nodes (73): bandTemplate(), clamp(), clockSecs(), dayPnlHtml(), delta(), dur(), effectivePlan(), fixedStop() (+65 more)
 
 ### Community 757 - "sr_paper_view_222.cjs"
 Cohesion: 0.06
@@ -7218,16 +7095,16 @@ Cohesion: 0.25
 Nodes (8): 173 · One-second calculations, books and tick continuity, 1 · The live evidence and its limits, 2 · Code decisions, 3 · Reproducible comparisons without historical data, 4 · What was verified, 5 · Audit trail, Separate capture and durability checks, What changed for the next launch
 
 ### Community 759 - "old/apex/dashboard_anchors.py"
-Cohesion: 0.12
-Nodes (17): Anchors, average(), blend(), clock(), extreme(), minutes(), month(), not_ahead() (+9 more)
+Cohesion: 0.03
+Nodes (27): Anchors, average(), blend(), clock(), extreme(), minutes(), month(), not_ahead() (+19 more)
 
 ### Community 760 - "Doc 09 - plan after the first live day (19 Oct 2026)"
 Cohesion: 0.15
 Nodes (12): D-033 frozen four-number v1 trigger (m*, s*, L*, d*), Lead replay of committed code: 3 champion triggers (09:44, 09:59, 10:30), m2.0_s0.5_novol (D-100) pre-registered S-without-volume book, Per-stock volume test inside synchrony S (ACTIVITY_MIN 1.2x EW mean), D-110 futures price used is bid/ask mid, D-111 sigma15 floor 5 pts, D-112 regime as a standing gate for non-control books, D-113 per-book daily brake (-15% stop, 3-loss 15 min pause) (+4 more)
 
 ### Community 761 - "score/tree/tests/ideas182_writers.cjs"
-Cohesion: 0.06
-Nodes (26): assert, comparable(), expected(), fs, inOrder, make(), path, plain() (+18 more)
+Cohesion: 0.12
+Nodes (13): assert, comparable(), fs, inOrder, make(), path, plain(), read() (+5 more)
 
 ### Community 762 - "probe_hud.cjs"
 Cohesion: 0.17
@@ -7257,17 +7134,17 @@ Nodes (53): frame(), spin(), rest(), announce(), awaiting(), basketRows(), bookR
 Cohesion: 0.10
 Nodes (7): assert, E(), fs, {model,fakeDOM,data,pos,panel,source,packet}, others, para(), path
 
-### Community 769 - "stop_children"
-Cohesion: 0.06
-Nodes (13): _Proc, test_ctrl_c_while_the_feed_stops_still_leaves_the_engine_its_time(), test_second_ctrl_c_does_not_kill_an_engine_that_is_still_saving(), test_third_ctrl_c_forces_and_says_so(), FakeProc, test_engine_gets_its_own_deadline_after_the_feed(), stop_children(), _Proc (+5 more)
+### Community 769 - "apex/conductor/search.py"
+Cohesion: 0.12
+Nodes (18): build(), load_rows(), main(), markdown(), _one(), family(), label(), card_markdown() (+10 more)
 
 ### Community 770 - "_Saver"
 Cohesion: 0.08
 Nodes (9): load_books(), _quarantine(), _replace_retry(), save_flush(), save_status(), _Saver, _write_books(), _write_stamp() (+1 more)
 
 ### Community 771 - "_books_chunks"
-Cohesion: 0.07
-Nodes (17): _books_chunks(), _books_text(), buyer_edge_gate(), clean_stale_tmp(), entry_dir(), fill_basis(), _freeze_head(), _head_text() (+9 more)
+Cohesion: 0.08
+Nodes (14): _books_chunks(), _books_text(), _flat_photo(), _freeze_head(), _head_text(), _matches_head(), _open_parts(), _QueuedPhoto (+6 more)
 
 ### Community 772 - "multi.mjs"
 Cohesion: 0.02
@@ -7278,16 +7155,16 @@ Cohesion: 0.14
 Nodes (28): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), code() (+20 more)
 
 ### Community 774 - "rig2/server.mjs"
-Cohesion: 0.07
-Nodes (43): patch(), SCENARIOS, ages(), arg(), basket(), begin(), broadcast(), clockNow() (+35 more)
+Cohesion: 0.06
+Nodes (49): clock(), COND, Minutes, NOW, num(), readings(), patch(), SCENARIOS (+41 more)
 
 ### Community 775 - "nil"
 Cohesion: 0.26
 Nodes (19): clamp(), dur(), nil(), prDist(), prGaugeSet(), prGaugeSvg(), prInt(), prLbl() (+11 more)
 
 ### Community 776 - "pre4/apex/static/insights.js"
-Cohesion: 0.09
-Nodes (53): frame(), spin(), rest(), announce(), awaiting(), basketRows(), bookRows(), changes() (+45 more)
+Cohesion: 0.10
+Nodes (52): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+44 more)
 
 ### Community 777 - "new/insights.js"
 Cohesion: 0.09
@@ -7314,8 +7191,12 @@ Cohesion: 0.14
 Nodes (13): 23 Dec, the four trades (true fills from this day; figures below are rule % at the bid), Baseline, By source book (at the bid, change in sum of trade % against the real exits), Exits of the real live trades, re-run on the recorded prices (23 Dec 2026), Files, Honest check (at the bid, whole-period compounded change of the account), How to read the numbers, Limits (+5 more)
 
 ### Community 783 - "copy_fix/static/insights.js"
-Cohesion: 0.10
-Nodes (51): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+43 more)
+Cohesion: 0.09
+Nodes (52): frame(), spin(), rest(), announce(), awaiting(), basketRows(), bookRows(), changes() (+44 more)
+
+### Community 784 - "ClosedTrade"
+Cohesion: 0.11
+Nodes (5): _account_totals(), amount(), Book, ClosedTrade, _readable()
 
 ### Community 785 - "04_work/copy/apex/static/dashboard-health.js"
 Cohesion: 0.03
@@ -7342,8 +7223,8 @@ Cohesion: 0.33
 Nodes (6): 04 · Why weak trades can still pass, Entry v1.2, Exit scope, Unfinished objective, When it actually declines, Why clearing costs can mislead
 
 ### Community 791 - "fmt"
-Cohesion: 0.13
-Nodes (41): bandTemplate(), clockSecs(), dayPnlHtml(), delta(), dmy(), effectivePlan(), fmt(), forecastHeadline() (+33 more)
+Cohesion: 0.09
+Nodes (63): clamp(), clockSecs(), connectTicks(), dayPnlHtml(), delta(), effectivePlan(), exitClock(), fixedStop() (+55 more)
 
 ### Community 792 - "fmt"
 Cohesion: 0.13
@@ -7402,8 +7283,8 @@ Cohesion: 0.10
 Nodes (52): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+44 more)
 
 ### Community 806 - "copy16/static/insights.js"
-Cohesion: 0.09
-Nodes (53): frame(), spin(), rest(), announce(), awaiting(), basketRows(), bookRows(), changes() (+45 more)
+Cohesion: 0.10
+Nodes (52): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+44 more)
 
 ### Community 807 - "copy16fix/static/insights.js"
 Cohesion: 0.10
@@ -7466,8 +7347,8 @@ Cohesion: 0.10
 Nodes (52): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+44 more)
 
 ### Community 823 - "copy17fix/static/insights.js"
-Cohesion: 0.09
-Nodes (53): frame(), spin(), rest(), announce(), awaiting(), basketRows(), bookRows(), changes() (+45 more)
+Cohesion: 0.10
+Nodes (52): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+44 more)
 
 ### Community 824 - "renderPos"
 Cohesion: 0.14
@@ -7534,20 +7415,20 @@ Cohesion: 0.19
 Nodes (13): aligned(), at(), audit(), feed(), reclaim(), scenarios(), stages(), swap() (+5 more)
 
 ### Community 840 - "copy19fix/static/insights.js"
-Cohesion: 0.09
-Nodes (53): frame(), spin(), rest(), announce(), awaiting(), basketRows(), bookRows(), changes() (+45 more)
+Cohesion: 0.10
+Nodes (52): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+44 more)
 
-### Community 841 - "_BasisWindow"
-Cohesion: 0.11
-Nodes (19): _basis_reference(), _BasisWindow, _expire_basis(), test_malformed_time_after_bulk_expiry_keeps_only_unprocessed_tail(), _check(), test_duplicate_expiry_and_restart(), test_gap_retains_inclusive_cutoff_and_fifo_order(), test_maxlen_eviction_matches_bounded_deque() (+11 more)
+### Community 841 - "score/tree/tests/anchor_integrity_169.cjs"
+Cohesion: 0.08
+Nodes (22): a, after, assert, b, bare(), ce, changed, end (+14 more)
 
 ### Community 842 - "copy20/static/insights.js"
 Cohesion: 0.10
 Nodes (52): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+44 more)
 
 ### Community 843 - "copy20fix/static/insights.js"
-Cohesion: 0.09
-Nodes (53): frame(), spin(), rest(), announce(), awaiting(), basketRows(), bookRows(), changes() (+45 more)
+Cohesion: 0.10
+Nodes (52): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+44 more)
 
 ### Community 844 - "02 · Review the right version"
 Cohesion: 0.50
@@ -7642,8 +7523,8 @@ Cohesion: 0.10
 Nodes (52): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+44 more)
 
 ### Community 867 - "copy22/static/insights.js"
-Cohesion: 0.09
-Nodes (53): frame(), spin(), rest(), announce(), awaiting(), basketRows(), bookRows(), changes() (+45 more)
+Cohesion: 0.10
+Nodes (52): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+44 more)
 
 ### Community 868 - "K2/copy3/static/insights.js"
 Cohesion: 0.10
@@ -7658,8 +7539,8 @@ Cohesion: 0.31
 Nodes (17): BOOK_NAME, bookName(), HOLD_PILL, labStand(), renderVoice(), vesc(), vheld(), vnum() (+9 more)
 
 ### Community 871 - "old/tests/test_sidewatch_samples.py"
-Cohesion: 0.08
-Nodes (18): _dmon(), Live, load_prev(), _bar(), _clock(), evidence(), quote(), _pivots() (+10 more)
+Cohesion: 0.06
+Nodes (24): block_for(), levels_for(), prev_session(), _say(), Strategy, triggers(), _dmon(), Live (+16 more)
 
 ### Community 872 - "copy4/static/insights.js"
 Cohesion: 0.10
@@ -7689,9 +7570,9 @@ Nodes (23): A, app, cmt, css, cut(), D, flash(), fmt() (+15 more)
 Cohesion: 0.25
 Nodes (20): alpha(), clamp(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawTrace() (+12 more)
 
-### Community 879 - "root/tests/test_ui_layout.py"
-Cohesion: 0.12
-Nodes (15): _order(), _read(), test_entry_label_and_forecast_headings(), test_fmt_caches_its_formatter(), test_glance_and_held_rows_keep_their_heights_and_never_cut_text(), test_glance_first_panels(), test_index_has_the_lab_containers(), test_lab_does_not_use_the_trigger_amber() (+7 more)
+### Community 879 - "who.py"
+Cohesion: 0.09
+Nodes (10): parts(), cells(), cells(), rule_of(), rule_of(), dump(), F(), make() (+2 more)
 
 ### Community 880 - "copy_fix3/static/insights.js"
 Cohesion: 0.10
@@ -7710,8 +7591,8 @@ Cohesion: 0.10
 Nodes (52): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+44 more)
 
 ### Community 884 - "copy_fix7/static/insights.js"
-Cohesion: 0.09
-Nodes (52): frame(), rest(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+44 more)
+Cohesion: 0.10
+Nodes (52): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+44 more)
 
 ### Community 885 - "01 · What the system actually delivers"
 Cohesion: 0.67
@@ -7735,7 +7616,7 @@ Nodes (37): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTe
 
 ### Community 891 - "fix2/static/insights.js"
 Cohesion: 0.10
-Nodes (50): frame(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge(), checks() (+42 more)
+Nodes (51): frame(), rest(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+43 more)
 
 ### Community 892 - "nil"
 Cohesion: 0.29
@@ -7762,8 +7643,8 @@ Cohesion: 0.10
 Nodes (52): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+44 more)
 
 ### Community 898 - "fmt"
-Cohesion: 0.11
-Nodes (53): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fixedStop(), fmt(), forecastHeadline(), futNow() (+45 more)
+Cohesion: 0.13
+Nodes (40): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fmt(), forecastHeadline(), hdrNum(), ideaText() (+32 more)
 
 ### Community 899 - "prev/apex/static/insights.js"
 Cohesion: 0.10
@@ -7797,13 +7678,9 @@ Nodes (67): dmy(), fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fx
 Cohesion: 0.16
 Nodes (10): assert, BY, fs, path, pub(), ROSTER, row(), table() (+2 more)
 
-### Community 907 - "tests/test_wp1.py"
-Cohesion: 0.02
-Nodes (108): RestLedger, write_chain(), _apex_version(), config_hash(), config_hash_full(), _git_short(), HotStats, part_path() (+100 more)
-
-### Community 908 - "ClosedTrade"
-Cohesion: 0.12
-Nodes (4): _account_totals(), amount(), Book, ClosedTrade
+### Community 907 - "Table"
+Cohesion: 0.01
+Nodes (209): BackupAnchors, on_message(), RestLedger, write_chain(), _apex_version(), apply_packet(), config_hash(), config_hash_full() (+201 more)
 
 ### Community 909 - "Build map for the 23 Dec evening build (verified by a read-only pass at 13:30; re-check lines before editing)"
 Cohesion: 0.20
@@ -7857,29 +7734,33 @@ Nodes (52): buysUntil(), clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fm
 Cohesion: 0.01
 Nodes (202): fs, js, fs, S, {spawnSync}, t, fs, t (+194 more)
 
-### Community 922 - "snap/tests/test_faults_25dec.py"
-Cohesion: 0.10
-Nodes (26): _account(), _ctx(), _day_books(), _eng(), _fixes_on(), _held(), _held_council(), _run() (+18 more)
+### Community 922 - "old/tests/test_faults_25dec.py"
+Cohesion: 0.02
+Nodes (111): live_fixes(), Calibrator, _account(), _ctx(), _day_books(), _eng(), _fixes_on(), _held() (+103 more)
 
 ### Community 923 - "K2/root/apex/static/insight-research.js"
 Cohesion: 0.13
 Nodes (34): affordable(), bidLadder(), bookEvents(), capped(), contextSources(), costContext(), create(), sample() (+26 more)
 
-### Community 924 - "tests/fuzz_twin.py"
-Cohesion: 0.16
-Nodes (14): actions(), compare(), ctx_at(), engine_for(), grid(), _load(), main(), make_day() (+6 more)
+### Community 924 - "K2/root/tests/anchor_integrity_169.cjs"
+Cohesion: 0.08
+Nodes (22): a, after, assert, b, bare(), ce, changed, end (+14 more)
 
 ### Community 925 - "05_work/patched/apex/static/insights.js"
 Cohesion: 0.10
 Nodes (51): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+43 more)
 
+### Community 926 - "new/engine_main.py"
+Cohesion: 0.02
+Nodes (26): account_basis(), account_entry_note(), account_exit_note(), _append_rows(), _BasisWindow, conductor_exit_text(), DayNotStarted, _display_quantity() (+18 more)
+
 ### Community 927 - "fix_card/insights.js"
 Cohesion: 0.05
-Nodes (70): availability(), day(), describe(), flush(), guardNote(), report(), schedule(), announce() (+62 more)
+Nodes (69): availability(), day(), describe(), guardNote(), report(), schedule(), announce(), awaiting() (+61 more)
 
 ### Community 928 - "main"
-Cohesion: 0.04
-Nodes (38): availability(), day(), describe(), flush(), guardNote(), report(), schedule(), encoder() (+30 more)
+Cohesion: 0.11
+Nodes (19): identity(), main(), advance(), append(), cancelSwap(), closeLog(), panelData(), place() (+11 more)
 
 ### Community 929 - "22_work/orig/insights.js"
 Cohesion: 0.10
@@ -7926,12 +7807,12 @@ Cohesion: 0.09
 Nodes (51): dmy(), fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots() (+43 more)
 
 ### Community 942 - "labNext"
-Cohesion: 0.11
-Nodes (43): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots(), labBlocks() (+35 more)
+Cohesion: 0.09
+Nodes (51): dmy(), fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots() (+43 more)
 
 ### Community 943 - "labNext"
-Cohesion: 0.10
-Nodes (46): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots(), labAttr() (+38 more)
+Cohesion: 0.09
+Nodes (51): dmy(), fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots() (+43 more)
 
 ### Community 944 - "copy_live/static/insights.js"
 Cohesion: 0.10
@@ -7947,11 +7828,11 @@ Nodes (50): frame(), announce(), awaiting(), basketRows(), bookRows(), changes()
 
 ### Community 947 - "K3/snap2/static/insights.js"
 Cohesion: 0.10
-Nodes (51): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+43 more)
+Nodes (50): frame(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge(), checks() (+42 more)
 
 ### Community 948 - "K3/snap/static/insights.js"
 Cohesion: 0.10
-Nodes (50): frame(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge(), checks() (+42 more)
+Nodes (51): frame(), rest(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+43 more)
 
 ### Community 949 - "The two-book account (Pullback first, Opening range second): what to expect from 24 Dec"
 Cohesion: 0.22
@@ -7986,20 +7867,20 @@ Cohesion: 0.09
 Nodes (51): dmy(), fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots() (+43 more)
 
 ### Community 957 - "dumps_part"
-Cohesion: 0.02
-Nodes (194): account_basis(), account_entry_note(), account_exit_note(), conductor_exit_text(), _money2(), _variant_part(), _account_totals(), amount() (+186 more)
+Cohesion: 0.01
+Nodes (246): account_basis(), account_entry_note(), account_exit_note(), conductor_exit_text(), exit_is_flat(), _finite_number(), _money2(), _variant_part() (+238 more)
 
 ### Community 958 - "old/apex/engine/cmt_hold.py"
-Cohesion: 0.04
-Nodes (52): _hist(), _back(), entry_card(), extend_facts(), extend_memo(), _feed_hist(), _hist(), _hms_minus() (+44 more)
+Cohesion: 0.03
+Nodes (79): _a(), _blank(), _D(), _extend(), extend_facts(), extend_memo(), _f(), _h() (+71 more)
 
 ### Community 959 - "labNext"
 Cohesion: 0.07
 Nodes (66): dmy(), fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots() (+58 more)
 
 ### Community 960 - "._avwap_feed"
-Cohesion: 0.07
-Nodes (5): work(), work(), work(), _MinuteWorker, _ShadowWriter
+Cohesion: 0.10
+Nodes (4): work(), work(), work(), _MinuteWorker
 
 ### Community 961 - "8847/apex/static/insight-model.js"
 Cohesion: 0.09
@@ -8065,9 +7946,9 @@ Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(),
 Cohesion: 0.09
 Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(), consistent(), context() (+32 more)
 
-### Community 977 - "old/tests/test_reach.py"
-Cohesion: 0.15
-Nodes (23): _Book, _ctx(), _Orb, test_a_call_gets_the_same_card_as_the_put(), test_a_farther_target_is_never_likelier(), test_a_pullback_card_is_pinned(), test_an_opening_range_card_is_pinned(), test_conviction_carries_the_card_and_drops_what_contradicts_it() (+15 more)
+### Community 977 - "mend_card2/copy/tests/anchor_integrity_169.cjs"
+Cohesion: 0.08
+Nodes (22): a, after, assert, b, bare(), ce, changed, end (+14 more)
 
 ### Community 978 - "copy15fix/static/insight-model.js"
 Cohesion: 0.09
@@ -8078,16 +7959,20 @@ Cohesion: 0.09
 Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(), consistent(), context() (+32 more)
 
 ### Community 980 - "rkit.py"
-Cohesion: 0.09
-Nodes (21): loss(), show(), Board, day_mult(), eng(), rule(), filler(), rule() (+13 more)
+Cohesion: 0.05
+Nodes (37): loss(), avgr(), fut(), rho(), show(), st_(), score(), slim() (+29 more)
 
 ### Community 981 - "copy16fix/static/insight-model.js"
 Cohesion: 0.09
 Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(), consistent(), context() (+32 more)
 
-### Community 982 - "old/tests/test_faults_25dec.py"
-Cohesion: 0.11
-Nodes (26): _account(), _ctx(), _day_books(), _eng(), _fixes_on(), _held(), _held_council(), _run() (+18 more)
+### Community 982 - "tests/test_forecast_lab_honesty.py"
+Cohesion: 0.16
+Nodes (20): _chain_lab(), _dir_record(), _fixture(), _fut_lab(), _good_days(), _set_ev(), _skilled_buy_row(), test_a_withdrawn_claim_stays_withdrawn_until_the_next_day() (+12 more)
+
+### Community 983 - "orig/engine_main.py"
+Cohesion: 0.02
+Nodes (25): account_basis(), account_entry_note(), account_exit_note(), _BasisWindow, conductor_exit_text(), DayNotStarted, _display_quantity(), exit_is_flat() (+17 more)
 
 ### Community 984 - "copy17/static/insight-model.js"
 Cohesion: 0.09
@@ -8122,8 +8007,8 @@ Cohesion: 0.50
 Nodes (3): Common brief: APPLY display fixes from docs/186 (owner approved "Apply display fixes", 23 Dec 07:54 IST), Final message (to the lead), Hard rules
 
 ### Community 993 - "Engine"
-Cohesion: 0.01
-Nodes (35): account_basis(), account_entry_note(), account_exit_note(), _append_jsonl(), _basis_reference(), conductor_exit_text(), DayNotStarted, _display_quantity() (+27 more)
+Cohesion: 0.02
+Nodes (15): _append_jsonl(), _basis_reference(), Engine, iv_late(), regime(), work(), work(), drain() (+7 more)
 
 ### Community 994 - "Task C — the LIVE panel: one total, one call, no flicker; and the owner's screen notes"
 Cohesion: 0.33
@@ -8174,8 +8059,8 @@ Cohesion: 0.09
 Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(), consistent(), context() (+32 more)
 
 ### Community 1011 - "conductors13dec/common.py"
-Cohesion: 0.09
-Nodes (20): engine_walk(), a04: conductors of three and four books (live rules, Rs 1,00,000 start), a04_triples findings (13 Dec 2026), findings.md text, 1. Trade table rebuilt from the raw files, 2. My own money walk, 3. Simulated account against the real live account, 4. Hindsight (+12 more)
+Cohesion: 0.08
+Nodes (28): engine_walk(), a04: conductors of three and four books (live rules, Rs 1,00,000 start), a04_triples findings (13 Dec 2026), findings.md text, 1. Trade table rebuilt from the raw files, 2. My own money walk, 3. Simulated account against the real live account, 4. Hindsight (+20 more)
 
 ### Community 1012 - "copy21fix/static/insight-model.js"
 Cohesion: 0.09
@@ -8205,9 +8090,9 @@ Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(),
 Cohesion: 0.09
 Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(), consistent(), context() (+32 more)
 
-### Community 1019 - "Conductor"
-Cohesion: 0.02
-Nodes (58): gap(), refusal(), account_books(), acct_items(), AdaptiveConductor, Conductor, delta_block(), exit_fill() (+50 more)
+### Community 1019 - "old/apex/engine/conductor.py"
+Cohesion: 0.01
+Nodes (142): all_in_lots(), pair_on(), panel_books(), slices(), validate(), gap(), refusal(), _accepted_day() (+134 more)
 
 ### Community 1022 - "copy4/static/insight-model.js"
 Cohesion: 0.09
@@ -8218,8 +8103,8 @@ Cohesion: 0.09
 Nodes (19): assert, CALLS, {execFileSync}, fs, fut(), hms(), HOLD, ladder() (+11 more)
 
 ### Community 1024 - "nil"
-Cohesion: 0.11
-Nodes (64): clamp(), dayPnlHtml(), delta(), dur(), effectivePlan(), fixedStop(), fmt(), futNow() (+56 more)
+Cohesion: 0.14
+Nodes (36): clamp(), exitClock(), fixedStop(), futNow(), idOf(), laptopAlert(), mmss(), nearHold() (+28 more)
 
 ### Community 1025 - "copy7/static/insight-model.js"
 Cohesion: 0.09
@@ -8247,7 +8132,7 @@ Nodes (23): A, CARDS, D, disk(), dj, {E,page,memory,data,pos,heldOf,heldState,si
 
 ### Community 1031 - "test_stuck_provider_or_disk_cannot_hold_child_cleanup"
 Cohesion: 0.07
-Nodes (22): _generate(), sample(), wait(), launcher(), launch(), tick(), test_log_failure_does_not_carry_over(), test_minute_and_simultaneous_minimum() (+14 more)
+Nodes (25): _generate(), sample(), wait(), launcher(), launch(), tick(), test_log_failure_does_not_carry_over(), test_minute_and_simultaneous_minimum() (+17 more)
 
 ### Community 1032 - "copy9/static/insight-model.js"
 Cohesion: 0.09
@@ -8277,9 +8162,9 @@ Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(),
 Cohesion: 0.09
 Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(), consistent(), context() (+32 more)
 
-### Community 1040 - "sweep.py"
-Cohesion: 0.09
-Nodes (13): split(), at(), F(), feats(), make_rule(), rule(), add(), batch_combo() (+5 more)
+### Community 1040 - "fmt"
+Cohesion: 0.17
+Nodes (26): clockSecs(), effectivePlan(), fmt(), forecastHeadline(), ideaText(), idEsc(), netAge(), netChange() (+18 more)
 
 ### Community 1041 - "mend_card/copy/tests/ideas184_flows.cjs"
 Cohesion: 0.11
@@ -8333,9 +8218,9 @@ Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(),
 Cohesion: 0.20
 Nodes (9): 12. Stops, in every book (24 Dec 2026), 1. Answer, 2. Worst real examples, 3a. How far past the limit (2,955 distinct stops, 43 days, points of the buy price), 3b. Books with no limit on the option: 52 of 125, 3c. Odd prints and wide spreads, 4. Cause, 5. Fix (+1 more)
 
-### Community 1054 - "patched04/tests/ideas182_queue.cjs"
-Cohesion: 0.10
-Nodes (13): assert, bounded(), deep(), fs, hold(), key(), ladder(), leaves() (+5 more)
+### Community 1054 - "20. Complete findings register"
+Cohesion: 0.08
+Nodes (26): 20. Complete findings register, F-02 · CRITICAL · No evidence of trading value; the installed policy is untested, F-03 · HIGH · Advanced Entry is inert and cannot refuse the Leader, F-04 · HIGH · Nothing new protects a trade before its stop or while it gives back profit, F-05 · HIGH · The grade is unreachable in practice and the screen states the wrong threshold, F-06 · HIGH · One grade mixes direction, completeness, execution and timing, F-07 · HIGH · Support and resistance cannot earn its points, F-08 · HIGH · The 50-stock reading did not use 50 stocks live (+18 more)
 
 ### Community 1056 - "K3/snap2/static/insight-model.js"
 Cohesion: 0.09
@@ -8357,9 +8242,9 @@ Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(),
 Cohesion: 0.09
 Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(), consistent(), context() (+32 more)
 
-### Community 1061 - "B/fix/tests/ideas184_levels.cjs"
-Cohesion: 0.09
-Nodes (19): assert, CALLS, {execFileSync}, fs, fut(), hms(), HOLD, ladder() (+11 more)
+### Community 1061 - "Env"
+Cohesion: 0.13
+Nodes (17): Env, no(), _path(), tape(), test_an_outage_across_a_restart_is_a_hole_the_look_back_rules_skip(), test_breakout_does_not_buy_a_contract_back_cheaper_than_the_account_sold_it(), test_breakout_is_refused_on_a_jump_inside_a_pullback(), test_crowd_rules() (+9 more)
 
 ### Community 1062 - "mend_card2/copy/apex/static/insight-model.js"
 Cohesion: 0.09
@@ -8377,9 +8262,9 @@ Nodes (8): 11. Opening range book (spot_orb45): late buys and exits (24 Dec 2026
 Cohesion: 0.22
 Nodes (8): 1. Answer, 2. What the video says, 3. Result: one run, no tuning, no second version, 4. What to do, 5. Unsure or not checked, Against random entries, Agent 15: the Instagram video strategy (24 Dec 2026), The recipe, written down before any result (15_work/RECIPE.md)
 
-### Community 1066 - "view"
-Cohesion: 0.10
-Nodes (28): _get(), name(), text(), swap(), _current(), _dated(), _number(), _peer() (+20 more)
+### Community 1066 - "score/tree/tests/ideas184_flows.cjs"
+Cohesion: 0.11
+Nodes (15): assert, base(), bounded(), fs, make(), near(), oiUp, path (+7 more)
 
 ### Community 1067 - "mend_card/copy/apex/static/insight-model.js"
 Cohesion: 0.09
@@ -8389,9 +8274,9 @@ Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(),
 Cohesion: 0.09
 Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(), consistent(), context() (+32 more)
 
-### Community 1070 - ".panel"
-Cohesion: 0.09
-Nodes (6): band_for(), pick(), r1(), sod(), time_ok(), _up_from_quantiles()
+### Community 1070 - "tree1/tests/ideas184_flows.cjs"
+Cohesion: 0.11
+Nodes (15): assert, base(), bounded(), fs, make(), near(), oiUp, path (+7 more)
 
 ### Community 1071 - "mend_page/root/apex/static/insight-model.js"
 Cohesion: 0.09
@@ -8415,7 +8300,7 @@ Nodes (12): app, assert, CheckClock, fs, model(), w, panel(), panels (+4 more)
 
 ### Community 1076 - "doc151/run.py"
 Cohesion: 0.05
-Nodes (34): compare(), stats_for(), account(), analyze(), contrast(), evidence(), extract(), report() (+26 more)
+Nodes (39): handover(), HistoryChild, Launcher, main(), room(), assess(), audit(), benchmark() (+31 more)
 
 ### Community 1077 - "render"
 Cohesion: 0.16
@@ -8423,7 +8308,7 @@ Nodes (25): clockSecs(), delta(), forecastHeadline(), hhmm(), hide(), hms(), idE
 
 ### Community 1078 - "pick"
 Cohesion: 0.06
-Nodes (11): C_Trust, Cusum, Friends, Hedger, HMM, Kalman, OneRule, pick() (+3 more)
+Nodes (11): Breadth, C_Trust, CrowdLine, Cusum, Hedger, HMM, HourGuest, Kalman (+3 more)
 
 ### Community 1079 - "04_work/copy/tests/anchor_integrity_169.cjs"
 Cohesion: 0.08
@@ -8438,8 +8323,8 @@ Cohesion: 0.25
 Nodes (7): 1. Answer, 2. Measured, 3. Cause, 4. What to do, 5. Cannot be recovered, or not checked, 6. Added later: the 20 contracts missing from the first recovery, Agent 08: the prices lost 14:48:06 to 14:50:31 on 24 Dec, and every other gap of the day
 
 ### Community 1082 - "apex_engine_decision_commentary.py"
-Cohesion: 0.09
-Nodes (25): _ask_book(), _clock(), _contract(), _lv(), _num(), _opening_range_wait(), pair_buys_until(), pair_commentary() (+17 more)
+Cohesion: 0.07
+Nodes (32): _ask_book(), _clock(), _contract(), _lv(), _num(), _opening_range_wait(), pair_buys_until(), pair_commentary() (+24 more)
 
 ### Community 1083 - "mend_score2/before/insight-model.js"
 Cohesion: 0.09
@@ -8459,7 +8344,7 @@ Nodes (48): allIn(), bucket(), charge(), clamp(), clock(), costInOut(), exits(),
 
 ### Community 1089 - "06_work/fix/tests/ideas184_levels.cjs"
 Cohesion: 0.02
-Nodes (102): assert, CALLS, {execFileSync}, fs, packet(), path, PUTS, read() (+94 more)
+Nodes (113): assert, CALLS, {execFileSync}, fs, fut(), hms(), HOLD, ladder() (+105 more)
 
 ### Community 1090 - "sceptic_lists/snap2/static/insight-model.js"
 Cohesion: 0.09
@@ -8496,10 +8381,6 @@ Nodes (8): 19. The surviving leads, tested as the live account (24 Dec 2026), 1.
 ### Community 1098 - "orig/apex/static/insights.js"
 Cohesion: 0.10
 Nodes (49): announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge(), checks(), contributions() (+41 more)
-
-### Community 1099 - "17_work/chance_reached.py"
-Cohesion: 0.07
-Nodes (13): average_minute_move(), chance_reached(), _number(), usual_option_move(), ratio_range(), rng_(), _w(), get() (+5 more)
 
 ### Community 1100 - "page_now/insight-model.js"
 Cohesion: 0.09
@@ -8557,21 +8438,21 @@ Nodes (49): announce(), awaiting(), basketRows(), bookRows(), changes(), checkAg
 Cohesion: 0.09
 Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(), consistent(), context() (+32 more)
 
-### Community 1114 - "listen"
-Cohesion: 0.06
-Nodes (12): listen(), ordered(), MEDIUM 7. `nifty_breadth.json` is a fresh file with nothing in it, test_connection_error_redacted_and_graceful_retry(), test_stuck_wall_clock_and_retired_generation(), wait(), test_socket_is_separate_and_ordered(), test_connection_error_redacted_and_graceful_retry() (+4 more)
+### Community 1114 - "K2/root/tests/ideas184_flows.cjs"
+Cohesion: 0.11
+Nodes (15): assert, base(), bounded(), fs, make(), near(), oiUp, path (+7 more)
 
 ### Community 1115 - "Document 228: Independent audit of Document 226 (under Document 227)"
-Cohesion: 0.06
-Nodes (30): 10. Dashboard, 11. Performance and operational safety, 12. Test credibility, 13. Independent weighted score, 14. Prioritised correction roadmap, 15. Questions for ChatGPT, 16. Final owner assessment, 1. Executive verdict (+22 more)
+Cohesion: 0.07
+Nodes (26): 10. Dashboard, 11. Performance and operational safety, 12. Test credibility, 13. Independent weighted score, 14. Prioritised correction roadmap, 15. Questions for ChatGPT, 16. Final owner assessment, 1. Executive verdict (+18 more)
 
 ### Community 1116 - "apex/static/insight-stocks.js"
 Cohesion: 0.13
 Nodes (28): before(), cashStatus(), compare(), endpoint(), explain(), facts(), interrupt(), leadership() (+20 more)
 
-### Community 1117 - "B/fix/tests/ideas182_queue.cjs"
-Cohesion: 0.10
-Nodes (13): assert, bounded(), deep(), fs, hold(), key(), ladder(), leaves() (+5 more)
+### Community 1117 - "mend_page/root/tests/ideas184_flows.cjs"
+Cohesion: 0.11
+Nodes (15): assert, base(), bounded(), fs, make(), near(), oiUp, path (+7 more)
 
 ### Community 1118 - "nil"
 Cohesion: 0.17
@@ -8599,15 +8480,15 @@ Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(),
 
 ### Community 1124 - "tree1/apex/static/insights.js"
 Cohesion: 0.09
-Nodes (56): frame(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge(), checks() (+48 more)
+Nodes (57): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+49 more)
 
-### Community 1125 - "view"
-Cohesion: 0.14
-Nodes (24): _current(), _dated(), _number(), _peer(), view(), F-20 · MEDIUM · "Agreement" means co-holding, fill(), fixture() (+16 more)
+### Community 1125 - "._avwap_feed"
+Cohesion: 0.10
+Nodes (4): work(), work(), work(), _MinuteWorker
 
 ### Community 1126 - "fmt"
-Cohesion: 0.12
-Nodes (50): accountDebit(), acctOf(), acctTag(), bandChips(), bandTemplate(), bookFull(), code(), compute() (+42 more)
+Cohesion: 0.10
+Nodes (41): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bindBand(), bookFull(), bookShort() (+33 more)
 
 ### Community 1127 - "fix/s3/insight-model.js"
 Cohesion: 0.09
@@ -8669,13 +8550,9 @@ Nodes (7): 11. Do the profit-protecting rules really fire as set?, 1. Mismatches
 Cohesion: 0.12
 Nodes (23): activity(), candidateMap(), choose(), clear(), detail(), draw(), Health(), identity() (+15 more)
 
-### Community 1143 - "Table"
-Cohesion: 0.08
-Nodes (15): _bb(), compute(), _dmi(), f(), _fractal(), panel_rows(), read(), rma() (+7 more)
-
 ### Community 1144 - "._entry_choice"
-Cohesion: 0.13
-Nodes (7): buyer_edge_gate(), cheap_strike(), entry_dir(), flow_veto(), _hist_at(), lag_cheapness(), reentry_check()
+Cohesion: 0.08
+Nodes (10): bound_contract(), buyer_edge_gate(), cheap_strike(), choose_contract(), entry_dir(), flow_veto(), _hist_at(), lag_cheapness() (+2 more)
 
 ### Community 1145 - "13. Sold too early? (24 Dec 2026)"
 Cohesion: 0.25
@@ -8778,12 +8655,12 @@ Cohesion: 0.09
 Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(), consistent(), context() (+32 more)
 
 ### Community 1181 - "backup_before_install/apex/engine/indpanel.py"
-Cohesion: 0.10
-Nodes (15): build_view(), _cell(), _clean(), hhmm(), live_name(), load_record(), Panel, _panel_scalar() (+7 more)
+Cohesion: 0.13
+Nodes (13): build_view(), _cell(), _clean(), hhmm(), load_record(), _panel_scalar(), _phase_view(), _rec_book() (+5 more)
 
 ### Community 1182 - "day"
 Cohesion: 0.01
-Nodes (247): a, after, assert, b, backup(), bare(), ce, changed (+239 more)
+Nodes (273): a, after, assert, b, backup(), bare(), ce, changed (+265 more)
 
 ### Community 1183 - "22_work/static/insight-model.js"
 Cohesion: 0.09
@@ -8794,8 +8671,8 @@ Cohesion: 0.09
 Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(), consistent(), context() (+32 more)
 
 ### Community 1185 - "Lab"
-Cohesion: 0.06
-Nodes (3): crps_normal(), Lab, back()
+Cohesion: 0.02
+Nodes (42): b76(), b76_greeks(), _b76_price(), band_for(), board(), _boot_lb(), commentary(), _conf() (+34 more)
 
 ### Community 1186 - "rig_before/server.mjs"
 Cohesion: 0.08
@@ -8814,8 +8691,8 @@ Cohesion: 0.08
 Nodes (23): A, call(), cut(), D, disk(), dj, {E,page,memory,data,pos,heldOf}, flat() (+15 more)
 
 ### Community 1190 - "choose15dec/kit.py"
-Cohesion: 0.02
-Nodes (61): fam(), OutOfTime, pick(), pool_for(), ranking(), run(), score(), sim() (+53 more)
+Cohesion: 0.01
+Nodes (112): fam(), OutOfTime, pick(), pool_for(), ranking(), run(), score(), sim() (+104 more)
 
 ### Community 1191 - "copy10/static/panels.js"
 Cohesion: 0.11
@@ -8836,10 +8713,6 @@ Nodes (47): agList(), agPath(), agSteps(), bar(), chance(), drawLights(), foldMo
 ### Community 1199 - "copy11fix/static/panels.js"
 Cohesion: 0.11
 Nodes (47): agList(), agPath(), agSteps(), bar(), chance(), drawLights(), foldMore(), get() (+39 more)
-
-### Community 1200 - ".publish"
-Cohesion: 0.07
-Nodes (5): _display_quantity(), iv_late(), regime(), fnum(), _publish_clock()
 
 ### Community 1201 - "copy12/static/panels.js"
 Cohesion: 0.11
@@ -8869,9 +8742,9 @@ Nodes (30): candle(), closer(), evoff(), exam(), exam2(), expmix(), extorder(), 
 Cohesion: 0.50
 Nodes (3): Agent 13, sold too early. Part A written before any result (only the counts of reasons, config and reports 08, 10, 11 were read)., C4 follow-up, written after b1.txt (C4 is the only change with a gain on odd and even days; it also gained on random_entry, so it would be about the trail, not the entries), Part B, written after Part A and before any money result. Five changes, ONE setting each, nothing searched.
 
-### Community 1208 - "_flat_photo"
-Cohesion: 0.08
-Nodes (17): _flat_photo(), _freeze_head(), _head_text(), _matches_head(), _open_parts(), _QueuedPhoto, _scalar_text(), _snapshot_text() (+9 more)
+### Community 1208 - "old/apex/engine/agree.py"
+Cohesion: 0.13
+Nodes (11): bucket(), chance(), history(), is_voice(), Live, load(), _one_day(), table() (+3 more)
 
 ### Community 1209 - "copy14fix/static/panels.js"
 Cohesion: 0.11
@@ -9095,7 +8968,7 @@ Nodes (47): agList(), agPath(), agSteps(), bar(), chance(), drawLights(), foldMo
 
 ### Community 1290 - "194A  |  Every daily account export, in order"
 Cohesion: 0.04
-Nodes (51): 194A  |  Every daily account export, in order, 2026-10-19  ·  G  ·  ₹-51,853.75, 2026-10-21  ·  G  ·  ₹-22,561.50, 2026-10-22  ·  G  ·  ₹-52,084.50, 2026-10-23  ·  G  ·  ₹178,681.75, 2026-10-26  ·  G  ·  ₹-21,398.00, 2026-10-27  ·  G  ·  ₹-19,233.50, 2026-10-28  ·  G  ·  ₹-8,469.50 (+43 more)
+Nodes (47): 194A  |  Every daily account export, in order, 2026-10-19  ·  G  ·  ₹-51,853.75, 2026-10-21  ·  G  ·  ₹-22,561.50, 2026-10-22  ·  G  ·  ₹-52,084.50, 2026-10-23  ·  G  ·  ₹178,681.75, 2026-10-26  ·  G  ·  ₹-21,398.00, 2026-10-27  ·  G  ·  ₹-19,233.50, 2026-10-28  ·  G  ·  ₹-8,469.50 (+39 more)
 
 ### Community 1291 - "8847/apex/static/insight-flows.js"
 Cohesion: 0.09
@@ -9106,8 +8979,8 @@ Cohesion: 0.09
 Nodes (45): before(), chain(), drift(), evaluate(), heroRows(), interrupt(), ivResponse(), judge() (+37 more)
 
 ### Community 1293 - "labNext"
-Cohesion: 0.09
-Nodes (52): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots(), labAttr() (+44 more)
+Cohesion: 0.08
+Nodes (67): dmy(), fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots() (+59 more)
 
 ### Community 1294 - "labNext"
 Cohesion: 0.10
@@ -9158,15 +9031,15 @@ Cohesion: 0.10
 Nodes (47): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots(), labBlocks() (+39 more)
 
 ### Community 1306 - "labNext"
-Cohesion: 0.07
-Nodes (66): dmy(), fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots() (+58 more)
+Cohesion: 0.10
+Nodes (47): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots(), labBlocks() (+39 more)
 
 ### Community 1307 - "labNext"
 Cohesion: 0.10
 Nodes (47): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots(), labBlocks() (+39 more)
 
 ### Community 1308 - "Diagnostics"
-Cohesion: 0.26
+Cohesion: 0.24
 Nodes (6): Diagnostics, mark(), _event(), _journal(), _row(), _vector()
 
 ### Community 1309 - "labNext"
@@ -9290,12 +9163,12 @@ Cohesion: 0.10
 Nodes (46): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots(), labBlocks() (+38 more)
 
 ### Community 1339 - "labNext"
-Cohesion: 0.09
-Nodes (49): dmy(), fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots() (+41 more)
+Cohesion: 0.10
+Nodes (46): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots(), labAttr() (+38 more)
 
 ### Community 1340 - "labNext"
-Cohesion: 0.10
-Nodes (46): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots(), labBlocks() (+38 more)
+Cohesion: 0.08
+Nodes (64): dmy(), fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots() (+56 more)
 
 ### Community 1341 - "renderPos"
 Cohesion: 0.09
@@ -9319,7 +9192,7 @@ Nodes (46): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots()
 
 ### Community 1346 - "04_work/copy/apex/static/insights.js"
 Cohesion: 0.11
-Nodes (44): frame(), awaiting(), basketRows(), bookRows(), callChip(), changes(), cheaper(), checkAge() (+36 more)
+Nodes (45): frame(), spin(), awaiting(), basketRows(), bookRows(), callChip(), changes(), cheaper() (+37 more)
 
 ### Community 1347 - "nil"
 Cohesion: 0.10
@@ -9334,8 +9207,8 @@ Cohesion: 0.05
 Nodes (21): cards, de(), doc, E, fs, G, gt, I (+13 more)
 
 ### Community 1350 - "mirror/apex/config.py"
-Cohesion: 0.05
-Nodes (31): _get(), js(), name(), short(), text(), swap(), what(), _after_close() (+23 more)
+Cohesion: 0.08
+Nodes (24): _after_close(), all_in_lots(), flatten_at(), freeze_qty(), hm(), holiday_coverage_gaps(), is_trading_day(), last_entry() (+16 more)
 
 ### Community 1351 - "labNext"
 Cohesion: 0.10
@@ -9378,12 +9251,12 @@ Cohesion: 0.12
 Nodes (44): frame(), awaiting(), basketRows(), bookRows(), callChip(), changes(), cheaper(), checkAge() (+36 more)
 
 ### Community 1361 - "score/tree/apex/static/insights.js"
-Cohesion: 0.09
-Nodes (57): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+49 more)
+Cohesion: 0.08
+Nodes (58): frame(), spin(), rest(), announce(), awaiting(), basketRows(), bookRows(), changes() (+50 more)
 
 ### Community 1362 - "state"
-Cohesion: 0.12
-Nodes (43): awaiting(), basketRows(), bookRows(), callChip(), changes(), cheaper(), checkAge(), checks() (+35 more)
+Cohesion: 0.08
+Nodes (51): a, assert, books, fs, pair(), path, state(), w (+43 more)
 
 ### Community 1363 - "06_work/fix/apex/static/insight-model.js"
 Cohesion: 0.10
@@ -9397,9 +9270,9 @@ Nodes (44): awaiting(), basketRows(), bookRows(), callChip(), changes(), cheaper
 Cohesion: 0.09
 Nodes (53): frame(), spin(), rest(), announce(), awaiting(), basketRows(), bookRows(), changes() (+45 more)
 
-### Community 1366 - "lines"
-Cohesion: 0.10
-Nodes (21): _day_start(), funnel(), lapse_kind(), lines(), read_log(), _fill_ctx(), _log(), _looks() (+13 more)
+### Community 1366 - "test_existing_on_B.py"
+Cohesion: 0.18
+Nodes (16): attach_quotes(), trade_age(), _number(), fixture(), test_dashboard_disallows_pre_session_and_future_prints_until_observable(), test_enriches_only_presentation_rows_and_keeps_clocks_distinct(), test_invalid_price_or_size_not_reported_as_executable(), test_last_trade_clock_independent_of_recent_quote() (+8 more)
 
 ### Community 1367 - "labNext"
 Cohesion: 0.10
@@ -9438,8 +9311,8 @@ Cohesion: 0.10
 Nodes (38): assess(), brief(), callMark(), callState(), callTotal(), consistent(), context(), create() (+30 more)
 
 ### Community 1376 - "08_work/fix/apex/static/insights.js"
-Cohesion: 0.08
-Nodes (51): a, assert, books, fs, pair(), path, state(), w (+43 more)
+Cohesion: 0.12
+Nodes (43): awaiting(), basketRows(), bookRows(), callChip(), changes(), cheaper(), checkAge(), checks() (+35 more)
 
 ### Community 1377 - "new/apex/static/insight-model.js"
 Cohesion: 0.10
@@ -9479,7 +9352,7 @@ Nodes (43): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bindBa
 
 ### Community 1386 - "renderPos"
 Cohesion: 0.10
-Nodes (42): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), bookFull() (+34 more)
+Nodes (43): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bindBand(), bookFull(), bookShort() (+35 more)
 
 ### Community 1387 - "labNext"
 Cohesion: 0.11
@@ -9490,8 +9363,8 @@ Cohesion: 0.10
 Nodes (43): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bindBand(), bookFull(), bookShort() (+35 more)
 
 ### Community 1389 - "renderPos"
-Cohesion: 0.10
-Nodes (43): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), bookFull() (+35 more)
+Cohesion: 0.12
+Nodes (37): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), buysUntil() (+29 more)
 
 ### Community 1390 - "renderPos"
 Cohesion: 0.10
@@ -9522,12 +9395,12 @@ Cohesion: 0.11
 Nodes (43): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots(), labBlocks() (+35 more)
 
 ### Community 1397 - "renderPos"
-Cohesion: 0.14
-Nodes (32): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bindBand(), buysUntil(), code() (+24 more)
+Cohesion: 0.11
+Nodes (42): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), bookFull() (+34 more)
 
 ### Community 1398 - "labNext"
-Cohesion: 0.10
-Nodes (46): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots(), labAttr() (+38 more)
+Cohesion: 0.11
+Nodes (42): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots(), labBlocks() (+34 more)
 
 ### Community 1399 - "renderPos"
 Cohesion: 0.10
@@ -9539,7 +9412,7 @@ Nodes (42): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTe
 
 ### Community 1401 - "score_v/tree/apex/static/insights.js"
 Cohesion: 0.09
-Nodes (57): frame(), spin(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+49 more)
+Nodes (57): frame(), rest(), announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge() (+49 more)
 
 ### Community 1402 - "renderPos"
 Cohesion: 0.10
@@ -9561,9 +9434,9 @@ Nodes (41): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTe
 Cohesion: 0.11
 Nodes (41): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), bookFull() (+33 more)
 
-### Community 1407 - "old/tests/test_page_25dec.py"
+### Community 1407 - "a01_filterB/akit.py"
 Cohesion: 0.11
-Nodes (18): _at(), _read(), sample(), test_a_closed_fold_never_prints_a_second_total(), test_every_other_panel_is_in_one_closed_fold_with_a_live_figure(), test_help_text_matches_the_words_on_the_card(), test_links_and_flash_and_banner(), test_no_id_was_lost_and_none_is_there_twice() (+10 more)
+Nodes (10): applies(), base(), build(), f_rule(), rule(), go(), row(), sweep() (+2 more)
 
 ### Community 1408 - "agent_exits/mech.py"
 Cohesion: 0.07
@@ -9642,8 +9515,8 @@ Cohesion: 0.13
 Nodes (40): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fmt(), forecastHeadline(), hdrNum(), ideaText() (+32 more)
 
 ### Community 1427 - "fmt"
-Cohesion: 0.11
-Nodes (53): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fixedStop(), fmt(), forecastHeadline(), futNow() (+45 more)
+Cohesion: 0.13
+Nodes (40): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fmt(), forecastHeadline(), hdrNum(), ideaText() (+32 more)
 
 ### Community 1428 - "fmt"
 Cohesion: 0.13
@@ -9654,8 +9527,8 @@ Cohesion: 0.13
 Nodes (40): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fmt(), forecastHeadline(), hdrNum(), ideaText() (+32 more)
 
 ### Community 1430 - "fmt"
-Cohesion: 0.09
-Nodes (73): clamp(), clockSecs(), dayPnlHtml(), delta(), dur(), effectivePlan(), exitClock(), fixedStop() (+65 more)
+Cohesion: 0.13
+Nodes (40): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fmt(), forecastHeadline(), hdrNum(), ideaText() (+32 more)
 
 ### Community 1431 - "fmt"
 Cohesion: 0.13
@@ -9666,16 +9539,16 @@ Cohesion: 0.13
 Nodes (40): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fmt(), forecastHeadline(), hdrNum(), ideaText() (+32 more)
 
 ### Community 1433 - "fmt"
-Cohesion: 0.11
-Nodes (53): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fixedStop(), fmt(), forecastHeadline(), futNow() (+45 more)
+Cohesion: 0.13
+Nodes (40): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fmt(), forecastHeadline(), hdrNum(), ideaText() (+32 more)
 
 ### Community 1434 - "fmt"
 Cohesion: 0.13
 Nodes (40): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fmt(), forecastHeadline(), hdrNum(), ideaText() (+32 more)
 
 ### Community 1435 - "fmt"
-Cohesion: 0.11
-Nodes (53): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fixedStop(), fmt(), forecastHeadline(), futNow() (+45 more)
+Cohesion: 0.13
+Nodes (40): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fmt(), forecastHeadline(), hdrNum(), ideaText() (+32 more)
 
 ### Community 1436 - "fmt"
 Cohesion: 0.13
@@ -9686,8 +9559,8 @@ Cohesion: 0.13
 Nodes (40): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fmt(), forecastHeadline(), hdrNum(), ideaText() (+32 more)
 
 ### Community 1438 - "fmt"
-Cohesion: 0.11
-Nodes (53): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fixedStop(), fmt(), forecastHeadline(), futNow() (+45 more)
+Cohesion: 0.13
+Nodes (40): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fmt(), forecastHeadline(), hdrNum(), ideaText() (+32 more)
 
 ### Community 1439 - "renderPos"
 Cohesion: 0.11
@@ -9702,8 +9575,8 @@ Cohesion: 0.10
 Nodes (40): acctOf(), acctTag(), announce(), bandChips(), bindBand(), bookFull(), bookShort(), buysUntil() (+32 more)
 
 ### Community 1442 - "renderPos"
-Cohesion: 0.11
-Nodes (40): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bindBand(), bookFull(), bookShort() (+32 more)
+Cohesion: 0.10
+Nodes (40): acctOf(), acctTag(), announce(), bandChips(), bindBand(), bookFull(), bookShort(), buysUntil() (+32 more)
 
 ### Community 1443 - "renderPos"
 Cohesion: 0.11
@@ -9718,8 +9591,8 @@ Cohesion: 0.08
 Nodes (45): assess(), brief(), callMark(), callState(), callTotal(), callWord(), consistent(), context() (+37 more)
 
 ### Community 1446 - "renderPos"
-Cohesion: 0.10
-Nodes (44): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), bookFull() (+36 more)
+Cohesion: 0.11
+Nodes (40): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bindBand(), bookFull(), bookShort() (+32 more)
 
 ### Community 1447 - "mend_page/root/tests/observer187.cjs"
 Cohesion: 0.10
@@ -9746,12 +9619,12 @@ Cohesion: 0.07
 Nodes (5): cut(), grid(), make(), sub(), simple()
 
 ### Community 1453 - "195N  |  Calculation extracts for independent review"
-Cohesion: 0.08
-Nodes (25): 195  |  What happens after we buy, and what a level can actually tell us, 1. Exactly what was analysed, 2. Why a trade goes negative and why some stay negative, 3. What could have been bought cheaper?, 4. Account giveback and other books, 5.1 Older engine premium levels, 5.2 LIVE multi-chart structure, 5.3 What the LIVE data actually showed (+17 more)
+Cohesion: 0.05
+Nodes (37): 195  |  What happens after we buy, and what a level can actually tell us, 1. Exactly what was analysed, 2. Why a trade goes negative and why some stay negative, 3. What could have been bought cheaper?, 4. Account giveback and other books, 5.1 Older engine premium levels, 5.2 LIVE multi-chart structure, 5.3 What the LIVE data actually showed (+29 more)
 
-### Community 1454 - "nil"
-Cohesion: 0.14
-Nodes (35): clamp(), exitClock(), fixedStop(), futNow(), getClientLiveStatus(), laptopAlert(), mmss(), nearHold() (+27 more)
+### Community 1454 - "probHud"
+Cohesion: 0.28
+Nodes (13): prGaugeSet(), prGaugeSvg(), prInt(), prLbl(), probHud(), prRace(), prRaceBasis(), prTone() (+5 more)
 
 ### Community 1455 - "nil"
 Cohesion: 0.17
@@ -9771,7 +9644,7 @@ Nodes (39): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTe
 
 ### Community 1459 - "renderPos"
 Cohesion: 0.11
-Nodes (39): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), bookFull() (+31 more)
+Nodes (40): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), bookFull() (+32 more)
 
 ### Community 1460 - "renderPos"
 Cohesion: 0.11
@@ -9810,8 +9683,8 @@ Cohesion: 0.07
 Nodes (23): A, app, cmt, css, cut(), D, flash(), fmt() (+15 more)
 
 ### Community 1469 - "nil"
-Cohesion: 0.11
-Nodes (39): clamp(), dmy(), dur(), labAge(), labAttr(), labChips(), labCls(), labDay() (+31 more)
+Cohesion: 0.17
+Nodes (31): clamp(), fixedStop(), futNow(), laptopAlert(), nil(), pct(), prDist(), prGaugeSet() (+23 more)
 
 ### Community 1470 - "pre4/tests/mend_page2_25dec.cjs"
 Cohesion: 0.07
@@ -9861,9 +9734,9 @@ Nodes (37): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTe
 Cohesion: 0.12
 Nodes (37): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), buysUntil() (+29 more)
 
-### Community 1482 - "root/tests/test_page_25dec.py"
-Cohesion: 0.11
-Nodes (18): _at(), _read(), sample(), test_a_closed_fold_never_prints_a_second_total(), test_every_other_panel_is_in_one_closed_fold_with_a_live_figure(), test_help_text_matches_the_words_on_the_card(), test_links_and_flash_and_banner(), test_no_id_was_lost_and_none_is_there_twice() (+10 more)
+### Community 1482 - "_books_chunks"
+Cohesion: 0.09
+Nodes (12): _books_chunks(), _books_text(), _flat_photo(), _freeze_head(), _head_text(), _matches_head(), _open_parts(), _QueuedPhoto (+4 more)
 
 ### Community 1483 - "renderPos"
 Cohesion: 0.12
@@ -9882,8 +9755,8 @@ Cohesion: 0.12
 Nodes (37): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), buysUntil() (+29 more)
 
 ### Community 1487 - "renderPos"
-Cohesion: 0.10
-Nodes (43): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), bookFull() (+35 more)
+Cohesion: 0.12
+Nodes (37): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), buysUntil() (+29 more)
 
 ### Community 1488 - "renderPos"
 Cohesion: 0.12
@@ -9895,7 +9768,7 @@ Nodes (37): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTe
 
 ### Community 1490 - "renderPos"
 Cohesion: 0.12
-Nodes (39): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), bookFull() (+31 more)
+Nodes (37): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), buysUntil() (+29 more)
 
 ### Community 1491 - "ok"
 Cohesion: 0.13
@@ -9910,16 +9783,16 @@ Cohesion: 0.15
 Nodes (12): control(), day_orb(), f1(), ff(), Hist, itm(), Live, orbexit() (+4 more)
 
 ### Community 1494 - "renderPos"
-Cohesion: 0.10
-Nodes (43): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), bookFull() (+35 more)
+Cohesion: 0.12
+Nodes (37): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), buysUntil() (+29 more)
 
 ### Community 1495 - "renderPos"
 Cohesion: 0.12
 Nodes (37): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), buysUntil() (+29 more)
 
 ### Community 1496 - "renderPos"
-Cohesion: 0.10
-Nodes (43): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), bookFull() (+35 more)
+Cohesion: 0.12
+Nodes (37): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), buysUntil() (+29 more)
 
 ### Community 1497 - "renderPos"
 Cohesion: 0.12
@@ -9930,8 +9803,8 @@ Cohesion: 0.12
 Nodes (37): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), buysUntil() (+29 more)
 
 ### Community 1499 - "renderPos"
-Cohesion: 0.10
-Nodes (43): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), bookFull() (+35 more)
+Cohesion: 0.12
+Nodes (37): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), buysUntil() (+29 more)
 
 ### Community 1500 - "185 · What survived independent review of Doc 184"
 Cohesion: 0.10
@@ -10101,29 +9974,29 @@ Nodes (34): affordable(), bidLadder(), bookEvents(), capped(), contextSources(),
 Cohesion: 0.13
 Nodes (34): affordable(), bidLadder(), bookEvents(), capped(), contextSources(), costContext(), create(), sample() (+26 more)
 
-### Community 1542 - "21_work/mirror/tests/observer187.cjs"
+### Community 1542 - "04_work/copy/tests/ideas182_queue.cjs"
 Cohesion: 0.10
-Nodes (13): apex, assert, before, clock(), closed, current, {EventEmitter}, fs (+5 more)
+Nodes (13): assert, bounded(), deep(), fs, hold(), key(), ladder(), leaves() (+5 more)
 
-### Community 1543 - ".panel"
-Cohesion: 0.05
-Nodes (9): ewma_alpha(), r1(), _up_from_quantiles(), test_recent_mids_preserve_sampling_phase_across_wrap_and_missing_seconds(), test_a_stale_futures_quote_takes_the_stand_down(), test_a_steady_rally_reads_bullish_then_a_flat_market_goes_back_to_sideways(), test_look_backs_are_seconds_not_samples_when_seconds_are_missing(), test_sister_lead_reads_both_at_the_same_two_times_and_refuses_a_stretched_window() (+1 more)
+### Community 1543 - "Lab"
+Cohesion: 0.03
+Nodes (26): _b76_price(), crps_normal(), ewma_alpha(), feed_events(), Hedge, Lab, back(), r1() (+18 more)
 
 ### Community 1544 - "score/tree/apex/static/insight-model.js"
 Cohesion: 0.08
 Nodes (45): assess(), brief(), callMark(), callState(), callTotal(), callWord(), consistent(), context() (+37 more)
 
-### Community 1545 - "snap/tests/test_page_25dec.py"
-Cohesion: 0.11
-Nodes (18): _at(), _read(), sample(), test_a_closed_fold_never_prints_a_second_total(), test_every_other_panel_is_in_one_closed_fold_with_a_live_figure(), test_help_text_matches_the_words_on_the_card(), test_links_and_flash_and_banner(), test_no_id_was_lost_and_none_is_there_twice() (+10 more)
+### Community 1545 - "06_work/fix/tests/ideas182_queue.cjs"
+Cohesion: 0.10
+Nodes (13): assert, bounded(), deep(), fs, hold(), key(), ladder(), leaves() (+5 more)
 
 ### Community 1546 - "Session"
 Cohesion: 0.13
 Nodes (5): hms(), ist(), Observer, Session, Tape
 
 ### Community 1547 - "renderPos"
-Cohesion: 0.11
-Nodes (40): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bindBand(), bookFull(), bookShort() (+32 more)
+Cohesion: 0.12
+Nodes (36): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bindBand(), bookFull(), bookShort() (+28 more)
 
 ### Community 1548 - "fix2/static/insight-research.js"
 Cohesion: 0.13
@@ -10137,9 +10010,9 @@ Nodes (34): affordable(), bidLadder(), bookEvents(), capped(), contextSources(),
 Cohesion: 0.13
 Nodes (34): affordable(), bidLadder(), bookEvents(), capped(), contextSources(), costContext(), create(), sample() (+26 more)
 
-### Community 1551 - "tests/test_page_25dec.py"
-Cohesion: 0.11
-Nodes (18): _at(), _read(), sample(), test_a_closed_fold_never_prints_a_second_total(), test_every_other_panel_is_in_one_closed_fold_with_a_live_figure(), test_help_text_matches_the_words_on_the_card(), test_links_and_flash_and_banner(), test_no_id_was_lost_and_none_is_there_twice() (+10 more)
+### Community 1551 - "score/tree/tests/ideas182_queue.cjs"
+Cohesion: 0.10
+Nodes (13): assert, bounded(), deep(), fs, hold(), key(), ladder(), leaves() (+5 more)
 
 ### Community 1552 - "K5/copy3/static/insight-research.js"
 Cohesion: 0.13
@@ -10158,8 +10031,8 @@ Cohesion: 0.13
 Nodes (34): affordable(), bidLadder(), bookEvents(), capped(), contextSources(), costContext(), create(), sample() (+26 more)
 
 ### Community 1556 - "_Saver"
-Cohesion: 0.14
-Nodes (3): _Saver, _write_stamp(), _write_tmp()
+Cohesion: 0.08
+Nodes (9): load_books(), _quarantine(), _replace_retry(), save_flush(), save_status(), _Saver, _write_books(), _write_stamp() (+1 more)
 
 ### Community 1557 - "score_v/tree/apex/static/insight-research.js"
 Cohesion: 0.13
@@ -10199,7 +10072,7 @@ Nodes (34): affordable(), bidLadder(), bookEvents(), capped(), contextSources(),
 
 ### Community 1566 - "sceptic_lists/snap2/static/insight-research.js"
 Cohesion: 0.13
-Nodes (35): ok(), affordable(), bidLadder(), bookEvents(), capped(), contextSources(), costContext(), create() (+27 more)
+Nodes (34): affordable(), bidLadder(), bookEvents(), capped(), contextSources(), costContext(), create(), sample() (+26 more)
 
 ### Community 1567 - "patched04/apex/static/insight-research.js"
 Cohesion: 0.13
@@ -10230,8 +10103,8 @@ Cohesion: 0.11
 Nodes (28): addPivots(), anchor(), basket(), carried(), facts(), fit(), fitted(), pairOf() (+20 more)
 
 ### Community 1574 - "main"
-Cohesion: 0.08
-Nodes (23): encoder(), fs, identity(), main(), advance(), append(), cancelSwap(), closeLog() (+15 more)
+Cohesion: 0.09
+Nodes (21): encoder(), identity(), main(), advance(), append(), cancelSwap(), closeLog(), panelData() (+13 more)
 
 ### Community 1575 - "21_work/mirror/apex/static/insight-research.js"
 Cohesion: 0.13
@@ -10286,8 +10159,8 @@ Cohesion: 0.08
 Nodes (22): encoder(), fs, identity(), main(), advance(), append(), cancelSwap(), closeLog() (+14 more)
 
 ### Community 1588 - "sgn"
-Cohesion: 0.29
-Nodes (18): alpha(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawTrace(), drawTriangle() (+10 more)
+Cohesion: 0.14
+Nodes (35): alpha(), cr(), dayPnlHtml(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawTrace() (+27 more)
 
 ### Community 1589 - "main"
 Cohesion: 0.08
@@ -10302,8 +10175,8 @@ Cohesion: 0.08
 Nodes (22): encoder(), fs, identity(), main(), advance(), append(), cancelSwap(), closeLog() (+14 more)
 
 ### Community 1592 - "main"
-Cohesion: 0.09
-Nodes (20): encoder(), identity(), main(), advance(), append(), cancelSwap(), closeLog(), panelData() (+12 more)
+Cohesion: 0.08
+Nodes (22): encoder(), fs, identity(), main(), advance(), append(), cancelSwap(), closeLog() (+14 more)
 
 ### Community 1593 - "main"
 Cohesion: 0.08
@@ -10346,8 +10219,8 @@ Cohesion: 0.08
 Nodes (22): encoder(), fs, identity(), main(), advance(), append(), cancelSwap(), closeLog() (+14 more)
 
 ### Community 1603 - "main"
-Cohesion: 0.08
-Nodes (22): encoder(), fs, identity(), main(), advance(), append(), cancelSwap(), closeLog() (+14 more)
+Cohesion: 0.09
+Nodes (20): encoder(), identity(), main(), advance(), append(), cancelSwap(), closeLog(), panelData() (+12 more)
 
 ### Community 1604 - "nil"
 Cohesion: 0.14
@@ -10390,16 +10263,16 @@ Cohesion: 0.14
 Nodes (33): affordable(), bidLadder(), bookEvents(), capped(), contextSources(), costContext(), create(), sample() (+25 more)
 
 ### Community 1614 - "orig/apex/static/insight-research.js"
-Cohesion: 0.14
-Nodes (33): affordable(), bidLadder(), bookEvents(), capped(), contextSources(), costContext(), create(), sample() (+25 more)
+Cohesion: 0.13
+Nodes (34): ok(), affordable(), bidLadder(), bookEvents(), capped(), contextSources(), costContext(), create() (+26 more)
 
 ### Community 1615 - "page_now/insight-research.js"
 Cohesion: 0.14
 Nodes (33): affordable(), bidLadder(), bookEvents(), capped(), contextSources(), costContext(), create(), sample() (+25 more)
 
 ### Community 1616 - "main"
-Cohesion: 0.09
-Nodes (20): encoder(), identity(), main(), advance(), append(), cancelSwap(), closeLog(), panelData() (+12 more)
+Cohesion: 0.08
+Nodes (22): encoder(), fs, identity(), main(), advance(), append(), cancelSwap(), closeLog() (+14 more)
 
 ### Community 1617 - "main"
 Cohesion: 0.08
@@ -10465,9 +10338,9 @@ Nodes (31): Agent 10: the live trade card, dial version (design only, nothing in
 Cohesion: 0.12
 Nodes (34): dmy(), labAge(), labAttr(), labChips(), labCls(), labDay(), labDelay(), labGlance() (+26 more)
 
-### Community 1633 - "nil"
-Cohesion: 0.12
-Nodes (34): dmy(), labAge(), labAttr(), labChips(), labCls(), labDay(), labDelay(), labGlance() (+26 more)
+### Community 1633 - "probHud"
+Cohesion: 0.32
+Nodes (12): prGaugeSet(), prGaugeSvg(), prInt(), prLbl(), probHud(), prRaceBasis(), prTone(), winBadge() (+4 more)
 
 ### Community 1634 - "renderPos"
 Cohesion: 0.10
@@ -10657,13 +10530,17 @@ Nodes (24): addPivots(), anchor(), basket(), carried(), facts(), fit(), fitted()
 Cohesion: 0.13
 Nodes (24): addPivots(), anchor(), basket(), carried(), facts(), fit(), fitted(), pairOf() (+16 more)
 
+### Community 1681 - "_Saver"
+Cohesion: 0.12
+Nodes (5): _replace_retry(), _Saver, _write_books(), _write_stamp(), _write_tmp()
+
 ### Community 1682 - "copy15fix/static/insight-levels.js"
 Cohesion: 0.13
 Nodes (24): addPivots(), anchor(), basket(), carried(), facts(), fit(), fitted(), pairOf() (+16 more)
 
 ### Community 1683 - "agent_record/b4.py"
 Cohesion: 0.08
-Nodes (13): addm(), allow(), g(), clock(), company(), kindrec(), league(), Mem (+5 more)
+Nodes (16): sim(), addm(), allow(), g(), clock(), cnt(), g(), company() (+8 more)
 
 ### Community 1684 - "copy16/static/insight-levels.js"
 Cohesion: 0.13
@@ -10685,9 +10562,9 @@ Nodes (31): clamp(), fixedStop(), futNow(), laptopAlert(), nil(), pct(), prDist(
 Cohesion: 0.13
 Nodes (24): addPivots(), anchor(), basket(), carried(), facts(), fit(), fitted(), pairOf() (+16 more)
 
-### Community 1689 - "tests/test_reach.py"
+### Community 1689 - "hh"
 Cohesion: 0.15
-Nodes (23): _Book, _ctx(), _Orb, test_a_call_gets_the_same_card_as_the_put(), test_a_farther_target_is_never_likelier(), test_a_pullback_card_is_pinned(), test_an_opening_range_card_is_pinned(), test_conviction_carries_the_card_and_drops_what_contradicts_it() (+15 more)
+Nodes (18): _chand(), _chop(), _don(), _fisher(), _half(), hh(), _ichi(), latch() (+10 more)
 
 ### Community 1690 - "copy17fix/static/insight-levels.js"
 Cohesion: 0.13
@@ -10701,17 +10578,17 @@ Nodes (31): clamp(), fixedStop(), futNow(), laptopAlert(), nil(), pct(), prDist(
 Cohesion: 0.13
 Nodes (24): addPivots(), anchor(), basket(), carried(), facts(), fit(), fitted(), pairOf() (+16 more)
 
-### Community 1693 - "Tape"
-Cohesion: 0.05
-Nodes (6): crowd_of(), LiveEnv, OfflineEnv, prev_ranges(), _prior_values(), Tape
+### Community 1693 - "old/apex/engine/summit.py"
+Cohesion: 0.02
+Nodes (63): _current(), _dated(), _number(), _peer(), view(), _b76(), chain_iv(), ChainHist (+55 more)
 
 ### Community 1694 - "copy19/static/insight-levels.js"
 Cohesion: 0.13
 Nodes (24): addPivots(), anchor(), basket(), carried(), facts(), fit(), fitted(), pairOf() (+16 more)
 
 ### Community 1695 - "nil"
-Cohesion: 0.11
-Nodes (39): clamp(), dmy(), dur(), labAge(), labAttr(), labChips(), labCls(), labDay() (+31 more)
+Cohesion: 0.17
+Nodes (31): clamp(), fixedStop(), futNow(), laptopAlert(), nil(), pct(), prDist(), prGaugeSet() (+23 more)
 
 ### Community 1696 - "copy19fix/static/insight-levels.js"
 Cohesion: 0.13
@@ -10726,8 +10603,8 @@ Cohesion: 0.13
 Nodes (24): addPivots(), anchor(), basket(), carried(), facts(), fit(), fitted(), pairOf() (+16 more)
 
 ### Community 1699 - "nil"
-Cohesion: 0.11
-Nodes (39): clamp(), dmy(), dur(), labAge(), labAttr(), labChips(), labCls(), labDay() (+31 more)
+Cohesion: 0.17
+Nodes (31): clamp(), fixedStop(), futNow(), laptopAlert(), nil(), pct(), prDist(), prGaugeSet() (+23 more)
 
 ### Community 1700 - "copy20fix/static/insight-levels.js"
 Cohesion: 0.13
@@ -10750,8 +10627,8 @@ Cohesion: 0.13
 Nodes (24): addPivots(), anchor(), basket(), carried(), facts(), fit(), fitted(), pairOf() (+16 more)
 
 ### Community 1705 - "nil"
-Cohesion: 0.11
-Nodes (39): clamp(), dmy(), dur(), labAge(), labAttr(), labChips(), labCls(), labDay() (+31 more)
+Cohesion: 0.17
+Nodes (31): clamp(), fixedStop(), futNow(), laptopAlert(), nil(), pct(), prDist(), prGaugeSet() (+23 more)
 
 ### Community 1706 - "copy22/static/insight-levels.js"
 Cohesion: 0.13
@@ -10933,9 +10810,13 @@ Nodes (24): addPivots(), anchor(), basket(), carried(), facts(), fit(), fitted()
 Cohesion: 0.17
 Nodes (30): allIn(), bucket(), charge(), clamp(), clock(), costInOut(), exits(), expected() (+22 more)
 
-### Community 1752 - "Live"
+### Community 1751 - "observer187_asis.cjs"
 Cohesion: 0.09
-Nodes (12): _dmon(), Live, verdict(), sidew(), pair(), test_complete_and_ordered_sampled_bars_only(), test_fresh_quote_without_recent_trades_does_not_validate_the_pair(), test_holes_are_not_confirmation() (+4 more)
+Nodes (14): apex, assert, before, clock(), closed, current, {EventEmitter}, fs (+6 more)
+
+### Community 1752 - "Live"
+Cohesion: 0.15
+Nodes (4): _dmon(), Live, verdict(), sidew()
 
 ### Community 1753 - "04_work/copy/tests/dashboard_169.cjs"
 Cohesion: 0.07
@@ -11309,29 +11190,29 @@ Nodes (29): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTe
 Cohesion: 0.08
 Nodes (45): assess(), brief(), callMark(), callState(), callTotal(), callWord(), consistent(), context() (+37 more)
 
-### Community 1846 - "tests/test171_startup.py"
-Cohesion: 0.15
-Nodes (12): option(), stream(), test_bad_pair_does_not_consume_slots_or_abort_a_valid_role(), test_band_failure_retries_only_unjoined_primary_without_registry_churn(), test_declined_batch_never_makes_feed_live(), test_failed_teardown_keeps_handler_until_disconnect(), test_four_account_default_respects_explicit_controls(), test_full_matrix_reserves_last_slot_for_exact_held_and_rejoins_after_reconnect() (+4 more)
+### Community 1846 - "observer187_strict.cjs"
+Cohesion: 0.09
+Nodes (14): apex, assert, before, clock(), closed, current, {EventEmitter}, fs (+6 more)
 
-### Community 1847 - "analyze.py"
-Cohesion: 0.12
-Nodes (16): auc(), build(), kit_trades(), main(), _row(), day_data(), px(), features() (+8 more)
+### Community 1847 - "years_to_expiry"
+Cohesion: 0.02
+Nodes (108): _gamma(), _visit_ivs(), _erf(), _flat_doubles(), greeks(), implied_vol(), ncdf(), npdf() (+100 more)
 
 ### Community 1848 - "labNext"
 Cohesion: 0.07
 Nodes (67): dmy(), fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots() (+59 more)
 
 ### Community 1849 - "a07_follow/follow.py"
-Cohesion: 0.23
-Nodes (6): day_trades(), main(), report(), summ(), trig(), walk_day()
+Cohesion: 0.14
+Nodes (7): Board, day_trades(), main(), report(), summ(), trig(), walk_day()
 
 ### Community 1850 - "K2/root/tests/mend_score_25dec.cjs"
 Cohesion: 0.08
 Nodes (23): A, call(), cut(), D, disk(), dj, {E,page,memory,data,pos,heldOf}, flat() (+15 more)
 
-### Community 1851 - "update"
-Cohesion: 0.16
-Nodes (21): announce(), bookRows(), checkAge(), delayedPaint(), entryVerdict(), hidePeers(), history(), lagSide() (+13 more)
+### Community 1851 - "K2/root/tests/ideas182_queue.cjs"
+Cohesion: 0.10
+Nodes (13): assert, bounded(), deep(), fs, hold(), key(), ladder(), leaves() (+5 more)
 
 ### Community 1852 - "copy2/tests/mend_score_25dec.cjs"
 Cohesion: 0.08
@@ -11361,17 +11242,17 @@ Nodes (67): dmy(), fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fx
 Cohesion: 0.11
 Nodes (15): assert, base(), bounded(), fs, make(), near(), oiUp, path (+7 more)
 
-### Community 1860 - "tests/test_tradecard_13dec.py"
-Cohesion: 0.05
-Nodes (46): Errata, added 23 December after document 183, 10.1 The four smaller money surfaces (C-02) — now fixed, 10.2 Every exit path and a restart (C-02) — now driven through the publisher and the page, 10.3 First numeric and first qualified reading after each break (C-01) — now recorded, 10.4 Seen in a real browser — partly, 10.6 What is still open after the second pass, 10. Second pass, 03:00 to 03:25 IST, 184 · Response to document 183: every finding checked, fixed where real, with evidence (+38 more)
+### Community 1860 - "3. Each finding"
+Cohesion: 0.10
+Nodes (20): Errata, added 23 December after document 183, 3. Each finding, C-01 · History wiped by the shared controller, C-04 · AVWAP: rolling pattern credited as the chart setup, E-01 · Wrong figures in document 182, E-02 · Tests, research files, parity, H-01 · Wrong exit controller in the paragraph, H-02 · Paragraph and strip disagree (+12 more)
 
-### Community 1861 - "tests/test_conductor.py"
-Cohesion: 0.22
-Nodes (21): _books(), _close(), _ctx(), _day_books(), _e(), _fill(), _fire(), _opt() (+13 more)
+### Community 1861 - "mend_card2/copy/tests/ideas182_queue.cjs"
+Cohesion: 0.10
+Nodes (13): assert, bounded(), deep(), fs, hold(), key(), ladder(), leaves() (+5 more)
 
 ### Community 1862 - "old/apex/audio.py"
-Cohesion: 0.08
-Nodes (24): _build(), cue_entry(), cue_learn(), cue_loss(), cue_premium(), cue_win(), _fit(), hz() (+16 more)
+Cohesion: 0.09
+Nodes (21): _build(), cue_entry(), cue_learn(), cue_loss(), cue_premium(), cue_win(), _fit(), hz() (+13 more)
 
 ### Community 1863 - "sgn"
 Cohesion: 0.18
@@ -11397,9 +11278,9 @@ Nodes (14): _books_chunks(), _books_text(), _flat_photo(), _freeze_head(), _head
 Cohesion: 0.13
 Nodes (12): assert, carry(), fs, heldCase(), hold(), key(), ladder(), make() (+4 more)
 
-### Community 1869 - "check_exit"
-Cohesion: 0.08
-Nodes (17): _bracket_exit(), check_exit(), close_trade(), entry_wait_s(), _fx(), _hard_stop_gain_trail(), _level_book_exit(), open_trade() (+9 more)
+### Community 1869 - "apex_engine_paper.py"
+Cohesion: 0.03
+Nodes (68): _account_row(), base_gate(), bound_contract(), _bracket_exit(), buyer_edge_gate(), cheap_strike(), check_exit(), choose_contract() (+60 more)
 
 ### Community 1870 - "tests/ideas182_queue.cjs"
 Cohesion: 0.10
@@ -11662,8 +11543,8 @@ Cohesion: 0.10
 Nodes (15): accounts(), app, assert, cut(), esc(), fs, heldPair, inputs (+7 more)
 
 ### Community 1936 - "main"
-Cohesion: 0.10
-Nodes (15): encoder(), fs, identity(), main(), advance(), append(), cancelSwap(), closeLog() (+7 more)
+Cohesion: 0.08
+Nodes (22): encoder(), fs, identity(), main(), advance(), append(), cancelSwap(), closeLog() (+14 more)
 
 ### Community 1937 - "sceptic_lists/snap2/static/commentary.js"
 Cohesion: 0.19
@@ -11674,8 +11555,8 @@ Cohesion: 0.19
 Nodes (25): bookSays(), CMT, cmtAll, cmtFit(), cmtMeasure(), cmtShow(), decorate(), esc() (+17 more)
 
 ### Community 1939 - "main"
-Cohesion: 0.10
-Nodes (15): encoder(), fs, identity(), main(), advance(), append(), cancelSwap(), closeLog() (+7 more)
+Cohesion: 0.11
+Nodes (13): encoder(), identity(), main(), advance(), append(), cancelSwap(), closeLog(), panelData() (+5 more)
 
 ### Community 1940 - "04_work/copy/tests/page188_cost.cjs"
 Cohesion: 0.10
@@ -11929,10 +11810,6 @@ Nodes (24): BOOK_NAME, bookName(), bookNames(), heldPill(), labStand(), NEAR_PIL
 Cohesion: 0.22
 Nodes (24): BOOK_NAME, bookName(), bookNames(), heldPill(), labStand(), NEAR_PILL, NO_PART, noStand() (+16 more)
 
-### Community 2003 - "_Suite"
-Cohesion: 0.07
-Nodes (7): _FadeAdapter, _ledger(), _PaperEntries, _private_context(), _Suite, _NoFilter, _ObservedPred
-
 ### Community 2004 - "pre4/apex/static/voice.js"
 Cohesion: 0.22
 Nodes (24): BOOK_NAME, bookName(), bookNames(), heldPill(), labStand(), NEAR_PILL, NO_PART, noStand() (+16 more)
@@ -11941,9 +11818,9 @@ Nodes (24): BOOK_NAME, bookName(), bookNames(), heldPill(), labStand(), NEAR_PIL
 Cohesion: 0.22
 Nodes (24): BOOK_NAME, bookName(), bookNames(), heldPill(), labStand(), NEAR_PILL, NO_PART, noStand() (+16 more)
 
-### Community 2006 - "04_work/copy/tests/ideas184_levels.cjs"
-Cohesion: 0.09
-Nodes (19): assert, CALLS, {execFileSync}, fs, fut(), hms(), HOLD, ladder() (+11 more)
+### Community 2006 - "K2/root/tests/observer187.cjs"
+Cohesion: 0.10
+Nodes (13): apex, assert, before, clock(), closed, current, {EventEmitter}, fs (+5 more)
 
 ### Community 2007 - "sceptic_lists/snap2/static/voice.js"
 Cohesion: 0.22
@@ -11957,9 +11834,9 @@ Nodes (24): BOOK_NAME, bookName(), bookNames(), heldPill(), labStand(), NEAR_PIL
 Cohesion: 0.09
 Nodes (21): 11. Probability and mathematical criticism, 12. Profitability and historical research integrity, 13. Financial accounting and execution realism, 14. Performance and latency investigation, 15. Tick integrity and persistence investigation, 16. UI and decision-support criticism, 17. Architecture and overengineering, 18. Assessment of ChatGPT's engineering conduct (+13 more)
 
-### Community 2010 - "18_work/mirror/tests/ideas184_research.cjs"
-Cohesion: 0.13
-Nodes (12): assert, carry(), fs, heldCase(), hold(), key(), ladder(), make() (+4 more)
+### Community 2010 - "mend_card2/copy/tests/observer187.cjs"
+Cohesion: 0.10
+Nodes (13): apex, assert, before, clock(), closed, current, {EventEmitter}, fs (+5 more)
 
 ### Community 2011 - "04_work/copy/tests/ideas184_pipeline.cjs"
 Cohesion: 0.11
@@ -11977,9 +11854,9 @@ Nodes (8): all_in_lots(), _afford(), after_costs(), buy(), _floor(), legs(), _no
 Cohesion: 0.22
 Nodes (24): BOOK_NAME, bookName(), bookNames(), heldPill(), labStand(), NEAR_PILL, NO_PART, noStand() (+16 more)
 
-### Community 2015 - "d1_day.mjs"
-Cohesion: 0.11
-Nodes (15): a, c, ch, code, D, draw(), H, loop (+7 more)
+### Community 2015 - "mend_card/copy/tests/observer187.cjs"
+Cohesion: 0.10
+Nodes (13): apex, assert, before, clock(), closed, current, {EventEmitter}, fs (+5 more)
 
 ### Community 2016 - "old/tests/test_step_time_23dec.py"
 Cohesion: 0.08
@@ -12001,9 +11878,9 @@ Nodes (21): assert, build(), fs, hms(), HOLD, path, src(), state() (+13 more)
 Cohesion: 0.22
 Nodes (24): BOOK_NAME, bookName(), bookNames(), heldPill(), labStand(), NEAR_PILL, NO_PART, noStand() (+16 more)
 
-### Community 2021 - "live_fixes"
-Cohesion: 0.10
-Nodes (25): live_fixes(), _account(), _ctx(), _held(), _sold(), test_a_filler_keeps_the_swings_best_and_leaves_no_mark_behind(), test_a_long_outage_still_closes_it_and_two_short_ones_do_not_add_up(), test_a_moment_without_prices_does_not_sell_the_trade() (+17 more)
+### Community 2021 - "score_v/tree/apex/static/dashboard-health.js"
+Cohesion: 0.12
+Nodes (10): encoder(), key(), object(), availability(), day(), describe(), flush(), guardNote() (+2 more)
 
 ### Community 2022 - "22_work/static/voice.js"
 Cohesion: 0.22
@@ -12157,9 +12034,9 @@ Nodes (23): before(), chain(), drift(), evaluate(), heroRows(), interrupt(), ivR
 Cohesion: 0.18
 Nodes (23): before(), chain(), drift(), evaluate(), heroRows(), interrupt(), ivResponse(), judge() (+15 more)
 
-### Community 2060 - "old/tests/acceptance171.cjs"
+### Community 2060 - "K2/root/tests/ideas182_writers.cjs"
 Cohesion: 0.12
-Nodes (6): assert, cases, fs, {model,fakeDOM,data,pos,panel,packet,source,section,app}, path, stream
+Nodes (13): assert, comparable(), fs, inOrder, make(), path, plain(), read() (+5 more)
 
 ### Community 2061 - "score/base/insights.js"
 Cohesion: 0.10
@@ -12294,8 +12171,8 @@ Cohesion: 0.18
 Nodes (23): before(), chain(), drift(), evaluate(), heroRows(), interrupt(), ivResponse(), judge() (+15 more)
 
 ### Community 2094 - "1. Part 1: the consolidation"
-Cohesion: 0.07
-Nodes (29): 0. Summary of findings, 1.1 The exact arithmetic, from code, 1.2 The document's example and where the "other 13.15 points" are, 1.3 Where the weights and scales come from, 1.4 Can a strong grade be reached?, 1.5 Hand-worked test cases, 1.6 Double counting: what is controlled and what is not, 1.7 Has the score ever been compared with outcomes? (+21 more)
+Cohesion: 0.10
+Nodes (20): 0. Summary of findings, 2.1 Preservation of the existing UI, 2.2 Against the owner's rule: dials and badges, not paragraphs, 2.3 Visual hierarchy and colour, 2.4 The ten-second questions, 2.5 Desktop and phone, 2.6 Screenshots as evidence, 2. Part 2: UI and commentary (+12 more)
 
 ### Community 2095 - "05_work/patched/apex/static/insight-flows.js"
 Cohesion: 0.18
@@ -12306,16 +12183,16 @@ Cohesion: 0.06
 Nodes (31): encoder(), key(), object(), fs, identity(), main(), advance(), append() (+23 more)
 
 ### Community 2097 - "main"
-Cohesion: 0.06
-Nodes (31): encoder(), key(), object(), fs, identity(), main(), advance(), append() (+23 more)
+Cohesion: 0.11
+Nodes (19): identity(), main(), advance(), append(), cancelSwap(), closeLog(), panelData(), place() (+11 more)
 
 ### Community 2098 - "18_work/mirror/apex/static/insight-flows.js"
 Cohesion: 0.18
 Nodes (23): before(), chain(), drift(), evaluate(), heroRows(), interrupt(), ivResponse(), judge() (+15 more)
 
-### Community 2099 - ".panel"
-Cohesion: 0.09
-Nodes (6): band_for(), pick(), r1(), sod(), time_ok(), _up_from_quantiles()
+### Community 2099 - "mend_card2/copy/tests/ideas182_writers.cjs"
+Cohesion: 0.12
+Nodes (13): assert, comparable(), fs, inOrder, make(), path, plain(), read() (+5 more)
 
 ### Community 2100 - "18_work/mirror/tests/ideas184_accounts.cjs"
 Cohesion: 0.11
@@ -12334,8 +12211,8 @@ Cohesion: 0.18
 Nodes (23): before(), chain(), drift(), evaluate(), heroRows(), interrupt(), ivResponse(), judge() (+15 more)
 
 ### Community 2104 - "extend_facts"
-Cohesion: 0.10
-Nodes (16): _ensure_memo(), extend_facts(), extend_memo(), _ladder_rung(), _base_facts(), _fake(), _Market, test_extend_facts_fake_engine() (+8 more)
+Cohesion: 0.13
+Nodes (14): extend_facts(), _ladder_rung(), _base_facts(), _fake(), _Market, synthetic(), test_confidence_honesty_guard(), test_extend_facts_fake_engine() (+6 more)
 
 ### Community 2105 - "copy10/static/insight-stocks.js"
 Cohesion: 0.18
@@ -12585,10 +12462,6 @@ Nodes (23): clamp(), dur(), laptopAlert(), nil(), pct(), prDist(), prGaugeSet(),
 Cohesion: 0.18
 Nodes (22): before(), cashStatus(), compare(), endpoint(), explain(), facts(), interrupt(), leadership() (+14 more)
 
-### Community 2167 - "StrikeLevels"
-Cohesion: 0.09
-Nodes (5): load_prior(), _one(), path(), save_day(), StrikeLevels
-
 ### Community 2168 - "18_work/mirror/apex/static/insight-stocks.js"
 Cohesion: 0.18
 Nodes (22): before(), cashStatus(), compare(), endpoint(), explain(), facts(), interrupt(), leadership() (+14 more)
@@ -12603,7 +12476,7 @@ Nodes (22): before(), cashStatus(), compare(), endpoint(), explain(), facts(), i
 
 ### Community 2171 - "now/apex/engine_main.py"
 Cohesion: 0.04
-Nodes (13): account_basis(), account_entry_note(), account_exit_note(), conductor_exit_text(), DayNotStarted, exit_is_flat(), _finite_number(), main() (+5 more)
+Nodes (14): account_basis(), account_entry_note(), account_exit_note(), conductor_exit_text(), _display_quantity(), exit_is_flat(), _finite_number(), main() (+6 more)
 
 ### Community 2172 - "main"
 Cohesion: 0.06
@@ -12673,9 +12546,9 @@ Nodes (16): assert, block, dur(), esc(), fs, line, nil(), note (+8 more)
 Cohesion: 0.12
 Nodes (16): assert, block, dur(), esc(), fs, line, nil(), note (+8 more)
 
-### Community 2189 - "._chain"
-Cohesion: 0.11
-Nodes (4): b76_greeks(), _b76_price(), ewma_alpha(), iv_newton()
+### Community 2189 - "render"
+Cohesion: 0.15
+Nodes (21): clockSecs(), forecastHeadline(), futNow(), hhmm(), hide(), hms(), idEsc(), idOf() (+13 more)
 
 ### Community 2190 - "main"
 Cohesion: 0.08
@@ -12761,9 +12634,9 @@ Nodes (7): assert, fs, memory(), {model,fakeDOM,data,pos,panel,source,section,ap
 Cohesion: 0.10
 Nodes (14): A, call(), chain(), {E,page,memory,data,pos,heldOf}, flat(), fs, g, hero() (+6 more)
 
-### Community 2211 - "mend_card/copy/tests/anchor_integrity_169.cjs"
-Cohesion: 0.08
-Nodes (22): a, after, assert, b, bare(), ce, changed, end (+14 more)
+### Community 2211 - "nil"
+Cohesion: 0.20
+Nodes (21): dur(), fxPct(), labSpreadPts(), laptopAlert(), nil(), pct(), prDist(), prGaugeSet() (+13 more)
 
 ### Community 2212 - "03_work/copy/tests/live187_panel.cjs"
 Cohesion: 0.10
@@ -12773,9 +12646,9 @@ Nodes (5): assert, fs, {model,fakeDOM,data,pos,panel,source,section,app}, path, 
 Cohesion: 0.10
 Nodes (7): assert, E(), fs, {model,fakeDOM,data,pos,panel,source,packet}, others, para(), path
 
-### Community 2214 - "_flat_photo"
-Cohesion: 0.05
-Nodes (22): _flat_photo(), _freeze_head(), _head_text(), _matches_head(), _open_parts(), _QueuedPhoto, _scalar_text(), _snapshot_text() (+14 more)
+### Community 2214 - "losers/an.py"
+Cohesion: 0.19
+Nodes (14): confirm_try(), enrich(), fact_matrix(), halves(), held(), limit_try(), main(), med() (+6 more)
 
 ### Community 2215 - "06_work/fix/tests/ideas184_model.cjs"
 Cohesion: 0.10
@@ -12794,8 +12667,8 @@ Cohesion: 0.09
 Nodes (40): assess(), brief(), callMark(), callState(), callTotal(), callWord(), consistent(), context() (+32 more)
 
 ### Community 2219 - "04_work/patched/tests/ideas182_queue.cjs"
-Cohesion: 0.04
-Nodes (40): after(), assert, book(), D23, D24, day(), fs, holding() (+32 more)
+Cohesion: 0.11
+Nodes (11): assert, bounded(), deep(), fs, hold(), key(), ladder(), leaves() (+3 more)
 
 ### Community 2220 - "04_work/patched/tests/live187_panel.cjs"
 Cohesion: 0.10
@@ -12812,10 +12685,6 @@ Nodes (7): assert, fs, memory(), {model,fakeDOM,data,pos,panel,source,section,ap
 ### Community 2223 - "05_work/patched/tests/live187_panel.cjs"
 Cohesion: 0.10
 Nodes (7): assert, fs, memory(), {model,fakeDOM,data,pos,panel,source,section,app}, page(), path, Q
-
-### Community 2224 - "Pol"
-Cohesion: 0.08
-Nodes (6): Borda, Breadth, Clusters, Halving, SimilarDays, SimilarGuest
 
 ### Community 2225 - "18_work/mirror/tests/ideas184_model.cjs"
 Cohesion: 0.10
@@ -12854,8 +12723,8 @@ Cohesion: 0.13
 Nodes (12): assert, carry(), fs, heldCase(), hold(), key(), ladder(), make() (+4 more)
 
 ### Community 2234 - "Lab"
-Cohesion: 0.06
-Nodes (3): crps_normal(), Lab, back()
+Cohesion: 0.02
+Nodes (41): b76(), b76_greeks(), _b76_price(), board(), _boot_lb(), commentary(), _conf(), cross_day() (+33 more)
 
 ### Community 2235 - "B/fix/tests/ideas182_avwap.cjs"
 Cohesion: 0.12
@@ -12965,9 +12834,9 @@ Nodes (13): assert, bounce(), c5(), CALLS, flag(), fs, keys, packet() (+5 more)
 Cohesion: 0.12
 Nodes (13): assert, band, fs, HEAD, hms(), HOLD, ladder(), path (+5 more)
 
-### Community 2262 - "mend_page/root/apex/forecast_lab/core.py"
-Cohesion: 0.08
-Nodes (21): b76(), _b76_price(), board(), commentary(), _conf(), earned(), _half(), _hyst() (+13 more)
+### Community 2262 - "B/mirror/tests/ideas184_research.cjs"
+Cohesion: 0.13
+Nodes (12): assert, carry(), fs, heldCase(), hold(), key(), ladder(), make() (+4 more)
 
 ### Community 2263 - "07_work/copy/tests/ideas182_avwap.cjs"
 Cohesion: 0.12
@@ -12998,8 +12867,8 @@ Cohesion: 0.14
 Nodes (11): assert, Chart, fs, HOLD, is(), ist(), page(), path (+3 more)
 
 ### Community 2270 - "15_work/compare.py"
-Cohesion: 0.13
-Nodes (10): collect(), control(), curve(), delta(), Fam, mix(), names(), sums() (+2 more)
+Cohesion: 0.14
+Nodes (9): collect(), control(), curve(), delta(), Fam, mix(), names(), sums() (+1 more)
 
 ### Community 2271 - "agent_record/b3.py"
 Cohesion: 0.08
@@ -13038,16 +12907,16 @@ Cohesion: 0.12
 Nodes (15): assert, BUD, call(), {E,page,memory,data,pos,heldState,closedRow,heldOf,sideFiles}, fs, FULL, IDS, js (+7 more)
 
 ### Community 2280 - "24_work/two.py"
-Cohesion: 0.17
-Nodes (15): isacct(), sec(), choose(), cross(), go(), legs(), load(), matrix() (+7 more)
+Cohesion: 0.22
+Nodes (13): choose(), cross(), go(), legs(), load(), matrix(), one_set(), oos() (+5 more)
 
 ### Community 2281 - "probHud"
 Cohesion: 0.18
 Nodes (19): netHud(), pairLive(), prDist(), prEsc(), prGaugeSet(), prGaugeSvg(), prInt(), prLbl() (+11 more)
 
 ### Community 2282 - "old/tests/test_summit_16dec.py"
-Cohesion: 0.08
-Nodes (43): _all_rules_on(), _bump(), _chain(), _ctx(), _enter(), Env, _mid_tape(), no() (+35 more)
+Cohesion: 0.17
+Nodes (24): _bump(), _chain(), _ctx(), _enter(), _mid_tape(), _pool(), _rig(), _rows() (+16 more)
 
 ### Community 2283 - "research/audits/doc205/prefix205.py"
 Cohesion: 0.23
@@ -13061,9 +12930,9 @@ Nodes (20): context(), create(), advance(), assess(), economics(), emit(), flush
 Cohesion: 0.14
 Nodes (27): accountDebit(), acctOf(), acctTag(), announce(), bandChips(), bandTemplate(), bindBand(), code() (+19 more)
 
-### Community 2286 - "copy2/tests/even_price_195.cjs"
-Cohesion: 0.14
-Nodes (16): A, box, card(), ctl(), ELEVEN, fs, g, net() (+8 more)
+### Community 2286 - "pre186/challenge171.cjs"
+Cohesion: 0.12
+Nodes (16): fs, stats, vm, window, assert, clock(), disk, {EventEmitter} (+8 more)
 
 ### Community 2287 - "labAge"
 Cohesion: 0.15
@@ -13073,9 +12942,9 @@ Nodes (19): dmy(), labAge(), labAttr(), labChips(), labCls(), labDay(), labDelay
 Cohesion: 0.10
 Nodes (16): A, buf, C, ev, K, keys, lines, meta (+8 more)
 
-### Community 2289 - "Lab"
-Cohesion: 0.09
-Nodes (6): Lab, test_measured_decay_after_pair_gap_and_clock_change_matches_fresh_lab(), check(), test_measured_decay_after_pair_gap_and_clock_change_matches_fresh_lab(), check(), test_a_real_state_goes_through_the_lab_itself()
+### Community 2289 - "score/tree/tests/ideas182_avwap.cjs"
+Cohesion: 0.12
+Nodes (13): assert, bounce(), c5(), CALLS, flag(), fs, keys, packet() (+5 more)
 
 ### Community 2290 - "score/tree/apex/static/panels.js"
 Cohesion: 0.11
@@ -13086,8 +12955,8 @@ Cohesion: 0.07
 Nodes (25): _after_close(), all_in_lots(), flatten_at(), freeze_qty(), hm(), holiday_coverage_gaps(), is_trading_day(), last_entry() (+17 more)
 
 ### Community 2292 - "old/tests/test_missed.py"
-Cohesion: 0.03
-Nodes (58): apply_record_only(), enabled(), _Episode, MissedRecorder, _photo_safe(), _real_side(), _side_of(), request_exit() (+50 more)
+Cohesion: 0.02
+Nodes (84): _ctx_common(), _hist(), leg_exit(), note_exit(), sell_now(), want_reentry(), enabled(), _Episode (+76 more)
 
 ### Community 2293 - "labAge"
 Cohesion: 0.15
@@ -13098,8 +12967,8 @@ Cohesion: 0.11
 Nodes (8): ALL, assert, fs, path, R, TOP, vanish, w
 
 ### Community 2295 - "08_work/fix/tests/ideas182_queue.cjs"
-Cohesion: 0.10
-Nodes (13): assert, bounded(), deep(), fs, hold(), key(), ladder(), leaves() (+5 more)
+Cohesion: 0.06
+Nodes (29): A, box, card(), ctl(), ELEVEN, fs, g, net() (+21 more)
 
 ### Community 2296 - "tests/ideas182_avwap.cjs"
 Cohesion: 0.12
@@ -13110,8 +12979,8 @@ Cohesion: 0.18
 Nodes (12): _engine_stub(), _pos(), _table(), test_a_card_built_at_held_zero_carries_a_number_from_the_books_own_record(), test_a_trade_that_follows_another_inside_the_clock_gets_its_own_card_at_once(), test_card_at_entry_and_while_held(), test_card_never_reads_like_advice_and_survives_bad_input(), test_the_entry_number_holds_for_the_first_minute_then_the_in_trade_count_takes_over() (+4 more)
 
 ### Community 2298 - "old/tests/test_mem_brk_16dec.py"
-Cohesion: 0.08
-Nodes (32): block_for(), levels_for(), prev_session(), load_prev(), _day(), _file(), _run(), test_a_quiet_morning_and_a_late_start_are_said_once() (+24 more)
+Cohesion: 0.06
+Nodes (37): block_for(), levels_for(), prev_session(), _say(), Strategy, triggers(), load_prev(), _day() (+29 more)
 
 ### Community 2299 - "19. Structure your final response as a comprehensive forensic report"
 Cohesion: 0.11
@@ -13126,8 +12995,8 @@ Cohesion: 0.29
 Nodes (18): alpha(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawTrace(), drawTriangle() (+10 more)
 
 ### Community 2302 - "lk.py"
-Cohesion: 0.10
-Nodes (9): rk(), rnd(), feats(), kind(), loss_rule(), rule(), peak(), ret() (+1 more)
+Cohesion: 0.11
+Nodes (7): feats(), kind(), loss_rule(), rule(), peak(), ret(), save_peaks()
 
 ### Community 2303 - "labGlance"
 Cohesion: 0.15
@@ -13166,8 +13035,8 @@ Cohesion: 0.11
 Nodes (47): agList(), agPath(), agSteps(), bar(), chance(), drawLights(), foldMore(), get() (+39 more)
 
 ### Community 2312 - "tree2/apex/config.py"
-Cohesion: 0.08
-Nodes (24): _after_close(), all_in_lots(), flatten_at(), freeze_qty(), hm(), holiday_coverage_gaps(), is_trading_day(), last_entry() (+16 more)
+Cohesion: 0.07
+Nodes (25): _after_close(), all_in_lots(), flatten_at(), freeze_qty(), hm(), holiday_coverage_gaps(), is_trading_day(), last_entry() (+17 more)
 
 ### Community 2313 - "doc195/part2.js"
 Cohesion: 0.13
@@ -13177,13 +13046,13 @@ Nodes (17): CHECK, checkOne(), CUT, done, doubt, doubtPrompt(), FINAL, FINISHED 
 Cohesion: 0.17
 Nodes (31): clamp(), fixedStop(), futNow(), laptopAlert(), nil(), pct(), prDist(), prGaugeSet() (+23 more)
 
-### Community 2315 - "tests/test_summit_16dec.py"
-Cohesion: 0.04
-Nodes (78): _acct(), _admit_regime_part(), _as_shipped(), _Book, live(), _lost(), test_a_missing_or_bad_index_level_never_stops_the_step(), test_breakout_rests_an_hour_after_its_own_loss_either_side() (+70 more)
+### Community 2315 - "Env"
+Cohesion: 0.12
+Nodes (23): test_a_tape_that_began_late_has_no_look_back_before_its_first_price(), test_the_high_call_rule_still_works_after_a_restart(), test_the_rule_joins_the_live_account_on_18_dec_and_no_earlier_day(), Env, no(), _path(), tape(), test_an_outage_across_a_restart_is_a_hole_the_look_back_rules_skip() (+15 more)
 
-### Community 2316 - "Doc 64: First step after the outside review (15 Nov)"
-Cohesion: 0.24
-Nodes (10): Data guard blackout (guard.py), Doc 64: First step after the outside review (15 Nov), 9 Nov engine freeze: entries lapsed after 11:57, conductor_rt (rent-trail first shadow), apex/conductor/funnel.py nightly funnel, Late-look rule (ENTRY_LATE_LOOK_MAX_S = 10 s), lw_c20_9y (10 s entry wait twin), Replay is not the live day (parity open) (+2 more)
+### Community 2316 - "score/tree/tests/ideas182_levels.cjs"
+Cohesion: 0.12
+Nodes (14): assert, band, fs, HEAD, hms(), HOLD, ladder(), packet() (+6 more)
 
 ### Community 2317 - "drawOI"
 Cohesion: 0.29
@@ -13193,9 +13062,9 @@ Nodes (18): alpha(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawT
 Cohesion: 0.12
 Nodes (12): assert, cachedUI, changing, current, cv, dashboard(), fs, line (+4 more)
 
-### Community 2319 - "drawOI"
-Cohesion: 0.29
-Nodes (18): alpha(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawTrace(), drawTriangle() (+10 more)
+### Community 2319 - "score/tree/tests/ideas184_stocks.cjs"
+Cohesion: 0.12
+Nodes (13): expected(), assert, BY, CUTS, fs, path, pub(), ROSTER (+5 more)
 
 ### Community 2320 - "drawOI"
 Cohesion: 0.29
@@ -13297,9 +13166,9 @@ Nodes (18): alpha(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawT
 Cohesion: 0.29
 Nodes (18): alpha(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawTrace(), drawTriangle() (+10 more)
 
-### Community 2345 - "nil"
-Cohesion: 0.07
-Nodes (97): accountDebit(), acctOf(), acctTag(), bandChips(), bandTemplate(), clamp(), clockSecs(), code() (+89 more)
+### Community 2345 - "fmt"
+Cohesion: 0.19
+Nodes (29): delta(), effectivePlan(), fixedStop(), fmt(), netAge(), netChange(), netDay(), netHud() (+21 more)
 
 ### Community 2346 - "drawOI"
 Cohesion: 0.29
@@ -13321,9 +13190,9 @@ Nodes (18): alpha(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawT
 Cohesion: 0.29
 Nodes (18): alpha(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawTrace(), drawTriangle() (+10 more)
 
-### Community 2351 - "render"
-Cohesion: 0.09
-Nodes (50): alpha(), buysUntil(), clockSecs(), cr(), dayPnlHtml(), delta(), dot(), drawOI() (+42 more)
+### Community 2351 - "drawOI"
+Cohesion: 0.29
+Nodes (18): alpha(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawTrace(), drawTriangle() (+10 more)
 
 ### Community 2352 - "drawOI"
 Cohesion: 0.29
@@ -13350,8 +13219,8 @@ Cohesion: 0.12
 Nodes (11): assert, budgets, flatRows(), fs, ids, {model,fakeDOM,data,pos,panel,source,section,app}, others, path (+3 more)
 
 ### Community 2358 - "Strategy"
-Cohesion: 0.11
-Nodes (5): Leg, Strategy, trail(), running(), say()
+Cohesion: 0.10
+Nodes (6): Leg, old_levels(), Strategy, trail(), running(), say()
 
 ### Community 2359 - "K2/root/tests/test174_ui.cjs"
 Cohesion: 0.12
@@ -13382,8 +13251,8 @@ Cohesion: 0.29
 Nodes (18): alpha(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawTrace(), drawTriangle() (+10 more)
 
 ### Community 2366 - "StraddleWatch"
-Cohesion: 0.14
-Nodes (4): _f(), StraddleWatch, test_f_straddle_0dte_observer(), _watch_run()
+Cohesion: 0.11
+Nodes (6): _f(), StraddleWatch, test_straddle_watch_spike_and_roll(), test_straddle_watch_spike_and_roll(), test_f_straddle_0dte_observer(), _watch_run()
 
 ### Community 2367 - "copy2/tests/ideas182_model.cjs"
 Cohesion: 0.12
@@ -13401,25 +13270,25 @@ Nodes (12): assert, cachedUI, changing, current, cv, dashboard(), fs, line (+4 m
 Cohesion: 0.29
 Nodes (18): alpha(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawTrace(), drawTriangle() (+10 more)
 
-### Community 2371 - "bridge_v/copy/research/audits/doc210/check_evidence.py"
-Cohesion: 0.54
-Nodes (6): check(), native_rows(), qualifies(), rows(), selections(), shadow_rows()
+### Community 2371 - "score/tree/tests/ideas184_research.cjs"
+Cohesion: 0.13
+Nodes (12): assert, carry(), fs, heldCase(), hold(), key(), ladder(), make() (+4 more)
 
 ### Community 2372 - "mend_card2/copy/tests/ideas182_model.cjs"
 Cohesion: 0.12
 Nodes (11): assert, budgets, flatRows(), fs, ids, {model,fakeDOM,data,pos,panel,source,section,app}, others, path (+3 more)
 
-### Community 2373 - "old/tests/test_conductor.py"
-Cohesion: 0.26
-Nodes (20): _books(), _close(), _ctx(), _day_books(), _e(), _fill(), _fire(), _opt() (+12 more)
+### Community 2373 - "K2/root/tests/ideas182_avwap.cjs"
+Cohesion: 0.12
+Nodes (13): assert, bounce(), c5(), CALLS, flag(), fs, keys, packet() (+5 more)
 
 ### Community 2374 - "mend_card2/copy/tests/test174_ui.cjs"
 Cohesion: 0.12
 Nodes (12): assert, cachedUI, changing, current, cv, dashboard(), fs, line (+4 more)
 
 ### Community 2375 - "old/tests/test_forecast_lab_honesty.py"
-Cohesion: 0.17
-Nodes (19): _chain_lab(), _dir_record(), _fixture(), _fut_lab(), _good_days(), _set_ev(), _skilled_buy_row(), test_a_withdrawn_claim_stays_withdrawn_until_the_next_day() (+11 more)
+Cohesion: 0.16
+Nodes (20): _chain_lab(), _dir_record(), _fixture(), _fut_lab(), _good_days(), _set_ev(), _skilled_buy_row(), test_a_withdrawn_claim_stays_withdrawn_until_the_next_day() (+12 more)
 
 ### Community 2376 - "mend_card/copy/tests/ideas182_model.cjs"
 Cohesion: 0.12
@@ -13469,9 +13338,9 @@ Nodes (7): assert, E(), fs, {model,fakeDOM,data,pos,panel,source,packet}, others
 Cohesion: 0.12
 Nodes (11): assert, budgets, flatRows(), fs, ids, {model,fakeDOM,data,pos,panel,source,section,app}, others, path (+3 more)
 
-### Community 2388 - "copy2/tests/ideas184_flows.cjs"
-Cohesion: 0.11
-Nodes (15): assert, base(), bounded(), fs, make(), near(), oiUp, path (+7 more)
+### Community 2388 - "K2/root/tests/ideas182_levels.cjs"
+Cohesion: 0.12
+Nodes (14): assert, band, fs, HEAD, hms(), HOLD, ladder(), packet() (+6 more)
 
 ### Community 2389 - "prev/tests/test174_ui.cjs"
 Cohesion: 0.12
@@ -13562,8 +13431,8 @@ Cohesion: 0.12
 Nodes (11): assert, budgets, flatRows(), fs, ids, {model,fakeDOM,data,pos,panel,source,section,app}, others, path (+3 more)
 
 ### Community 2411 - "score_v/tree/apex/config.py"
-Cohesion: 0.08
-Nodes (24): _after_close(), all_in_lots(), flatten_at(), freeze_qty(), hm(), holiday_coverage_gaps(), is_trading_day(), last_entry() (+16 more)
+Cohesion: 0.07
+Nodes (25): _after_close(), all_in_lots(), flatten_at(), freeze_qty(), hm(), holiday_coverage_gaps(), is_trading_day(), last_entry() (+17 more)
 
 ### Community 2412 - "18_work/mirror/tests/test174_ui.cjs"
 Cohesion: 0.12
@@ -13579,7 +13448,7 @@ Nodes (11): assert, budgets, flatRows(), fs, ids, {model,fakeDOM,data,pos,panel,
 
 ### Community 2415 - "fill_floor/truefill.py"
 Cohesion: 0.07
-Nodes (13): _afford(), after_costs(), _afford(), after_costs(), buy(), legs(), _note(), sell() (+5 more)
+Nodes (14): _snapshot(), _afford(), after_costs(), _afford(), after_costs(), buy(), legs(), _note() (+6 more)
 
 ### Community 2416 - "21_work/mirror/tests/test174_ui.cjs"
 Cohesion: 0.12
@@ -13606,20 +13475,20 @@ Cohesion: 0.11
 Nodes (15): assert, base(), bounded(), fs, make(), near(), oiUp, path (+7 more)
 
 ### Community 2422 - "14_work/events.py"
-Cohesion: 0.09
-Nodes (5): read_ep(), scale(), table(), visit(), fly()
+Cohesion: 0.14
+Nodes (4): read_ep(), scale(), table(), visit()
 
-### Community 2423 - "agents/14_work/sim.py"
-Cohesion: 0.47
-Nodes (3): px(), run(), walk()
+### Community 2423 - "K2/root/tests/ideas184_stocks.cjs"
+Cohesion: 0.12
+Nodes (13): expected(), assert, BY, CUTS, fs, path, pub(), ROSTER (+5 more)
 
-### Community 2424 - "198_WELL_SUPPORTED_GRADE_AUDIT_26DEC.md"
-Cohesion: 0.03
-Nodes (64): 194  |  What the LIVE screen gets wrong and how the trades actually behaved, 1. The measurement that explains the complaint, 2. Why panels disappear, and what to change, 3.1 The headline is a second model, 3.2 Direct checks against the current JavaScript, 3. Critical score findings for Claude, 4. Original requirements, implementation and remaining work, 5.1 Reconciliation before judging strategy (+56 more)
+### Community 2424 - "194  |  What the LIVE screen gets wrong and how the trades actually behaved"
+Cohesion: 0.12
+Nodes (15): 194  |  What the LIVE screen gets wrong and how the trades actually behaved, 1. The measurement that explains the complaint, 2. Why panels disappear, and what to change, 3.1 The headline is a second model, 3.2 Direct checks against the current JavaScript, 3. Critical score findings for Claude, 4. Original requirements, implementation and remaining work, 7. What to investigate before changing any trading rule (+7 more)
 
 ### Community 2425 - "Lab"
-Cohesion: 0.06
-Nodes (3): crps_normal(), Lab, back()
+Cohesion: 0.02
+Nodes (42): b76(), b76_greeks(), _b76_price(), band_for(), board(), _boot_lb(), commentary(), _conf() (+34 more)
 
 ### Community 2426 - "K2/root/tests/panels_25dec.cjs"
 Cohesion: 0.14
@@ -13633,9 +13502,9 @@ Nodes (15): app, assert, conductor(), cut(), flat(), fs, held(), near() (+7 more
 Cohesion: 0.13
 Nodes (9): assert, fs, js, Node, path, read(), ST, vm (+1 more)
 
-### Community 2429 - "tree_before/apex/engine/truefill.py"
-Cohesion: 0.12
-Nodes (8): _snapshot(), all_in_lots(), _afford(), after_costs(), buy(), legs(), _note(), sell()
+### Community 2429 - "K2/root/tests/ideas184_research.cjs"
+Cohesion: 0.13
+Nodes (12): assert, carry(), fs, heldCase(), hold(), key(), ladder(), make() (+4 more)
 
 ### Community 2430 - "copy2/tests/panels_25dec.cjs"
 Cohesion: 0.14
@@ -13650,8 +13519,8 @@ Cohesion: 0.13
 Nodes (9): assert, fs, js, Node, path, read(), ST, vm (+1 more)
 
 ### Community 2433 - "old/apex/engine/setups.py"
-Cohesion: 0.09
-Nodes (38): _chand(), _chop(), _don(), _fisher(), _half(), hh(), _ichi(), ll() (+30 more)
+Cohesion: 0.14
+Nodes (25): _absorb(), _avwap_reclaim(), _catchup(), compute(), _cross_up(), det(), _double(), _ema_x() (+17 more)
 
 ### Community 2434 - "mend_card2/copy/tests/panels_25dec.cjs"
 Cohesion: 0.14
@@ -13665,6 +13534,10 @@ Nodes (15): app, assert, conductor(), cut(), flat(), fs, held(), near() (+7 more
 Cohesion: 0.13
 Nodes (9): assert, fs, js, Node, path, read(), ST, vm (+1 more)
 
+### Community 2437 - "old/apex/forecast_lab/tape.py"
+Cohesion: 0.06
+Nodes (13): Brain, features(), ago(), chg(), Kalman, sod(), tod_bucket(), collect() (+5 more)
+
 ### Community 2438 - "mend_card/copy/tests/panels_25dec.cjs"
 Cohesion: 0.14
 Nodes (13): assert, cut(), FIVE, folds(), fs, js, live(), panels() (+5 more)
@@ -13677,9 +13550,9 @@ Nodes (15): app, assert, conductor(), cut(), flat(), fs, held(), near() (+7 more
 Cohesion: 0.13
 Nodes (9): assert, fs, js, Node, path, read(), ST, vm (+1 more)
 
-### Community 2441 - "a06_day_type/run.py"
-Cohesion: 0.17
-Nodes (16): add(), bar_state(), book_split(), brief(), cnt(), comp(), daypct(), final() (+8 more)
+### Community 2441 - "mend_card2/copy/tests/ideas182_avwap.cjs"
+Cohesion: 0.12
+Nodes (13): assert, bounce(), c5(), CALLS, flag(), fs, keys, packet() (+5 more)
 
 ### Community 2442 - "drawOI"
 Cohesion: 0.32
@@ -13765,9 +13638,9 @@ Nodes (6): chrome(), sleep(), out, go(), go(), until()
 Cohesion: 0.13
 Nodes (9): assert, fs, js, Node, path, read(), ST, vm (+1 more)
 
-### Community 2463 - "datetime"
+### Community 2463 - "apex/config.py"
 Cohesion: 0.00
-Nodes (768): _book_day(), report(), now_ist(), guard_text(), _HLMixin, KitStrategy, Strategy, KitStrategy (+760 more)
+Nodes (424): flip_ok(), KitStrategy, Strategy, _XTMixin, _HLMixin, KitStrategy, Strategy, KitStrategy (+416 more)
 
 ### Community 2464 - "evidence194.cjs"
 Cohesion: 0.13
@@ -13813,9 +13686,9 @@ Nodes (25): clamp(), effectivePlan(), fixedStop(), futNow(), prDist(), prGaugeSe
 Cohesion: 0.11
 Nodes (47): clockSecs(), dayPnlHtml(), delta(), effectivePlan(), fmt(), forecastHeadline(), hdrNum(), hms() (+39 more)
 
-### Community 2475 - "labNext"
-Cohesion: 0.10
-Nodes (47): fxFeed(), fxH(), fxLadder(), fxOption(), fxPct(), fxPos(), fxSlots(), labBlocks() (+39 more)
+### Community 2475 - "mend_card2/copy/tests/ideas182_levels.cjs"
+Cohesion: 0.12
+Nodes (14): assert, band, fs, HEAD, hms(), HOLD, ladder(), packet() (+6 more)
 
 ### Community 2476 - "18_work/mirror/tests/evidence194_25dec.cjs"
 Cohesion: 0.13
@@ -13846,12 +13719,12 @@ Cohesion: 0.17
 Nodes (15): app, assert, conductor(), cut(), flat(), fs, held(), near() (+7 more)
 
 ### Community 2483 - "._avwap_feed"
-Cohesion: 0.10
-Nodes (4): work(), work(), work(), _MinuteWorker
+Cohesion: 0.15
+Nodes (3): work(), work(), work()
 
 ### Community 2484 - "apex/engine/cmt_entry.py"
-Cohesion: 0.13
-Nodes (14): _back(), extend_facts(), extend_memo(), _feed_hist(), _hms_minus(), _pct_rank(), _ring_series(), _score() (+6 more)
+Cohesion: 0.11
+Nodes (16): _back(), entry_card(), extend_facts(), extend_memo(), _feed_hist(), _hist(), _hms_minus(), _pct_rank() (+8 more)
 
 ### Community 2485 - "tests/panels_25dec.cjs"
 Cohesion: 0.14
@@ -13870,8 +13743,8 @@ Cohesion: 0.18
 Nodes (8): grid(), judge_all(), kinds(), option(), prep(), run(), Start, starts()
 
 ### Community 2489 - ".update"
-Cohesion: 0.13
-Nodes (11): entry_card(), Commentary, pair_entry_card(), pair_facts(), pair_review(), _TradeMemo, _ctx(), _full_facts() (+3 more)
+Cohesion: 0.10
+Nodes (14): Commentary, pair_entry_card(), pair_facts(), pair_verdict(), _TradeMemo, verdict_of(), _ctx(), _full_facts() (+6 more)
 
 ### Community 2490 - "score_v/base/insight-flows.js"
 Cohesion: 0.09
@@ -13885,21 +13758,25 @@ Nodes (8): clock(), _Contract, _Day, best(), test(), OptionSwings, prominent(), 
 Cohesion: 0.14
 Nodes (16): buysUntil(), clockSecs(), forecastHeadline(), hhmm(), hms(), ideaText(), idEsc(), mins() (+8 more)
 
-### Community 2493 - "apex/reach_score.py"
-Cohesion: 0.14
-Nodes (16): collect(), _line(), main(), report(), tally(), driver_days(), live_day(), load() (+8 more)
+### Community 2493 - "json"
+Cohesion: 0.00
+Nodes (412): check_run(), main(), js(), lock_held(), build(), load(), main(), norms_before() (+404 more)
+
+### Community 2494 - "mend_card2/copy/tests/ideas184_stocks.cjs"
+Cohesion: 0.12
+Nodes (13): expected(), assert, BY, CUTS, fs, path, pub(), ROSTER (+5 more)
 
 ### Community 2495 - "03_work/copy/tests/observer_24dec.cjs"
 Cohesion: 0.14
 Nodes (11): apex, assert, D, {encoder}, files(), fillWith(), fs, LIVE() (+3 more)
 
-### Community 2496 - "OptionSwings"
-Cohesion: 0.07
-Nodes (7): clock(), _Contract, _Day, best(), test(), OptionSwings, prominent()
+### Community 2496 - "_Day"
+Cohesion: 0.15
+Nodes (5): clock(), _Day, best(), test(), prominent()
 
 ### Community 2497 - "_Day"
 Cohesion: 0.06
-Nodes (7): clock(), _Contract, _Day, best(), test(), OptionSwings, prominent()
+Nodes (8): clock(), _Contract, _Day, best(), test(), OptionSwings, prominent(), ranked()
 
 ### Community 2498 - "new/tests/observer_24dec.cjs"
 Cohesion: 0.14
@@ -13917,25 +13794,29 @@ Nodes (11): apex, assert, D, {encoder}, files(), fillWith(), fs, LIVE() (+3 more
 Cohesion: 0.20
 Nodes (14): choose(), morph(), optionMove(), paint(), prepare(), road(), say(), scene() (+6 more)
 
+### Community 2502 - "mend_card2/copy/tests/ideas184_research.cjs"
+Cohesion: 0.13
+Nodes (12): assert, carry(), fs, heldCase(), hold(), key(), ladder(), make() (+4 more)
+
 ### Community 2503 - "agent_learn/b7.py"
 Cohesion: 0.07
 Nodes (8): C_Doubt, C_LossBad, C_PeakBad2, DoubtExit, DoubtExit2, GuestGate, LockTight, Sameside
 
 ### Community 2504 - "ref_node_readline"
 Cohesion: 0.01
-Nodes (148): fs, identity(), main(), advance(), recoverable(), rejectInput(), startDay(), path (+140 more)
+Nodes (160): fs, identity(), main(), advance(), recoverable(), rejectInput(), startDay(), path (+152 more)
 
 ### Community 2505 - "agents/07_work/sim.py"
 Cohesion: 0.17
 Nodes (6): fsm2(), fwd(), ema(), exitc(), fsm(), sigs()
 
-### Community 2506 - "tree1/tests/even_price_195.cjs"
-Cohesion: 0.14
-Nodes (16): A, box, card(), ctl(), ELEVEN, fs, g, net() (+8 more)
+### Community 2506 - "04_work/copy/tests/ideas184_research.cjs"
+Cohesion: 0.13
+Nodes (12): assert, carry(), fs, heldCase(), hold(), key(), ladder(), make() (+4 more)
 
 ### Community 2507 - "_Day"
-Cohesion: 0.09
-Nodes (7): clock(), _Contract, _Day, best(), test(), prominent(), ranked()
+Cohesion: 0.06
+Nodes (8): clock(), _Contract, _Day, best(), test(), OptionSwings, prominent(), ranked()
 
 ### Community 2508 - "renderPos"
 Cohesion: 0.15
@@ -14038,7 +13919,7 @@ Cohesion: 0.17
 Nodes (6): availability(), day(), describe(), guardNote(), report(), schedule()
 
 ### Community 2533 - "run_engine"
-Cohesion: 0.10
+Cohesion: 0.13
 Nodes (15): actions(), compare(), ctx_at(), engine_for(), grid(), _load(), main(), make_day() (+7 more)
 
 ### Community 2534 - "K2/copy3/static/dashboard-health.js"
@@ -14074,8 +13955,8 @@ Cohesion: 0.17
 Nodes (6): availability(), day(), describe(), guardNote(), report(), schedule()
 
 ### Community 2542 - "key"
-Cohesion: 0.06
-Nodes (24): availability(), day(), describe(), flush(), guardNote(), report(), schedule(), b (+16 more)
+Cohesion: 0.04
+Nodes (31): b, J, key(), mine, open, P, S, saved (+23 more)
 
 ### Community 2543 - "copy_fix3/static/dashboard-health.js"
 Cohesion: 0.17
@@ -14089,25 +13970,25 @@ Nodes (8): LiveEvidence, _Sample, Evidence, _Frame, _fresh(), _index(), _price()
 Cohesion: 0.17
 Nodes (6): availability(), day(), describe(), guardNote(), report(), schedule()
 
-### Community 2546 - "_listen"
-Cohesion: 0.09
-Nodes (8): cash(), fees(), test_publish_failure_then_recovery_with_wall_rollback(), test_stalled_child_logged_after_termination(), _at(), _listen(), test_a_connection_made_before_the_open_is_kept_at_0915(), test_a_connection_silent_after_the_open_is_still_replaced()
+### Community 2546 - "clamp"
+Cohesion: 0.25
+Nodes (20): alpha(), clamp(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawTrace() (+12 more)
 
 ### Community 2547 - "copy_fix5/static/dashboard-health.js"
 Cohesion: 0.17
 Nodes (6): availability(), day(), describe(), guardNote(), report(), schedule()
 
-### Community 2548 - "evaluate_entry"
-Cohesion: 0.10
-Nodes (14): base_gate(), _daily_brake(), entry_clock(), evaluate_entry(), evaluate_fade_switch(), evaluate_momentum_entry(), evaluate_random_entry(), evaluate_spike_entry() (+6 more)
+### Community 2548 - "apex/engine/ideas/i14_peak_watch.py"
+Cohesion: 0.20
+Nodes (7): _epoch(), _fin(), _hhmm(), Idea, _smooth(), _tt_hits(), tt_level()
 
 ### Community 2549 - "copy_fix7/static/dashboard-health.js"
 Cohesion: 0.17
 Nodes (6): availability(), day(), describe(), guardNote(), report(), schedule()
 
-### Community 2550 - "a02_ruleG/g2.py"
-Cohesion: 0.13
-Nodes (11): base(), batch(), cr(), fut(), gave_back(), part1(), rule(), part2() (+3 more)
+### Community 2550 - "nil"
+Cohesion: 0.23
+Nodes (19): fxPct(), labSpreadPts(), laptopAlert(), nil(), pct(), prDist(), prGaugeSet(), prInt() (+11 more)
 
 ### Community 2551 - "copy_fix/static/dashboard-health.js"
 Cohesion: 0.17
@@ -14198,8 +14079,8 @@ Cohesion: 0.20
 Nodes (13): assert, B, desk(), fs, held(), heldA(), js, {model,fakeDOM,data,pos,panel,source,section,app} (+5 more)
 
 ### Community 2573 - "tests/test_indicators_6dec.py"
-Cohesion: 0.09
-Nodes (16): _Bk, book(), FakeDay, full(), make_book(), _t(), test_entry_and_exit_events_are_written_before_the_state_is_pushed(), test_every_indicator_gives_only_three_readings() (+8 more)
+Cohesion: 0.08
+Nodes (20): Explicit test boundaries, test_save_keeps_the_previous_file(), _Bk, book(), FakeDay, full(), make_book(), _t() (+12 more)
 
 ### Community 2574 - "mend_page/root/tests/call_ages_25dec.cjs"
 Cohesion: 0.14
@@ -14209,9 +14090,9 @@ Nodes (9): A, assert, fs, held, m, model(), only, path (+1 more)
 Cohesion: 0.20
 Nodes (13): assert, B, desk(), fs, held(), heldA(), js, {model,fakeDOM,data,pos,panel,source,section,app} (+5 more)
 
-### Community 2576 - "mend_card/copy/tests/ideas182_queue.cjs"
-Cohesion: 0.10
-Nodes (13): assert, bounded(), deep(), fs, hold(), key(), ladder(), leaves() (+5 more)
+### Community 2576 - "score/tree/tests/giveback_195.cjs"
+Cohesion: 0.12
+Nodes (13): after(), assert, book(), D23, D24, fs, holding(), near() (+5 more)
 
 ### Community 2577 - "prev/tests/call_ages_25dec.cjs"
 Cohesion: 0.14
@@ -14287,7 +14168,7 @@ Nodes (9): A, assert, fs, held, m, model(), only, path (+1 more)
 
 ### Community 2595 - "A07 | AVWAP, Nifty-50 constituents, support and resistance"
 Cohesion: 0.07
-Nodes (28): 0. Verdict in one page, 2.2 Properties, 2.3 Formula and what it implies, 2.5 Weights file, 2.6 Connection and entitlement risk, 2.7 Counterexamples (invented inputs), 2.8 Supported or assumed, 2. Factor B | Nifty stocks (20 points) (+20 more)
+Nodes (29): 0. Verdict in one page, 1.10 Supported by data or assumed, 1.3 Exact formula, 1.4 Is "average price x cumulative quantity" a correct anchored VWAP?, 1.5 Swing selection: look-ahead and significance, 1.6 Does the data prove a whole 15-minute candle stayed below?, 1.7 Conflicts and double counting, 1.9 Counterexamples (invented inputs) (+21 more)
 
 ### Community 2596 - "21_work/mirror/tests/call_ages_25dec.cjs"
 Cohesion: 0.14
@@ -14322,12 +14203,16 @@ Cohesion: 0.11
 Nodes (36): board(), brief(), comparisons(), control(), peaks(), prices(), step(), extent() (+28 more)
 
 ### Community 2604 - "quick.py"
-Cohesion: 0.22
-Nodes (3): one(), run(), Z
+Cohesion: 0.09
+Nodes (6): one(), run(), Z, C2, C2, Col
 
-### Community 2605 - "tests/test_forecast_lab_days_23dec.py"
-Cohesion: 0.24
-Nodes (5): _boot_lb(), cross_day(), day_summary(), rt(), _day_val()
+### Community 2605 - "main"
+Cohesion: 0.03
+Nodes (34): _boot_lb(), cross_day(), day_summary(), rt(), _day_val(), read_days(), below_normal(), brain_choice() (+26 more)
+
+### Community 2606 - "agent_today/mech.py"
+Cohesion: 0.07
+Nodes (3): tst(), tstat(), ucb()
 
 ### Community 2607 - "labAge"
 Cohesion: 0.15
@@ -14745,9 +14630,9 @@ Nodes (13): control(), step(), last(), memory(), model(), mount(), draw(), drawR
 Cohesion: 0.23
 Nodes (12): create(), load(), piece(), push(), restore(), save(), widen(), mount() (+4 more)
 
-### Community 2711 - "old/apex/engine_main.py"
-Cohesion: 0.01
-Nodes (290): oi_of(), quotes_of(), snapshot_of(), _keep_sampler(), launch(), listen(), _log(), main() (+282 more)
+### Community 2711 - "old/apex/config.py"
+Cohesion: 0.02
+Nodes (96): launch(), _after_close(), freeze_qty(), holiday_coverage_gaps(), is_trading_day(), _last_tuesday(), monthly_expiry(), monthly_expiry_candidates() (+88 more)
 
 ### Community 2712 - "mend_card/cdp.mjs"
 Cohesion: 0.22
@@ -14769,13 +14654,13 @@ Nodes (11): assert, base(), fs, fut(), fw, ist(), lw, oi() (+3 more)
 Cohesion: 0.15
 Nodes (19): clockSecs(), forecastHeadline(), hide(), hms(), ideaText(), idEsc(), keepFut(), oldTag() (+11 more)
 
-### Community 2717 - "_D"
-Cohesion: 0.13
-Nodes (14): _D, _hold_ce(), _level_path(), _noisy(), _strat(), test_lvl_book_fires_on_a_rejection_at_the_next_50pt_level(), test_lvl_book_is_off_on_expiry_days(), test_lvl_book_uses_the_forward_when_the_nifty_print_is_frozen() (+6 more)
+### Community 2717 - "labAge"
+Cohesion: 0.15
+Nodes (19): dmy(), labAge(), labAttr(), labChips(), labCls(), labDay(), labDelay(), labFirst() (+11 more)
 
-### Community 2718 - "test_observer_subscribes_only_to_candle_rooms"
-Cohesion: 0.11
-Nodes (9): resolve(), master(), test_all_rows_and_reconnect(), test_invalid_catalogue_and_ticks(), test_observer_subscribes_only_to_candle_rooms(), master(), test_all_rows_and_reconnect(), test_invalid_catalogue_and_ticks() (+1 more)
+### Community 2718 - "labAge"
+Cohesion: 0.15
+Nodes (19): dmy(), labAge(), labAttr(), labChips(), labCls(), labDay(), labDelay(), labFirst() (+11 more)
 
 ### Community 2719 - "1. Findings, ranked"
 Cohesion: 0.12
@@ -14897,6 +14782,10 @@ Nodes (10): assert, BY, fs, path, pub(), ROSTER, row(), table() (+2 more)
 Cohesion: 0.16
 Nodes (12): assert, check(), fs, head, i, js, NAME, {page} (+4 more)
 
+### Community 2749 - "orig_apex/engine_main.py"
+Cohesion: 0.02
+Nodes (25): account_basis(), account_entry_note(), account_exit_note(), _BasisWindow, conductor_exit_text(), DayNotStarted, _display_quantity(), exit_is_flat() (+17 more)
+
 ### Community 2750 - "orig_apex/static/live-card.js"
 Cohesion: 0.25
 Nodes (13): control(), step(), last(), memory(), model(), mount(), draw(), drawRail() (+5 more)
@@ -14965,9 +14854,9 @@ Nodes (16): _flat(), _held(), _rows(), test_a_losing_held_trade_says_what_nifty_
 Cohesion: 0.10
 Nodes (18): account, assert, card, cut(), document, elements, fs, full (+10 more)
 
-### Community 2768 - "credential_hits"
-Cohesion: 0.12
-Nodes (17): made_up(), value(), word(), plain(), test_quick_way_gives_the_answers_of_the_plain_pattern(), test_quick_way_is_many_times_faster_on_ordinary_text(), test_quick_way_on_the_hard_shapes(), test_scanner_catches_real_shapes() (+9 more)
+### Community 2768 - "labAge"
+Cohesion: 0.15
+Nodes (19): dmy(), labAge(), labAttr(), labChips(), labCls(), labDay(), labDelay(), labFirst() (+11 more)
 
 ### Community 2769 - "after_a/apex/static/live-card.js"
 Cohesion: 0.25
@@ -15005,9 +14894,9 @@ Nodes (10): assert, BY, fs, path, pub(), ROSTER, row(), table() (+2 more)
 Cohesion: 0.19
 Nodes (11): assert, base(), fs, fut(), fw, ist(), lw, oi() (+3 more)
 
-### Community 2778 - "a10_learning_and_audit/learn.py"
-Cohesion: 0.12
-Nodes (11): add(), brief(), fac(), free_walk(), leads(), make_chooser(), ch(), morning() (+3 more)
+### Community 2778 - "labAge"
+Cohesion: 0.15
+Nodes (19): dmy(), labAge(), labAttr(), labChips(), labCls(), labDay(), labDelay(), labFirst() (+11 more)
 
 ### Community 2779 - "labAge"
 Cohesion: 0.17
@@ -15026,12 +14915,12 @@ Cohesion: 0.11
 Nodes (8): ALL, assert, fs, path, R, TOP, vanish, w
 
 ### Community 2783 - "learn_base.py"
-Cohesion: 0.14
+Cohesion: 0.16
 Nodes (4): Brain, Day, feats(), _path()
 
-### Community 2784 - "apex/readings_log.py"
+### Community 2784 - "labAge"
 Cohesion: 0.15
-Nodes (8): line(), _num(), ReadingsLog, _side_file(), put(), test_nothing_on_a_holiday_in_a_simulation_or_from_another_day(), test_one_line_a_minute_in_market_hours_and_never_raises(), test_side_files_only_when_fresh_and_todays()
+Nodes (19): dmy(), labAge(), labAttr(), labChips(), labCls(), labDay(), labDelay(), labFirst() (+11 more)
 
 ### Community 2785 - "score/tree/tests/mend_score2_25dec.cjs"
 Cohesion: 0.05
@@ -15082,7 +14971,7 @@ Cohesion: 0.15
 Nodes (12): 10. What to do, and the pass mark fixed now, 11. Not checked, 1. Verdicts, 28: trying to break the leads, 2. A: the falling knife, 3. B and C: dearer than at the last crossing, 4. D: the option ran ahead of Nifty, 5. E: orbfade. 21 is right (+4 more)
 
 ### Community 2797 - "T"
-Cohesion: 0.10
+Cohesion: 0.09
 Nodes (8): account(), entry(), fees(), load(), main(), play(), score(), T
 
 ### Community 2798 - "K2/root/tests/exact_contract_25dec.cjs"
@@ -15133,9 +15022,9 @@ Nodes (26): assert, keys, A, CARDS, D, disk(), dj, {E,page,memory,data,pos,heldO
 Cohesion: 0.17
 Nodes (8): a, assert, books, fs, pair(), path, state(), w
 
-### Community 2810 - "new/tests/observer187.cjs"
-Cohesion: 0.10
-Nodes (13): apex, assert, before, clock(), closed, current, {EventEmitter}, fs (+5 more)
+### Community 2810 - "K2/root/tests/giveback_195.cjs"
+Cohesion: 0.12
+Nodes (13): after(), assert, book(), D23, D24, fs, holding(), near() (+5 more)
 
 ### Community 2811 - "Already mended by the coordinator (read before you mend or report)"
 Cohesion: 0.15
@@ -15154,8 +15043,8 @@ Cohesion: 0.11
 Nodes (8): ALL, assert, fs, path, R, TOP, vanish, w
 
 ### Community 2815 - "1. Findings, ranked"
-Cohesion: 0.14
-Nodes (14): 1. Findings, ranked, 2. Things that work correctly, 3. What I could not verify, Appendix B2: the other dead panels, B2: dashboard panels that are dead, withheld, greyed or wrong on 22 Dec 2026 (other than the six-factor LIVE score), CRITICAL 2. Fourteen code files were edited during market hours while the system was live; the dashboard the owner sees depends on when the page was last reloaded, Grade against "panels must be glanceable: dials and badges, not paragraphs", HIGH 4. Entry review and the entry journal live only inside one browser tab; nothing is written to disk (+6 more)
+Cohesion: 0.07
+Nodes (21): Book, make_table(), minute_bar(), prior_levels(), 1. Findings, ranked, 2. Things that work correctly, 3. What I could not verify, Appendix B2: the other dead panels (+13 more)
 
 ### Community 2816 - "_BasisWindow"
 Cohesion: 0.11
@@ -15249,9 +15138,9 @@ Nodes (18): alpha(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawT
 Cohesion: 0.15
 Nodes (19): dmy(), labAge(), labAttr(), labChips(), labCls(), labDay(), labDelay(), labFirst() (+11 more)
 
-### Community 2842 - "18_work/mirror/tests/observer187.cjs"
-Cohesion: 0.10
-Nodes (13): apex, assert, before, clock(), closed, current, {EventEmitter}, fs (+5 more)
+### Community 2842 - "mend_card2/copy/tests/giveback_195.cjs"
+Cohesion: 0.12
+Nodes (13): after(), assert, book(), D23, D24, fs, holding(), near() (+5 more)
 
 ### Community 2843 - "zone_sides_25dec.cjs"
 Cohesion: 0.18
@@ -15265,9 +15154,9 @@ Nodes (19): dmy(), labAge(), labAttr(), labChips(), labCls(), labDay(), labDelay
 Cohesion: 0.32
 Nodes (12): prGaugeSet(), prGaugeSvg(), prInt(), prLbl(), probHud(), prRaceBasis(), prTone(), winBadge() (+4 more)
 
-### Community 2846 - "tests/test176_minute.py"
-Cohesion: 0.14
-Nodes (14): live(), test_launch_failure_retries_same_minute(), test_money_snapshot_failure_does_not_consume_the_minute(), test_partial_panel_failure_still_dispatches_other_ready_jobs(), bad(), dispatch(), fail_shadow(), start() (+6 more)
+### Community 2846 - "labAge"
+Cohesion: 0.15
+Nodes (19): dmy(), labAge(), labAttr(), labChips(), labCls(), labDay(), labDelay(), labFirst() (+11 more)
 
 ### Community 2847 - "prEsc"
 Cohesion: 0.38
@@ -15301,17 +15190,17 @@ Nodes (10): 192. How could the shadow books have been improved? The last 30 sess
 Cohesion: 0.18
 Nodes (10): 193. Every trade of every book: why it lost, whether it was bought dear, and the best conductor (25 Dec 2026), 1. The answer, 2. How the trades lost, 3. "Taken a little expensive without any check", 4. The most profitable conductor, 5. Changes and new books tested, 6. The luck check, 7. What to do (+2 more)
 
-### Community 2855 - "score/tree/tests/mend_page_25dec.cjs"
-Cohesion: 0.15
-Nodes (8): A, fs, gg, {page,flat,held,P,PB,OR,near,app}, path, sold, src, w
+### Community 2855 - "patched/tests/giveback_195.cjs"
+Cohesion: 0.12
+Nodes (13): after(), assert, book(), D23, D24, fs, holding(), near() (+5 more)
 
-### Community 2856 - "History"
+### Community 2856 - "04_work/patched/tests/ideas184_research.cjs"
+Cohesion: 0.13
+Nodes (11): assert, fs, heldCase(), hold(), key(), ladder(), make(), path (+3 more)
+
+### Community 2857 - "1. Findings, ranked"
 Cohesion: 0.11
-Nodes (4): Env, History, test_history_series_and_at(), test_history_series_and_at()
-
-### Community 2857 - "tests/test_restricted_books.py"
-Cohesion: 0.25
-Nodes (6): _ctx(), test_check_through_a_book_and_an_unknown_rule(), test_r002_trend_filter(), test_r003_breadth(), test_r004_r005_clock(), test_the_engine_entry_choice_vetoes_and_clears_the_setup()
+Nodes (18): 1. Findings, ranked, 2. Timeline: every signal that reached the account, 3. The two trades in full, 4. Comparison (journal as saved about 10:39), 5. Engine log, 22 Dec, 6. Things that worked correctly, 7. What I could not verify, Appendix B3: today's trades, refusals and the three additions (+10 more)
 
 ### Community 2858 - "B/mirror/tests/anchors171.cjs"
 Cohesion: 0.20
@@ -15373,9 +15262,9 @@ Nodes (24): A, app, cmt, css, cut(), D, flash(), fmt() (+16 more)
 Cohesion: 0.12
 Nodes (12): assert, cachedUI, changing, current, cv, dashboard(), fs, line (+4 more)
 
-### Community 2873 - ".update"
+### Community 2873 - "184 · Response to document 183: every finding checked, fixed where real, with evidence"
 Cohesion: 0.11
-Nodes (10): 1.10 Supported by data or assumed, 1.2 Properties, 1.3 Exact formula, 1.4 Is "average price x cumulative quantity" a correct anchored VWAP?, 1.5 Swing selection: look-ahead and significance, 1.6 Does the data prove a whole 15-minute candle stayed below?, 1.7 Conflicts and double counting, 1.8 Fragility found in the code (not in the documents) (+2 more)
+Nodes (17): 10.1 The four smaller money surfaces (C-02) — now fixed, 10.2 Every exit path and a restart (C-02) — now driven through the publisher and the page, 10.3 First numeric and first qualified reading after each break (C-01) — now recorded, 10.4 Seen in a real browser — partly, 10.5 Tests after the second pass, 10.6 What is still open after the second pass, 10. Second pass, 03:00 to 03:25 IST, 184 · Response to document 183: every finding checked, fixed where real, with evidence (+9 more)
 
 ### Community 2874 - "netMarkup"
 Cohesion: 0.38
@@ -15385,13 +15274,13 @@ Nodes (12): netAge(), netChange(), netDay(), netHud(), netMarkup(), netOwn(), ne
 Cohesion: 0.20
 Nodes (9): app, assert, at, fs, h, open(), { page, surfaces, trade, acct, book, row, pub }, path (+1 more)
 
-### Community 2876 - "sr_pair_cost230.cjs"
-Cohesion: 0.15
-Nodes (11): anchors, assert, books, depth, file, hero, history, market (+3 more)
+### Community 2876 - "score/tree/tests/even_price_195.cjs"
+Cohesion: 0.14
+Nodes (16): A, box, card(), ctl(), ELEVEN, fs, g, net() (+8 more)
 
-### Community 2877 - "labGlance"
-Cohesion: 0.19
-Nodes (13): dmy(), labAttr(), labChips(), labDay(), labDelay(), labGlance(), labImplied(), labIso() (+5 more)
+### Community 2877 - "score/tree/tests/ideas186_levels.cjs"
+Cohesion: 0.14
+Nodes (15): assert, CALLS, confirmed(), {execFileSync}, fs, packet(), path, PUTS (+7 more)
 
 ### Community 2878 - "mend_card2/copy/tests/ideas186_accounts.cjs"
 Cohesion: 0.20
@@ -15409,9 +15298,9 @@ Nodes (9): app, assert, at, fs, h, open(), { page, surfaces, trade, acct, book, 
 Cohesion: 0.12
 Nodes (6): assert, cases, fs, {model,fakeDOM,data,pos,panel,packet,source,section,app}, path, stream
 
-### Community 2882 - "old/tests/test_ui_layout.py"
-Cohesion: 0.12
-Nodes (15): _order(), _read(), test_entry_label_and_forecast_headings(), test_fmt_caches_its_formatter(), test_glance_and_held_rows_keep_their_heights_and_never_cut_text(), test_glance_first_panels(), test_index_has_the_lab_containers(), test_lab_does_not_use_the_trigger_amber() (+7 more)
+### Community 2882 - "K2/root/tests/ideas186_levels.cjs"
+Cohesion: 0.14
+Nodes (15): assert, CALLS, confirmed(), {execFileSync}, fs, packet(), path, PUTS (+7 more)
 
 ### Community 2883 - "mend_page/root/tests/ideas186_accounts.cjs"
 Cohesion: 0.20
@@ -15422,8 +15311,8 @@ Cohesion: 0.14
 Nodes (14): audition(), p(), dead(), firstsig(), grow(), lastday(), lastwk(), melt() (+6 more)
 
 ### Community 2885 - "Doc 65: More ways to trade, a check before buying (16 Nov)"
-Cohesion: 0.14
-Nodes (20): Feed-gap bridging fix in fastlab, Weather photograph (114 items at each entry), Doc 65: More ways to trade, a check before buying (16 Nov), The bench (filler admitted only while its scenario record is positive), ch_break, lvl_trail_re as live filler, No reading at trigger separates losers (19,700 conditions), Rule R-022 (futures on trade's side of VWAP for filler) (+12 more)
+Cohesion: 0.11
+Nodes (24): Feed-gap bridging fix in fastlab, Weather photograph (114 items at each entry), conductor_rt (rent-trail first shadow), Doc 65: More ways to trade, a check before buying (16 Nov), The bench (filler admitted only while its scenario record is positive), ch_break, lvl_trail_re as live filler, No reading at trigger separates losers (19,700 conditions) (+16 more)
 
 ### Community 2886 - "194-04: how old a reading may be, and who counts as "the other books""
 Cohesion: 0.18
@@ -15449,13 +15338,13 @@ Nodes (7): assert, fs, keys, path, state(), stocks(), w
 Cohesion: 0.20
 Nodes (9): app, assert, at, fs, h, open(), { page, surfaces, trade, acct, book, row, pub }, path (+1 more)
 
-### Community 2892 - "_ShadowWriter"
-Cohesion: 0.09
-Nodes (11): _ShadowWriter, test_panel_worker_fifo_shutdown_and_failure(), test_shadow_fault_and_broken_logger_still_drain(), test_shadow_idle_retirement_and_restart(), test_shadow_stall_limit_and_delayed_shutdown(), write(), test_panel_worker_fifo_shutdown_and_failure(), test_shadow_fault_and_broken_logger_still_drain() (+3 more)
+### Community 2892 - "K2/root/tests/stocks_queue_25dec.cjs"
+Cohesion: 0.11
+Nodes (8): ALL, assert, fs, path, R, TOP, vanish, w
 
-### Community 2893 - "old/tests/test171_startup.py"
-Cohesion: 0.15
-Nodes (12): option(), stream(), test_bad_pair_does_not_consume_slots_or_abort_a_valid_role(), test_band_failure_retries_only_unjoined_primary_without_registry_churn(), test_declined_batch_never_makes_feed_live(), test_failed_teardown_keeps_handler_until_disconnect(), test_four_account_default_respects_explicit_controls(), test_full_matrix_reserves_last_slot_for_exact_held_and_rejoins_after_reconnect() (+4 more)
+### Community 2893 - "mend_card2/copy/tests/ideas186_levels.cjs"
+Cohesion: 0.14
+Nodes (15): assert, CALLS, confirmed(), {execFileSync}, fs, packet(), path, PUTS (+7 more)
 
 ### Community 2895 - "agent_brakes/mech.py"
 Cohesion: 0.09
@@ -15466,8 +15355,8 @@ Cohesion: 0.18
 Nodes (10): 05. Buying cheaper, and the price that gives the money back (document 195, decision point 4 and section 3), 1. Answer, 2. The document's claims, 3. The live books, every different trade, all sessions, 4. Beside docs/193, section 3: they agree, 5. What the page says about price today, 6. The change, ready to apply (display only, no trade changes), 7. One line (+2 more)
 
 ### Community 2897 - "t2_tests_fixed/dashboard_169.cjs"
-Cohesion: 0.05
-Nodes (16): rest(), rest(), rest(), rest(), app, assert, CheckClock, fs (+8 more)
+Cohesion: 0.06
+Nodes (14): rest(), rest(), app, assert, CheckClock, fs, model(), w (+6 more)
 
 ### Community 2898 - "195 / 09. What LIVE recorded, and why the futures level chart kept restarting"
 Cohesion: 0.18
@@ -15529,6 +15418,10 @@ Nodes (11): B, Day, opp(), policy2(), make(), p(), make(), p() (+3 more)
 Cohesion: 0.11
 Nodes (8): ALL, assert, fs, path, R, TOP, vanish, w
 
+### Community 2913 - "04_work/copy/tests/ideas186_levels.cjs"
+Cohesion: 0.14
+Nodes (15): assert, CALLS, confirmed(), {execFileSync}, fs, packet(), path, PUTS (+7 more)
+
 ### Community 2914 - "tests/ideas186_accounts.cjs"
 Cohesion: 0.20
 Nodes (9): app, assert, at, fs, h, open(), { page, surfaces, trade, acct, book, row, pub }, path (+1 more)
@@ -15536,6 +15429,10 @@ Nodes (9): app, assert, at, fs, h, open(), { page, surfaces, trade, acct, book, 
 ### Community 2915 - "old/apex/static/insight-research.js"
 Cohesion: 0.13
 Nodes (34): affordable(), bidLadder(), bookEvents(), capped(), contextSources(), costContext(), create(), sample() (+26 more)
+
+### Community 2916 - "patched04/tests/even_price_195.cjs"
+Cohesion: 0.14
+Nodes (16): A, box, card(), ctl(), ELEVEN, fs, g, net() (+8 more)
 
 ### Community 2917 - "t2_check.py"
 Cohesion: 0.33
@@ -15590,8 +15487,8 @@ Cohesion: 0.20
 Nodes (9): 1. The answer, 2. The accounts, losing trades first, 3. My four ideas (10 settings; three rebuilt pools: pair, c20_9y + pair, five Leaders), 4. Real trades, read from the tape, 5. What to change (nothing on the live account; apex_edge and spot_orb45 untouched), 6. Not checked, and limits, Agent 14. The accounts, part 1: how 23 accounts choose among the books (24 Dec night), It is the pool (+1 more)
 
 ### Community 2930 - "fixcopy/research/audits/doc205/shadow_report.py"
-Cohesion: 0.15
-Nodes (18): _bid(), decisions(), early_exit(), _frame(), _future(), _ns(), _positive(), _quote() (+10 more)
+Cohesion: 0.06
+Nodes (33): cell(), confirm(), history(), run(), train_day(), account(), _bid(), decisions() (+25 more)
 
 ### Community 2931 - "07_work/copy/tests/trade_view_25dec.cjs"
 Cohesion: 0.17
@@ -15606,28 +15503,28 @@ Cohesion: 0.22
 Nodes (6): assert, {E,page,memory,data,pos,heldOf}, fs, model(), path, read()
 
 ### Community 2934 - "_engine"
-Cohesion: 0.13
+Cohesion: 0.15
 Nodes (19): _engine(), _fail(), _step(), test_busy_premium_producer_cannot_lose_alert_at_drain_boundary(), finish(), __iter__(), test_busy_rollover_waits_for_prior_session_before_loading_or_replacing(), test_failed_handoff_and_failed_log_still_dispatch_other_panels() (+11 more)
 
-### Community 2935 - "Book"
-Cohesion: 0.12
-Nodes (10): _account_row(), _account_totals(), amount(), Book, _entry_observers(), _exit_observers(), _mid(), _num() (+2 more)
+### Community 2935 - "tests/test_c20_9y.py"
+Cohesion: 0.18
+Nodes (9): _Core, _D, _run(), _S, test_call_wall_just_ahead_refuses_a_ce_buy_on_normal_days_only(), test_calm_iv_and_no_wall_lets_the_buy_through(), test_counter_range_veto_on_0dte(), test_iv_spike_refuses_the_buy() (+1 more)
 
-### Community 2936 - "counts.mjs"
-Cohesion: 0.17
-Nodes (10): cand, cur, gaps, o, q(), raw, rawHeld, show() (+2 more)
+### Community 2936 - "tests/test_tradecard_13dec.py"
+Cohesion: 0.19
+Nodes (12): _engine_stub(), _pos(), _table(), test_a_card_built_at_held_zero_carries_a_number_from_the_books_own_record(), test_a_trade_that_follows_another_inside_the_clock_gets_its_own_card_at_once(), test_card_at_entry_and_while_held(), test_card_never_reads_like_advice_and_survives_bad_input(), test_the_entry_number_holds_for_the_first_minute_then_the_in_trade_count_takes_over() (+4 more)
 
-### Community 2937 - "a06_counts/a6.py"
-Cohesion: 0.13
-Nodes (14): batch(), cr(), done(), lost(), make(), rule(), score(), show() (+6 more)
+### Community 2937 - "drawTriangle"
+Cohesion: 0.32
+Nodes (17): alpha(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawTrace(), drawTriangle() (+9 more)
 
 ### Community 2938 - "before/doc194_missing_cases_25dec.cjs"
 Cohesion: 0.22
 Nodes (6): assert, {E,page,memory,data,pos,heldOf}, fs, model(), path, read()
 
-### Community 2939 - "Gate"
-Cohesion: 0.10
-Nodes (10): Gate, irls(), KNN, Logit, LogitFade, NB, Ridge, stack() (+2 more)
+### Community 2939 - "apex/static/dashboard-health.js"
+Cohesion: 0.15
+Nodes (9): availability(), day(), describe(), guardNote(), report(), schedule(), 3. Scope and Methodology, Explicit Verification Boundaries (+1 more)
 
 ### Community 2940 - "main"
 Cohesion: 0.08
@@ -15641,9 +15538,9 @@ Nodes (14): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role &
 Cohesion: 0.22
 Nodes (6): assert, {E,page,memory,data,pos,heldOf}, fs, model(), path, read()
 
-### Community 2943 - "mend_card/copy/tests/ideas182_writers.cjs"
-Cohesion: 0.12
-Nodes (13): assert, comparable(), fs, inOrder, make(), path, plain(), read() (+5 more)
+### Community 2943 - "score/tree/tests/evidence194_25dec.cjs"
+Cohesion: 0.13
+Nodes (15): assert, card, flat, forecast, fs, held, heroes, js (+7 more)
 
 ### Community 2944 - "probHud"
 Cohesion: 0.32
@@ -15702,24 +15599,24 @@ Cohesion: 0.20
 Nodes (9): 18. Will a level hold? (document 195: point 7 second half, 6.2 rows 2 and 3, "Defence", "At contact"), Design, fixed before looking, Fixes, In short, "More numbers made it worse": solid or luck? (looking back), My three additions, at contact, Not checked, The document's claims (+1 more)
 
 ### Community 2958 - "sma"
-Cohesion: 0.08
-Nodes (28): _absorb(), absorb_events(), _bb(), _bocpd(), _bv(), _cusum(), _exh(), exhaust_events() (+20 more)
+Cohesion: 0.09
+Nodes (25): _absorb(), absorb_events(), _bb(), _bocpd(), _bv(), _cusum(), _exh(), exhaust_events() (+17 more)
 
 ### Community 2959 - "25. Check of agents 01, 02 and 06 (the account's record, the prices, the other books and the page)"
 Cohesion: 0.20
 Nodes (9): 1. Answer, 25. Check of agents 01, 02 and 06 (the account's record, the prices, the other books and the page), 2. What stood up, 3. What I correct, 4. The purchase rule of 02, tested on whole trades (its report judged purchases and sales apart), 5. What I overturn, 6. The patches, on fresh copies of the present files (still unchanged at 19:07), 7. For the owner (+1 more)
 
-### Community 2960 - "run"
-Cohesion: 0.11
-Nodes (9): test_retry_copies_whole_stabilized_rows(), test_two_row_collision_one_stays_unavailable(), run(), test_loop_a_table_that_cannot_open_never_touches_the_sampler(), table(), test_loop_one_injected_exception_keeps_the_sampler(), sample(), test_loop_sampler_without_interrupt_is_rebuilt() (+1 more)
+### Community 2960 - "tree2/tests/acceptance171.cjs"
+Cohesion: 0.12
+Nodes (6): assert, cases, fs, {model,fakeDOM,data,pos,panel,packet,source,section,app}, path, stream
 
 ### Community 2961 - "tests/doc194_missing_cases_25dec.cjs"
 Cohesion: 0.22
 Nodes (6): assert, {E,page,memory,data,pos,heldOf}, fs, model(), path, read()
 
 ### Community 2962 - "Evidence"
-Cohesion: 0.13
-Nodes (8): LiveEvidence, _Sample, Evidence, _Frame, _fresh(), _index(), _price(), _stamp()
+Cohesion: 0.11
+Nodes (11): LiveEvidence, _Sample, Evidence, _Frame, _fresh(), _index(), _price(), _stamp() (+3 more)
 
 ### Community 2963 - "13_work/live.py"
 Cohesion: 0.33
@@ -15734,12 +15631,20 @@ Cohesion: 0.16
 Nodes (23): Doc 70: Regime-Decoupled Master Ensemble (Gemini, 21 Nov), Exhaustion and momentum-climax vetoes, regime_mode / regime_admit routing, Sweet-spot trailing (+8% arm, +2% BE, 120 s stall lock 55%), 20-agent quantitative council findings, Doc 71: Independent teardown of doc 70 (21 Nov), Advertised economics not established (baseline 9 sessions vs 25), P1: promoted books do not implement the advertised exit package (+15 more)
 
 ### Community 2966 - "mend_score2/before/insights.js"
-Cohesion: 0.17
-Nodes (22): awaiting(), basketRows(), changes(), checks(), contributions(), detail(), entryReading(), expanded() (+14 more)
+Cohesion: 0.10
+Nodes (50): announce(), awaiting(), basketRows(), bookRows(), changes(), checkAge(), checks(), contributions() (+42 more)
 
 ### Community 2967 - "18_work/mirror/tests/stocks_queue_25dec.cjs"
 Cohesion: 0.11
 Nodes (8): ALL, assert, fs, path, R, TOP, vanish, w
+
+### Community 2968 - "K2/root/tests/evidence194_25dec.cjs"
+Cohesion: 0.13
+Nodes (15): assert, card, flat, forecast, fs, held, heroes, js (+7 more)
+
+### Community 2969 - "_Wall"
+Cohesion: 0.17
+Nodes (3): Idea, _ok(), _Wall
 
 ### Community 2970 - "01 Pullback family, trade by trade (25 Dec 2026)"
 Cohesion: 0.22
@@ -15869,9 +15774,9 @@ Nodes (8): Counts (same counter on both pages: a word has a letter, a number is 
 Cohesion: 0.25
 Nodes (9): corners(), councilText(), isSpotMode(), pairOn(), plainFlat(), renderVerdict(), renderWaits(), spotCorners() (+1 more)
 
-### Community 3002 - "feed"
+### Community 3002 - "mend_card2/copy/tests/evidence194_25dec.cjs"
 Cohesion: 0.13
-Nodes (16): feed(), owner(), spike(), test_bounce_from_todays_own_line_is_named(), test_d229_restart_keeps_observed_swings_but_resets_all_timing(), make(), sample(), test_owner_sequence_passes_on_rolling_minutes_where_clock_blocks_fail() (+8 more)
+Nodes (15): assert, card, flat, forecast, fs, held, heroes, js (+7 more)
 
 ### Community 3003 - "01: the top call after a view change, and old readings in a new trade's total"
 Cohesion: 0.22
@@ -15941,9 +15846,9 @@ Nodes (8): 1. Answer, 26. A sceptic's check of agents 03, 04, 05 and 20 (documen
 Cohesion: 0.20
 Nodes (7): assert, fs, keys, path, state(), stocks(), w
 
-### Community 3020 - "mend_card/copy/tests/ideas182_avwap.cjs"
-Cohesion: 0.12
-Nodes (13): assert, bounce(), c5(), CALLS, flag(), fs, keys, packet() (+5 more)
+### Community 3020 - "copy/apex/engine/agree.py"
+Cohesion: 0.18
+Nodes (9): bucket(), chance(), history(), is_voice(), load(), _one_day(), table(), update() (+1 more)
 
 ### Community 3021 - "07_work/copy/tests/anchors171.cjs"
 Cohesion: 0.20
@@ -16010,16 +15915,16 @@ Cohesion: 0.25
 Nodes (7): Agent 16: Forecast at a glance, Forecast, Indicator count, Indicator breaches (25 Dec 2026), Every block (marks: useful / clear / true / alive, 0 to 5), Not checked, Ranked faults, Replacement: one strip, "FORECAST", Sizes at 1366 wide, Traps for whoever edits this
 
 ### Community 3037 - "Agent 17: Trigger, Futures 5 minutes, OI money map, Shadow books, Ideas board, Straddle watch"
-Cohesion: 0.25
-Nodes (6): Agent 17: Trigger, Futures 5 minutes, OI money map, Shadow books, Ideas board, Straddle watch, Faults, worst first, How it was seen, and what was not checked, Panels, Values checked against the records, _G
+Cohesion: 0.16
+Nodes (11): Agent 17: Trigger, Futures 5 minutes, OI money map, Shadow books, Ideas board, Straddle watch, Faults, worst first, How it was seen, and what was not checked, Panels, Values checked against the records, FUZZ(), _G, Live (+3 more)
 
 ### Community 3038 - "Proven and still open, 25 Dec 19:45 (testers K1 and K3, and the sceptic of the lists). Full texts: `faults_all.json` (collect.py makes it anew)."
 Cohesion: 0.25
 Nodes (7): at the end, whoever is last, card (live-card.js/.css, score-trail.js/.css), From tester K6 (handed in 21:09), full text and ready replacements in K6.md and K6/page_fixes.py, page (app.js, index.html, style.css, folds.js) — the coordinator is on these, on a copy, Proven and still open, 25 Dec 19:45 (testers K1 and K3, and the sceptic of the lists). Full texts: `faults_all.json` (collect.py makes it anew)., python, score (insights.js/.css, insight-*.js, dashboard-health.js, session_evidence.cjs)
 
-### Community 3039 - "mend_card/copy/tests/ideas182_levels.cjs"
+### Community 3039 - "07_work/copy/tests/acceptance171.cjs"
 Cohesion: 0.12
-Nodes (14): assert, band, fs, HEAD, hms(), HOLD, ladder(), packet() (+6 more)
+Nodes (6): assert, cases, fs, {model,fakeDOM,data,pos,panel,packet,source,section,app}, path, stream
 
 ### Community 3040 - "agent_market/b5.py"
 Cohesion: 0.11
@@ -16070,8 +15975,8 @@ Cohesion: 0.39
 Nodes (4): _decay(), _r(), _slots(), _v()
 
 ### Community 3053 - "score.cjs"
-Cohesion: 0.03
-Nodes (60): 199 · Market evidence and daily support/resistance records, 1. Daily high and low, 2. The redesigned score, 3. Verification record, Correcting uncertainty at the source, Evidence at purchase, Observer cost, Where to look (+52 more)
+Cohesion: 0.10
+Nodes (15): a, assert, b, bad, c, calc, fs, invalid (+7 more)
 
 ### Community 3054 - "mend_card2/copy/tests/acceptance171.cjs"
 Cohesion: 0.12
@@ -16093,17 +15998,17 @@ Nodes (4): day(), rec(), seq(), sims()
 Cohesion: 0.11
 Nodes (3): Companions, helper_env(), _St
 
-### Community 3063 - "mend_card/copy/tests/ideas184_stocks.cjs"
-Cohesion: 0.12
-Nodes (13): expected(), assert, BY, CUTS, fs, path, pub(), ROSTER (+5 more)
+### Community 3063 - "main"
+Cohesion: 0.16
+Nodes (11): main(), advance(), append(), cancelSwap(), closeLog(), panelData(), place(), recoverable() (+3 more)
 
 ### Community 3064 - "doc195/14_work/stats.py"
 Cohesion: 0.38
 Nodes (3): groups(), line(), show()
 
-### Community 3066 - "mend_card/copy/tests/ideas184_research.cjs"
-Cohesion: 0.13
-Nodes (12): assert, carry(), fs, heldCase(), hold(), key(), ladder(), make() (+4 more)
+### Community 3066 - "s3b_events.py"
+Cohesion: 0.14
+Nodes (6): table(), perm_test(), val(), residual_paths(), stocks(), win()
 
 ### Community 3067 - "levels237.cjs"
 Cohesion: 0.12
@@ -16141,9 +16046,9 @@ Nodes (6): Faults (all seen at least twice, but K5-11: one picture, the text 12 
 Cohesion: 0.29
 Nodes (6): Expectations that followed a decided item (no other was weakened), For another file (written, not applied), Second mender of the card, night of 25 to 26 December (23:00 to 00:55), Tests on the real tree after the last install (00:47), To know, To redo
 
-### Community 3077 - "choose15dec/verify.py"
-Cohesion: 0.23
-Nodes (6): clockB(), admit(), rest(), sched(), admit(), tod()
+### Community 3077 - "test_lab243.py"
+Cohesion: 0.17
+Nodes (8): build_inp(), read_table(), sister_prices(), read(), test_commit_during_copy_and_last_retry_keeps_other_rows(), test_odd_rows_unavailable_after_five_retries_and_recover(), test_refused_or_failed_copy_releases_mapping_for_next_reader(), test_stable_copy_is_private_and_releases_mapping()
 
 ### Community 3078 - "Document 195: check every claim, then say exactly what to correct (25 Dec 2026)"
 Cohesion: 0.29
@@ -16183,15 +16088,19 @@ Nodes (6): 19. After a level breaks (document 195, section 6.3), Buy the break: 
 
 ### Community 3088 - "_band"
 Cohesion: 0.07
-Nodes (27): _adx(), _band(), _cam(), compute(), _cpr(), _dayagg(), _dmi(), f() (+19 more)
+Nodes (24): _band(), _cam(), compute(), _cpr(), _dayagg(), _fractal(), _mp(), _orb() (+16 more)
 
 ### Community 3090 - "backup_before_install/apex/config.py"
-Cohesion: 0.05
-Nodes (34): _after_close(), flatten_at(), freeze_qty(), hm(), holiday_coverage_gaps(), is_trading_day(), last_entry(), _last_tuesday() (+26 more)
+Cohesion: 0.09
+Nodes (19): _after_close(), flatten_at(), freeze_qty(), holiday_coverage_gaps(), is_trading_day(), _last_tuesday(), monthly_expiry(), monthly_expiry_candidates() (+11 more)
 
-### Community 3092 - "probHud"
-Cohesion: 0.32
-Nodes (12): prGaugeSet(), prGaugeSvg(), prInt(), prLbl(), probHud(), prRaceBasis(), prTone(), winBadge() (+4 more)
+### Community 3091 - "25_work/grid.py"
+Cohesion: 0.33
+Nodes (3): show(), brk(), feats()
+
+### Community 3092 - "B/mirror/tests/acceptance171.cjs"
+Cohesion: 0.12
+Nodes (6): assert, cases, fs, {model,fakeDOM,data,pos,panel,packet,source,section,app}, path, stream
 
 ### Community 3094 - "before/tests/resets195_25dec.cjs"
 Cohesion: 0.12
@@ -16200,6 +16109,10 @@ Nodes (9): assert, FILE, fs, fut(), HELD, js, path, {rig,pos,base,day} (+1 more)
 ### Community 3095 - "basket"
 Cohesion: 0.12
 Nodes (25): addPivots(), anchor(), basket(), carried(), facts(), fit(), fitted(), pairOf() (+17 more)
+
+### Community 3096 - "score/tree/tests/observer_24dec.cjs"
+Cohesion: 0.14
+Nodes (11): apex, assert, D, {encoder}, files(), fillWith(), fs, LIVE() (+3 more)
 
 ### Community 3098 - "28_work/a2.py"
 Cohesion: 0.53
@@ -16281,25 +16194,25 @@ Nodes (12): app, assert, CheckClock, fs, model(), w, panel(), panels (+4 more)
 Cohesion: 0.12
 Nodes (25): addPivots(), anchor(), basket(), carried(), facts(), fit(), fitted(), pairOf() (+17 more)
 
-### Community 3122 - "hh"
-Cohesion: 0.10
-Nodes (27): _chand(), _chop(), _div_cvd(), _div_mfi(), _div_obv(), _div_rsi(), _div_rsi_h(), _diverge() (+19 more)
+### Community 3122 - "S"
+Cohesion: 0.21
+Nodes (12): _div_cvd(), _div_mfi(), _div_obv(), _div_rsi(), _div_rsi_h(), _diverge(), _dmi(), f() (+4 more)
 
 ### Community 3128 - "score_v/tree/tests/dashboard_169.cjs"
 Cohesion: 0.07
 Nodes (12): app, assert, CheckClock, fs, model(), w, panel(), panels (+4 more)
 
-### Community 3129 - "atm_iv"
-Cohesion: 0.03
-Nodes (29): ridge_fit(), ridge_lodo(), table(), GHMM, book_feats(), daydiff(), loo_book(), causal_sigma() (+21 more)
+### Community 3129 - "s1_price.py"
+Cohesion: 0.13
+Nodes (7): causal_sigma(), cusum(), onset_score(), seg_table(), segments(), truth_minute(), zigzag()
 
 ### Community 3131 - "basket"
 Cohesion: 0.12
 Nodes (25): addPivots(), anchor(), basket(), carried(), facts(), fit(), fitted(), pairOf() (+17 more)
 
-### Community 3132 - "fixcopy/research/audits/doc203/pricing.py"
-Cohesion: 0.18
-Nodes (21): affordable(), aligned(), at(), change(), features(), fees(), future(), key() (+13 more)
+### Community 3132 - "old/apex/engine/sidenow.py"
+Cohesion: 0.17
+Nodes (8): _last(), load(), read(), record(), _fwd(), test_four_readings_and_the_side_they_give(), test_the_counted_record_is_read_by_agreement_and_day_kind(), test_the_voice_names_the_book_in_plain_words()
 
 ### Community 3133 - "fixed/session-panel.js"
 Cohesion: 0.11
@@ -16312,6 +16225,10 @@ Nodes (24): addPivots(), anchor(), basket(), carried(), facts(), fit(), fitted()
 ### Community 3135 - "07_work/copy/apex/static/dashboard-health.js"
 Cohesion: 0.17
 Nodes (6): availability(), day(), describe(), guardNote(), report(), schedule()
+
+### Community 3136 - "Second pass — attempts to disprove failures and concrete repairs"
+Cohesion: 0.12
+Nodes (15): A. Pin the right contract while preserving the eight, B. A quote change can have multiple explanations, D. Preserve what was knowable at the time, E. Explain all-in costs and why an otherwise attractive row disappears, Evidence required before changing this assessment, G. Giveback can start before a warning and persist below entry, H. A fresh page can still select an older grade, Minimal change to consider after close (+7 more)
 
 ### Community 3137 - "tail.md"
 Cohesion: 0.40
@@ -16333,9 +16250,9 @@ Nodes (13): expected(), assert, BY, CUTS, fs, path, pub(), ROSTER (+5 more)
 Cohesion: 0.13
 Nodes (12): assert, carry(), fs, heldCase(), hold(), key(), ladder(), make() (+4 more)
 
-### Community 3142 - "research/audits/doc203/pricing.py"
-Cohesion: 0.18
-Nodes (21): affordable(), aligned(), at(), change(), features(), fees(), future(), key() (+13 more)
+### Community 3142 - "K2/root/tests/observer_24dec.cjs"
+Cohesion: 0.14
+Nodes (11): apex, assert, D, {encoder}, files(), fillWith(), fs, LIVE() (+3 more)
 
 ### Community 3143 - "07_work/copy/tests/call_ages_25dec.cjs"
 Cohesion: 0.14
@@ -16377,17 +16294,17 @@ Nodes (23): activity(), candidateMap(), choose(), clear(), detail(), draw(), Hea
 Cohesion: 0.12
 Nodes (23): activity(), candidateMap(), choose(), clear(), detail(), draw(), Health(), identity() (+15 more)
 
-### Community 3170 - "host_perf_fix_copy.py"
-Cohesion: 0.15
-Nodes (11): _append(), _counters(), sample(), ensure_live_priority(), live_dispatch(), on_battery(), _power(), _Power (+3 more)
+### Community 3170 - "mend_card2/copy/tests/observer_24dec.cjs"
+Cohesion: 0.14
+Nodes (11): apex, assert, D, {encoder}, files(), fillWith(), fs, LIVE() (+3 more)
 
 ### Community 3171 - "B/mirror/tests/ideas182_panels.cjs"
 Cohesion: 0.18
 Nodes (7): assert, fs, h, P, path, queue, stop
 
-### Community 3172 - "score/tree/tests/ideas182_panels.cjs"
-Cohesion: 0.18
-Nodes (7): assert, fs, h, P, path, queue, stop
+### Community 3172 - "extremes_extra.cjs"
+Cohesion: 0.16
+Nodes (12): assert, fs, open, pair(), path, pub(), sample(), stamp() (+4 more)
 
 ### Community 3174 - "Agent 13 plan. Written after the description of the books, before any rule result (24 Dec, night)"
 Cohesion: 0.50
@@ -16409,6 +16326,10 @@ Nodes (3): Known facts, Rules, The owner's screen: brief for 30 agents (25 Dec 2
 Cohesion: 0.16
 Nodes (5): collect(), inputs(), LiveSamples, append(), edit()
 
+### Community 3233 - "now/apex/engine/summit_odds.py"
+Cohesion: 0.17
+Nodes (8): save_snapshot(), chance(), _chance(), features(), load(), load_pair(), predict(), prior()
+
 ### Community 3234 - "08_work/run_tests.sh"
 Cohesion: 0.50
 Nodes (3): APEX_PORT, PYTHONDONTWRITEBYTECODE, run_tests.sh script
@@ -16421,9 +16342,9 @@ Nodes (3): APEX_PORT, PYTHONDONTWRITEBYTECODE, run_tests.sh script
 Cohesion: 0.50
 Nodes (3): APEX_PORT, PYTHONDONTWRITEBYTECODE, run_tests.sh script
 
-### Community 3237 - "evalx.py"
+### Community 3237 - "03_work/sim.py"
 Cohesion: 0.16
-Nodes (16): boot(), dayrets(), facts(), first(), fm(), lodo(), lodo_days(), name() (+8 more)
+Nodes (6): Day, exit_(), frame(), run(), sec(), trade()
 
 ### Community 3238 - "16_work/run_tests.sh"
 Cohesion: 0.50
@@ -16447,15 +16368,15 @@ Nodes (5): collect(), inputs(), LiveSamples, append(), edit()
 
 ### Community 3250 - "old/tests/test_wp5.py"
 Cohesion: 0.02
-Nodes (87): _files(), stamp(), attach(), build(), _dashboard_ticks(), dayrange(), index(), _index_html() (+79 more)
+Nodes (98): _files(), stamp(), ages(), attach(), build(), _dashboard_ticks(), dayrange(), evidence() (+90 more)
 
 ### Community 3255 - "05_work/patched/tests/live_card_25dec.cjs"
 Cohesion: 0.15
 Nodes (9): A, ctl(), fs, g, NAMES, once(), path, S (+1 more)
 
-### Community 3269 - "fam"
-Cohesion: 0.15
-Nodes (14): fam(), idx(), last_loss(), moved(), rule(), skipped(), rule(), timed() (+6 more)
+### Community 3269 - "a01_length/lib.py"
+Cohesion: 0.05
+Nodes (29): cr(), fam(), idx(), last_loss(), moved(), rule(), show(), skipped() (+21 more)
 
 ### Community 3271 - "copy2/tests/live_card_25dec.cjs"
 Cohesion: 0.15
@@ -16466,8 +16387,8 @@ Cohesion: 0.15
 Nodes (28): clamp(), exitClock(), fixedStop(), futNow(), mmss(), prDist(), prGaugeSet(), prGaugeSvg() (+20 more)
 
 ### Community 3281 - "04_work/copy/apex/static/session-panel.js"
-Cohesion: 0.05
-Nodes (41): activity(), candidateMap(), choose(), clear(), detail(), Health(), identity(), load() (+33 more)
+Cohesion: 0.12
+Nodes (20): count(), activity(), candidateMap(), choose(), clear(), detail(), Health(), identity() (+12 more)
 
 ### Community 3283 - "old/apex/engine/tradecard/__init__.py"
 Cohesion: 0.14
@@ -16497,13 +16418,13 @@ Nodes (19): dmy(), labAge(), labAttr(), labChips(), labCls(), labDay(), labDelay
 Cohesion: 0.08
 Nodes (23): A, call(), cut(), D, disk(), dj, {E,page,memory,data,pos,heldOf}, flat() (+15 more)
 
-### Community 3300 - "1. Findings, ranked"
-Cohesion: 0.11
-Nodes (7): Book, make_table(), minute_bar(), option_row(), mean(), prior_levels(), test_dashboard_prior_padding_cannot_move_today_into_future()
+### Community 3300 - "serve.py"
+Cohesion: 0.19
+Nodes (9): F(), walk(), a(), b(), c(), d(), set_(), st() (+1 more)
 
-### Community 3301 - "fixture"
-Cohesion: 0.31
-Nodes (6): context(), fixture(), make_signal(), NativeTests, prepare(), proposal()
+### Community 3301 - "Do the readings behind the LIVE call pick winners?"
+Cohesion: 0.14
+Nodes (14): callMark(), callTotal(), A partial version of the total, Answer, Books on the opposite side, Do the readings behind the LIVE call pick winners?, Files, Limits (+6 more)
 
 ### Community 3302 - "labAge"
 Cohesion: 0.15
@@ -16533,9 +16454,9 @@ Nodes (12): assert, check(), fs, head, i, js, NAME, {page} (+4 more)
 Cohesion: 0.06
 Nodes (5): _display_quantity(), fnum(), _PublicationStats, _publish_clock(), reason_cls()
 
-### Community 3435 - "mend_card/copy/tests/giveback_195.cjs"
-Cohesion: 0.12
-Nodes (13): after(), assert, book(), D23, D24, fs, holding(), near() (+5 more)
+### Community 3435 - "Document 196 — The new screen: what is done and what is left (26 Dec 2026)"
+Cohesion: 0.13
+Nodes (14): 10. Monday morning, for the owner, 1. In one minute, 2. What was built and where the records are, 3. What is proven, and how to prove it again, 4.1 An independent look at what was installed after 00:06 on 26 Dec, 4.2 Open faults, 4.3 Then, 4. Left, needed before Monday 09:15 (+6 more)
 
 ### Community 3436 - "old/tests/mend_score_25dec.cjs"
 Cohesion: 0.08
@@ -16554,12 +16475,12 @@ Cohesion: 0.15
 Nodes (7): assert, call, cases, fs, P, path, R
 
 ### Community 3507 - "21_work/mirror/tests/ideas182_levels.cjs"
-Cohesion: 0.13
-Nodes (13): assert, band, fs, HEAD, hms(), HOLD, ladder(), path (+5 more)
-
-### Community 3508 - "backfill_unrecorded"
 Cohesion: 0.12
-Nodes (9): backfill_unrecorded(), _BookRecord, is_cas_trade(), _is_trading(), _load_days(), _missing_export(), _net_pct(), _read_days_rows() (+1 more)
+Nodes (14): assert, band, fs, HEAD, hms(), HOLD, ladder(), packet() (+6 more)
+
+### Community 3508 - "198 · Why “Well supported” appeared zero times"
+Cohesion: 0.13
+Nodes (15): 198 · Why “Well supported” appeared zero times, 1. Which readings were counted?, 2. The three tests that determine the outcome, 3. Every raw reading at or above +35, 4. What the six budgets actually contributed, 5. What happened during the eight real trades?, 6. Does the problem extend beyond the visible pair?, 7. Which proposed fixes could explain the count? (+7 more)
 
 ### Community 3509 - "research/audits/doc205/shadow_policies.py"
 Cohesion: 0.28
@@ -16573,17 +16494,17 @@ Nodes (9): assert, fs, js, Node, path, read(), ST, vm (+1 more)
 Cohesion: 0.08
 Nodes (22): a, after, assert, b, bare(), ce, changed, end (+14 more)
 
-### Community 3512 - "test_stuck_provider_or_disk_cannot_hold_child_cleanup"
-Cohesion: 0.13
-Nodes (12): launcher(), launch(), tick(), test_no_sampler_elsewhere(), test_partial_start_failure_stops_immediately(), start(), thread(), test_stop_wakes_sampler_and_closes_query() (+4 more)
+### Community 3512 - "B/fix/tests/flows171.cjs"
+Cohesion: 0.15
+Nodes (9): assert, fs, hold(), key(), make(), path, vm, warm() (+1 more)
 
 ### Community 3513 - "prev/tests/peer171.cjs"
 Cohesion: 0.13
 Nodes (8): app, assert, factor, fs, path, peers, target, w
 
-### Community 3528 - "loss"
-Cohesion: 0.08
-Nodes (26): loss(), pairs(), rule(), _N, g2x(), rule(), fam(), bg_base() (+18 more)
+### Community 3528 - "bkit.py"
+Cohesion: 0.01
+Nodes (129): loss(), base(), batch(), cr(), fut(), gave_back(), part1(), rule() (+121 more)
 
 ### Community 3532 - "old/tests/test_winchance_12dec.py"
 Cohesion: 0.21
@@ -16602,8 +16523,8 @@ Cohesion: 0.12
 Nodes (6): assert, cases, fs, {model,fakeDOM,data,pos,panel,packet,source,section,app}, path, stream
 
 ### Community 3702 - "old/tests/test_c20_9s.py"
-Cohesion: 0.16
-Nodes (9): KitStrategy, _SIMixin, Strategy, _D, _S, test_a_fresh_impulse_or_an_expiry_day_is_left_alone(), test_a_pullback_on_an_old_impulse_is_refused_on_normal_days(), test_registered_as_shadow_beside_c20_9x() (+1 more)
+Cohesion: 0.08
+Nodes (16): KitStrategy, _SIMixin, Strategy, _Core, _D, _S, test_a_fresh_impulse_or_an_expiry_day_is_left_alone(), test_a_pullback_on_an_old_impulse_is_refused_on_normal_days() (+8 more)
 
 ### Community 3704 - "score/tree/apex/static/commentary.js"
 Cohesion: 0.19
@@ -16614,8 +16535,8 @@ Cohesion: 0.15
 Nodes (9): A, ctl(), fs, g, NAMES, once(), path, S (+1 more)
 
 ### Community 3706 - "Doc 113: independent verification of Docs 106-112"
-Cohesion: 0.14
-Nodes (17): 500 deterministic verifiers (Agent 001-500), Causal 1-second tick replay of Doc 109 pool (fastlab), Winners destroyed by early BE and 90s stall (31 / 11 / 20), Doc 113: independent verification of Docs 106-112, Audit reliability corrections (28 placeholders, 72 configs), P1: gross 12G/4R is 8G/8R after 50bp, costs not fed back, Doc 113 next-work list for Gemini (8 items), fut_ofi60 feature not wired into conviction (+9 more)
+Cohesion: 0.16
+Nodes (15): Causal 1-second tick replay of Doc 109 pool (fastlab), Winners destroyed by early BE and 90s stall (31 / 11 / 20), Doc 113: independent verification of Docs 106-112, P1: gross 12G/4R is 8G/8R after 50bp, costs not fed back, Doc 113 next-work list for Gemini (8 items), fut_ofi60 feature not wired into conviction, app.js registry/REGV cache identity gap, Tick verifier limits (carried bid fallback, fractional timestamps, quote age) (+7 more)
 
 ### Community 3707 - "07_work/copy/tests/exact_contract_25dec.cjs"
 Cohesion: 0.17
@@ -16665,9 +16586,9 @@ Nodes (25): bookSays(), CMT, cmtAll, cmtFit(), cmtMeasure(), cmtShow(), decorate
 Cohesion: 0.10
 Nodes (15): accounts(), app, assert, cut(), esc(), fs, heldPair, inputs (+7 more)
 
-### Community 3719 - "Doc 63: Why ApexOptions is not improving reliably (outside review)"
-Cohesion: 0.14
-Nodes (18): Research implementation problems table, Doc 60: The 30-agent search (14 Nov), arena_fixed.py (causal-IV scorer), conductor_xs (policy xswitch), Expiry-style switch lead (last 6 expiry days), fade3x, Pre-registered six-test bar, Time-decay unit correction (3.84x) on docs 60 figures (+10 more)
+### Community 3719 - "Doc 62: ApexOptions Reviewer Brief (15 Nov)"
+Cohesion: 0.11
+Nodes (26): arena_fixed.py (causal-IV scorer), Doc 61: Code review since Friday and fixes (15 Nov), Eight live-path defects fixed 15 Nov evening, LTP fill rule kept (owner: Keep it), Doc 62: ApexOptions Reviewer Brief (15 Nov), Data guard blackout (guard.py), c20 champion family rules (entry, exits, vetoes), Conductor (live copier account) (+18 more)
 
 ### Community 3720 - "tests/test175_parity.py"
 Cohesion: 0.31
@@ -16693,13 +16614,13 @@ Nodes (24): BOOK_NAME, bookName(), bookNames(), heldPill(), labStand(), NEAR_PIL
 Cohesion: 0.22
 Nodes (24): BOOK_NAME, bookName(), bookNames(), heldPill(), labStand(), NEAR_PILL, NO_PART, noStand() (+16 more)
 
-### Community 3726 - "formulas.py"
-Cohesion: 0.11
-Nodes (7): evaluate_gen(), put(), family(), now(), walk(), T, tables()
+### Community 3726 - "score/tree/tests/flows171.cjs"
+Cohesion: 0.15
+Nodes (10): assert, fs, hold(), key(), make(), path, view(), vm (+2 more)
 
-### Community 3727 - "K2/root/tests/even_price_195.cjs"
-Cohesion: 0.14
-Nodes (16): A, box, card(), ctl(), ELEVEN, fs, g, net() (+8 more)
+### Community 3727 - "tree1/tests/peer171.cjs"
+Cohesion: 0.13
+Nodes (8): app, assert, factor, fs, path, peers, target, w
 
 ### Community 3728 - "mend_card2/copy/tests/even_price_195.cjs"
 Cohesion: 0.14
@@ -16709,13 +16630,13 @@ Nodes (16): A, box, card(), ctl(), ELEVEN, fs, g, net() (+8 more)
 Cohesion: 0.22
 Nodes (24): BOOK_NAME, bookName(), bookNames(), heldPill(), labStand(), NEAR_PILL, NO_PART, noStand() (+16 more)
 
-### Community 3730 - "mend_card/copy/tests/ideas186_levels.cjs"
-Cohesion: 0.14
-Nodes (15): assert, CALLS, confirmed(), {execFileSync}, fs, packet(), path, PUTS (+7 more)
+### Community 3730 - "tree2/tests/peer171.cjs"
+Cohesion: 0.13
+Nodes (8): app, assert, factor, fs, path, peers, target, w
 
 ### Community 3731 - "old/apex/engine_main.py"
-Cohesion: 0.02
-Nodes (15): BankLead, _in_session(), LagMeter, Straddle, Flow, DataGuard, ImpulseWindow, Force (+7 more)
+Cohesion: 0.01
+Nodes (54): DayState, levels_path(), load_prior(), save_day(), candidate_lines(), load_candidates(), _opt_defect(), reason_class() (+46 more)
 
 ### Community 3732 - "score_v/tree/apex/static/voice.js"
 Cohesion: 0.22
@@ -16734,32 +16655,32 @@ Cohesion: 0.15
 Nodes (9): A, ctl(), fs, g, NAMES, once(), path, S (+1 more)
 
 ### Community 3737 - "agent_record/b2.py"
-Cohesion: 0.10
-Nodes (12): addw(), benched(), bysess(), cand(), complement(), f(), lims(), pday() (+4 more)
+Cohesion: 0.12
+Nodes (10): benched(), bysess(), cand(), complement(), f(), lims(), pday(), plus() (+2 more)
 
 ### Community 3738 - "doc194_call_order.cjs"
-Cohesion: 0.19
-Nodes (14): assert, B, count(), desk(), fs, held(), heldA(), js (+6 more)
+Cohesion: 0.20
+Nodes (13): assert, B, desk(), fs, held(), heldA(), js, {model,fakeDOM,data,pos,panel,source,section,app} (+5 more)
 
 ### Community 3739 - "agent_learn/b5.py"
 Cohesion: 0.11
 Nodes (9): C_Comm, C_Comm3, C_PeakBad, C_PeakComm, C_PeakElo, C_PeakExit, C_PeakLoss, C_Trust (+1 more)
 
-### Community 3740 - "a01_signals/rules.py"
-Cohesion: 0.17
-Nodes (12): account(), fact_of(), hist(), main(), measure(), minus(), plus(), admit() (+4 more)
+### Community 3740 - "system_report.py"
+Cohesion: 0.03
+Nodes (60): account(), fact_of(), hist(), main(), measure(), minus(), plus(), admit() (+52 more)
 
-### Community 3741 - "07_work/copy/tests/even_price_195.cjs"
-Cohesion: 0.14
-Nodes (16): A, box, card(), ctl(), ELEVEN, fs, g, net() (+8 more)
+### Community 3741 - "busy_python"
+Cohesion: 0.17
+Nodes (6): test_the_process_list_is_read_by_powershell_and_unknown_is_not_nothing(), busy_python(), parse_ps_processes(), parse_wmic_processes(), test_the_process_list_is_read_by_powershell_and_unknown_is_not_nothing(), test_the_heavy_jobs_warning_leaves_out_the_systems_own_comparison_worker()
 
 ### Community 3742 - "A10 | Engine performance, concurrency, data integrity and operational reliability"
-Cohesion: 0.06
-Nodes (31): 0. Summary in plain words, 10. What ChatGPT did well here, 11. What it did inadequately or missed, 12. What I could not verify, 1.1 Doc 162 section 14 table - all seven rows VERIFIED, 1.2 Every recorded day, same window, 1.3 Mains versus battery (confounder the owner measured on 10 Dec), 1.4 Workload differences between the two days (+23 more)
+Cohesion: 0.09
+Nodes (23): 0. Summary in plain words, 10. What ChatGPT did well here, 11. What it did inadequately or missed, 12. What I could not verify, 1.1 Doc 162 section 14 table - all seven rows VERIFIED, 1.2 Every recorded day, same window, 1.3 Mains versus battery (confounder the owner measured on 10 Dec), 1.4 Workload differences between the two days (+15 more)
 
-### Community 3743 - "_r"
-Cohesion: 0.12
-Nodes (9): bench_record(), brake_lines(), _day_ret(), net_lines(), _photos(), quarantine_lines(), _r(), shadow_lines() (+1 more)
+### Community 3743 - "fixcopy/research/audits/doc205/worker.py"
+Cohesion: 0.27
+Nodes (12): announce(), atomic(), compact(), digest(), go(), books(), checkpoint(), guard() (+4 more)
 
 ### Community 3744 - "t16_record.cjs"
 Cohesion: 0.25
@@ -16870,8 +16791,8 @@ Cohesion: 0.20
 Nodes (10): _build(), init(), _mixer_play(), _open_mixer(), _play_now(), _run(), _start_worker(), _warn() (+2 more)
 
 ### Community 3771 - "Gate"
-Cohesion: 0.09
-Nodes (10): Boost, Forest, Gate, MLP, NB, Novel, Ridge, stack() (+2 more)
+Cohesion: 0.07
+Nodes (12): Forest, Gate, KNN, f(), MLP, NB, Novel, OpenLogit (+4 more)
 
 ### Community 3772 - "play"
 Cohesion: 0.16
@@ -16886,8 +16807,8 @@ Cohesion: 0.23
 Nodes (12): create(), load(), piece(), push(), restore(), save(), widen(), mount() (+4 more)
 
 ### Community 3775 - "head_fade.py"
-Cohesion: 0.12
-Nodes (12): Answers to the questions, Audit 213 - books and accounts (key "books") - 28 Dec 2026, 03:05-03:47 IST. FINAL., Checked and sound (each with a run), Findings, worst first, day_sigma(), Fade20, Fade60, Fade60Expiry (+4 more)
+Cohesion: 0.13
+Nodes (11): Answers to the questions, Audit 213 - books and accounts (key "books") - 28 Dec 2026, 03:05-03:47 IST. FINAL., Checked and sound (each with a run), Findings, worst first, Fade20, Fade60, Fade60Expiry, _FadeMixin (+3 more)
 
 ### Community 3776 - "score/tree/apex/static/insight-stocks.js"
 Cohesion: 0.18
@@ -16905,13 +16826,9 @@ Nodes (22): before(), cashStatus(), compare(), endpoint(), explain(), facts(), i
 Cohesion: 0.18
 Nodes (22): before(), cashStatus(), compare(), endpoint(), explain(), facts(), interrupt(), leadership() (+14 more)
 
-### Community 3780 - "Strategy"
-Cohesion: 0.17
-Nodes (3): T(), _RollWindow, Strategy
-
-### Community 3781 - "Gen3"
-Cohesion: 0.09
-Nodes (12): Gen3, Tape, test_breadth_recruitment_needs_joining_weight_futures_agreement_and_a_quiet_index(), run(), test_causal_the_past_does_not_change_when_the_future_does(), run(), test_controls_fire_on_their_own_size_only(), test_no_transmission_when_the_index_already_moved_or_the_move_is_explained() (+4 more)
+### Community 3781 - "old/tests/test_gen3.py"
+Cohesion: 0.07
+Nodes (26): Tape, test_breadth_recruitment_needs_joining_weight_futures_agreement_and_a_quiet_index(), run(), test_causal_the_past_does_not_change_when_the_future_does(), run(), test_controls_fire_on_their_own_size_only(), test_no_transmission_when_the_index_already_moved_or_the_move_is_explained(), test_nothing_before_warm_up_and_nothing_on_a_flat_tape() (+18 more)
 
 ### Community 3782 - "old/apex/static/insight-stocks.js"
 Cohesion: 0.18
@@ -16937,9 +16854,9 @@ Nodes (10): read(), fakeDOM, model(), w, packet(), panel(), pub(), rnd() (+2 mor
 Cohesion: 0.16
 Nodes (12): assert, check(), fs, head, i, js, NAME, {page} (+4 more)
 
-### Community 3788 - "apex/static/insight-model.js"
-Cohesion: 0.04
-Nodes (79): _trade_text(), assess(), brief(), callMark(), callState(), callTotal(), callWord(), consistent() (+71 more)
+### Community 3788 - "create"
+Cohesion: 0.12
+Nodes (33): assess(), consistent(), create(), balanced(), before(), decide(), finish(), interrupt() (+25 more)
 
 ### Community 3789 - "old/tests/test_forecast_lab_days_23dec.py"
 Cohesion: 0.16
@@ -16953,9 +16870,9 @@ Nodes (12): assert, check(), fs, head, i, js, NAME, {page} (+4 more)
 Cohesion: 0.16
 Nodes (12): assert, check(), fs, head, i, js, NAME, {page} (+4 more)
 
-### Community 3792 - "bgb"
-Cohesion: 0.13
-Nodes (10): by_band(), bgb(), b_rule(), rule(), bg(), both(), g_rule(), rule() (+2 more)
+### Community 3792 - "patched/apex/engine/council/__init__.py"
+Cohesion: 0.18
+Nodes (3): band_for(), _NoiseMixin, Strategy
 
 ### Community 3793 - "score_v/tree/tests/stocks_queue_25dec.cjs"
 Cohesion: 0.11
@@ -16990,8 +16907,8 @@ Cohesion: 0.12
 Nodes (16): assert, block, dur(), esc(), fs, line, nil(), note (+8 more)
 
 ### Community 3801 - "C"
-Cohesion: 0.10
-Nodes (14): C(), _honest(), test_minute_blocks_include_six_valid_steps_and_reuse_both_rights(), test_newton_price_and_vega_keep_their_separate_rounding(), test_simulation_draws_and_horizons_at_close(), A(), tot(), ask() (+6 more)
+Cohesion: 0.03
+Nodes (36): C(), test_minute_blocks_include_six_valid_steps_and_reuse_both_rights(), test_newton_price_and_vega_keep_their_separate_rounding(), test_simulation_draws_and_horizons_at_close(), collect(), r(), feats(), flat() (+28 more)
 
 ### Community 3802 - "prEsc"
 Cohesion: 0.27
@@ -17001,9 +16918,9 @@ Nodes (15): dur(), netAge(), netChange(), netDay(), netHud(), netMarkup(), netOw
 Cohesion: 0.12
 Nodes (16): assert, block, dur(), esc(), fs, line, nil(), note (+8 more)
 
-### Community 3804 - "s7_checks.py"
-Cohesion: 0.25
-Nodes (7): bands_rule(), dte_rule(), theta_rule(), rule(), b_tod(), rule(), hour_rule()
+### Community 3804 - "prEsc"
+Cohesion: 0.27
+Nodes (15): dur(), netAge(), netChange(), netDay(), netHud(), netMarkup(), netOwn(), netOwnMarkup() (+7 more)
 
 ### Community 3805 - "bg15dec/report_pdf.py"
 Cohesion: 0.39
@@ -17012,6 +16929,10 @@ Nodes (5): bk(), hm(), m(), main(), p1()
 ### Community 3806 - "05_work/patched/apex/static/dashboard-health.js"
 Cohesion: 0.17
 Nodes (7): availability(), day(), describe(), flush(), guardNote(), report(), schedule()
+
+### Community 3807 - "K2/root/tests/flows171.cjs"
+Cohesion: 0.15
+Nodes (10): assert, fs, hold(), key(), make(), path, view(), vm (+2 more)
 
 ### Community 3808 - "score/tree/tests/ideas184_model.cjs"
 Cohesion: 0.10
@@ -17053,9 +16974,9 @@ Nodes (7): assert, fs, memory(), {model,fakeDOM,data,pos,panel,source,section,ap
 Cohesion: 0.10
 Nodes (14): A, call(), chain(), {E,page,memory,data,pos,heldOf}, flat(), fs, g, hero() (+6 more)
 
-### Community 3818 - "mend_card/copy/tests/evidence194_25dec.cjs"
-Cohesion: 0.13
-Nodes (15): assert, card, flat, forecast, fs, held, heroes, js (+7 more)
+### Community 3818 - "mend_card2/copy/tests/flows171.cjs"
+Cohesion: 0.15
+Nodes (10): assert, fs, hold(), key(), make(), path, view(), vm (+2 more)
 
 ### Community 3819 - "create"
 Cohesion: 0.35
@@ -17129,9 +17050,9 @@ Nodes (13): app, assert, at(), E, el(), f, fs, hm() (+5 more)
 Cohesion: 0.12
 Nodes (15): assert, BUD, call(), {E,page,memory,data,pos,heldState,closedRow,heldOf,sideFiles}, fs, FULL, IDS, js (+7 more)
 
-### Community 3838 - "backfill_unrecorded"
+### Community 3838 - "mend_card2/copy/tests/peer171.cjs"
 Cohesion: 0.13
-Nodes (8): backfill_unrecorded(), _BookRecord, is_cas_trade(), _load_days(), _missing_export(), _net_pct(), _read_days_rows(), record_day()
+Nodes (8): app, assert, factor, fs, path, peers, target, w
 
 ### Community 3839 - "tree2/tests/exit_rail_24dec.cjs"
 Cohesion: 0.11
@@ -17157,9 +17078,13 @@ Nodes (9): cue_learn(), cue_loss(), cue_premium(), hz(), _render(), voice(), _wa
 Cohesion: 0.17
 Nodes (11): C, drawer(), ev, L, neu, old, read(), seen (+3 more)
 
-### Community 3846 - "labAge"
-Cohesion: 0.22
-Nodes (13): labAge(), labDay(), labDelay(), labFirst(), labGlance(), labIso(), labNow(), labPoll() (+5 more)
+### Community 3845 - "labGlance"
+Cohesion: 0.17
+Nodes (15): dmy(), labAttr(), labChips(), labDay(), labDelay(), labGlance(), labImplied(), labIso() (+7 more)
+
+### Community 3846 - "04_work/patched/apex/static/dashboard-health.js"
+Cohesion: 0.17
+Nodes (7): availability(), day(), describe(), flush(), guardNote(), report(), schedule()
 
 ### Community 3847 - "mend_card/copy/tests/sold_receipt_25dec.cjs"
 Cohesion: 0.16
@@ -17218,32 +17143,32 @@ Cohesion: 0.10
 Nodes (3): hold(), med(), pw()
 
 ### Community 3862 - "attach_quotes"
-Cohesion: 0.13
-Nodes (28): attach_quotes(), trade_age(), _number(), exercise_held_day(), held_day(), test_held_day(), fixture(), test_dashboard_disallows_pre_session_and_future_prints_until_observable() (+20 more)
+Cohesion: 0.21
+Nodes (16): attach_quotes(), trade_age(), _number(), 14 | What the operating logs show, New data path after the session, fixture(), test_dashboard_disallows_pre_session_and_future_prints_until_observable(), test_enriches_only_presentation_rows_and_keeps_clocks_distinct() (+8 more)
 
 ### Community 3863 - "apex/awake.py"
 Cohesion: 0.21
 Nodes (7): _call(), hold(), release(), test_a_refusal_or_an_error_is_only_false(), test_hold_asks_for_system_and_display_and_release_clears_only_that(), test_a_refusal_or_an_error_is_only_false(), test_hold_asks_for_system_and_display_and_release_clears_only_that()
 
 ### Community 3866 - "connectState"
-Cohesion: 0.27
-Nodes (13): checkStale(), connectState(), connectTicks(), installState(), localGateway(), newerPage(), noteAges(), primeState() (+5 more)
+Cohesion: 0.23
+Nodes (15): applyTicks(), checkStale(), connectState(), connectTicks(), installState(), loadInstruments(), localGateway(), newerPage() (+7 more)
 
 ### Community 3867 - "sr-history.js"
 Cohesion: 0.30
 Nodes (10): create(), observe(), restore(), dayStart(), eligible(), insert(), readRanks(), sample() (+2 more)
 
-### Community 3868 - "tree/tests/test_ideas184_avwap_producer.py"
-Cohesion: 0.19
-Nodes (13): aligned(), at(), audit(), feed(), reclaim(), scenarios(), stages(), swap() (+5 more)
+### Community 3868 - "day"
+Cohesion: 0.18
+Nodes (11): backup(), assert, fs, keys, packet(), path, state(), stocks() (+3 more)
 
 ### Community 3870 - "old/apex/engine/ideas/i14_peak_watch.py"
 Cohesion: 0.20
 Nodes (7): _epoch(), _fin(), _hhmm(), Idea, _smooth(), _tt_hits(), tt_level()
 
 ### Community 3871 - "Book"
-Cohesion: 0.08
-Nodes (6): Book, make_table(), minute_bar(), option_row(), prior_levels(), Table
+Cohesion: 0.12
+Nodes (5): Book, make_table(), minute_bar(), option_row(), prior_levels()
 
 ### Community 3872 - "220 · 28 December close, S/R extremes and the new paper book"
 Cohesion: 0.17
@@ -17261,17 +17186,21 @@ Nodes (9): assert, fs, js, Node, path, read(), ST, vm (+1 more)
 Cohesion: 0.26
 Nodes (6): Board, day_trades(), main(), run_day(), summ(), trig()
 
+### Community 3876 - "score/tree/tests/ideas182_stocks.cjs"
+Cohesion: 0.16
+Nodes (10): assert, BY, fs, path, pub(), ROSTER, row(), table() (+2 more)
+
 ### Community 3877 - "Capped-loss trades held overnight, tested on two years (31 December 2026)"
 Cohesion: 0.22
 Nodes (8): Capped-loss trades held overnight, tested on two years (31 December 2026), Followed on paper from 31 December 2026 (the owner's word, 31 Dec), Limits, The one that passed, What speaks for it, What was tested, Why it is not proof, Why the rest failed
 
 ### Community 3878 - "Doc 56: Build of 13 Nov evening from the 20-analyst study"
-Cohesion: 0.12
-Nodes (19): Doc 55: Runtime fixes and speed-ups before 13 Nov, Defender exclusion for data folder (owner action), EXIT_SAVE_MIN_S (exit-state saves every 10 s), apex/fsutil.py, One math-library thread per child process, Doc 56: Build of 13 Nov evening from the 20-analyst study, Conductor.admit() hook, conductor_sl (side-loss lock shadow Conductor) (+11 more)
+Cohesion: 0.14
+Nodes (17): Doc 55: Runtime fixes and speed-ups before 13 Nov, Defender exclusion for data folder (owner action), EXIT_SAVE_MIN_S (exit-state saves every 10 s), apex/fsutil.py, One math-library thread per child process, Doc 56: Build of 13 Nov evening from the 20-analyst study, Conductor.admit() hook, conductor_sl (side-loss lock shadow Conductor) (+9 more)
 
 ### Community 3879 - "Doc 57 (review): Profitability, participation, holding decisions"
-Cohesion: 0.26
-Nodes (12): Doc 57 (review): Profitability, participation, holding decisions, Undocumented 60-second account cooldown in s38_year_summary.one_account, fade60 as leading complementary-entry candidate, Doc 58: The four-year test (14 Nov night), All-in compounding variance drag (edge under about +2%/trade shrinks account), conductor_fd, conductor_fo, fade20 (+4 more)
+Cohesion: 0.17
+Nodes (17): Doc 57 (review): Profitability, participation, holding decisions, Undocumented 60-second account cooldown in s38_year_summary.one_account, fade60 as leading complementary-entry candidate, Research implementation problems table, Doc 58: The four-year test (14 Nov night), All-in compounding variance drag (edge under about +2%/trade shrinks account), conductor_fd, conductor_fo (+9 more)
 
 ### Community 3881 - "drawOI"
 Cohesion: 0.29
@@ -17285,9 +17214,9 @@ Nodes (8): A, fs, gg, {page,flat,held,P,PB,OR,near,app}, path, sold, src, w
 Cohesion: 0.13
 Nodes (7): brdelta(), flick(), fresh(), held(), f(), rvrise(), shock()
 
-### Community 3884 - "fixcopy/research/audits/doc210/check_evidence.py"
-Cohesion: 0.54
-Nodes (6): check(), native_rows(), qualifies(), rows(), selections(), shadow_rows()
+### Community 3884 - "score/tree/tests/ideas184_pipeline.cjs"
+Cohesion: 0.19
+Nodes (11): assert, build(), fs, hms(), HOLD, path, src(), state() (+3 more)
 
 ### Community 3885 - "score/tree/tests/ideas182_model.cjs"
 Cohesion: 0.12
@@ -17301,9 +17230,9 @@ Nodes (12): assert, cachedUI, changing, current, cv, dashboard(), fs, line (+4 m
 Cohesion: 0.29
 Nodes (18): alpha(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawTrace(), drawTriangle() (+10 more)
 
-### Community 3888 - "Calibrator"
-Cohesion: 0.15
-Nodes (5): Calibrator, test_the_calibrated_forecast_has_no_steps(), test_the_calibrated_forecast_has_no_steps(), test_the_calibrated_forecast_has_no_steps(), test_the_calibrated_forecast_has_no_steps()
+### Community 3888 - "old/tests/test_dashboard_evidence.py"
+Cohesion: 0.30
+Nodes (11): fixture(), test_dashboard_disallows_pre_session_and_future_prints_until_observable(), test_enriches_only_presentation_rows_and_keeps_clocks_distinct(), test_invalid_price_or_size_not_reported_as_executable(), test_last_trade_clock_independent_of_recent_quote(), test_missing_greek_timestamp(), test_missing_or_invalid_clock_does_not_become_zero_age(), test_no_futures_row_or_rows_of_interest() (+3 more)
 
 ### Community 3889 - "tree1/tests/ideas182_model.cjs"
 Cohesion: 0.12
@@ -17317,17 +17246,21 @@ Nodes (12): assert, cachedUI, changing, current, cv, dashboard(), fs, line (+4 m
 Cohesion: 0.29
 Nodes (18): alpha(), cr(), dot(), drawOI(), drawPosLine(), drawStraddle(), drawTrace(), drawTriangle() (+10 more)
 
-### Community 3892 - "06_work/a5.py"
-Cohesion: 0.38
-Nodes (4): day(), rec(), seq(), sims()
+### Community 3892 - "main"
+Cohesion: 0.16
+Nodes (4): Feed, guard(), instruments(), main()
 
 ### Community 3893 - "tree2/tests/ideas182_model.cjs"
 Cohesion: 0.12
 Nodes (11): assert, budgets, flatRows(), fs, ids, {model,fakeDOM,data,pos,panel,source,section,app}, others, path (+3 more)
 
 ### Community 3894 - "prEsc"
-Cohesion: 0.33
-Nodes (13): dur(), netAge(), netChange(), netDay(), netHud(), netMarkup(), netOwn(), netOwnMarkup() (+5 more)
+Cohesion: 0.27
+Nodes (15): dur(), netAge(), netChange(), netDay(), netHud(), netMarkup(), netOwn(), netOwnMarkup() (+7 more)
+
+### Community 3895 - "apex/engine/council/ch_break.py"
+Cohesion: 0.11
+Nodes (7): _ChBreakMixin, _RollExt, Strategy, test_forward_filled_gap_blocks_rent_until_complete_window_recovers(), test_missing_freshness_mask_fails_closed(), test_forward_filled_gap_blocks_rent_until_complete_window_recovers(), test_missing_freshness_mask_fails_closed()
 
 ### Community 3896 - "tree2/tests/test174_ui.cjs"
 Cohesion: 0.12
@@ -17413,41 +17346,41 @@ Nodes (11): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role &
 Cohesion: 0.13
 Nodes (12): instrument(), A, ctl(), fs, g, heldAt(), NAMES, once() (+4 more)
 
-### Community 3921 - "._days"
-Cohesion: 0.22
-Nodes (6): _boot_lb(), cross_day(), day_summary(), rt(), _day_val(), read_days()
+### Community 3921 - "shadow_pl/tests/peer171.cjs"
+Cohesion: 0.14
+Nodes (8): app, assert, factor, fs, path, peers, target, w
 
-### Community 3922 - "B/fix/tests/challenge171.cjs"
-Cohesion: 0.16
-Nodes (14): assert, clock(), disk, {EventEmitter}, fs, path, pos, read() (+6 more)
+### Community 3922 - "day"
+Cohesion: 0.18
+Nodes (11): backup(), assert, fs, keys, packet(), path, state(), stocks() (+3 more)
 
 ### Community 3923 - "ApexOptions"
 Cohesion: 0.18
 Nodes (10): ApexOptions, Dashboard reference from the original release, Date-dependent checks, Direct Python commands, Each trading day, House rules, How it improves itself (decisions D-050 / D-051), Layout (+2 more)
 
-### Community 3924 - "prev/tests/acceptance171.cjs"
-Cohesion: 0.12
-Nodes (6): assert, cases, fs, {model,fakeDOM,data,pos,panel,packet,source,section,app}, path, stream
+### Community 3924 - "K2/root/tests/ideas182_stocks.cjs"
+Cohesion: 0.16
+Nodes (10): assert, BY, fs, path, pub(), ROSTER, row(), table() (+2 more)
 
-### Community 3925 - "tree1/apex/book_names.py"
-Cohesion: 0.15
-Nodes (7): _get(), js(), name(), short(), text(), swap(), what()
+### Community 3925 - "K2/root/tests/ideas184_pipeline.cjs"
+Cohesion: 0.19
+Nodes (11): assert, build(), fs, hms(), HOLD, path, src(), state() (+3 more)
 
-### Community 3926 - "tree2/apex/book_names.py"
-Cohesion: 0.15
-Nodes (7): _get(), js(), name(), short(), text(), swap(), what()
+### Community 3926 - "day"
+Cohesion: 0.18
+Nodes (11): backup(), assert, fs, keys, packet(), path, state(), stocks() (+3 more)
 
 ### Community 3927 - "_Strat"
-Cohesion: 0.26
-Nodes (7): _adapter(), _D, _Strat, test_rules_view_break_even_floor_and_put_direction(), test_rules_view_expiry_day_before_the_floor_arms(), test_rules_view_normal_day_uses_the_ramp_arm_and_1520_flat(), test_rules_view_premium_trail_once_armed()
+Cohesion: 0.15
+Nodes (11): guard_text(), _adapter(), _D, _Strat, test_dashboard_reads_the_rules(), test_giveback_commentary_never_formats_none(), test_rules_view_break_even_floor_and_put_direction(), test_rules_view_expiry_day_before_the_floor_arms() (+3 more)
 
 ### Community 3928 - "v_e2_loop.py"
 Cohesion: 0.14
 Nodes (3): Fake, Slow, T
 
 ### Community 3929 - "_Saver"
-Cohesion: 0.06
-Nodes (15): _replace_retry(), _Saver, _write_books(), _write_stamp(), _write_tmp(), test_diagnostics_fault_does_not_undo_commit(), test_failed_write_not_counted_superseded_write_does_not_reappear(), test_writer_inactive_off_live_and_when_fast() (+7 more)
+Cohesion: 0.08
+Nodes (11): _replace_retry(), _Saver, _write_books(), _write_stamp(), _write_tmp(), test_writer_inactive_off_live_and_when_fast(), test_diagnostics_fault_does_not_undo_commit(), test_failed_write_not_counted_superseded_write_does_not_reappear() (+3 more)
 
 ### Community 3930 - "agent_learn/mech.py"
 Cohesion: 0.15
@@ -17479,7 +17412,7 @@ Nodes (9): assert, fs, js, Node, path, read(), ST, vm (+1 more)
 
 ### Community 3938 - "ref_node_path"
 Cohesion: 0.00
-Nodes (404): body, cut, fs, path, src, body, cut, dir (+396 more)
+Nodes (355): body, cut, fs, path, src, body, cut, dir (+347 more)
 
 ### Community 3939 - "tree2/tests/panels_25dec.cjs"
 Cohesion: 0.14
@@ -17497,9 +17430,9 @@ Nodes (9): assert, fs, js, Node, path, read(), ST, vm (+1 more)
 Cohesion: 0.12
 Nodes (6): assert, cases, fs, {model,fakeDOM,data,pos,panel,packet,source,section,app}, path, stream
 
-### Community 3943 - "tree/apex/book_names.py"
-Cohesion: 0.15
-Nodes (7): _get(), js(), name(), short(), text(), swap(), what()
+### Community 3943 - "mend_card2/copy/tests/ideas182_stocks.cjs"
+Cohesion: 0.16
+Nodes (10): assert, BY, fs, path, pub(), ROSTER, row(), table() (+2 more)
 
 ### Community 3944 - "score_v/tree/tests/panels_25dec.cjs"
 Cohesion: 0.14
@@ -17513,17 +17446,21 @@ Nodes (15): app, assert, conductor(), cut(), flat(), fs, held(), near() (+7 more
 Cohesion: 0.25
 Nodes (4): _at(), Idea, _pcr(), _q()
 
-### Community 3949 - "a07_second_filter/a7.py"
-Cohesion: 0.16
-Nodes (7): readings(), second(), rule(), one(), passes(), pick(), read()
+### Community 3949 - "mend_card2/copy/tests/ideas184_pipeline.cjs"
+Cohesion: 0.19
+Nodes (11): assert, build(), fs, hms(), HOLD, path, src(), state() (+3 more)
 
 ### Community 3950 - "old/apex/engine/tradecard/dealer.py"
 Cohesion: 0.36
 Nodes (13): _cost(), _get(), _lvl(), _moved(), _none(), _num(), _old(), _pts() (+5 more)
 
-### Community 3951 - "copy2/tests/challenge171.cjs"
-Cohesion: 0.16
-Nodes (14): assert, clock(), disk, {EventEmitter}, fs, path, pos, read() (+6 more)
+### Community 3951 - "mend_card/copy/tests/peer171.cjs"
+Cohesion: 0.14
+Nodes (8): app, assert, factor, fs, path, peers, target, w
+
+### Community 3952 - "lt2/fix_export/test_missing_export.py"
+Cohesion: 0.33
+Nodes (9): clear(), lay(), read(), test_a_named_book_missing_from_the_file_writes_nothing(), test_an_evening_restart_with_another_account_does_not_change_whose_trades_are_written(), test_an_export_already_there_is_not_touched(), test_no_event_log_writes_nothing_and_still_records_the_day(), test_the_days_record_is_the_same_as_before() (+1 more)
 
 ### Community 3953 - "old/tests/panels_25dec.cjs"
 Cohesion: 0.14
@@ -17537,49 +17474,57 @@ Nodes (15): app, assert, conductor(), cut(), flat(), fs, held(), near() (+7 more
 Cohesion: 0.13
 Nodes (9): assert, fs, js, Node, path, read(), ST, vm (+1 more)
 
-### Community 3957 - "mend_card/copy/tests/challenge171.cjs"
-Cohesion: 0.16
-Nodes (14): assert, clock(), disk, {EventEmitter}, fs, path, pos, read() (+6 more)
+### Community 3956 - "apex/conductor/funnel.py"
+Cohesion: 0.21
+Nodes (5): _day_start(), funnel(), lapse_kind(), lines(), read_log()
+
+### Community 3957 - "probHud"
+Cohesion: 0.28
+Nodes (13): prGaugeSet(), prGaugeSvg(), prInt(), prLbl(), probHud(), prRace(), prRaceBasis(), prTone() (+5 more)
 
 ### Community 3958 - "after/tests/resets195_25dec.cjs"
 Cohesion: 0.12
 Nodes (9): assert, FILE, fs, fut(), HELD, js, path, {rig,pos,base,day} (+1 more)
 
-### Community 3959 - "05_work/rules.py"
-Cohesion: 0.60
-Nodes (3): fill(), rs(), sellat()
+### Community 3959 - "tree2/tests/mend_page_25dec.cjs"
+Cohesion: 0.15
+Nodes (8): A, fs, gg, {page,flat,held,P,PB,OR,near,app}, path, sold, src, w
 
-### Community 3960 - "RollingVar"
-Cohesion: 0.07
-Nodes (11): Cusum, KalmanVelocity, KyleLambda, RollingVar, _RollSum, 11. Probability and Mathematical Criticism, test_bipower_ignores_a_jump_that_realised_variance_counts(), test_cusum_alarms_on_a_drift_and_not_on_noise() (+3 more)
-
-### Community 3961 - "mend_card/copy/tests/observer_24dec.cjs"
-Cohesion: 0.14
-Nodes (11): apex, assert, D, {encoder}, files(), fillWith(), fs, LIVE() (+3 more)
+### Community 3960 - "old/apex/companions.py"
+Cohesion: 0.15
+Nodes (6): auto_close_wanted(), close_time(), Helper, launcher_close(), lock_held(), wanted()
 
 ### Community 3962 - "fixcopy/research/audits/doc205/prefix205.py"
 Cohesion: 0.23
-Nodes (11): compare(), counts(), differences(), histories(), partial(), prior(), inputs(), rows() (+3 more)
+Nodes (12): compare(), counts(), differences(), histories(), partial(), prior(), inputs(), ledger() (+4 more)
 
-### Community 3963 - "old/apex/engine/council/c20_9s.py"
-Cohesion: 0.38
-Nodes (3): KitStrategy, _SIMixin, Strategy
+### Community 3963 - "old/tests/mend_page_25dec.cjs"
+Cohesion: 0.15
+Nodes (8): A, fs, gg, {page,flat,held,P,PB,OR,near,app}, path, sold, src, w
 
-### Community 3967 - "prev/tests/challenge171.cjs"
-Cohesion: 0.16
-Nodes (14): assert, clock(), disk, {EventEmitter}, fs, path, pos, read() (+6 more)
+### Community 3964 - "_Wall"
+Cohesion: 0.17
+Nodes (3): Idea, _ok(), _Wall
+
+### Community 3967 - "mend_card2/copy/tests/exact_contract_25dec.cjs"
+Cohesion: 0.17
+Nodes (8): a, assert, books, fs, pair(), path, state(), w
 
 ### Community 3968 - "rounds.py"
 Cohesion: 0.08
-Nodes (31): current(), standing(), _round_lines(), 1. What the owner can now see, 223 · ApexOptions continuous improvement and Progress dashboard, 28 December, trade by trade, 2. What the saved sessions actually say, 3. Doc 222 cross-check and design choices (+23 more)
+Nodes (32): current(), fingerprint(), shown(), stamp(), _stamp_path(), stamps(), standing(), _round_lines() (+24 more)
 
-### Community 3969 - "07_work/copy/tests/challenge171.cjs"
-Cohesion: 0.16
-Nodes (14): assert, clock(), disk, {EventEmitter}, fs, path, pos, read() (+6 more)
+### Community 3969 - "mend_card2/copy/tests/mend_page_25dec.cjs"
+Cohesion: 0.15
+Nodes (8): A, fs, gg, {page,flat,held,P,PB,OR,near,app}, path, sold, src, w
 
-### Community 3971 - "_Day"
-Cohesion: 0.16
-Nodes (4): clock(), _Day, best(), test()
+### Community 3970 - "pre186/engine_main.py"
+Cohesion: 0.02
+Nodes (21): account_basis(), account_entry_note(), account_exit_note(), _BasisWindow, conductor_exit_text(), DayNotStarted, _display_quantity(), forward_ref() (+13 more)
+
+### Community 3971 - "prev/tests/mend_page_25dec.cjs"
+Cohesion: 0.15
+Nodes (8): A, fs, gg, {page,flat,held,P,PB,OR,near,app}, path, sold, src, w
 
 ### Community 3972 - "tests/observer_24dec.cjs"
 Cohesion: 0.14
@@ -17593,9 +17538,9 @@ Nodes (8): _add(), 07 How honest is each book's record? (24 Dec 2026), 1. Answer
 Cohesion: 0.14
 Nodes (11): apex, assert, D, {encoder}, files(), fillWith(), fs, LIVE() (+3 more)
 
-### Community 3976 - "_r"
-Cohesion: 0.13
-Nodes (8): bench_record(), brake_lines(), _day_ret(), net_lines(), _photos(), quarantine_lines(), _r(), shadow_lines()
+### Community 3976 - "tests/ideas194_stocks_queue.cjs"
+Cohesion: 0.15
+Nodes (6): assert, fs, path, R, vanish, w
 
 ### Community 3977 - "score/tree/tests/call_ages_25dec.cjs"
 Cohesion: 0.14
@@ -17645,9 +17590,9 @@ Nodes (13): assert, B, desk(), fs, held(), heldA(), js, {model,fakeDOM,data,pos,
 Cohesion: 0.18
 Nodes (9): A, code, fs, local, path, quoteTime, remote, setup() (+1 more)
 
-### Community 3990 - "tests/challenge171.cjs"
-Cohesion: 0.16
-Nodes (14): assert, clock(), disk, {EventEmitter}, fs, path, pos, read() (+6 more)
+### Community 3990 - "held_place_195.cjs"
+Cohesion: 0.15
+Nodes (7): A, fs, {load,go,walk,T,POS}, ON, P, pair, path
 
 ### Community 3991 - "old/apex/engine/ideas/i15_continuation.py"
 Cohesion: 0.24
@@ -17677,13 +17622,13 @@ Nodes (10): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role &
 Cohesion: 0.22
 Nodes (9): 9. Independently audit all seven ideas against my original requirements, Idea 1 — Anchored VWAP, Idea 2 — All 50 Nifty constituents, Idea 3 — Bids, asks and market microstructure, Idea 4 — Open interest and trapped writers, Idea 5 — Mathematical support and resistance, Idea 6 — Option-selling strategies, Idea 7 — Consolidated score and commentary (+1 more)
 
-### Community 3998 - "old/tests/test_ideas184_avwap_producer.py"
-Cohesion: 0.19
-Nodes (13): aligned(), at(), audit(), feed(), reclaim(), scenarios(), stages(), swap() (+5 more)
+### Community 3998 - "tests/test_winchance_12dec.py"
+Cohesion: 0.21
+Nodes (6): _rows(), test_checked_chips_move_towards_what_happened(), test_fit_learns_that_gain_and_time_matter(), test_nightly_row_from_a_tape(), test_proof_is_walk_forward_and_beats_the_flat_number(), test_too_few_trades_gives_no_model()
 
 ### Community 3999 - "Doc 57 (fastlab): fast lab, silence, days-to-expiry lead"
-Cohesion: 0.24
-Nodes (11): Doc 57 (fastlab): fast lab, silence, days-to-expiry lead, conductor_d1, Days-to-expiry lead (session before expiry), apex/fastlab.py, Silence finding: champion misses opportunities, thr_hw, thr_sis, Pullback pattern over four years result (+3 more)
+Cohesion: 0.16
+Nodes (15): pm_c20_9y, Doc 57 (fastlab): fast lab, silence, days-to-expiry lead, conductor_d1, Days-to-expiry lead (session before expiry), apex/fastlab.py, Silence finding: champion misses opportunities, st15_c20_9y (stall twin), thr_hw (+7 more)
 
 ### Community 4000 - "Option spreads and capped-loss selling, tested on two years (30 December 2026)"
 Cohesion: 0.33
@@ -17708,6 +17653,10 @@ Nodes (8): books(), History, intervention(), fr(), sell_after(), main(), robust(
 ### Community 4006 - "research/audits/doc203/conditional.py"
 Cohesion: 0.22
 Nodes (8): books(), History, intervention(), fr(), sell_after(), main(), robust(), run()
+
+### Community 4007 - "apex/engine/sidewatch_samples.py"
+Cohesion: 0.29
+Nodes (8): _bar(), _clock(), evidence(), quote(), _pivots(), _valid(), bar(), bar()
 
 ### Community 4008 - "BackupAnchors"
 Cohesion: 0.16
@@ -17745,6 +17694,10 @@ Nodes (12): create(), load(), piece(), push(), restore(), save(), widen(), mount
 Cohesion: 0.19
 Nodes (11): assert, base(), fs, fut(), fw, ist(), lw, oi() (+3 more)
 
+### Community 4018 - "Desk"
+Cohesion: 0.23
+Nodes (3): Desk, feed(), write()
+
 ### Community 4019 - "tree2/apex/static/live-card.js"
 Cohesion: 0.25
 Nodes (13): control(), step(), last(), memory(), model(), mount(), draw(), drawRail() (+5 more)
@@ -17773,21 +17726,29 @@ Nodes (12): create(), load(), piece(), push(), restore(), save(), widen(), mount
 Cohesion: 0.20
 Nodes (10): 218 · LIVE dashboard issue register, Acceptance checks for UI-01, First priority · Missing live-trade probability, Live checks and afternoon requests · 28 December, Other first-screen issues reported on 28 December, Screenshot follow-up · 28 December, Second design pass · 28 December, Standing dashboard requirements from earlier requests (+2 more)
 
-### Community 4026 - "dashboard_summary"
-Cohesion: 0.17
-Nodes (11): _dashboard_costs(), dashboard_summary(), dashboard_totals(), fill(), test_account_summary_preserves_raw_marks_and_fault_isolation(), test_summary_refresh_and_pending(), test_cost_labels_remain_separate(), fill() (+3 more)
-
-### Community 4028 - "apex/engine/tradecard/stat.py"
+### Community 4026 - "old/apex/engine/edge.py"
 Cohesion: 0.24
-Nodes (10): book_key(), chance_words(), _day(), freshness(), _num(), _r_book(), _r_clock(), _r_price() (+2 more)
+Nodes (6): _bar_variance(), _ofi(), _r(), report_lines(), snapshot(), var_per_min()
+
+### Community 4027 - "DummyCorruptedFeed"
+Cohesion: 0.17
+Nodes (5): DummyCorruptedFeed, test_atm_none_safety(), test_chop_veto_window_isolation(), test_exit_bid_anomalies_and_self_healing(), test_null_feed_safety()
 
 ### Community 4029 - "score_v/tree/tests/live_card_25dec.cjs"
 Cohesion: 0.15
 Nodes (9): A, ctl(), fs, g, NAMES, once(), path, S (+1 more)
 
+### Community 4030 - "tests/test_c5_commentary.py"
+Cohesion: 0.27
+Nodes (6): _ctx(), _full_facts(), test_blob_and_tape(), test_every_predicate_and_phrasing_survive_empty_and_full_facts(), test_performance(), test_selector_rate_limits_and_warning_cooldown()
+
 ### Community 4031 - "old/apex/interlock.py"
 Cohesion: 0.22
 Nodes (8): allowed_url(), _block_on(), install(), PaperOnlyError, patch_requests(), request(), _stub(), blocked()
+
+### Community 4032 - "DummyCorruptedFeed"
+Cohesion: 0.17
+Nodes (5): DummyCorruptedFeed, test_atm_none_safety(), test_chop_veto_window_isolation(), test_exit_bid_anomalies_and_self_healing(), test_null_feed_safety()
 
 ### Community 4033 - "old/apex/static/live-card.js"
 Cohesion: 0.25
@@ -17829,9 +17790,9 @@ Nodes (10): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role &
 Cohesion: 0.22
 Nodes (6): assert, {E,page,memory,data,pos,heldOf}, fs, model(), path, read()
 
-### Community 4045 - "Doc 122: losers, dippers and winners compared"
-Cohesion: 0.16
-Nodes (15): Eighteen entry facts do not sort winners from losers, Fast-pullback lead (FAST, 11+ pts/min) recorded not installed, 19 exit/entry policies tested (B0 baseline unbeaten), Winners and losers differ only in first minutes (81% vs 29% above entry at 2 min), No entry fact separates winners from losers (472-488 facts), Twenty exit and re-entry rules (none beats today's bracket in both year halves), Doc 122: losers, dippers and winners compared, Cheaper-entry tests (lower bid, wait for confirmation) all lose money (+7 more)
+### Community 4045 - "01_work/fix_export/test_missing_export.py"
+Cohesion: 0.38
+Nodes (8): clear(), lay(), read(), test_a_named_book_missing_from_the_file_writes_nothing(), test_an_export_already_there_is_not_touched(), test_no_event_log_writes_nothing_and_still_records_the_day(), test_the_days_record_is_the_same_as_before(), test_unfinished_days_get_the_named_accounts_export()
 
 ### Community 4046 - "209 · How to improve the individual shadow and live books"
 Cohesion: 0.15
@@ -17849,13 +17810,13 @@ Nodes (8): a, assert, books, fs, pair(), path, state(), w
 Cohesion: 0.17
 Nodes (8): a, assert, books, fs, pair(), path, state(), w
 
-### Community 4050 - "score/tree/tests/peer171.cjs"
-Cohesion: 0.13
-Nodes (8): app, assert, factor, fs, path, peers, target, w
+### Community 4050 - "PART C — alternatives"
+Cohesion: 0.18
+Nodes (11): C.1 Executable liquidation value as the single reference (plumbing, not a rule), C.2 Conditional expected continuation value, C.3 Premium efficiency, C.4 Volatility-scaled trailing, C.5 Conditional favourable/adverse-excursion hazard, C.6 Sequential evidence on thesis failure (SPRT / CUSUM), C.7 Bayesian online change-point detection, C.8 Liquidity-sensitive exits (+3 more)
 
-### Community 4051 - "tree2/tests/exact_contract_25dec.cjs"
-Cohesion: 0.17
-Nodes (8): a, assert, books, fs, pair(), path, state(), w
+### Community 4051 - "B/fix/tests/ideas182_panels.cjs"
+Cohesion: 0.18
+Nodes (7): assert, fs, h, P, path, queue, stop
 
 ### Community 4052 - "Independent Research Report #053 — `conductor_wp60` (`original_book`)"
 Cohesion: 0.18
@@ -17865,17 +17826,21 @@ Nodes (10): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role &
 Cohesion: 0.17
 Nodes (8): a, assert, books, fs, pair(), path, state(), w
 
-### Community 4054 - "old/apex/engine/council/c20_9v.py"
-Cohesion: 0.19
-Nodes (5): KitStrategy, Strategy, _V9Mixin, _PGBMixin, Strategy
+### Community 4054 - "Book"
+Cohesion: 0.22
+Nodes (3): _account_totals(), amount(), Book
 
 ### Community 4055 - "Agent 054 Forensic Report — `conductor_xs` (`original_book`)"
 Cohesion: 0.18
 Nodes (10): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role & Hypothesis Tested, 3. 45-Day Replay Stability, 4. Trade-Level Forensics, 5. December Live Paper Record & Peak-to-Loss Reversal Autopsy, 6. Audit of Isolated Rule Tests (`results_shadow_comparison.csv`), 7. Controls, Correlation, Clone Overlap & Overfitting Risk, 8. Ranked Concrete Improvement Proposals (+2 more)
 
+### Community 4057 - "Idea"
+Cohesion: 0.19
+Nodes (3): Idea, _ok(), _warm()
+
 ### Community 4058 - "replace"
 Cohesion: 0.01
-Nodes (110): fingerprint(), stamp(), _stamp_path(), stamps(), _hhmm(), _levels(), read_record(), record() (+102 more)
+Nodes (100): save(), build_view(), load_record(), _rec_of(), write_json(), write_panel(), _write_payload(), main() (+92 more)
 
 ### Community 4059 - "old/apex/engine/tradecard/stat.py"
 Cohesion: 0.24
@@ -17911,7 +17876,7 @@ Nodes (10): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role &
 
 ### Community 4067 - "apex/preview_server.py"
 Cohesion: 0.02
-Nodes (98): _follow(), get_evidence(), get_index(), get_instruments(), get_state(), live_sample(), no_cache(), page() (+90 more)
+Nodes (87): _anchor_day(), band(), card(), _contract(), gap(), levels(), Live, load_prior() (+79 more)
 
 ### Community 4068 - "04_work/copy/tests/test_ideas184_avwap_producer.py"
 Cohesion: 0.19
@@ -17926,8 +17891,8 @@ Cohesion: 0.19
 Nodes (13): aligned(), at(), audit(), feed(), reclaim(), scenarios(), stages(), swap() (+5 more)
 
 ### Community 4072 - "sma"
-Cohesion: 0.08
-Nodes (28): _absorb(), absorb_events(), _bocpd(), _bv(), _cusum(), _exh(), exhaust_events(), hold() (+20 more)
+Cohesion: 0.09
+Nodes (26): _absorb(), absorb_events(), _bb(), _bocpd(), _bv(), _cusum(), _exh(), exhaust_events() (+18 more)
 
 ### Community 4073 - "208 · All-in engine comparison across 46 recorded dates"
 Cohesion: 0.10
@@ -17936,10 +17901,6 @@ Nodes (18): 205 · Isolated five-change experiment, Comparison design, Decision 
 ### Community 4074 - "Findings (worst first). None changes what an account buys or sells. No crash, no failed start found."
 Cohesion: 0.17
 Nodes (11): Answers, checked, Audit 213 · score (28 Dec, 03:05 to 03:42 IST), Findings (worst first). None changes what an account buys or sells. No crash, no failed start found., Not checked, S1 · B · the six-row grade has a new formula and new limits; the owner had not decided (docs/196 section 6 item 4; docs/197 line 27), S2 · B · the new strong words blink: on the saved days they stood under 3 seconds almost every time, S3 · B · the switch LEVEL_HISTORY_REPAIR was turned ON (docs/196 section 6 item 9 waits for the owner; rule: OFF stays OFF), S4 · B · the AVWAP row's chart rule was widened (docs/202); same prices, another reading and "Chart confirmed" (+3 more)
-
-### Community 4075 - "Model"
-Cohesion: 0.15
-Nodes (3): Model, Quiet, Suite
 
 ### Community 4076 - "Independent Research Audit — `fade60` (`original_book`)"
 Cohesion: 0.18
@@ -17950,8 +17911,8 @@ Cohesion: 0.40
 Nodes (5): A, cut(), fs, run(), src
 
 ### Community 4079 - "S"
-Cohesion: 0.24
-Nodes (11): _div_cvd(), _div_mfi(), _div_obv(), _div_rsi(), _div_rsi_h(), _diverge(), rma(), rsi_of() (+3 more)
+Cohesion: 0.22
+Nodes (10): _div_cvd(), _div_mfi(), _div_obv(), _div_rsi(), _div_rsi_h(), _diverge(), _dmi(), f() (+2 more)
 
 ### Community 4081 - "real_panel.cjs"
 Cohesion: 0.16
@@ -17965,9 +17926,9 @@ Nodes (11): 1. What happened to the laptop, 204 · What survived the shutdown an
 Cohesion: 0.22
 Nodes (9): Forecast shadow books p02_clock, p02_top1, p02_ctl_mom, p05_adaptive, fr_c20_9y, fx_c20_9y, Finding A: model scores one contract, book buys another, paper.bound_contract: scored contract is the contract bought, Selector agreement 98.3 % (build_candidates / selector_agreement), Doc 48 The Forecast Lab path forecaster, Doc 49 Tighter trailing and re-entry study, rx_c20_9y re-entry twin (reenter_v1.json, line +2 %), Doc 54 Why the system stays quiet and the forecaster did not help (12 Nov) (+1 more)
 
-### Community 4084 - "Idea"
-Cohesion: 0.39
-Nodes (3): _at(), Idea, _ok()
+### Community 4084 - "score/tree/tests/screen171.cjs"
+Cohesion: 0.27
+Nodes (10): assert, browser(), fs, identity, packet(), path, run(), source() (+2 more)
 
 ### Community 4085 - "Verifier "page_v" — the seven findings of auditor "page" (28 Dec 2026, 03:53 to 04:10)"
 Cohesion: 0.18
@@ -17988,6 +17949,10 @@ Nodes (10): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role &
 ### Community 4090 - "labAge"
 Cohesion: 0.15
 Nodes (19): dmy(), labAge(), labAttr(), labChips(), labCls(), labDay(), labDelay(), labFirst() (+11 more)
+
+### Community 4091 - "score/tree/tests/thin_call_25dec.cjs"
+Cohesion: 0.18
+Nodes (7): assert, fs, ids, js, {model,source}, path, put
 
 ### Community 4092 - "before/ideas186_accounts.cjs"
 Cohesion: 0.20
@@ -18021,6 +17986,10 @@ Nodes (5): carry(), load_tape(), mb(), show(), take()
 Cohesion: 0.18
 Nodes (10): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role & Hypothesis Tested, 3. 45-Day Replay Stability, 4. Trade-Level Forensics, 5. December Live Paper Record & Peak-to-Loss Reversal Autopsy, 6. Audit of Isolated Rule Tests (`results_shadow_comparison.csv`), 7. Controls, Correlation, Clone Overlap & Overfitting Risk, 8. Ranked Concrete Improvement Proposals (+2 more)
 
+### Community 4102 - "tree1/tests/thin_call_25dec.cjs"
+Cohesion: 0.18
+Nodes (7): assert, fs, ids, js, {model,source}, path, put
+
 ### Community 4104 - "old/tests/ideas186_accounts.cjs"
 Cohesion: 0.20
 Nodes (9): app, assert, at, fs, h, open(), { page, surfaces, trade, acct, book, row, pub }, path (+1 more)
@@ -18045,17 +18014,21 @@ Nodes (10): 1. What the worker writes, 2. Load (real worker), 3. Priority, idle,
 Cohesion: 0.13
 Nodes (8): app, assert, factor, fs, path, peers, target, w
 
-### Community 4111 - "mend_card/copy/tests/flows171.cjs"
-Cohesion: 0.15
-Nodes (10): assert, fs, hold(), key(), make(), path, view(), vm (+2 more)
+### Community 4111 - "._measured_decay_calc"
+Cohesion: 0.18
+Nodes (3): b76(), b76_greeks(), _b76_price()
 
-### Community 4112 - "07_work/copy/tests/peer171.cjs"
-Cohesion: 0.13
-Nodes (8): app, assert, factor, fs, path, peers, target, w
+### Community 4112 - "old/tests/thin_call_25dec.cjs"
+Cohesion: 0.18
+Nodes (7): assert, fs, ids, js, {model,source}, path, put
 
-### Community 4113 - "21_work/mirror/apex/static/dashboard-health.js"
-Cohesion: 0.17
-Nodes (7): availability(), day(), describe(), flush(), guardNote(), report(), schedule()
+### Community 4113 - "go"
+Cohesion: 0.29
+Nodes (9): announce(), atomic(), digest(), go(), opened(), pulse(), wait_for_ac(), pd_() (+1 more)
+
+### Community 4114 - "K2/root/tests/ideas186_accounts.cjs"
+Cohesion: 0.20
+Nodes (9): app, assert, at, fs, h, open(), { page, surfaces, trade, acct, book, row, pub }, path (+1 more)
 
 ### Community 4115 - "18_work/mirror/tests/doc194_call_order_25dec.cjs"
 Cohesion: 0.20
@@ -18066,24 +18039,24 @@ Cohesion: 0.20
 Nodes (7): assert, fs, keys, path, state(), stocks(), w
 
 ### Community 4117 - "day"
-Cohesion: 0.16
-Nodes (12): backup(), assert, fs, keys, packet(), path, state(), stocks() (+4 more)
+Cohesion: 0.18
+Nodes (11): backup(), assert, fs, keys, packet(), path, state(), stocks() (+3 more)
 
 ### Community 4118 - "21_work/mirror/tests/flows171.cjs"
 Cohesion: 0.15
 Nodes (10): assert, fs, hold(), key(), make(), path, view(), vm (+2 more)
 
-### Community 4120 - "Anchors"
-Cohesion: 0.03
-Nodes (80): Anchors, average(), blend(), clock(), extreme(), minutes(), month(), not_ahead() (+72 more)
+### Community 4120 - "OptionSwings"
+Cohesion: 0.01
+Nodes (412): Anchors, average(), blend(), clock(), extreme(), minutes(), month(), not_ahead() (+404 more)
 
 ### Community 4121 - "Independent Research Report #001 — `RAW` (`original_book`)"
 Cohesion: 0.14
 Nodes (13): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role & Hypothesis Tested, 3. 45-Day Replay Stability, 4. Trade-Level Forensics, 5. December Live Paper Record & Peak-to-Loss Reversal Autopsy, 6. Audit of Isolated Rule Tests (Doc 207/209), 7. Controls, Correlation, Clone Overlap & Overfitting Risk, 8. Ranked Concrete Improvement Proposals (+5 more)
 
-### Community 4122 - "08_work/two8.py"
-Cohesion: 0.24
-Nodes (6): ex(), find(), chain(), buy(), chain(), opt()
+### Community 4122 - "lib8.py"
+Cohesion: 0.06
+Nodes (18): F, ff2(), go(), opt(), path(), deeper(), mk(), one() (+10 more)
 
 ### Community 4123 - "210 · What changed in 24 shadow books and why the live lead stayed the same"
 Cohesion: 0.20
@@ -18097,9 +18070,9 @@ Nodes (3): _ChBreakMixin, _RollExt, Strategy
 Cohesion: 0.14
 Nodes (13): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role & Hypothesis Tested, 3. 45-Day Replay Stability, 4. Trade-Level Forensics, 5. December Live Paper Record & Peak-to-Loss Reversal Autopsy, 6. Audit of Isolated Rule Tests (`results_shadow_comparison.csv`), 7. Controls, Correlation, Clone Overlap & Overfitting Risk, 8. Ranked Concrete Improvement Proposals (If Re-Tested Before Retirement) (+5 more)
 
-### Community 4126 - "exit_rules_pdf.py"
-Cohesion: 0.28
-Nodes (12): cls(), fig_floor(), fig_stop(), fig_trail(), floor_exp(), floor_norm(), kind(), main() (+4 more)
+### Community 4126 - "K2/root/tests/screen171.cjs"
+Cohesion: 0.27
+Nodes (10): assert, browser(), fs, identity, packet(), path, run(), source() (+2 more)
 
 ### Community 4127 - "Independent Research Report #003 — `apex_edge` (`original_book`)"
 Cohesion: 0.14
@@ -18169,17 +18142,17 @@ Nodes (6): assert, {E,page,memory,data,pos,heldOf}, fs, model(), path, read()
 Cohesion: 0.14
 Nodes (13): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role & Hypothesis Tested, 3. 45-Day Replay Stability, 4. Trade-Level Forensics, 5. December Live Paper Record & Peak-to-Loss Reversal Autopsy, 6. Audit of Isolated Rule Tests (`results_shadow_comparison.csv`), 7. Controls, Correlation, Clone Overlap & Overfitting Risk, 8. Ranked Concrete Improvement Proposals (If Ever Re-Tested in Shadow) (+5 more)
 
-### Community 4144 - "._chain"
-Cohesion: 0.12
-Nodes (3): b76_greeks(), ewma_alpha(), iv_newton()
+### Community 4144 - "copy2/tests/thin_call_25dec.cjs"
+Cohesion: 0.18
+Nodes (7): assert, fs, ids, js, {model,source}, path, put
 
 ### Community 4145 - "old/apex/static/insight-extremes.js"
 Cohesion: 0.31
 Nodes (7): create(), observe(), restore(), readPoint(), sample(), session(), validDay()
 
-### Community 4146 - "Quiet"
-Cohesion: 0.14
-Nodes (3): Model, Quiet, Suite
+### Community 4146 - "AccountFixtures"
+Cohesion: 0.09
+Nodes (5): AccountFixtures, Model, Quiet, Suite, AccountFixtures
 
 ### Community 4147 - "tree1/tests/ideas186_accounts.cjs"
 Cohesion: 0.20
@@ -18189,13 +18162,13 @@ Nodes (9): app, assert, at, fs, h, open(), { page, surfaces, trade, acct, book, 
 Cohesion: 0.24
 Nodes (5): box(), run(), runner(), status(), Dies
 
-### Community 4149 - "lb.py"
-Cohesion: 0.18
-Nodes (6): ft(), deeper(), Live, one(), orb(), xs()
+### Community 4149 - "mend_card2/copy/tests/screen171.cjs"
+Cohesion: 0.27
+Nodes (10): assert, browser(), fs, identity, packet(), path, run(), source() (+2 more)
 
-### Community 4150 - "copy2/tests/doc194_missing_cases_25dec.cjs"
-Cohesion: 0.22
-Nodes (6): assert, {E,page,memory,data,pos,heldOf}, fs, model(), path, read()
+### Community 4150 - "mend_card2/copy/tests/thin_call_25dec.cjs"
+Cohesion: 0.18
+Nodes (7): assert, fs, ids, js, {model,source}, path, put
 
 ### Community 4151 - "Independent Research Report — Agent #036: `conductor_g1` (`original_book`)"
 Cohesion: 0.14
@@ -18213,9 +18186,9 @@ Nodes (7): base, {chromium}, file(), fixture(), fs, path, verify()
 Cohesion: 0.28
 Nodes (6): A, app, cut(), fs, page(), path
 
-### Community 4155 - "_PhaseCalls"
-Cohesion: 0.15
-Nodes (5): _PhaseCalls, test_book_timer_does_not_inherit_last_tick_label(), items(), test_book_timer_does_not_inherit_last_tick_label(), items()
+### Community 4155 - "mend_card/copy/tests/ideas182_panels.cjs"
+Cohesion: 0.18
+Nodes (7): assert, fs, h, P, path, queue, stop
 
 ### Community 4156 - "prEsc"
 Cohesion: 0.27
@@ -18237,25 +18210,25 @@ Nodes (8): Against the owner's rules, or needing his word, Changes the documents
 Cohesion: 0.15
 Nodes (13): 238 · The 150-option pause, two rounds of fixes and the evidence, Alternating blocks, slower machine conditions, Correctness gates and scope, Final comparisons against the exact Doc 237 worker, Independent execution speed and collection overlap, Real transport and isolated generated clock, Reproduction, Separate processes in both orders (+5 more)
 
-### Community 4161 - "doc162/verify.py"
-Cohesion: 0.38
-Nodes (12): audit(), brier(), calcfee(), journal(), lines(), main(), perf(), read() (+4 more)
+### Community 4161 - "mend_card/copy/tests/thin_call_25dec.cjs"
+Cohesion: 0.18
+Nodes (7): assert, fs, ids, js, {model,source}, path, put
 
-### Community 4162 - "rule"
-Cohesion: 0.14
-Nodes (9): cap(), rule(), far_dte(), first_loss_gate(), rule(), hours(), rest(), rule() (+1 more)
+### Community 4162 - "bench.cjs"
+Cohesion: 0.18
+Nodes (8): assert, fs, helper, home, out, path, src, times
 
 ### Community 4163 - "snap/tests/avwap_lights_25dec.cjs"
 Cohesion: 0.22
 Nodes (9): assert, C, fs, L(), P, path, read(), s (+1 more)
 
-### Community 4164 - "walk"
-Cohesion: 0.21
-Nodes (12): fills(), hhmmss(), morning(), pr(), price(), run(), walk(), walk_morning() (+4 more)
+### Community 4164 - "audioCtx"
+Cohesion: 0.24
+Nodes (11): audioCtx(), exitCue(), loadAlarms(), playAlarm(), setSound(), sfx(), soundLabel(), tapeSound() (+3 more)
 
 ### Community 4166 - "Doc 115: why 27 Nov gave back profit"
 Cohesion: 0.15
-Nodes (16): Doc 115: why 27 Nov gave back profit, apex_edge, BE10/2 and thesis-failure exit experiments (rejected), buyer_edge_gate (gamma/theta ratio R), Entry logistic model (failed temporal test), paper.check_exit missing peak_t (fixed via _record_premium_peak), apex/engine/premium_plan.py (Greek budget target feasibility), Heuristic runner probabilities withdrawn (SUPER-RUNNER -> HIGH-SCORE) (+8 more)
+Nodes (15): Doc 115: why 27 Nov gave back profit, apex_edge, BE10/2 and thesis-failure exit experiments (rejected), buyer_edge_gate (gamma/theta ratio R), Entry logistic model (failed temporal test), paper.check_exit missing peak_t (fixed via _record_premium_peak), apex/engine/premium_plan.py (Greek budget target feasibility), Heuristic runner probabilities withdrawn (SUPER-RUNNER -> HIGH-SCORE) (+7 more)
 
 ### Community 4167 - "23_work/a3.py"
 Cohesion: 0.48
@@ -18265,9 +18238,9 @@ Nodes (5): line(), mets(), order(), pct(), study()
 Cohesion: 0.35
 Nodes (10): choose(), morph(), optionMove(), paint(), prepare(), road(), say(), scene() (+2 more)
 
-### Community 4169 - "rule3_15dec/verify.py"
-Cohesion: 0.19
-Nodes (9): after_any(), rule(), both(), fam2(), rule(), fav(), fut(), rest() (+1 more)
+### Community 4169 - "04_work/copy/tests/ideas182_panels.cjs"
+Cohesion: 0.18
+Nodes (7): assert, fs, h, P, path, queue, stop
 
 ### Community 4170 - "mend_card/before/tests/live_card_25dec.cjs"
 Cohesion: 0.15
@@ -18289,21 +18262,29 @@ Nodes (5): choose(), estimate(), main(), options(), summarize()
 Cohesion: 0.29
 Nodes (6): 230 · Raw and coverage-weighted S/R shadow books, After the close, How to check a quiet or interrupted session, The experiment, Verification and review boundaries, What starts today
 
-### Community 4176 - "research/audits/doc203/integrity.py"
-Cohesion: 0.39
-Nodes (4): files(), readcsv(), summary(), validate()
+### Community 4175 - "doc194_thin_call.cjs"
+Cohesion: 0.18
+Nodes (7): assert, fs, ids, js, {model,source}, path, put
+
+### Community 4176 - "204_REPLAY_RECOVERY_AND_SHADOW_BOOKS.md"
+Cohesion: 0.10
+Nodes (12): 203 addendum · tests registered during the campaign, What to test, 203 · Follow-up on the four-book result, 203 | Eight-hour replay protocol and decision criteria, Decisions to investigate before looking at new engine outcomes, Monitoring, What counts as evidence, files() (+4 more)
 
 ### Community 4177 - "research/audits/doc203/ledger.py"
 Cohesion: 0.46
 Nodes (5): choose(), estimate(), main(), options(), summarize()
 
-### Community 4178 - "day"
-Cohesion: 0.18
-Nodes (11): backup(), assert, fs, keys, packet(), path, state(), stocks() (+3 more)
+### Community 4178 - "onTick"
+Cohesion: 0.24
+Nodes (11): checkStale(), connectState(), connectTicks(), installState(), loadInstruments(), noteAges(), onTick(), paintPx() (+3 more)
 
 ### Community 4179 - "reprice"
 Cohesion: 0.18
 Nodes (17): book(), test_invalid_records_are_not_silently_repriced(), test_missing_quote_age_is_disclosed(), test_no_zero_filling_missing_book_days(), test_overlap_and_open_position_are_not_reported_as_complete(), test_whole_lots_and_cost_sensitivity(), main(), quoted() (+9 more)
+
+### Community 4180 - "21_work/mirror/tests/thin_call_25dec.cjs"
+Cohesion: 0.18
+Nodes (7): assert, fs, ids, js, {model,source}, path, put
 
 ### Community 4181 - "Doc 34 Correctness and direction audit for Claude (8 Nov)"
 Cohesion: 0.18
@@ -18321,9 +18302,13 @@ Nodes (12): assert, check(), fs, head, i, js, NAME, {page} (+4 more)
 Cohesion: 0.25
 Nodes (7): Audit 213 / bridge: the engine side of Shadow 24, Checked and sound, Findings, Leftovers, Measurements, Not checked, Verdict
 
-### Community 4186 - "mend_card/copy/tests/ideas182_stocks.cjs"
-Cohesion: 0.16
-Nodes (10): assert, BY, fs, path, pub(), ROSTER, row(), table() (+2 more)
+### Community 4185 - "._avwap_feed"
+Cohesion: 0.07
+Nodes (5): work(), work(), work(), _MinuteWorker, _ShadowWriter
+
+### Community 4186 - "tests/test_sidewatch_samples.py"
+Cohesion: 0.31
+Nodes (8): pair(), test_complete_and_ordered_sampled_bars_only(), test_fresh_quote_without_recent_trades_does_not_validate_the_pair(), test_holes_are_not_confirmation(), test_no_carry_across_gaps_or_wrong_expiry(), test_no_unconfirmed_pivot_and_correct_turnover(), test_optional_enrichment_cannot_change_original_panel(), test_touch_cross_and_no_trades()
 
 ### Community 4187 - "score_v/old_doc194_missing_cases.cjs"
 Cohesion: 0.22
@@ -18333,9 +18318,13 @@ Nodes (6): assert, {E,page,memory,data,pos,heldOf}, fs, model(), path, read()
 Cohesion: 0.25
 Nodes (7): Audit 213 · key "tests" · tests and tidiness, Findings, worst first, Node tests (03:06-03:09), node.txt, Not checked, Python on `py -3.13`, APEX_PORT 9486, one file at a time (py_global.txt, py2.txt, tally.py), Python on the .venv packages (venv.txt), Tidiness list
 
-### Community 4189 - "mend_card/copy/tests/ideas184_pipeline.cjs"
-Cohesion: 0.19
-Nodes (11): assert, build(), fs, hms(), HOLD, path, src(), state() (+3 more)
+### Community 4189 - "s3a_predict.py"
+Cohesion: 0.24
+Nodes (4): direction(), nested(), per_day(), per_variable()
+
+### Community 4190 - "p3_model.py"
+Cohesion: 0.22
+Nodes (3): book_feats(), daydiff(), loo_book()
 
 ### Community 4193 - "fixcopy/research/audits/doc205/shadow_map.py"
 Cohesion: 0.39
@@ -18349,9 +18338,13 @@ Nodes (8): 22. My own advanced improvement proposals, P1 · A premium-expansion 
 Cohesion: 0.39
 Nodes (4): _grid(), _item(), mapping(), _one()
 
-### Community 4197 - "04_work/copy/tests/peer171.cjs"
-Cohesion: 0.14
-Nodes (8): app, assert, factor, fs, path, peers, target, w
+### Community 4197 - "evaluate_spot_breakout"
+Cohesion: 0.22
+Nodes (6): evaluate_orb(), evaluate_pullback(), evaluate_spot_breakout(), _hhmm(), _pullback_closed(), _spot_expiry_day()
+
+### Community 4198 - "connectState"
+Cohesion: 0.24
+Nodes (10): checkStale(), connectState(), connectTicks(), installState(), loadInstruments(), newerPage(), noteAges(), primeState() (+2 more)
 
 ### Community 4200 - "research/audits/doc203/held.py"
 Cohesion: 0.38
@@ -18369,13 +18362,13 @@ Nodes (8): 7. Independent assessment of all seven ideas, Idea 1 · Anchored VWAP
 Cohesion: 0.38
 Nodes (3): analyze(), bid_without_top_size(), main()
 
-### Community 4205 - "18_work/mirror/apex/static/dashboard-health.js"
-Cohesion: 0.19
-Nodes (6): availability(), day(), describe(), guardNote(), report(), schedule()
+### Community 4205 - "score/tree/tests/avwap_lights_25dec.cjs"
+Cohesion: 0.22
+Nodes (9): assert, C, fs, L(), P, path, read(), s (+1 more)
 
-### Community 4206 - "tapeSound"
-Cohesion: 0.09
-Nodes (27): audioCtx(), entryCue(), exitCue(), loadAlarms(), playAlarm(), setSound(), sfx(), soundLabel() (+19 more)
+### Community 4206 - "Document 231: handover to ChatGPT, 29 December 2026 (night)"
+Cohesion: 0.17
+Nodes (11): 1. One-paragraph state, 2. Commits of the evening (branch `reach-card-28nov`, newest last), 3.1 Screen (commit `a5b06050`), 3.2 Three S/R paper books (browser observer only), 3.3 Two-year test (commit `b1ff7ac7`), 3. What was built, 4. Tests run tonight, 5. Not done, or not verified (+3 more)
 
 ### Community 4207 - "18_work/mirror/tests/peer171.cjs"
 Cohesion: 0.14
@@ -18418,8 +18411,8 @@ Cohesion: 0.11
 Nodes (8): ALL, assert, fs, path, R, TOP, vanish, w
 
 ### Community 4217 - ".step"
-Cohesion: 0.05
-Nodes (17): Adapter, LiveDay, shared_day(), EpisodeLog, _ctx_common(), _hist(), leg_exit(), note_exit() (+9 more)
+Cohesion: 0.03
+Nodes (25): Adapter, LiveDay, shared_day(), EpisodeLog, _ctx_common(), _hist(), leg_exit(), note_exit() (+17 more)
 
 ### Community 4218 - "Audit 213, verifier "worker_v" (28 Dec, 04:11 to 04:17, port 9498)"
 Cohesion: 0.29
@@ -18437,6 +18430,10 @@ Nodes (9): A, ctl(), fs, g, NAMES, once(), path, S (+1 more)
 Cohesion: 0.38
 Nodes (5): el(), prof(), say(), t0, [W,H]
 
+### Community 4225 - "_BasisWindow"
+Cohesion: 0.08
+Nodes (4): _BasisWindow, _preload_avwap_panels(), _preload_trade_path(), _preload_tradecard()
+
 ### Community 4226 - "217 · Live book review and missing dashboard information"
 Cohesion: 0.22
 Nodes (9): 217 · Live book review and missing dashboard information, All 171 native books, All 24 comparisons, Champion, Coverage and dashboard corrections, Every veto, Frequently repeated entries, What is going wrong across books (+1 more)
@@ -18445,25 +18442,41 @@ Nodes (9): 217 · Live book review and missing dashboard information, All 171 na
 Cohesion: 0.31
 Nodes (8): flush(), flush(), ALL, flat(), hold(), key(), R(), state()
 
-### Community 4230 - "hashlib"
-Cohesion: 0.01
-Nodes (294): _error(), _rates(), _reliability(), _fid(), files_of(), pack(), restore(), sha() (+286 more)
+### Community 4229 - "score/tree/tests/doc194_missing_cases_25dec.cjs"
+Cohesion: 0.22
+Nodes (6): assert, {E,page,memory,data,pos,heldOf}, fs, model(), path, read()
+
+### Community 4230 - "orjson"
+Cohesion: 0.02
+Nodes (137): atomic(), day(), emit(), extract(), main(), announce(), ns(), number() (+129 more)
 
 ### Community 4231 - "score-trail.test.cjs"
 Cohesion: 0.17
 Nodes (7): A, dom(), draw(), fs, path, src, w
 
-### Community 4235 - "all_templates"
+### Community 4232 - "old/tests/doc194_missing_cases_25dec.cjs"
+Cohesion: 0.22
+Nodes (6): assert, {E,page,memory,data,pos,heldOf}, fs, model(), path, read()
+
+### Community 4234 - "old/tests/test174_writes.py"
+Cohesion: 0.27
+Nodes (4): test_diagnostics_fault_does_not_undo_commit(), test_failed_write_not_counted_superseded_write_does_not_reappear(), test_writer_metrics_and_durability(), writer()
+
+### Community 4235 - "tests/test_c5_cmt_hold.py"
+Cohesion: 0.09
+Nodes (22): all_templates(), _Ctx, load_content(), test_loaded_by_the_core(), test_loads_through_the_core(), test_remarks_of_the_pair_name_no_rule_it_does_not_have(), test_loaded_by_the_core(), _base_facts() (+14 more)
+
+### Community 4237 - "03_work/srv.py"
 Cohesion: 0.24
-Nodes (9): all_templates(), _Ctx, load_content(), test_loaded_by_the_core(), test_loads_through_the_core(), test_remarks_of_the_pair_name_no_rule_it_does_not_have(), test_loaded_by_the_core(), test_loads_through_the_core() (+1 more)
+Nodes (4): acc(), build(), live(), sample()
 
-### Community 4237 - "if_nifty_195.cjs"
-Cohesion: 0.15
-Nodes (16): A, at(), buyFee(), fill(), fs, held(), hero(), js (+8 more)
+### Community 4238 - "base_srv.py"
+Cohesion: 0.24
+Nodes (4): acc(), build(), live(), sample()
 
-### Community 4239 - "recorder"
-Cohesion: 0.42
-Nodes (7): recorder(), ages(), note(), opened(), put(), row(), vector()
+### Community 4239 - "K2/root/tests/avwap_lights_25dec.cjs"
+Cohesion: 0.22
+Nodes (9): assert, C, fs, L(), P, path, read(), s (+1 more)
 
 ### Community 4240 - "log"
 Cohesion: 0.09
@@ -18477,25 +18490,29 @@ Nodes (9): A, ctl(), fs, g, NAMES, once(), path, S (+1 more)
 Cohesion: 0.28
 Nodes (9): fake_ctx(), fake_eng(), fake_pos(), synthetic(), test_extend_facts_never_raises_and_is_fast(), test_extend_memo_and_card(), test_predicates_and_phrasings(), test_selector_end_to_end() (+1 more)
 
-### Community 4243 - "mend_card/copy/tests/mend_page_25dec.cjs"
-Cohesion: 0.15
-Nodes (8): A, fs, gg, {page,flat,held,P,PB,OR,near,app}, path, sold, src, w
+### Community 4243 - "K2/root/tests/health_card_25dec.cjs"
+Cohesion: 0.20
+Nodes (7): assert, FLAT, fs, js, {model,fakeDOM,data,pos,source}, path, VIEW
 
 ### Community 4244 - "Audit 213 · score_v · check of the seven "score" findings (28 Dec, 03:42 to 04:05 IST)"
 Cohesion: 0.40
 Nodes (4): Audit 213 · score_v · check of the seven "score" findings (28 Dec, 03:42 to 04:05 IST), Not checked, Verdicts, Wrong or incomplete in the auditor's hand-in (first)
 
-### Community 4246 - "mend_page/root/tests/mend_page_25dec.cjs"
-Cohesion: 0.15
-Nodes (8): A, fs, gg, {page,flat,held,P,PB,OR,near,app}, path, sold, src, w
+### Community 4245 - "mend_card2/copy/tests/avwap_lights_25dec.cjs"
+Cohesion: 0.22
+Nodes (9): assert, C, fs, L(), P, path, read(), s (+1 more)
+
+### Community 4246 - "levels.cjs"
+Cohesion: 0.27
+Nodes (8): assert, base(), fs, hold(), near(), path, read(), w
 
 ### Community 4247 - "level_order_25dec.cjs"
 Cohesion: 0.19
 Nodes (11): assert, each(), fs, ist(), orders(), page(), path, root (+3 more)
 
-### Community 4248 - "rule3_15dec/report_pdf.py"
-Cohesion: 0.39
-Nodes (5): bk(), hm(), m(), main(), p1()
+### Community 4248 - "07_work/copy/tests/health_card_25dec.cjs"
+Cohesion: 0.20
+Nodes (7): assert, FLAT, fs, js, {model,fakeDOM,data,pos,source}, path, VIEW
 
 ### Community 4250 - "t5_card.mjs"
 Cohesion: 0.23
@@ -18506,8 +18523,8 @@ Cohesion: 0.25
 Nodes (8): 161 · What the LIVE score counts, Alternating normal-cadence checks, Calculation and data checks, Iterations and verification, Performance evidence, Reproduction and scope, What the numbers mean, What was restricted
 
 ### Community 4252 - "Doc 118: reach card version 3 after ten-reviewer audit"
-Cohesion: 0.16
-Nodes (14): First-passage probability between two barriers, Research twin of apex_edge (research/first_passage/fplab.py), Doc 118: reach card version 3 after ten-reviewer audit, 'Matched to history' vs 'rough guide' status rule, apex/reach_score.py (live count tool), Reach card remaining defects (no clean out-of-sample year, time-of-day errors), Reach chance formula summation bug (stop chance 40 vs truth 84), Spot-to-futures variance ratio 1.25 (+6 more)
+Cohesion: 0.14
+Nodes (16): First-passage probability between two barriers, Research twin of apex_edge (research/first_passage/fplab.py), Version A/B result (67 trades, +311.7% / +381.9%, Rs 3,11,727), Doc 118: reach card version 3 after ten-reviewer audit, 'Matched to history' vs 'rough guide' status rule, apex/reach_score.py (live count tool), Reach card remaining defects (no clean out-of-sample year, time-of-day errors), 27 Nov replay vs live: one fill (193.35 vs 190.40) moved the day 14 points (+8 more)
 
 ### Community 4253 - "164 · Handover to ChatGPT / Codex: the independent audit of Documents 148-162"
 Cohesion: 0.25
@@ -18521,13 +18538,13 @@ Nodes (3): Audit 213 - verifier of "books" (key "books_v") - 28 Dec 2026, 03:47-
 Cohesion: 0.18
 Nodes (11): 236 · Eight-option latency and the LIVE held price, Actual 200 ms poll, private generated inputs, Checks, review and reproduction, Evidence observer, Findings, Fixes, Gateway, Investigating the old peak (+3 more)
 
-### Community 4258 - "windays30dec/search.py"
-Cohesion: 0.29
-Nodes (10): res(), full(), init(), one(), pick(), rules(), score(), singles() (+2 more)
+### Community 4258 - "tests/early_reply_25dec.cjs"
+Cohesion: 0.20
+Nodes (6): assert, cases, fs, path, source, {state,packet,w,build,t}
 
-### Community 4261 - "record_strip_28dec.cjs"
-Cohesion: 0.15
-Nodes (10): A, bad, css, d, fs, html, partial, path (+2 more)
+### Community 4261 - "windays30dec/build.py"
+Cohesion: 0.33
+Nodes (6): vixdrift(), day(), first(), price(), dn(), up()
 
 ### Community 4262 - "_trail"
 Cohesion: 0.50
@@ -18536,6 +18553,10 @@ Nodes (3): _pst(), _supertrend(), _trail()
 ### Community 4264 - "V"
 Cohesion: 0.14
 Nodes (10): clean(), day_mem(), pol(), pol2(), m(), p(), m(), p() (+2 more)
+
+### Community 4265 - "report_flat.py"
+Cohesion: 0.42
+Nodes (6): cutlist(), hm(), m(), main(), row(), table()
 
 ### Community 4266 - "237 · The 48.501 ms pause and the limits of a peak comparison"
 Cohesion: 0.18
@@ -18549,9 +18570,9 @@ Nodes (11): 1. What actually increased, 241 · The 41.251 ms observer peak and t
 Cohesion: 0.33
 Nodes (8): clear(), lay(), read(), test_a_named_book_missing_from_the_file_writes_nothing(), test_an_export_already_there_is_not_touched(), test_no_event_log_writes_nothing_and_still_records_the_day(), test_the_days_record_is_the_same_as_before(), test_unfinished_days_get_the_named_accounts_export()
 
-### Community 4269 - "agent_market/lab.py"
-Cohesion: 0.20
-Nodes (3): ev(), F, run()
+### Community 4269 - "1. Part 1: the consolidation"
+Cohesion: 0.22
+Nodes (9): 1.1 The exact arithmetic, from code, 1.2 The document's example and where the "other 13.15 points" are, 1.3 Where the weights and scales come from, 1.4 Can a strong grade be reached?, 1.5 Hand-worked test cases, 1.6 Double counting: what is controlled and what is not, 1.7 Has the score ever been compared with outcomes?, 1.8 A more defensible consolidation (design only, nothing built) (+1 more)
 
 ### Community 4270 - "Doc 121: c20_9y is back in the account"
 Cohesion: 0.21
@@ -18561,9 +18582,9 @@ Nodes (10): adv_expand, c20_9y, Doc 110 claim: +Rs 8,11,692.57, 76.3% win rate, 
 Cohesion: 0.20
 Nodes (9): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role & Hypothesis Tested, 3. 45-Day Replay Stability, 4. Trade-Level Forensics, 5. December Live Paper Record & Peak-to-Loss Reversal Autopsy, 6. Audit of Isolated Rule Tests (`results_shadow_comparison.csv`, 44d), 7. Controls, Correlation, Clone Overlap & Overfitting Risk, 8. Ranked Concrete Improvement Proposals (If Tested on Parent `conductor_m` / `conductor_sl`) (+1 more)
 
-### Community 4281 - "old/tests/test_weather_base_running.py"
-Cohesion: 0.24
-Nodes (7): _feed(), _old(), _open_s(), test_a_query_that_goes_back_in_time_is_still_exact(), test_prefix_median_matches_numpy_on_odd_and_even_counts_and_ties(), test_running_values_equal_the_whole_day_scans_every_second(), test_the_cost_no_longer_grows_with_the_day()
+### Community 4281 - "pos"
+Cohesion: 0.31
+Nodes (3): pos(), Live, view_of()
 
 ### Community 4285 - "reports/062_fade3x.md"
 Cohesion: 0.20
@@ -18577,13 +18598,9 @@ Nodes (9): app, assert, at, fs, h, open(), { page, surfaces, trade, acct, book, 
 Cohesion: 0.29
 Nodes (7): 219 · LIVE card and today's paper ledger, Daily support and resistance, Probability and alert limits, Verification and remaining uncertainty, What actually reached the account, What the nine tiles mean, What the owner will see
 
-### Community 4289 - "conductors13dec/common.py"
-Cohesion: 0.33
-Nodes (8): book_trades(), books(), days(), live_days(), load(), walk(), walk_book(), walk_pool()
-
-### Community 4290 - "loop1.py"
-Cohesion: 0.27
-Nodes (7): main(), variants(), walk(), x_neverup(), x_nifty(), x_under(), f()
+### Community 4290 - "b_geometry.py"
+Cohesion: 0.25
+Nodes (6): say(), cmp(), rg(), look(), look0(), solve()
 
 ### Community 4291 - "reports/064_fade60x.md"
 Cohesion: 0.20
@@ -18617,17 +18634,17 @@ Nodes (6): 23. Prioritised correction roadmap, Phase 0 · Confirmed correctness 
 Cohesion: 0.16
 Nodes (7): dist(), knn(), f(), maj(), f(), share(), table()
 
-### Community 4331 - "paint"
-Cohesion: 0.38
-Nodes (7): heldStrip(), labels(), lights(), menu(), paint(), proof(), view()
-
 ### Community 4332 - "8. Actual live-market failure reconstruction"
 Cohesion: 0.33
 Nodes (6): 8.1 The reported measurements, 8.2 The 14:20:09 screen and the 14:22:52 reading, 8.3 What actually happened on 22 December (omitted by Document 177), 8.4 Why the readings were unavailable: causes separated, 8.5 Do the later repairs address the failure?, 8. Actual live-market failure reconstruction
 
-### Community 4333 - "._chain"
-Cohesion: 0.12
-Nodes (3): b76_greeks(), ewma_alpha(), iv_newton()
+### Community 4333 - "new/apex/session_evidence.cjs"
+Cohesion: 0.22
+Nodes (4): encoder(), fs, identity(), path
+
+### Community 4334 - "recorder"
+Cohesion: 0.42
+Nodes (7): recorder(), ages(), note(), opened(), put(), row(), vector()
 
 ### Community 4335 - "hot75_30dec/run.py"
 Cohesion: 0.19
@@ -18637,9 +18654,9 @@ Nodes (9): day(), line(), ok(), pick(), choose(), day(), rec(), run() (+1 more)
 Cohesion: 0.33
 Nodes (6): 153 | Summit dashboard and engine performance, Reproducing the measurements, Timings on this computer, Verification and startup, What to watch under live load, What you will see
 
-### Community 4338 - "label_check.cjs"
-Cohesion: 0.17
-Nodes (3): els, fs, on
+### Community 4338 - "13. Document 194, sections 6 and 7: buying cheaper, and tests A to E (25 Dec 2026)"
+Cohesion: 0.22
+Nodes (8): 13. Document 194, sections 6 and 7: buying cheaper, and tests A to E (25 Dec 2026), 1. Answer, 2. The document's claims, 3. Already answered: do not test again, 4. New tests, 5. What needs future data, 6. The cash hurdle: one number for the live card, 7. Not checked, and limits
 
 ### Community 4339 - "reports/067_fr_c20_9y.md"
 Cohesion: 0.20
@@ -18651,7 +18668,7 @@ Nodes (4): fill(), mount(), render(), paint()
 
 ### Community 4343 - "Engine"
 Cohesion: 0.01
-Nodes (106): _after_close(), flatten_at(), hm(), last_entry(), mins(), session_clock(), session_phase(), build_facts() (+98 more)
+Nodes (171): _after_close(), flatten_at(), freeze_qty(), hm(), last_entry(), mins(), session_clock(), session_phase() (+163 more)
 
 ### Community 4344 - "rig"
 Cohesion: 0.50
@@ -18674,12 +18691,16 @@ Cohesion: 0.17
 Nodes (10): A, buf, dd, gaps, meta, P, sig, spotK (+2 more)
 
 ### Community 4350 - "Doc 111: 500-agent forensic verification of Docs 106-110"
-Cohesion: 0.17
-Nodes (14): Doc 111: 500-agent forensic verification of Docs 106-110, Doc 108 / Doc 107 post-hoc vwap_z < -2.0 filtering, Doc 109 regime_admit violation (13 expiry t28_fill, 11 normal c20_9y), er60 == 0.0 bypass bug (conductor.py:859-860), prod_regime_24d baseline (190 trades, +Rs 5,32,129.00), Doc 111 remediation checklist, Causal sensitivity sweep (BE arm x stall grid), trade_conviction.py context-key mismatch and wrong holding_plan (+6 more)
+Cohesion: 0.14
+Nodes (16): Doc 111: 500-agent forensic verification of Docs 106-110, 500 deterministic verifiers (Agent 001-500), Doc 108 / Doc 107 post-hoc vwap_z < -2.0 filtering, Doc 109 regime_admit violation (13 expiry t28_fill, 11 normal c20_9y), er60 == 0.0 bypass bug (conductor.py:859-860), prod_regime_24d baseline (190 trades, +Rs 5,32,129.00), Doc 111 remediation checklist, Causal sensitivity sweep (BE arm x stall grid) (+8 more)
 
 ### Community 4351 - "Desk"
-Cohesion: 0.17
-Nodes (4): Desk, Fut, pubs(), run()
+Cohesion: 0.18
+Nodes (5): Desk, Fut, load(), pubs(), run()
+
+### Community 4352 - "tests/test_state_fastpath.py"
+Cohesion: 0.28
+Nodes (3): _Blob, test_fast_path_is_byte_identical(), test_slow_parts_spliced_as_text_give_the_same_state()
 
 ### Community 4353 - "labAge"
 Cohesion: 0.22
@@ -18697,10 +18718,6 @@ Nodes (11): B, C, cost, ev, L, len, res, runs (+3 more)
 Cohesion: 0.15
 Nodes (12): 1. Native 45-Day Replay Summary (excl. defective 19 Oct; ₹1,00,000 reset/day; basis=`account_after_fees`), 2026-12-28 Trades (4 closes, day close `+8,706.11`, closed peak `+16,032.28`, metric `net_rs`), 2. Control Benchmarks, Correlation & Clone Overlap (Objective Metadata), 2b. Full-Engine Account Table (Doc 205/208, 45 non-defect days), 3. Trade-Level Forensics (45d non-defect valid fills), 4. Doc 207/209 Isolated Entry-Rule Tests (`results_shadow_comparison.csv`), 5. December Live Paper Record & Peak-to-Loss Reversals (`data/paper/2026-12-*.json`), Agent 046 Evidence Dossier — `conductor_pp` (+4 more)
 
-### Community 4357 - "D"
-Cohesion: 0.15
-Nodes (10): D(), days_out(), bars(), S, mats(), rk(), row(), stat() (+2 more)
-
 ### Community 4359 - "Agent 055 Evidence Dossier — `conductor_y23`"
 Cohesion: 0.15
 Nodes (12): 1. Native 45-Day Replay Summary (excl. defective 19 Oct; ₹1,00,000 reset/day; basis=`account_after_fees`), 2026-12-28 Trades (2 closes, day close `-19,246.26`, closed peak `+221.98`, metric `net_rs`), 2. Control Benchmarks, Correlation & Clone Overlap (Objective Metadata), 2b. Full-Engine Account Table (Doc 205/208, 45 non-defect days), 3. Trade-Level Forensics (45d non-defect valid fills), 4. Doc 207/209 Isolated Entry-Rule Tests (`results_shadow_comparison.csv`), 5. December Live Paper Record & Peak-to-Loss Reversals (`data/paper/2026-12-*.json`), Agent 055 Evidence Dossier — `conductor_y23` (+4 more)
@@ -18717,9 +18734,9 @@ Nodes (12): 1. Native 45-Day Replay Summary (excl. defective 19 Oct; ₹1,00,000
 Cohesion: 0.17
 Nodes (3): band_for(), pick(), time_ok()
 
-### Community 4363 - "old/tests/test_c6_retest.py"
-Cohesion: 0.31
-Nodes (14): _book(), _ctx(), _ev(), test_a_break_alone_does_not_buy(), test_an_opposite_break_replaces_an_armed_one(), test_armed_state_is_not_persisted_and_roundtrip_is_clean(), test_config_and_twin(), test_first_touch_twin_is_unchanged() (+6 more)
+### Community 4363 - "s4_walls.py"
+Cohesion: 0.32
+Nodes (3): diff(), line(), P()
 
 ### Community 4364 - "fold_freshness_30dec.cjs"
 Cohesion: 0.06
@@ -18737,6 +18754,10 @@ Nodes (12): 1. Native 45-Day Replay Summary (excl. defective 19 Oct; ₹1,00,000
 Cohesion: 0.21
 Nodes (10): cut(), daytable(), everyday(), hm(), ledger(), m(), main(), refused() (+2 more)
 
+### Community 4368 - "3. Review of `research/audits/doc154/changes.diff`"
+Cohesion: 0.25
+Nodes (8): 3.1 Per-pass quote cache (`apex/engine/weather.py:628-641`, `engine_main.py:2223, 2242, 889`), 3.2 Peer totals (`apex/engine/weather4.py:582-674`), 3.3 Conductor position copy (`apex/engine/conductor.py:42-54, 825`), 3.4 Reused log handles (`conductor.py:436-474`, `engine_main.py:329-345, 586, 3062`), 3.5 "Asynchronous saves" and what an abrupt stop loses (`engine_main.py:2288-2339`, `paper.py:2025-2172`), 3.6 The post-close stall, 3.7 Is there a parity test proving decisions are unchanged?, 3. Review of `research/audits/doc154/changes.diff`
+
 ### Community 4369 - "Independent Research Audit — Agent #008: `c20_9t` (`original_book`)"
 Cohesion: 0.15
 Nodes (12): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role & Hypothesis Tested, 3. 45-Day Replay Stability & Execution Realism, 4. Trade-Level Forensics, 5. December Live Paper Record & Peak-to-Loss Reversal Autopsy, 6. Audit of Isolated Rule Tests (`results_shadow_comparison.csv`), 7. Controls, Correlation, Clone Overlap & Overfitting Risk, 8. Ranked Concrete Improvement Proposals (Structural, No Arbitrary Clock Cutoffs) (+4 more)
@@ -18745,25 +18766,25 @@ Nodes (12): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role &
 Cohesion: 0.15
 Nodes (7): all_in_lots(), active(), _afford(), buy(), legs(), _note(), sell()
 
-### Community 4371 - "apex/static/insight-levels.js"
-Cohesion: 0.06
-Nodes (48): addPivots(), anchor(), basket(), carried(), facts(), fit(), fitted(), pairOf() (+40 more)
+### Community 4371 - "live_levels.cjs"
+Cohesion: 0.12
+Nodes (15): anchor(), assert, ce, held, mirror, old, out, partial (+7 more)
 
 ### Community 4372 - "176 · Latency, publication and save integrity"
 Cohesion: 0.20
 Nodes (10): 176 · Latency, publication and save integrity, 1 · What consumed time and what changed, 2 · Matched 150-option and 26-option tests, 3 · Scheduled load, publication and deadline misses, 4 · Independent dashboard test, 5 · Account captures, 6 · What was checked for decision and tick integrity, 7 · Local installation and verification (+2 more)
 
 ### Community 4373 - "OpenLogit"
-Cohesion: 0.12
-Nodes (6): BadCrowd, GoodLive, KNN, f(), OpenLogit, skill()
+Cohesion: 0.13
+Nodes (5): BadCrowd, Elo, GoodLive, sg(), skill()
 
 ### Community 4374 - "Independent Research Audit — `c20_9x_r002` (Agent 011)"
 Cohesion: 0.15
 Nodes (12): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role & Hypothesis Tested, 3. 45-Day Replay Stability, 4. Trade-Level Forensics, 5. December Live Paper Record & Peak-to-Loss Reversal Autopsy, 6. Audit of Isolated Rule Tests (Doc 207/209), 7. Controls, Correlation, Clone Overlap & Overfitting Risk, 8. Ranked Concrete Improvement Proposals (+4 more)
 
 ### Community 4375 - "_Strat"
-Cohesion: 0.26
-Nodes (7): _adapter(), _D, _Strat, test_rules_view_break_even_floor_and_put_direction(), test_rules_view_expiry_day_before_the_floor_arms(), test_rules_view_normal_day_uses_the_ramp_arm_and_1520_flat(), test_rules_view_premium_trail_once_armed()
+Cohesion: 0.21
+Nodes (8): _adapter(), _D, _Strat, test_dashboard_reads_the_rules(), test_rules_view_break_even_floor_and_put_direction(), test_rules_view_expiry_day_before_the_floor_arms(), test_rules_view_normal_day_uses_the_ramp_arm_and_1520_flat(), test_rules_view_premium_trail_once_armed()
 
 ### Community 4376 - "live23dec/ledger.py"
 Cohesion: 0.11
@@ -18805,9 +18826,9 @@ Nodes (12): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role &
 Cohesion: 0.15
 Nodes (12): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role & Hypothesis Tested, 3. 45-Day Replay Stability, 4. Trade-Level Forensics, 5. December Live Paper Record & Peak-to-Loss Reversal Autopsy, 6. Audit of Isolated Rule Tests (`results_shadow_comparison.csv`), 7. Controls, Correlation, Clone Overlap & Overfitting Risk, 8. Ranked Concrete Improvement Proposals (If Ever Re-Tested) (+4 more)
 
-### Community 4386 - "apex/engine/council/ch_break.py"
-Cohesion: 0.29
-Nodes (5): Strategy, test_forward_filled_gap_blocks_rent_until_complete_window_recovers(), test_missing_freshness_mask_fails_closed(), test_forward_filled_gap_blocks_rent_until_complete_window_recovers(), test_missing_freshness_mask_fails_closed()
+### Community 4386 - "4. The data path added after the 21 Dec close (Docs 157-161)"
+Cohesion: 0.25
+Nodes (8): 4.1 Proof that none of it has run live, 4.2 What is untested live, item by item, 4.3 Contention, 4.4 A second market-data connection, 4.5 Credentials, 4.6 Failure isolation, 4.7 Launcher, 4. The data path added after the 21 Dec close (Docs 157-161)
 
 ### Community 4387 - "Independent Forensic Audit — `conductor_p1` (Agent 042)"
 Cohesion: 0.15
@@ -18821,13 +18842,21 @@ Nodes (9): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role & 
 Cohesion: 0.22
 Nodes (6): assert, {E,page,memory,data,pos,heldOf}, fs, model(), path, read()
 
+### Community 4390 - "199 · Market evidence and daily support/resistance records"
+Cohesion: 0.25
+Nodes (8): 199 · Market evidence and daily support/resistance records, 1. Daily high and low, 2. The redesigned score, 3. Verification record, Correcting uncertainty at the source, Evidence at purchase, Observer cost, Where to look
+
 ### Community 4391 - "irls"
-Cohesion: 0.13
-Nodes (6): Elo, fvec(), irls(), Logit, sg(), SignalFacts
+Cohesion: 0.12
+Nodes (7): BigLoss, DoubtExit, DoubtExit2, fvec(), irls(), Logit, SignalFacts
 
 ### Community 4392 - "Brain"
 Cohesion: 0.13
 Nodes (6): Brain, Day, feats(), _path(), SimilarDays, v()
+
+### Community 4393 - "a02_baseline/run.py"
+Cohesion: 0.09
+Nodes (4): walk_x(), fx(), mk(), walk()
 
 ### Community 4394 - "Doc 59: System as it stands on 14 Nov and how to proceed"
 Cohesion: 0.22
@@ -18849,29 +18878,33 @@ Nodes (9): 155 | Why all four accounts took the same two losses, 1. The cheaper 
 Cohesion: 0.40
 Nodes (9): create(), clear(), covering(), poll(), rotation(), step(), sample(), support() (+1 more)
 
+### Community 4402 - "_hist_at"
+Cohesion: 0.25
+Nodes (4): cheap_strike(), flow_veto(), _hist_at(), lag_cheapness()
+
 ### Community 4404 - "B/fix/tests/anchors171.cjs"
 Cohesion: 0.20
 Nodes (7): assert, fs, keys, path, state(), stocks(), w
 
 ### Community 4405 - "apex_engine_summit.py"
 Cohesion: 0.05
-Nodes (29): _b76(), chain_iv(), crowd_of(), describe(), _dt(), exit_rules_for(), expiry_epoch(), fam() (+21 more)
+Nodes (30): _b76(), chain_iv(), crowd_of(), describe(), _dt(), exit_rules_for(), expiry_epoch(), fam() (+22 more)
 
-### Community 4407 - "score_v/tree/tests/ideas182_panels.cjs"
-Cohesion: 0.18
-Nodes (7): assert, fs, h, P, path, queue, stop
+### Community 4407 - "s3c_joint.py"
+Cohesion: 0.38
+Nodes (3): choose_k(), describe(), seqs()
 
 ### Community 4408 - "sqlite3"
 Cohesion: 0.01
-Nodes (180): _gamma(), forward_ref(), _preload_avwap_panels(), book_step(), pain_curve(), compare(), hhmm(), Live (+172 more)
+Nodes (85): ex(), var(), alarms(), boot(), line(), spot(), tstat(), arr() (+77 more)
 
 ### Community 4409 - "old/apex/engine/ideas/i09_cheapest_strike.py"
 Cohesion: 0.33
 Nodes (3): _at(), Idea, _ok()
 
-### Community 4410 - "dumps_part"
-Cohesion: 0.18
-Nodes (4): _variant_part(), _watch_series_part(), _default(), dumps_part()
+### Community 4410 - "13_work/lib.py"
+Cohesion: 0.43
+Nodes (5): apply(), fam(), first(), sales(), why()
 
 ### Community 4411 - "mend_card/copy/tests/doc194_missing_cases_25dec.cjs"
 Cohesion: 0.22
@@ -18893,13 +18926,13 @@ Nodes (8): 156 | Three changes to Summit on recorded sessions, Accounting and in
 Cohesion: 0.25
 Nodes (8): 157 · Reading a live trade, How a mixed reading stays mixed, Integration and verification, Reproduce with synthetic inputs only, Review without hindsight, Verification results, What the other conductor books are doing, What to read before acting
 
-### Community 4418 - "old/tests/ideas182_panels.cjs"
-Cohesion: 0.18
-Nodes (7): assert, fs, h, P, path, queue, stop
+### Community 4418 - "2. Factor B | Nifty stocks (20 points)"
+Cohesion: 0.29
+Nodes (7): 2.2 Properties, 2.3 Formula and what it implies, 2.5 Weights file, 2.6 Connection and entitlement risk, 2.7 Counterexamples (invented inputs), 2.8 Supported or assumed, 2. Factor B | Nifty stocks (20 points)
 
-### Community 4419 - "old/tests/test172_probes.py"
-Cohesion: 0.20
-Nodes (4): test_skips_and_write_failures_are_not_completed_calls(), test_unavailable_counters_and_failed_probe_do_not_break_publication(), fail(), test_vix_previous_close_published_from_registry_including_id_zero()
+### Community 4419 - "200 · What the redesigned scores say about 76,258 saved readings"
+Cohesion: 0.29
+Nodes (7): 1 · What counted, 200 · What the redesigned scores say about 76,258 saved readings, 2 · Why the grades stay empty, 3 · What the direction panel can show, 4 · Actual recorded S/R score extremes, 5 · Quote audit and reproducibility, Where the most evidence was actually added or subtracted
 
 ### Community 4420 - "Agent 002 Evidence Dossier — `adv_expand`"
 Cohesion: 0.17
@@ -18917,9 +18950,9 @@ Nodes (14): _book(), _ctx(), _ev(), test_a_break_alone_does_not_buy(), test_an_o
 Cohesion: 0.17
 Nodes (11): 1. Native 45-Day Replay Summary (excl. defective 19 Oct; ₹1,00,000 reset/day; basis=`source_fee_only`), 2026-12-28 Trades (0 closes, day close `+0.00`, closed peak `+0.00`, metric `pnl_rs(gross)`), 2. Control Benchmarks, Correlation & Clone Overlap (Objective Metadata), 3. Trade-Level Forensics (45d non-defect valid fills), 4. Doc 207/209 Isolated Entry-Rule Tests (`results_shadow_comparison.csv`), 5. December Live Paper Record & Peak-to-Loss Reversals (`data/paper/2026-12-*.json`), Agent 004 Evidence Dossier — `c20_8x`, CE vs PE · Monthly · Entry Time-of-Day · Hold Duration (+3 more)
 
-### Community 4424 - "_listen"
-Cohesion: 0.20
-Nodes (4): _at(), _listen(), test_a_connection_made_before_the_open_is_kept_at_0915(), test_a_connection_silent_after_the_open_is_still_replaced()
+### Community 4424 - "Audit 213 · launcher_v (check of the four launcher findings)"
+Cohesion: 0.29
+Nodes (6): Audit 213 · launcher_v (check of the four launcher findings), For the coordinator, L1 CONFIRMED · the handoff's start runs on packages no live session has used, L2 UNSURE · the warning's filter does not leave out the system's own worker; at start timing it did not show, L3 CONFIRMED as a state · the laptop clock is not synchronised, L4 CONFIRMED (C) · several start instructions, one stale comment
 
 ### Community 4426 - "Agent 005 Evidence Dossier — `c20_9e`"
 Cohesion: 0.17
@@ -18929,9 +18962,9 @@ Nodes (11): 1. Native 45-Day Replay Summary (excl. defective 19 Oct; ₹1,00,000
 Cohesion: 0.18
 Nodes (11): 1. What went wrong with weekend research, 2. Three meanings of startup success, 3. What can fail while the market is running, 4. Operational holes found in the second pass, 5. Faster exact comparisons, only after separate authorisation, 6. Release boundary, 7. Final challenge pass on the after-close validation instructions, Avoid a false green result (+3 more)
 
-### Community 4428 - "mend_card/copy/tests/screen171.cjs"
-Cohesion: 0.27
-Nodes (10): assert, browser(), fs, identity, packet(), path, run(), source() (+2 more)
+### Community 4428 - "bookFull"
+Cohesion: 0.33
+Nodes (7): bookFull(), bookShort(), pendingBook(), refWhy(), renderRefused(), skipped(), waits()
 
 ### Community 4429 - "Agent 006 Evidence Dossier — `c20_9h`"
 Cohesion: 0.17
@@ -18977,17 +19010,13 @@ Nodes (11): 1. Native 45-Day Replay Summary (excl. defective 19 Oct; ₹1,00,000
 Cohesion: 0.17
 Nodes (11): 1. Native 45-Day Replay Summary (excl. defective 19 Oct; ₹1,00,000 reset/day; basis=`source_fee_only`), 2026-12-28 Trades (0 closes, day close `+0.00`, closed peak `+0.00`, metric `pnl_rs(gross)`), 2. Control Benchmarks, Correlation & Clone Overlap (Objective Metadata), 3. Trade-Level Forensics (45d non-defect valid fills), 4. Doc 207/209 Isolated Entry-Rule Tests (`results_shadow_comparison.csv`), 5. December Live Paper Record & Peak-to-Loss Reversals (`data/paper/2026-12-*.json`), Agent 013 Evidence Dossier — `c20_9y`, CE vs PE · Monthly · Entry Time-of-Day · Hold Duration (+3 more)
 
-### Community 4441 - "mend_page/root/tests/thin_call_25dec.cjs"
-Cohesion: 0.18
-Nodes (7): assert, fs, ids, js, {model,source}, path, put
-
 ### Community 4442 - "Agent 014 Evidence Dossier — `ch_break`"
 Cohesion: 0.17
 Nodes (11): 1. Native 45-Day Replay Summary (excl. defective 19 Oct; ₹1,00,000 reset/day; basis=`source_fee_only`), 2026-12-28 Trades (5 closes, day close `-11,557.00`, closed peak `+3,555.50`, metric `pnl_rs(gross)`), 2. Control Benchmarks, Correlation & Clone Overlap (Objective Metadata), 3. Trade-Level Forensics (45d non-defect valid fills), 4. Doc 207/209 Isolated Entry-Rule Tests (`results_shadow_comparison.csv`), 5. December Live Paper Record & Peak-to-Loss Reversals (`data/paper/2026-12-*.json`), Agent 014 Evidence Dossier — `ch_break`, CE vs PE · Monthly · Entry Time-of-Day · Hold Duration (+3 more)
 
-### Community 4443 - "old/tests/peer171.cjs"
-Cohesion: 0.13
-Nodes (8): app, assert, factor, fs, path, peers, target, w
+### Community 4443 - "host240.py"
+Cohesion: 0.38
+Nodes (4): analyse(), roll(), med(), rows()
 
 ### Community 4444 - "old/tests/test_sidewatch_16dec.py"
 Cohesion: 0.29
@@ -18997,10 +19026,6 @@ Nodes (10): _day(), _file(), test_a_candle_that_touches_the_line_changes_nothing
 Cohesion: 0.17
 Nodes (11): 1. Native 45-Day Replay Summary (excl. defective 19 Oct; ₹1,00,000 reset/day; basis=`account_after_fees`), 2026-12-28 Trades (2 closes, day close `-19,246.26`, closed peak `+221.98`, metric `net_rs`), 2. Control Benchmarks, Correlation & Clone Overlap (Objective Metadata), 3. Trade-Level Forensics (45d non-defect valid fills), 4. Doc 207/209 Isolated Entry-Rule Tests (`results_shadow_comparison.csv`), 5. December Live Paper Record & Peak-to-Loss Reversals (`data/paper/2026-12-*.json`), Agent 016 Evidence Dossier — `conductor_alpha`, CE vs PE · Monthly · Entry Time-of-Day · Hold Duration (+3 more)
 
-### Community 4446 - "tests/test176_recovery.py"
-Cohesion: 0.15
-Nodes (19): _engine(), _fail(), _step(), test_busy_premium_producer_cannot_lose_alert_at_drain_boundary(), finish(), __iter__(), test_busy_rollover_waits_for_prior_session_before_loading_or_replacing(), test_failed_handoff_and_failed_log_still_dispatch_other_panels() (+11 more)
-
 ### Community 4447 - "Agent 017 Evidence Dossier — `conductor_alt`"
 Cohesion: 0.17
 Nodes (11): 1. Native 45-Day Replay Summary (excl. defective 19 Oct; ₹1,00,000 reset/day; basis=`account_after_fees`), 2026-12-28 Trades (4 closes, day close `+17,191.11`, closed peak `+17,191.11`, metric `net_rs`), 2. Control Benchmarks, Correlation & Clone Overlap (Objective Metadata), 3. Trade-Level Forensics (45d non-defect valid fills), 4. Doc 207/209 Isolated Entry-Rule Tests (`results_shadow_comparison.csv`), 5. December Live Paper Record & Peak-to-Loss Reversals (`data/paper/2026-12-*.json`), Agent 017 Evidence Dossier — `conductor_alt`, CE vs PE · Monthly · Entry Time-of-Day · Hold Duration (+3 more)
@@ -19008,14 +19033,6 @@ Nodes (11): 1. Native 45-Day Replay Summary (excl. defective 19 Oct; ₹1,00,000
 ### Community 4449 - "Agent 018 Evidence Dossier — `conductor_av`"
 Cohesion: 0.17
 Nodes (11): 1. Native 45-Day Replay Summary (excl. defective 19 Oct; ₹1,00,000 reset/day; basis=`account_after_fees`), 2026-12-28 Trades (3 closes, day close `+1,448.02`, closed peak `+1,448.02`, metric `net_rs`), 2. Control Benchmarks, Correlation & Clone Overlap (Objective Metadata), 3. Trade-Level Forensics (45d non-defect valid fills), 4. Doc 207/209 Isolated Entry-Rule Tests (`results_shadow_comparison.csv`), 5. December Live Paper Record & Peak-to-Loss Reversals (`data/paper/2026-12-*.json`), Agent 018 Evidence Dossier — `conductor_av`, CE vs PE · Monthly · Entry Time-of-Day · Hold Duration (+3 more)
-
-### Community 4450 - "07_work/copy/tests/ideas182_panels.cjs"
-Cohesion: 0.18
-Nodes (7): assert, fs, h, P, path, queue, stop
-
-### Community 4451 - "t2_tests_fixed/peer171.cjs"
-Cohesion: 0.13
-Nodes (8): app, assert, factor, fs, path, peers, target, w
 
 ### Community 4452 - "Agent 019 Evidence Dossier — `conductor_c9s`"
 Cohesion: 0.17
@@ -19037,29 +19054,29 @@ Nodes (11): 1. Native 45-Day Replay Summary (excl. defective 19 Oct; ₹1,00,000
 Cohesion: 0.18
 Nodes (8): cov, ev, pts, t0, w, ist(), ev, w
 
-### Community 4457 - "18_work/mirror/tests/ideas182_panels.cjs"
-Cohesion: 0.18
-Nodes (7): assert, fs, h, P, path, queue, stop
+### Community 4457 - "scorecard_after_close"
+Cohesion: 0.33
+Nodes (5): scorecard_after_close(), test_early_stop_marks_its_own_date_and_does_not_publish_pending_result(), spy(), test_shutdown_reports_last_error_even_after_successful_backfill(), test_real_launcher_timeout_uses_own_exception_handler()
+
+### Community 4458 - "201 · Evidence grades, the 24 December shutdown and new laptop verification"
+Cohesion: 0.33
+Nodes (6): 201 · Evidence grades, the 24 December shutdown and new laptop verification, A different decision rule with an unchanged strict benchmark, Two observed examples, Verification and transfer, What changed for the trader, Why S/R disappeared on 24 December
 
 ### Community 4459 - "21_work/mirror/tests/screen171.cjs"
 Cohesion: 0.27
 Nodes (10): assert, browser(), fs, identity, packet(), path, run(), source() (+2 more)
 
-### Community 4460 - "ideas182_panels.before.cjs"
-Cohesion: 0.18
-Nodes (7): assert, fs, h, P, path, queue, stop
+### Community 4460 - "01 The scoring system on the LIVE panel (24 Dec 2026, evening)"
+Cohesion: 0.33
+Nodes (5): 01 The scoring system on the LIVE panel (24 Dec 2026, evening), 1. Answer, 2. What was measured, 3. Everything the owner meets, and what is wrong, 5. Unsure or not checked
 
 ### Community 4461 - "depth243.cjs"
 Cohesion: 0.24
 Nodes (8): after, assert, create(), fs, next, path, run(), visits()
 
-### Community 4462 - "_Core"
-Cohesion: 0.22
-Nodes (5): _Core, _D, _S, test_a_fresh_impulse_or_an_expiry_day_is_left_alone(), test_a_pullback_on_an_old_impulse_is_refused_on_normal_days()
-
-### Community 4463 - "tests/test_c5_cmt_hold.py"
-Cohesion: 0.29
-Nodes (7): synthetic(), test_confidence_honesty_guard(), test_floor_messages_identify_triggers_without_promising_a_fill(), test_key_predicates(), test_phrasings_format_and_honesty_words(), test_predicates_never_raise(), test_review_card()
+### Community 4462 - "S"
+Cohesion: 0.47
+Nodes (6): checkStale(), connectState(), installState(), noteAges(), primeState(), S()
 
 ### Community 4464 - "Agent 021 Evidence Dossier — `conductor_cxe`"
 Cohesion: 0.17
@@ -19076,10 +19093,6 @@ Nodes (16): effectivePlan(), fixedStop(), fmt(), netAge(), netChange(), netDay()
 ### Community 4467 - "242 · First entry, 150-option stalls and processor load"
 Cohesion: 0.22
 Nodes (9): 242 · First entry, 150-option stalls and processor load, Decision, Final isolation pass, Integrity, scope and reproduction, Processor investigation, Real delivery cadence with private inputs, Stress tests and evidence against a general speedup, What changed in the application (+1 more)
-
-### Community 4468 - "tests/thin_call_25dec.cjs"
-Cohesion: 0.18
-Nodes (7): assert, fs, ids, js, {model,source}, path, put
 
 ### Community 4469 - "Agent 023 Evidence Dossier — `conductor_d1`"
 Cohesion: 0.17
@@ -19101,9 +19114,9 @@ Nodes (10): assert, cut(), entryCue, exitCue, fs, mk(), path, src (+2 more)
 Cohesion: 0.17
 Nodes (11): 1. Native 45-Day Replay Summary (excl. defective 19 Oct; ₹1,00,000 reset/day; basis=`account_after_fees`), 2026-12-28 Trades (10 closes, day close `+9,913.78`, closed peak `+24,102.51`, metric `net_rs`), 2. Control Benchmarks, Correlation & Clone Overlap (Objective Metadata), 3. Trade-Level Forensics (45d non-defect valid fills), 4. Doc 207/209 Isolated Entry-Rule Tests (`results_shadow_comparison.csv`), 5. December Live Paper Record & Peak-to-Loss Reversals (`data/paper/2026-12-*.json`), Agent 024 Evidence Dossier — `conductor_f1`, CE vs PE · Monthly · Entry Time-of-Day · Hold Duration (+3 more)
 
-### Community 4474 - "shadow30/agents/02_work/hist.py"
-Cohesion: 0.24
-Nodes (4): both(), brk(), ft(), plain()
+### Community 4474 - "books25dec/agents/02_work/hist.py"
+Cohesion: 0.04
+Nodes (33): allrules(), leave(), _tab(), tgt_(), leave(), levels(), rules(), leave() (+25 more)
 
 ### Community 4475 - "Agent 025 Evidence Dossier — `conductor_f2`"
 Cohesion: 0.17
@@ -19193,9 +19206,9 @@ Nodes (11): 1. Native 45-Day Replay Summary (excl. defective 19 Oct; ₹1,00,000
 Cohesion: 0.13
 Nodes (8): app, assert, factor, fs, path, peers, target, w
 
-### Community 4497 - "sr_level_books_29dec.cjs"
-Cohesion: 0.17
-Nodes (13): assert, cash(), enter(), exits, fee(), fs, leave(), one() (+5 more)
+### Community 4497 - "days.mjs"
+Cohesion: 0.03
+Nodes (69): mode(), cases, DOWN, none, only, opt(), OUT, rows (+61 more)
 
 ### Community 4498 - "Agent 050 Evidence Dossier — `conductor_sl`"
 Cohesion: 0.17
@@ -19706,24 +19719,24 @@ Cohesion: 0.19
 Nodes (5): DayKind, HourTab, KthTrade, Markov, Table
 
 ### Community 4626 - "d6_20.py"
-Cohesion: 0.20
+Cohesion: 0.17
 Nodes (3): clear(), res(), strat()
 
-### Community 4627 - "fifth.py"
-Cohesion: 0.31
-Nodes (6): ever(), leader(), main(), run_day(), admit(), summ()
+### Community 4628 - "5. What was bought, what was sold and what the records support"
+Cohesion: 0.40
+Nodes (5): 5.1 Reconciliation before judging strategy, 5.2 Which account actually traded, 5.3 What happened between entry and exit, 5.4 Every recent trade examined individually, 5. What was bought, what was sold and what the records support
 
-### Community 4628 - "15_work/s5.py"
-Cohesion: 0.22
-Nodes (3): day(), dearer(), judge()
+### Community 4629 - "_zones"
+Cohesion: 0.40
+Nodes (4): _fvg(), _ob(), _sdz(), _zones()
 
 ### Community 4630 - "apex/engine/cmt_hold.py (team T08 holding and anticipation)"
-Cohesion: 0.24
-Nodes (9): UI announces protection that is not armed, Doc 11: live-trade commentary catalogue (council 5, 20 Oct 2026), apex/engine/cmt_basket.py (team T07 heavyweight basket), apex/engine/cmt_entry.py (team T06 entry quality), apex/engine/cmt_hold.py (team T08 holding and anticipation), apex/engine/commentary.py (core), Entry grade A-E score, 19 Oct evidence base (32 champion trades, spot_dc12_t12) (+1 more)
+Cohesion: 0.22
+Nodes (10): UI announces protection that is not armed, Doc 11: live-trade commentary catalogue (council 5, 20 Oct 2026), apex/engine/cmt_basket.py (team T07 heavyweight basket), apex/engine/cmt_entry.py (team T06 entry quality), apex/engine/cmt_hold.py (team T08 holding and anticipation), apex/engine/commentary.py (core), Entry grade A-E score, 19 Oct evidence base (32 champion trades, spot_dc12_t12) (+2 more)
 
 ### Community 4631 - "Doc 69: 20 Nov losses, shadow evidence, next account experiment"
-Cohesion: 0.27
-Nodes (10): Direct exit overlays and giveback probes, nightly_hazard.py and standard_nightly.py, Doc 69: 20 Nov losses, shadow evidence, next account experiment, 20 Nov losses: three trades gave back gains, c20_9y_pr5 (5% gain protection) rejected, conductor_f3, conductor_nd (normal_duo shadow), Next promotion criteria for conductor_nd (+2 more)
+Cohesion: 0.36
+Nodes (8): Direct exit overlays and giveback probes, Doc 69: 20 Nov losses, shadow evidence, next account experiment, 20 Nov losses: three trades gave back gains, c20_9y_pr5 (5% gain protection) rejected, conductor_f3, conductor_nd (normal_duo shadow), Next promotion criteria for conductor_nd, t28_fill and t28_fwd
 
 ### Community 4632 - "Independent Research Report #004: `c20_8x` (`original_book`)"
 Cohesion: 0.18
@@ -19765,45 +19778,17 @@ Nodes (10): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role &
 Cohesion: 0.18
 Nodes (10): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role & Hypothesis Tested, 3. 45-Day Replay Stability, 4. Trade-Level Forensics, 5. December Live Paper Record & Peak-to-Loss Reversal Autopsy, 6. Audit of Isolated Rule Tests (`results_shadow_comparison.csv`), 7. Controls, Correlation, Clone Overlap & Overfitting Risk, 8. Ranked Concrete Improvement Proposals (+2 more)
 
-### Community 4642 - "bridge/copy/research/audits/doc210/display.py"
-Cohesion: 0.38
-Nodes (6): _amount(), _book(), _number(), _position(), render(), _text()
-
-### Community 4643 - "fixcopy/research/audits/doc210/display.py"
-Cohesion: 0.38
-Nodes (6): _amount(), _book(), _number(), _position(), render(), _text()
-
-### Community 4644 - "evaluate_spot_breakout"
-Cohesion: 0.22
-Nodes (6): evaluate_orb(), evaluate_pullback(), evaluate_spot_breakout(), _hhmm(), _pullback_closed(), _spot_expiry_day()
-
-### Community 4645 - "loop6.py"
-Cohesion: 0.22
-Nodes (3): after_loser_wait(), on(), f()
-
-### Community 4646 - "07_work/two.py"
-Cohesion: 0.29
-Nodes (7): go(), chain(), exN(), exX(), opt(), put(), trig()
-
-### Community 4647 - "onTick"
-Cohesion: 0.27
-Nodes (10): checkStale(), connectState(), connectTicks(), installState(), loadInstruments(), noteAges(), onTick(), paintPx() (+2 more)
-
 ### Community 4648 - "backup_before_install/apex/engine/council/c20_9e.py"
 Cohesion: 0.47
 Nodes (3): KitStrategy, Strategy, _XTMixin
 
-### Community 4649 - "copy2/tests/early_reply_25dec.cjs"
-Cohesion: 0.20
-Nodes (6): assert, cases, fs, path, source, {state,packet,w,build,t}
+### Community 4649 - "day"
+Cohesion: 0.40
+Nodes (5): day(), carry(), make(), warm(), carry()
 
 ### Community 4650 - "backup_before_install/apex/engine/council/c20_9h.py"
 Cohesion: 0.47
 Nodes (3): _HLMixin, KitStrategy, Strategy
-
-### Community 4651 - "mend_card/copy/tests/avwap_lights_25dec.cjs"
-Cohesion: 0.22
-Nodes (9): assert, C, fs, L(), P, path, read(), s (+1 more)
 
 ### Community 4652 - "orig/doc194_missing_cases_25dec.cjs"
 Cohesion: 0.22
@@ -19821,37 +19806,33 @@ Nodes (8): app, assert, factor, fs, path, peers, target, w
 Cohesion: 0.20
 Nodes (9): app, assert, at, fs, h, open(), { page, surfaces, trade, acct, book, row, pub }, path (+1 more)
 
-### Community 4657 - "a05_slot_twins/run1.py"
-Cohesion: 0.28
-Nodes (3): choose(), morning(), score()
+### Community 4657 - "_trail"
+Cohesion: 0.50
+Nodes (3): _pst(), _supertrend(), _trail()
 
-### Community 4658 - "greeks15dec/report_pdf.py"
-Cohesion: 0.42
-Nodes (6): g(), hm(), m(), main(), p1(), row()
+### Community 4658 - "17 | Price reactions and seller pressure"
+Cohesion: 0.50
+Nodes (4): 17 | Price reactions and seller pressure, Independent support and resistance | 15 points, Relative seller pressure | 8 points, What remains an assumption
 
-### Community 4661 - "_say"
-Cohesion: 0.31
-Nodes (3): _say(), Strategy, triggers()
+### Community 4659 - "Missing daily exports and open snapshots"
+Cohesion: 0.50
+Nodes (4): 2026-11-02 c20_9x · G, 2026-11-09 c20_9x · G, 2026-11-09 conductor · G, Missing daily exports and open snapshots
 
 ### Community 4662 - "21_work/mirror/tests/levels_oi_25dec.cjs"
 Cohesion: 0.19
 Nodes (11): assert, base(), fs, fut(), fw, ist(), lw, oi() (+3 more)
 
-### Community 4663 - "apex/engine/ideas/i00_move_clock.py"
-Cohesion: 0.31
-Nodes (4): Idea, _spot_leg(), zigzag(), test_rolling_clock_preserves_first_plateaus_and_original_indices()
+### Community 4663 - "tests/test173_ideas.py"
+Cohesion: 0.11
+Nodes (8): Idea, _spot_leg(), zigzag(), _classify(), Idea, _recent(), test_aggressors_pack_only_required_columns_and_preserve_padding(), test_rolling_clock_preserves_first_plateaus_and_original_indices()
 
-### Community 4667 - "Doc 62: ApexOptions Reviewer Brief (15 Nov)"
-Cohesion: 0.28
-Nodes (9): Doc 62: ApexOptions Reviewer Brief (15 Nov), c20 champion family rules (entry, exits, vetoes), Conductor (live copier account), Paper-only interlock (apex/interlock.py), LEARN_DECIDE=False and champion SPRT scoreboard, Owner's fixed rules (buy only, all-in, 65-lot, fresh Rs 1 lakh daily, paper only), Rule register and restricted books (R-001 to R-020), Seven-test promotion standard (docs/28) (+1 more)
+### Community 4666 - "Idea"
+Cohesion: 0.23
+Nodes (3): Idea, _num(), req_move()
 
 ### Community 4668 - "240 · Ten-option peaks, processor slowdown and live observer delivery"
 Cohesion: 0.25
 Nodes (8): 1. Why 27.734 became 34.190 ms, 240 · Ten-option peaks, processor slowdown and live observer delivery, 2. Processor investigation, 3. What changed in the local build, 4. Timings with a dashboard reader and independent fallback, 5. Accelerated measurements and exceptions, 6. Integrity and reproducibility, The workload genuinely changed
-
-### Community 4669 - "a05_slot_twins/run2.py"
-Cohesion: 0.25
-Nodes (3): intraday(), holder(), so_far()
 
 ### Community 4670 - "prEsc"
 Cohesion: 0.27
@@ -19885,10 +19866,6 @@ Nodes (9): 1. Executive Verdict & Key Metrics Table, 2. Exact Mechanics, Role & 
 Cohesion: 0.27
 Nodes (15): dur(), netAge(), netChange(), netDay(), netHud(), netMarkup(), netOwn(), netOwnMarkup() (+7 more)
 
-### Community 4678 - "levels_compare.cjs"
-Cohesion: 0.25
-Nodes (6): fs, line(), M, other, path, six()
-
 ### Community 4681 - "A"
 Cohesion: 0.17
 Nodes (4): A, G(), make(), p()
@@ -19905,53 +19882,41 @@ Nodes (6): days(), fam(), Panel, pool(), top(), trades()
 Cohesion: 0.17
 Nodes (3): B, Day, table()
 
+### Community 4685 - "old/apex/breadth_live.py"
+Cohesion: 0.08
+Nodes (14): Basket, _keep_sampler(), listen(), _log(), main(), ordered(), parent_open(), publication_path() (+6 more)
+
 ### Community 4686 - "ref_node_assert"
 Cohesion: 0.00
-Nodes (394): assert, fs, h, P, path, queue, stop, assert (+386 more)
-
-### Community 4687 - "_say"
-Cohesion: 0.31
-Nodes (3): _say(), Strategy, triggers()
+Nodes (381): app, assert, factor, fs, path, peers, target, w (+373 more)
 
 ### Community 4688 - "08_work/ideas194_stocks_queue.cjs"
 Cohesion: 0.15
 Nodes (6): assert, fs, path, R, vanish, w
 
-### Community 4689 - "old/apex/engine/ideas/i00_move_clock.py"
-Cohesion: 0.31
-Nodes (4): Idea, _spot_leg(), zigzag(), test_rolling_clock_preserves_first_plateaus_and_original_indices()
+### Community 4690 - "Idea"
+Cohesion: 0.23
+Nodes (3): Idea, _num(), req_move()
 
 ### Community 4691 - "b8.py"
 Cohesion: 0.20
 Nodes (6): G(), PB4, PE12, PE40, PL2, PL4
 
-### Community 4692 - "account_exit_note"
-Cohesion: 0.22
-Nodes (5): account_entry_note(), account_exit_note(), conductor_exit_text(), _money2(), fill_basis()
-
-### Community 4693 - "Doc 119: full-engine replay of every recorded tape"
-Cohesion: 0.24
-Nodes (11): Doc 117: current system on every recorded day, Version A/B result (67 trades, +311.7% / +381.9%, Rs 3,11,727), Account vetoes: falling knife z<-1.50, ORB overextension 3.50, adverse VWAP -2.0, 27 Nov replay vs live: one fill (193.35 vs 190.40) moved the day 14 points, Doc 119: full-engine replay of every recorded tape, Account refusals cost more than they saved (28 refused: 17 winners, 11 losers), Replay result: 77 trades, 51 won, +460.0 (account), 23 of 26 losers full stops, Veto-off test (APEX_VETO_OFF): +535.7 vs +460.0 (+3 more)
-
-### Community 4694 - "B/fix/tests/peer171.cjs"
-Cohesion: 0.14
-Nodes (8): app, assert, factor, fs, path, peers, target, w
+### Community 4694 - "6. Can this be solved by buying cheaper?"
+Cohesion: 0.67
+Nodes (3): 6. Can this be solved by buying cheaper?, A defensible price question at the trigger, The three distinct costs
 
 ### Community 4695 - "probe_page.cjs"
 Cohesion: 0.21
 Nodes (11): api, edge(), fs, h, held, open(), path, show() (+3 more)
 
-### Community 4697 - "12_work/rules.py"
-Cohesion: 0.17
-Nodes (9): test_agreement_does_not_count_the_lead_or_copies(), agree(), apply(), atm(), cands(), run(), thr(), trade() (+1 more)
+### Community 4700 - "old/tests/test_forecast_lab.py"
+Cohesion: 0.10
+Nodes (20): run(), _score(), test_banknifty_is_never_mixed_from_two_sources(), tape(), tape_hw(), test_a_stale_futures_quote_shows_no_forecast(), test_forecasts_are_scored_only_when_their_time_has_come_and_never_across_the_close(), test_measured_decay_finds_a_falling_volatility() (+12 more)
 
 ### Community 4701 - "prEsc"
 Cohesion: 0.30
 Nodes (14): netAge(), netChange(), netDay(), netHud(), netMarkup(), netOwn(), netOwnMarkup(), netPercent() (+6 more)
-
-### Community 4702 - "a10_audit/placebo.py"
-Cohesion: 0.22
-Nodes (3): mywalk(), make(), score()
 
 ### Community 4703 - "Pol"
 Cohesion: 0.17
@@ -19969,17 +19934,9 @@ Nodes (4): addp(), C, council(), Prob
 Cohesion: 0.29
 Nodes (3): clock(), show(), worked()
 
-### Community 4708 - "books25dec/agents/10_work/two.py"
-Cohesion: 0.36
-Nodes (5): F, ff2(), go(), opt(), path()
-
-### Community 4709 - "09_work/live.py"
-Cohesion: 0.32
-Nodes (4): drop(), early_exit(), rec(), show()
-
-### Community 4710 - "22_work/gate.py"
-Cohesion: 0.29
-Nodes (3): feats(), report(), walk()
+### Community 4710 - "futures/lib.py"
+Cohesion: 0.02
+Nodes (50): av(), bs(), feats(), report(), walk(), feats(), report(), walk() (+42 more)
 
 ### Community 4711 - "is_stop_loss"
 Cohesion: 0.29
@@ -20085,49 +20042,21 @@ Nodes (7): 1. Live 2026-12-28 Paired Comparison (`comparison.json`, after modele
 Cohesion: 0.25
 Nodes (7): 1. Live 2026-12-28 Paired Comparison (`comparison.json`, after modeled fees), 2. Exact Window Attribution (28 Dec `trades.jsonl`), 3. Proposal Decisions on 28 Dec (`decisions.jsonl`, total `38`), 4. Original `spot_dc12_t12_first` 45d Baseline (context only), Agent 195 Evidence Dossier — Shadow-24 Variant `spot_dc12_t12_first`, Original-Only Trades (skipped/replaced), Variant-Only Trades (replacements)
 
-### Community 4738 - "_V9Mixin"
-Cohesion: 0.36
-Nodes (3): KitStrategy, _V9Mixin, ref()
-
-### Community 4742 - "old/tests/test_header_atm.py"
-Cohesion: 0.39
-Nodes (5): _areas(), _read(), test_app_js_feeds_the_tiles_from_the_tick_stream(), test_every_grid_is_rectangular_and_the_header_is_one_line(), test_tiles_exist_in_the_html()
+### Community 4741 - "Session"
+Cohesion: 0.17
+Nodes (3): Observer, _plain(), Session
 
 ### Community 4743 - "forward234.js"
 Cohesion: 0.29
 Nodes (8): create(), clear(), step(), eligible(), forecast(), median(), prior(), remember()
 
-### Community 4744 - "_ctx"
-Cohesion: 0.25
-Nodes (6): _ctx(), test_check_through_a_book_and_an_unknown_rule(), test_r002_trend_filter(), test_r003_breadth(), test_r004_r005_clock(), test_the_engine_entry_choice_vetoes_and_clears_the_setup()
-
-### Community 4745 - "books25dec/agents/13_work/two.py"
-Cohesion: 0.39
-Nodes (5): after(), c4(), first(), orb_pos(), trail()
-
-### Community 4746 - "_hist_at"
-Cohesion: 0.25
-Nodes (4): cheap_strike(), flow_veto(), _hist_at(), lag_cheapness()
-
-### Community 4747 - "a10_audit/raw.py"
-Cohesion: 0.29
-Nodes (4): boot(), classify(), summ(), table()
-
 ### Community 4748 - "old/apex/engine/ideas/i04_pcr_flow.py"
 Cohesion: 0.25
 Nodes (4): _at(), Idea, _pcr(), _q()
 
-### Community 4750 - "root/tests/test_header_atm.py"
-Cohesion: 0.39
-Nodes (5): _areas(), _read(), test_app_js_feeds_the_tiles_from_the_tick_stream(), test_every_grid_is_rectangular_and_the_header_is_one_line(), test_tiles_exist_in_the_html()
-
 ### Community 4752 - "p1_across.py"
 Cohesion: 0.33
 Nodes (7): accounts(), book_alone(), books(), card(), _mult(), versus(), vname()
-
-### Community 4753 - "tests/test_header_atm.py"
-Cohesion: 0.39
-Nodes (5): _areas(), _read(), test_app_js_feeds_the_tiles_from_the_tick_stream(), test_every_grid_is_rectangular_and_the_header_is_one_line(), test_tiles_exist_in_the_html()
 
 ### Community 4754 - "AntiWorst"
 Cohesion: 0.18
@@ -20140,18 +20069,6 @@ Nodes (5): delayed(), make(), last(), lead_ok(), twokey()
 ### Community 4756 - "21_work/mirror/tests/peer171.cjs"
 Cohesion: 0.14
 Nodes (8): app, assert, factor, fs, path, peers, target, w
-
-### Community 4758 - "research/audits/doc203/current.py"
-Cohesion: 0.43
-Nodes (4): load_status(), main(), one(), verify_market()
-
-### Community 4760 - "mirror.py"
-Cohesion: 0.33
-Nodes (3): feats(), report(), walk()
-
-### Community 4761 - "shadow30/agents/02_work/ana.py"
-Cohesion: 0.52
-Nodes (5): dayres(), fmt(), J(), key(), rule()
 
 ### Community 4764 - "copy2/tests/mend_page_25dec.cjs"
 Cohesion: 0.15
@@ -20169,26 +20086,6 @@ Nodes (8): A, fs, gg, {page,flat,held,P,PB,OR,near,app}, path, sold, src, w
 Cohesion: 0.43
 Nodes (7): cut(), flash(), fmt(), health(), nil(), sideWord(), word()
 
-### Community 4768 - "4. The path-counting design: what is derived and what is arbitrary"
-Cohesion: 0.29
-Nodes (7): 4.1 What the path count actually measures, 4.2 Null behaviour (my Monte Carlo, the code's own evaluator, 21 Dec 09:59:35 parameters), 4.3 Sampling error of "k of n" (Clopper–Pearson 95 %), 4.4 Are the paths comparable to the present state?, 4.5 Does 15-second sampling miss barrier touches?, 4.6 Warm-up and fallback share, 4. The path-counting design: what is derived and what is arbitrary
-
-### Community 4771 - "Board"
-Cohesion: 0.29
-Nodes (4): Board, day(), admit(), silent()
-
-### Community 4775 - "bound_contract"
-Cohesion: 0.29
-Nodes (3): bound_contract(), choose_contract(), spike_leg()
-
-### Community 4776 - "_flat_photo"
-Cohesion: 0.29
-Nodes (3): _flat_photo(), _QueuedPhoto, _scalar_text()
-
-### Community 4777 - "load_books"
-Cohesion: 0.29
-Nodes (4): load_books(), _quarantine(), save_flush(), save_status()
-
 ### Community 4778 - "journal_cannot_be_written"
 Cohesion: 0.29
 Nodes (3): feed(), journal_cannot_be_written(), write()
@@ -20197,77 +20094,29 @@ Nodes (3): feed(), journal_cannot_be_written(), write()
 Cohesion: 0.48
 Nodes (7): scopes(), cross(), f(), lead_to_followers(), lost_same(), own(), f()
 
-### Community 4782 - "rig2/observer_shim.cjs"
-Cohesion: 0.38
-Nodes (6): base, constructor(), from, now(), real, rl
-
 ### Community 4783 - "186 · Independent audit of Doc 185: what holds, what regressed, what is still wrong"
-Cohesion: 0.11
-Nodes (18): chain_wait_s(), 10. Not done, and why, 11. Source identity, 12. Corrections applied on the owner's word (23 December, 07:54–08:10 IST), 186 · Independent audit of Doc 185: what holds, what regressed, what is still wrong, 1. For the owner, in plain words, 2. What was done and how to reproduce it, 3.1 Money (183 C-02; 185 §3; §9 item 1) (+10 more)
-
-### Community 4784 - "f1_choose.py"
-Cohesion: 0.29
-Nodes (3): surv(), cv(), parts()
+Cohesion: 0.12
+Nodes (17): 10. Not done, and why, 11. Source identity, 12. Corrections applied on the owner's word (23 December, 07:54–08:10 IST), 186 · Independent audit of Doc 185: what holds, what regressed, what is still wrong, 1. For the owner, in plain words, 2. What was done and how to reproduce it, 3.1 Money (183 C-02; 185 §3; §9 item 1), 3.2 Event chronology and the journal (183 C-01, C-03; 185 §4; §9 items 2, 3) (+9 more)
 
 ### Community 4786 - "prod.py"
 Cohesion: 0.27
 Nodes (5): bounce(), feed(), out(), reclaim(), run()
 
-### Community 4787 - "apex/quant/greeks_hi.py"
-Cohesion: 0.02
-Nodes (68): signed(), _f(), QuantView, take_now(), _market_v3(), _photo_v3(), all_greeks(), _d() (+60 more)
-
-### Community 4788 - "test_pair_decay_195.py"
-Cohesion: 0.38
-Nodes (3): rupees(), test_an_ordinary_day_says_what_it_always_said(), test_the_expiry_day_sentence_is_near_what_was_really_lost()
-
-### Community 4791 - "rig/observer_shim.cjs"
-Cohesion: 0.38
-Nodes (6): base, constructor(), from, now(), real, rl
-
-### Community 4793 - "journal_cannot_be_written"
-Cohesion: 0.29
-Nodes (3): feed(), journal_cannot_be_written(), write()
+### Community 4787 - "pytest"
+Cohesion: 0.00
+Nodes (438): shared_day(), Domino, EW, _f(), BankLead, _in_session(), _ew(), Flow (+430 more)
 
 ### Community 4795 - "safe15dec/report_pdf.py"
 Cohesion: 0.31
 Nodes (7): bk(), books(), hm(), m(), main(), p1(), wl()
 
-### Community 4796 - "agent_brakes/sim.py"
-Cohesion: 0.33
-Nodes (3): sim(), cnt(), g()
-
 ### Community 4797 - "cue_entry"
 Cohesion: 0.40
 Nodes (4): cue_entry(), _fit(), test_fit_matches_the_mixer_that_opened(), test_fit_matches_the_mixer_that_opened()
 
-### Community 4798 - "5. What each desk found"
-Cohesion: 0.33
-Nodes (6): 5.1 The option-writing desk (the writers' book), 5.2 The dealer-hedging desk (gamma, charm, pinning), 5.3 The futures and arbitrage desk, 5.4 The order-flow desk (who is acting at each strike), 5.5 The statistician (does OI money add anything to price alone?), 5. What each desk found
-
-### Community 4799 - "1. Independent derivation and unit audit"
-Cohesion: 0.33
-Nodes (6): 1.1 Premium change, 1.2 Units, traced to source, 1.3 Futures versus the option's forward, 1.4 Theta: trading-minute convention, a double count, and expiry day (LOW–MEDIUM), 1.5 Intrinsic versus extrinsic, 1. Independent derivation and unit audit
-
-### Community 4800 - "4. Statistical validity of "+Rs 37,348.52""
-Cohesion: 0.33
-Nodes (6): 4.1 How many trades actually differ (from `doc150/results/entry_pairs.csv`), 4.2 Day-level tests (my own), 4.3 Concentration and the 18 December trade, 4.4 Were the rules chosen on the same 41 dates? Yes., 4.5 Multiple comparisons, 4. Statistical validity of "+Rs 37,348.52"
-
 ### Community 4801 - "mend_page/root/tests/doc194_missing_cases_25dec.cjs"
 Cohesion: 0.22
 Nodes (6): assert, {E,page,memory,data,pos,heldOf}, fs, model(), path, read()
-
-### Community 4802 - "211 · Comparing 24 improved shadow books with their originals during a live session"
-Cohesion: 0.33
-Nodes (6): 211 · Comparing 24 improved shadow books with their originals during a live session, Evidence before the open, Isolation and limitations, Reading the comparison, What to look for today, Where the records go
-
-### Community 4803 - "._days"
-Cohesion: 0.22
-Nodes (6): _boot_lb(), cross_day(), day_summary(), rt(), _day_val(), read_days()
-
-### Community 4804 - "08_work/rules.py"
-Cohesion: 0.44
-Nodes (8): first(), ma(), prep(), r1(), r2(), r3(), r4(), r5()
 
 ### Community 4805 - "212 · Windows launch and live shadow checks"
 Cohesion: 0.33
@@ -20281,10 +20130,6 @@ Nodes (3): GoodLive, skill(), SkillCrowd
 Cohesion: 0.20
 Nodes (6): after_loss(), flips(), paid_today(), slope(), f(), versus5()
 
-### Community 4808 - "17_work/today.py"
-Cohesion: 0.60
-Nodes (3): ff(), opt(), play()
-
 ### Community 4812 - "c1_ideas186_accounts.cjs"
 Cohesion: 0.20
 Nodes (9): app, assert, at, fs, h, open(), { page, surfaces, trade, acct, book, row, pub }, path (+1 more)
@@ -20293,41 +20138,25 @@ Nodes (9): app, assert, at, fs, h, open(), { page, surfaces, trade, acct, book, 
 Cohesion: 0.20
 Nodes (3): C, P(), mk()
 
-### Community 4814 - "old/apex/engine/council/c20_9e.py"
-Cohesion: 0.47
-Nodes (3): KitStrategy, Strategy, _XTMixin
-
-### Community 4815 - "old/apex/engine/council/c20_9h.py"
-Cohesion: 0.47
-Nodes (3): _HLMixin, KitStrategy, Strategy
-
-### Community 4816 - "snapshot_of"
-Cohesion: 0.33
-Nodes (3): oi_of(), quotes_of(), snapshot_of()
+### Community 4822 - "old/apex/predict/hold.py"
+Cohesion: 0.17
+Nodes (6): _at(), hold_features(), Linear, market(), model(), re_features()
 
 ### Community 4824 - "prev/tests/doc194_missing_cases_25dec.cjs"
 Cohesion: 0.22
 Nodes (6): assert, {E,page,memory,data,pos,heldOf}, fs, model(), path, read()
 
-### Community 4826 - "gen_bracket"
-Cohesion: 0.40
-Nodes (3): gen_bracket(), _gen_exit(), _gen_src()
-
-### Community 4828 - "walk"
-Cohesion: 0.40
-Nodes (5): bid_at(), main(), walk(), admit(), sell()
-
-### Community 4833 - "t_sf"
-Cohesion: 0.33
-Nodes (4): _betacf(), _betai(), t_crit(), t_sf()
-
 ### Community 4834 - "choose15dec/report_pdf.py"
-Cohesion: 0.33
-Nodes (7): bk(), books(), hm(), m(), main(), p2(), many()
+Cohesion: 0.39
+Nodes (6): bk(), books(), hm(), m(), main(), p2()
 
 ### Community 4835 - "244. Fewest losses: which book, group or conductor (30 Dec 2026)"
 Cohesion: 0.22
 Nodes (8): 1. Why two books and not four, 244. Fewest losses: which book, group or conductor (30 Dec 2026), 2. Fewest losses, 30 sessions, 3. Most money, 4. Does the choice hold on days it has not seen?, 5. What the pair is, honestly, 6. Answer, 7. The best earner and the safest earner, by day type and condition
+
+### Community 4836 - "Day"
+Cohesion: 0.20
+Nodes (4): Day, day(), days(), trades()
 
 ### Community 4839 - "Maturity"
 Cohesion: 0.29
@@ -20341,10 +20170,6 @@ Nodes (5): ALL, E, fs, out, r2()
 Cohesion: 0.47
 Nodes (3): rowOf(), walk(), world()
 
-### Community 4842 - "t_sf"
-Cohesion: 0.33
-Nodes (4): _betacf(), _betai(), t_crit(), t_sf()
-
 ### Community 4844 - "orx"
 Cohesion: 0.22
 Nodes (9): f_or_pend(), g_failed(), g_or15(), g_or30(), g_or_notagainst(), g_orretest(), g_quietopen(), g_wideor() (+1 more)
@@ -20352,6 +20177,10 @@ Nodes (9): f_or_pend(), g_failed(), g_or15(), g_or30(), g_or_notagainst(), g_orr
 ### Community 4845 - "agent_vote/b7.py"
 Cohesion: 0.28
 Nodes (5): clusters(), make(), trusted(), make(), p()
+
+### Community 4846 - "Day"
+Cohesion: 0.20
+Nodes (4): Day, day(), days(), trades()
 
 ### Community 4852 - "report_fill.py"
 Cohesion: 0.43
@@ -20369,17 +20198,9 @@ Nodes (6): check(), native_rows(), qualifies(), rows(), selections(), shadow_row
 Cohesion: 0.25
 Nodes (7): 1. Answer, 20. The critic: tonight's changes in the test copy, and the other reports, 2. Faults in tonight's changes, worst first, 3. What I tried to break and could not, 4. The other reports, recomputed from the trade file, 5. Contradictions and claims that go too far, 6. Unsure
 
-### Community 4866 - "2. Why the two Summit controls differ by Rs 14,415.94"
-Cohesion: 0.40
-Nodes (5): 2.1 What actually differs, 2.2 The mechanism (verified in code and in the decision logs), 2.3 Is the Doc 150 control now trustworthy?, 2.4 The finding ChatGPT did not draw (severity HIGH, methodological), 2. Why the two Summit controls differ by Rs 14,415.94
-
 ### Community 4867 - "orx"
 Cohesion: 0.25
 Nodes (8): g_failed(), g_or15(), g_or30(), g_or_notagainst(), g_orretest(), g_quietopen(), g_wideor(), orx()
-
-### Community 4868 - "5. The decision rule"
-Cohesion: 0.40
-Nodes (5): 5.1 Exactly what the code does (`summit_entry.py:187-266`), 5.2 How often can a decline even occur?, 5.3 The seven 21 Dec evaluations (`data/paper/conductor_2026-12-21.jsonl`; `trial_entry` is identical), 5.4 Why the 09:59:35 Leader call was kept, 5. The decision rule
 
 ### Community 4869 - "side-view.js"
 Cohesion: 0.42
@@ -20397,18 +20218,6 @@ Nodes (8): f_vote(), g_mid(), g_open(), g_recovered(), g_room(), g_st5fall(), g_
 Cohesion: 0.29
 Nodes (3): bound_contract(), choose_contract(), spike_leg()
 
-### Community 4873 - "216 · Why the pre-open handoff reached 4.95 ms"
-Cohesion: 0.40
-Nodes (5): 1. What changed on the laptop, 216 · Why the pre-open handoff reached 4.95 ms, 2. Evidence for a broad slowdown, 3. Changes for the next normal launch, 4. Verification and boundaries
-
-### Community 4876 - "tests/test_c6_feed.py"
-Cohesion: 0.39
-Nodes (5): _feed(), test_a_frozen_index_with_a_moving_future_is_refused(), test_a_quiet_but_alive_market_is_never_flagged(), test_a_wild_print_is_refused_and_everything_recovers(), test_an_open_position_falls_back_to_the_futures_stop_when_spot_is_untrusted()
-
-### Community 4879 - "windows_rule"
-Cohesion: 0.40
-Nodes (3): filler(), rule(), windows_rule()
-
 ### Community 4880 - "report_summit.py"
 Cohesion: 0.43
 Nodes (4): big(), hm(), main(), sg()
@@ -20416,10 +20225,6 @@ Nodes (4): big(), hm(), main(), sg()
 ### Community 4882 - "agent_record/b1.py"
 Cohesion: 0.43
 Nodes (5): add(), core(), P_(), score(), f()
-
-### Community 4883 - "06_work/gap.py"
-Cohesion: 0.60
-Nodes (3): at(), cross(), s()
 
 ### Community 4886 - "172 · Publication latency, interrupted writes and feed continuity"
 Cohesion: 0.29
@@ -20436,10 +20241,6 @@ Nodes (6): How it was judged, How sure, Next, The search for the sweet spot: 9 a
 ### Community 4891 - "trade-support.js"
 Cohesion: 0.43
 Nodes (7): both(), pin(), side(), start(), draw(), poll(), trade()
-
-### Community 4894 - "BigLoss"
-Cohesion: 0.29
-Nodes (3): BigLoss, DoubtExit, DoubtExit2
 
 ### Community 4899 - "learn"
 Cohesion: 0.33
@@ -20461,10 +20262,6 @@ Nodes (3): change_rule(), main(), path()
 Cohesion: 0.10
 Nodes (14): A, basics, fs, live, other, p, {page,data,memory}, panel (+6 more)
 
-### Community 4915 - "fixcopy/research/audits/doc203/current.py"
-Cohesion: 0.43
-Nodes (4): load_status(), main(), one(), verify_market()
-
 ### Community 4919 - "report_aw.py"
 Cohesion: 0.48
 Nodes (4): hm(), m(), main(), row()
@@ -20473,25 +20270,9 @@ Nodes (4): hm(), m(), main(), row()
 Cohesion: 0.33
 Nodes (6): 154 | Why the engine stalled on bursts of trades, Friday's six stalls, How the comparison worked, Remaining risk under live load, Verification and reproduction, What changed
 
-### Community 4928 - "166 · Four-account readiness and remaining findings from Doc 165"
-Cohesion: 0.33
-Nodes (6): 166 · Four-account readiness and remaining findings from Doc 165, Decision before the open, Findings resolved or bounded, Reading gross, depth and all-in net, Reproducible checks, What ran and how fast
-
 ### Community 4930 - "202 | Why AVWAP was pending 831 times"
 Cohesion: 0.33
 Nodes (6): 202 | Why AVWAP was pending 831 times, Verdict, Verification and limits, What changed, What the denominator means, Why it waited
-
-### Community 4934 - "summit_commentary"
-Cohesion: 0.18
-Nodes (9): summit_commentary(), test_invalid_peer_cannot_confirm(), test_peer_coverage_boundaries(), words(), test_pressure_warnings_do_not_claim_a_sale_or_an_owner_exit(), test_invalid_peer_cannot_confirm(), test_peer_coverage_boundaries(), words() (+1 more)
-
-### Community 4941 - "203 | Eight-hour replay protocol and decision criteria"
-Cohesion: 0.50
-Nodes (4): 203 | Eight-hour replay protocol and decision criteria, Decisions to investigate before looking at new engine outcomes, Monitoring, What counts as evidence
-
-### Community 4942 - "215_SHADOW_HANDOFF_TAIL_28DEC.md"
-Cohesion: 0.50
-Nodes (3): 215 · The 3.8171 ms Shadow 24 measurement, Changes and limits, Evidence
 
 ### Community 4948 - "policy2"
 Cohesion: 0.33
@@ -20501,13 +20282,13 @@ Nodes (5): add(), one(), policy2(), make(), p()
 Cohesion: 0.33
 Nodes (6): opp(), opp43(), same(), share(), stable(), warming()
 
-### Community 4955 - "old/apex/fastlab.py"
-Cohesion: 0.05
-Nodes (39): b76(), blackout(), _build(), Day, day_pct(), days(), delta_of(), ema() (+31 more)
+### Community 4955 - "N"
+Cohesion: 0.01
+Nodes (128): _at(), load(), read(), record(), b76(), blackout(), _build(), Day (+120 more)
 
-### Community 4964 - "Replay 149"
-Cohesion: 0.50
-Nodes (3): Reading the files, Replay 149, Reproduce from the retained evidence
+### Community 4959 - "tests/test171_latency.py"
+Cohesion: 0.09
+Nodes (6): card(), test_coherence_exact_hit_fractions_and_run_order(), test_failed_held_write_does_not_discard_pending_flat(), test_flat_refusal_is_retried_on_next_feed(), test_held_and_flat_write_in_request_order_even_if_first_delayed(), test_writer_start_failure_can_retry_first_fill()
 
 ### Community 4973 - "159 · Swing AVWAPs across eight Nifty option contracts"
 Cohesion: 0.40
@@ -20517,49 +20298,25 @@ Nodes (5): 159 · Swing AVWAPs across eight Nifty option contracts, Evidence fro
 Cohesion: 0.40
 Nodes (5): 160 · LIVE AVWAP scoring across eight options and Nifty futures, Allocation and safeguards, Generated packet checks, Implementation and verification, Reading the panel
 
-### Community 4976 - "old/tests/test_feed_24dec.py"
-Cohesion: 0.06
-Nodes (14): Ctl, _feed(), test_a_connection_restored_after_a_long_outage_gets_its_full_30_seconds(), test_a_dead_tape_writer_counts_losses_and_never_fills_the_memory(), test_a_refused_login_leaves_its_own_state_and_a_fresh_start_clears_it(), test_a_refused_login_names_the_command_and_not_the_token(), test_a_silence_that_ends_by_itself_is_logged_once(), Ctl (+6 more)
-
-### Community 4983 - "File manifest · 26 December 2026"
-Cohesion: 0.50
-Nodes (4): Dashboard, generators, tests and repair log, File manifest · 26 December 2026, Graphify output, Review scripts and evidence
-
 ### Community 4991 - "day_mem"
 Cohesion: 0.40
 Nodes (4): day_mem(), pol2(), m(), p()
-
-### Community 4993 - "why_no_level.py"
-Cohesion: 0.50
-Nodes (3): answer(), close(), words()
-
-### Community 4998 - "held_day"
-Cohesion: 0.50
-Nodes (3): exercise_held_day(), held_day(), test_held_day()
-
-### Community 5006 - "206 · What happened in the first 16 mornings"
-Cohesion: 0.50
-Nodes (4): 206 · What happened in the first 16 mornings, Coverage and costs, Evidence, What the interventions actually did
-
-### Community 5012 - "auxiliary"
-Cohesion: 0.67
-Nodes (3): auxiliary(), send(), terms()
 
 ### Community 5044 - "px"
 Cohesion: 0.50
 Nodes (4): f_confirm(), f_losslevel(), f_oppfail(), px()
 
 ### Community 5059 - "Accounts"
-Cohesion: 0.16
-Nodes (6): Accounts, event(), evidence(), jsonl(), feed(), test_commit_during_copy_and_last_retry_keeps_other_rows()
+Cohesion: 0.20
+Nodes (4): Accounts, event(), evidence(), feed()
 
 ### Community 5088 - "norest"
 Cohesion: 0.67
 Nodes (3): norest(), norest_pair(), votes()
 
-### Community 5093 - "live_conductor"
-Cohesion: 0.02
-Nodes (123): dec31_shadows(), eve_on(), live_books(), pair_on(), panel_books(), account_books(), comparison_conductor(), live_conductor() (+115 more)
+### Community 5093 - "ManagedSummit"
+Cohesion: 0.01
+Nodes (317): dec31_shadows(), eve_on(), live_books(), pair_on(), panel_books(), load(), account_books(), climb_goal() (+309 more)
 
 ## Ambiguous Edges - Review These
 - `Volatility arbitrage, premium selling and gamma scalping strategies` → `Owner rules 0.1 (buy-only, all-in, no new restrictions, +10% in 10-15 min, ATM/ITM, expiring weekly)`  [AMBIGUOUS]
@@ -20568,23 +20325,23 @@ Nodes (123): dec31_shadows(), eve_on(), live_books(), pair_on(), panel_books(), 
   docs/28_APEX_CONDUCTOR_PLAN.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **420 isolated node(s):** `APEX_PORT`, `PYTHONDONTWRITEBYTECODE`, `K3OUT`, `K3OUT`, `APEX_PORT` (+415 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 51680 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1102 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **420 isolated node(s):** `K3OUT`, `K3OUT`, `APEX_PORT`, `MKL_NUM_THREADS`, `OMP_NUM_THREADS` (+415 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 51693 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **954 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `panel()` connect `panel` to `copy22/static/insights.js`, `copy16/static/insights.js`, `copy19fix/static/insights.js`, `pre4/apex/static/insights.js`, `copy20fix/static/insights.js`, `copy_fix7/static/insights.js`, `copy17fix/static/insights.js`, `before/dashboard_169.cjs`, `copy14fix/static/insights.js`?**
-  _High betweenness centrality (0.156) - this node is a cross-community bridge._
-- **What connects `APEX_PORT`, `PYTHONDONTWRITEBYTECODE`, `K3OUT` to the rest of the system?**
+- **Why does `panel()` connect `panel` to `copy_fix/static/insights.js`, `K3/snap/static/insights.js`, `fix2/static/insights.js`, `before/dashboard_169.cjs`, `copy14fix/static/insights.js`?**
+  _High betweenness centrality (0.098) - this node is a cross-community bridge._
+- **What connects `K3OUT`, `K3OUT`, `APEX_PORT` to the rest of the system?**
   _420 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `safe15dec/lab.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.034087569791360565 - nodes in this community are weakly interconnected._
-- **Why does `ok()` connect `sceptic_lists/snap2/static/insight-research.js` to `copy_fix4/static/insight-research.js`, `copy_fix5/static/insight-research.js`, `copy_fix7/static/insight-research.js`, `copy_fix/static/insight-research.js`, `copy_live/static/insight-research.js`, `copy/static/insight-research.js`, `fix2/static/insight-research.js`, `8863/apex/static/insight-research.js`, `K3/snap2/static/insight-research.js`, `K5/copy3/static/insight-research.js`, `copy2/apex/static/insight-research.js`, `mend_card2/copy/apex/static/insight-research.js`, `score_v/tree/apex/static/insight-research.js`, `root0/apex/static/insight-research.js`, `mend_page/root/apex/static/insight-research.js`, `run/8873/apex/static/insight-research.js`, `pre4/apex/static/insight-research.js`, `prev/apex/static/insight-research.js`, `srv/8873/apex/static/insight-research.js`, `before/insight-research.js`, `check/oracle.mjs`, `patched04/apex/static/insight-research.js`, `05_work/patched/apex/static/insight-research.js`, `apex/static/insight-research.js`, `21_work/mirror/apex/static/insight-research.js`, `22_work/static/insight-research.js`, `8843/apex/static/insight-research.js`, `fix/static/insight-research.js`, `K3/snap/static/insight-research.js`, `sceptic_lists/snap/static/insight-research.js`, `04_work/copy/apex/static/insight-research.js`, `06_work/fix/apex/static/insight-research.js`, `08_work/fix/apex/static/insight-research.js`, `new/apex/static/insight-research.js`, `04_work/patched/apex/static/insight-research.js`, `orig04/apex/static/insight-research.js`, `orig/apex/static/insight-research.js`, `page_now/insight-research.js`, `static/level-scene.js`, `after/apex/static/insight-research.js`, `before/apex/static/insight-research.js`, `18_work/mirror/apex/static/insight-research.js`, `now/apex/static/insight-research.js`, `8801/apex/static/insight-research.js`, `8874/apex/static/insight-research.js`, `score/base/insight-research.js`, `mend_card/copy/apex/static/insight-research.js`, `8885/apex/static/insight-research.js`, `score/tree/apex/static/insight-research.js`, `score_v/base/insight-research.js`, `tree1/apex/static/insight-research.js`, `tree2/apex/static/insight-research.js`, `K2/root/apex/static/insight-research.js`, `07_work/copy/apex/static/insight-research.js`, `22_work/level-scene.js`, `ok`, `8847/apex/static/insight-research.js`, `copy10/static/insight-research.js`, `copy11/static/insight-research.js`, `copy11fix/static/insight-research.js`, `copy12/static/insight-research.js`, `copy12fix/static/insight-research.js`, `copy13/static/insight-research.js`, `copy13fix/static/insight-research.js`, `copy14/static/insight-research.js`, `copy14fix/static/insight-research.js`, `copy15fix/static/insight-research.js`, `copy16/static/insight-research.js`, `copy16fix/static/insight-research.js`, `copy17/static/insight-research.js`, `copy18fix/static/insight-research.js`, `copy19/static/insight-research.js`, `copy19fix/static/insight-research.js`, `copy20/static/insight-research.js`, `copy20fix/static/insight-research.js`, `copy21/static/insight-research.js`, `copy21fix/static/insight-research.js`, `copy22/static/insight-research.js`, `copy2/static/insight-research.js`, `K2/copy3/static/insight-research.js`, `copy4/static/insight-research.js`, `copy7/static/insight-research.js`, `copy8/static/insight-research.js`, `copy9/static/insight-research.js`, `copy9fix/static/insight-research.js`, `copy_fix3/static/insight-research.js`?**
+- **Should `apex/fastlab.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.013689614321442676 - nodes in this community are weakly interconnected._
+- **Why does `ok()` connect `orig/apex/static/insight-research.js` to `copy_fix4/static/insight-research.js`, `copy_fix5/static/insight-research.js`, `copy_fix7/static/insight-research.js`, `copy_fix/static/insight-research.js`, `copy_live/static/insight-research.js`, `copy/static/insight-research.js`, `fix2/static/insight-research.js`, `8863/apex/static/insight-research.js`, `K3/snap2/static/insight-research.js`, `K5/copy3/static/insight-research.js`, `copy2/apex/static/insight-research.js`, `mend_card2/copy/apex/static/insight-research.js`, `score_v/tree/apex/static/insight-research.js`, `root0/apex/static/insight-research.js`, `mend_page/root/apex/static/insight-research.js`, `run/8873/apex/static/insight-research.js`, `pre4/apex/static/insight-research.js`, `prev/apex/static/insight-research.js`, `srv/8873/apex/static/insight-research.js`, `before/insight-research.js`, `check/oracle.mjs`, `sceptic_lists/snap2/static/insight-research.js`, `patched04/apex/static/insight-research.js`, `05_work/patched/apex/static/insight-research.js`, `apex/static/insight-research.js`, `21_work/mirror/apex/static/insight-research.js`, `22_work/static/insight-research.js`, `8843/apex/static/insight-research.js`, `fix/static/insight-research.js`, `K3/snap/static/insight-research.js`, `sceptic_lists/snap/static/insight-research.js`, `04_work/copy/apex/static/insight-research.js`, `06_work/fix/apex/static/insight-research.js`, `08_work/fix/apex/static/insight-research.js`, `new/apex/static/insight-research.js`, `04_work/patched/apex/static/insight-research.js`, `orig04/apex/static/insight-research.js`, `static/level-scene.js`, `page_now/insight-research.js`, `after/apex/static/insight-research.js`, `before/apex/static/insight-research.js`, `18_work/mirror/apex/static/insight-research.js`, `now/apex/static/insight-research.js`, `8801/apex/static/insight-research.js`, `8874/apex/static/insight-research.js`, `score/base/insight-research.js`, `mend_card/copy/apex/static/insight-research.js`, `8885/apex/static/insight-research.js`, `score/tree/apex/static/insight-research.js`, `score_v/base/insight-research.js`, `tree1/apex/static/insight-research.js`, `tree2/apex/static/insight-research.js`, `K2/root/apex/static/insight-research.js`, `07_work/copy/apex/static/insight-research.js`, `22_work/level-scene.js`, `ok`, `8847/apex/static/insight-research.js`, `copy10/static/insight-research.js`, `copy11/static/insight-research.js`, `copy11fix/static/insight-research.js`, `copy12/static/insight-research.js`, `copy12fix/static/insight-research.js`, `copy13/static/insight-research.js`, `copy13fix/static/insight-research.js`, `copy14/static/insight-research.js`, `copy14fix/static/insight-research.js`, `copy15fix/static/insight-research.js`, `copy16/static/insight-research.js`, `copy16fix/static/insight-research.js`, `copy17/static/insight-research.js`, `copy18fix/static/insight-research.js`, `copy19/static/insight-research.js`, `copy19fix/static/insight-research.js`, `copy20/static/insight-research.js`, `copy20fix/static/insight-research.js`, `copy21/static/insight-research.js`, `copy21fix/static/insight-research.js`, `copy22/static/insight-research.js`, `copy2/static/insight-research.js`, `K2/copy3/static/insight-research.js`, `copy4/static/insight-research.js`, `copy7/static/insight-research.js`, `copy8/static/insight-research.js`, `copy9/static/insight-research.js`, `copy9fix/static/insight-research.js`, `copy_fix3/static/insight-research.js`?**
   _High betweenness centrality (0.051) - this node is a cross-community bridge._
 - **Should `Conductor` be split into smaller, more focused modules?**
-  _Cohesion score 0.007280906998421123 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.007387840130575779 - nodes in this community are weakly interconnected._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

@@ -611,9 +611,9 @@ def live_file(name: str):
 
 @app.get("/api/pin")
 def pin_levels():
-    """30 Dec: Vajra's pin risk levels for the live panel, from the end of Vajra's own tape (apex/pinrisk.py). Display only."""
+    """The pin risk levels for the live panel, worked out from this system's own feed (apex/pinrisk.py). Display only."""
     from . import pinrisk
-    return Response(json.dumps(pinrisk.current(), allow_nan=False), media_type="application/json", headers={"Cache-Control": "no-store"})
+    return Response(json.dumps(pinrisk.current(T), allow_nan=False), media_type="application/json", headers={"Cache-Control": "no-store"})
 
 
 GATEWAY_BUILD = "171.1"
@@ -698,6 +698,8 @@ def main():
             OBSERVER.start()
         except Exception as exc:
             _log("evidence", type(exc).__name__)
+    from . import pinrisk
+    pinrisk.keep(T)                     # 31 Dec: the levels are set on time with no page open
     try:
         uvicorn.run(app, host=config.HOST, port=config.PORT, log_level="warning",
                     ws="wsproto", ws_ping_interval=20, log_config=logcfg)

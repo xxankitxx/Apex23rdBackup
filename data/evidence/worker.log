@@ -724,3 +724,12 @@ Observer failure 1 Error
 2026-12-30 15:50:06.078 observer work over 718 s: 1218 publications, 411 rows · elapsed ms a second: parse 19.2, files 6.8, calc 37.9, sample 8.1, row 1.5, snapshot 29.5, all 103.1 · whole process CPU 121 ms · slowest publication 418 ms · peak seq 97176 stages ms 202/0/215/-/-/- · states >=20/40/200 ms 747/565/75 · heap 29 MB of 79 MB
 2026-12-30 15:50:06.080 observer input closed by the gateway after 10540 publications · up 6119 s
 2026-12-30 15:50:06.085 observer stopped · exit code 0
+2026-12-31 08:05:10.289 observer started · process 2944 · node v24.22.1 · snapshot on disk for 2026-12-30
+2026-12-31 08:20:10.314 observer work over 900 s: 1733 publications, 0 rows · elapsed ms a second: parse 2.1, files 0.0, calc 0.0, sample 0.0, row 0.0, snapshot 0.0, all 2.2 · whole process CPU 3 ms · slowest publication 126 ms · peak seq 1464 stages ms 125/-/-/-/-/- · states >=20/40/200 ms 0/0/0 · heap 9 MB of 36 MB
+2026-12-31 08:21:53.736 observer slow publication 2370 ms · parse 2370 · sequence 3832 · 48 KB · heap 9 MB of 36 MB
+2026-12-31 08:23:33.128 observer slow publication 2375 ms · parse 2375 · sequence 4198 · 48 KB · heap 10 MB of 37 MB
+2026-12-31 08:24:27.361 observer not run for 2419 ms between publications · heap 10 MB of 37 MB
+2026-12-31 08:24:29.614 observer slow publication 2252 ms · parse 2252 · sequence 4420 · 48 KB · heap 10 MB of 37 MB
+2026-12-31 08:24:45.652 observer slow publication 1948 ms · parse 1948 · sequence 4482 · 48 KB · heap 10 MB of 37 MB
+2026-12-31 08:24:47.012 observer slow publication 1345 ms · parse 1345 · sequence 4498 · 48 KB · heap 10 MB of 37 MB
+2026-12-31 08:25:40.876 observer not run for 2065 ms between publications · heap 10 MB of 37 MB

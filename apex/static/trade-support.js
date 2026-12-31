@@ -1,5 +1,5 @@
 // 30 Dec (owner: "tell me a few things in the live panel in a distinct manner when a trade is taken"): two answers inside the live
-// card. 1) does the Side watch support the trade held; 2) is Nifty nearer the pin risk level (Vajra's) on the trade's side.
+// card. 1) does the Side watch support the trade held; 2) is Nifty nearer the pin risk level on the trade's side.
 // Green supports, red does not, grey has no fresh reading. DISPLAY ONLY: no score, book or account reads any of it.
 (function (root) {
   'use strict';
@@ -31,8 +31,8 @@
 
   // p: /api/pin. The owner's rule: nearer the lower level supports a PUT, nearer the upper level supports a CALL, anything else does not.
   function pin(p, t, now) {
-    if (!p || p.ok !== true) return none('PIN risk: no reading', p && p.why || 'Waiting for Vajra');
-    if (!num(p.at) || now - p.at > PIN_OLD) return none('PIN risk: reading is old', "Vajra's levels have stopped updating");
+    if (!p || p.ok !== true) return none('PIN risk: no reading', p && p.why || 'Waiting for the levels');
+    if (!num(p.at) || now - p.at > PIN_OLD) return none('PIN risk: reading is old', 'The levels have stopped updating');
     const away = (d, name, at) => `${Math.abs(Math.round(d))} ${d < 0 ? 'beyond' : 'from'} ${name} ${inr.format(at)}`;
     const why = `Nifty ${inr.format(p.spot)} · ${away(p.to_lower, 'lower', p.lower)} · ${away(p.to_upper, 'upper', p.upper)}` + (p.held ? ' · levels being held' : '');
     const at = Math.max(0, Math.min(100, 100 * (p.spot - p.lower) / (p.upper - p.lower)));
@@ -74,7 +74,7 @@
       if (busy || doc.hidden || !live()) return;
       busy = true;
       const stop = new AbortController(), timer = root.setTimeout(() => stop.abort(), 3000);
-      try { const r = await root.fetch('/api/pin', { cache: 'no-store', signal: stop.signal }); if (r.ok) last = await r.json(); else last = { ok: false, why: 'Restart the dashboard to read Vajra' }; }
+      try { const r = await root.fetch('/api/pin', { cache: 'no-store', signal: stop.signal }); if (r.ok) last = await r.json(); else last = { ok: false, why: 'Restart the dashboard to read the levels' }; }
       catch { /* the last reading stands until it is too old */ }
       finally { root.clearTimeout(timer); busy = false; }
       draw();
