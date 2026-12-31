@@ -28,3 +28,6 @@ A.match(h.body,/13 above · 0 below/); A.match(h.body,/1 undecided/); A.match(h.
 A.equal(V.missing(w,'PE').length,0); A.equal(V.missing(w,'CE').length,2); A.match(V.missing(w,'CE')[0],/under ₹135\.6 on the 25300 PUT/);
 A.equal(V.html(v('away','clear')).body,''); A.match(V.html({...w,put:{strike:'<b>',side:'PE',state:-1}}).body,/&lt;b&gt;/);
 console.log('PASS · side watch and pin risk answers, and the side watch drawing');
+// 31 Dec: the state is the last whole candle, not the price now; the words must not say "is below its line" beside a price above it.
+{ const fs2=require('fs'),p2=require('path');const s2=fs2.readFileSync(p2.join(__dirname,'../apex/static/trade-support.js'),'utf8'),v2=fs2.readFileSync(p2.join(__dirname,'../apex/static/side-view.js'),'utf8');
+  require('assert')(s2.includes('last whole candle ')&&!s2.includes('} its line` :'));require('assert')(v2.includes('Last whole candle ')); }

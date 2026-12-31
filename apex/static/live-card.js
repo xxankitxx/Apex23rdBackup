@@ -7,7 +7,7 @@
 //   4. FOR minus AGAINST is printed only when the tiles really add up to the total.
 (function (root) {
   'use strict';
-  const LIM = Object.freeze({ tag: 3, old: 60, say: 10, save: 5, bids: 3 }); // same validity as the underlying depth
+  const LIM = Object.freeze({ tag: 3, old: 60, say: 10, save: 5, bids: 6 }); // seconds; the same as SALE.fresh_s (insight-model.js), see there
   const STORE = 'apex.liveCard.v1', DASH = '–';
   // Fallback names, only until the score's own names arrive. Same nine, same order as the score's list.
   const NINE = [['evidence', 'Market evidence'], ['forecast', 'Option forecast'], ['conditions', 'Market push'], ['sidenow', 'Day direction'], ['books', 'Other books'],

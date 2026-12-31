@@ -117,8 +117,38 @@ class Strategy:
         self.prev = {}                                     # each contract's last minute close
         self.asked = None
         self.log = []                                      # (row, side or None, strike or None, note)
+        self._restore(D)
         enginelog.say(f"mem_day: {self.n_old} unbroken falls of the last {N['SESSIONS']} sessions on {D.expiry}; today's are added as they "
                       "form" + (f" (earlier falls missing: {self.why})" if self.why else ""))
+
+    def _save(self, D):
+        """31 Dec: what a restart must not forget: the falls known and used up, today's running falls, the last closes.
+        The day's rows from before a restart are gone, so they cannot be worked out again. Text, so that the thread
+        that writes the books never meets a half-changed list."""
+        if getattr(self, "ctl", None) is None:
+            return
+        name = lambda key: f"{key[0]}|{key[1]}"
+        self.ctl["md"] = json.dumps({"day": D.day, "expiry": str(D.expiry), "done": self.done,
+                                     "lv": {name(k): v for k, v in self.lv.items() if v},
+                                     "legs": {name(k): [g.top, g.vsum, g.n, g.low, g.lv] for k, g in self.legs.items()},
+                                     "prev": {name(k): v for k, v in self.prev.items()}})
+
+    def _restore(self, D):
+        try:
+            d = json.loads((getattr(self, "ctl", None) or {}).get("md") or "null")
+            if not d or d["day"] != D.day or d["expiry"] != str(D.expiry):
+                return
+            key = lambda s: (int(s.split("|")[0]), s.split("|")[1])
+            lv = {key(k): list(v) for k, v in d["lv"].items()}
+            legs = {}
+            for k, (top, vsum, n, low, own) in d["legs"].items():
+                g = legs[key(k)] = Leg()
+                g.top, g.vsum, g.n, g.low = top, vsum, n, low
+                # a running fall and its entry in the list are one object: it deepens in place
+                g.lv = next((x for x in lv.get(key(k), ()) if x == own), own)
+            self.lv, self.legs, self.prev, self.done = lv, legs, {key(k): v for k, v in d["prev"].items()}, int(d["done"])
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError) as e:
+            enginelog.say(f"mem_day: the saved state of today could not be read ({type(e).__name__}); it starts from the nightly falls")
 
     def _note(self, i, side, strike, note):
         self.log.append((int(i), side, strike, note))
@@ -133,6 +163,8 @@ class Strategy:
         """Take in closed minute m; [(strike, rr, last, volume multiple, level)] of the contracts that signal on it."""
         a, b = 60 * m, 60 * m + 59
         out = []
+        if not np.isfinite(D.ltp[a:b + 1]).any():
+            return out                                     # a minute from before a restart: nothing was kept of it
         for (k, rr), j in list(D.col.items()):
             px = D.ltp[a:b + 1, j]
             ok = px == px
@@ -165,9 +197,10 @@ class Strategy:
             self._reset(D)
         t, m = [], (i + 1) // 60 - 1                       # m: the minute that has just closed
         if m > self.done:
-            for x in range(self.done + 1, m + 1):          # after a restart the missed minutes are read, never traded
+            for x in range(self.done + 1, m + 1):          # minutes missed are read if their rows exist, never traded
                 t = self._minute(x, D)
             self.done = m
+            self._save(D)
             if (i + 1) % 60 > N["LATE_S"]:
                 t = []                                     # too late to be this minute's close
         if pos is not None:

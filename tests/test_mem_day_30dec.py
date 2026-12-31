@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import numpy as np
 
 from apex import config
-from apex.engine import conductor as cond, enginelog, learning, mempanel
+from apex.engine import conductor as cond, enginelog, learning, mempanel, paper
 from apex.engine.council import LiveDay, mem_day as MD
 
 DAY, EXP = "2026-12-31", "2027-01-05"
@@ -134,3 +134,51 @@ def test_the_panel_view_and_the_record(tmp_path):
     v = mempanel.record(mempanel.view(DAY, EXP, D, 200, books, {}), p)              # a second minute does not count it twice
     assert {r["book"]: r for r in v["books"]}["mem_day"]["record"] == {"since": DAY, "sessions": 1, "trades": 1, "lost": 1, "won": 0, "avg": -10.3}
     json.dumps(v, allow_nan=False)
+
+
+def _restarted(tmp_path, cut, D, f):
+    """The day run to `cut`, saved with the books, and a new engine from there whose earlier rows are gone."""
+    S = type("S", (MD.Strategy,), {"PATH": f})
+    a, book = S(), paper.Book("mem_day", {"capital": 100000.0}, DAY)
+    a.ctl = book.ctl
+    for i in range(cut):
+        a.on_second(i, D, None)
+    book2 = paper.Book.from_json(json.loads(json.dumps(book.to_json())))
+    D2 = _day(FALL, burst=(3000, 3600, 6000.0))
+    for x in (D2.ltp, D2.bid, D2.ask, D2.delta, D2.ttq):
+        x[:cut] = np.nan
+    b = S()
+    b.ctl = book2.ctl
+    return a, b, D2
+
+
+def test_a_restart_keeps_the_falls_of_today_from_before_it(tmp_path):
+    # 31 Dec: without this the new engine knew nothing of the fall from 200 and missed (or misjudged) the burst over its top
+    f = _file(tmp_path)
+    a, b, D2 = _restarted(tmp_path, 2400, _day(FALL, burst=(3000, 3600, 6000.0)), f)
+    out = [(i, x) for i in range(2400, 6000) for x in [b.on_second(i, D2, None)] if x]
+    _, whole = _run(_day(FALL, burst=(3000, 3600, 6000.0)), f)
+    assert out == whole and len(out) == 1
+
+
+def test_a_restart_does_not_use_a_fall_twice(tmp_path):
+    f = _file(tmp_path, {"asof": "2026-12-30", "expiry": EXP, "levels": {"25000|CE": {"H": 200.0, "vf": 600.0, "fall": 0.4}}, "high": {}})
+    a, b, D2 = _restarted(tmp_path, 3480, _day(FALL, burst=(3000, 3600, 6000.0)), f)
+    assert not a.lv.get((25000, "CE"))                                             # used before the restart
+    b.on_second(3540, D2, None)
+    assert not b.lv.get((25000, "CE")) and b.done >= a.done
+
+
+def test_a_damaged_or_other_day_state_is_not_used(tmp_path):
+    for bad in ("{", '{"day": "2026-12-30"}', json.dumps({"day": DAY, "expiry": EXP})):
+        s = type("S", (MD.Strategy,), {"PATH": _file(tmp_path)})()
+        s.ctl = {"md": bad}
+        s.on_second(200, _day([(0, 80.0), (6000, 80.0)]), None)
+        assert s.done == 2
+
+
+def test_a_locked_or_damaged_record_is_never_written_over(tmp_path):
+    p = tmp_path / "rec.json"
+    p.write_text('{"days": {"2026-12-17"', encoding="utf-8")
+    v = mempanel.record({"day": DAY, "books": [{"book": "mem_day", "trades": []}]}, str(p))
+    assert "record" not in v["books"][0] and p.read_text(encoding="utf-8") == '{"days": {"2026-12-17"'

@@ -136,6 +136,7 @@ class Book:
                 "last_exit_s": getattr(self, "last_exit_s", None), "swing_last": self.ctl.get("swing_last"),
                 "pb_done": self.ctl.get("pb_done"), "orb_done": self.ctl.get("orb_done"),
                 "nb": self.ctl.get("nb"),               # 25 Dec: noise_brk: [day, the opening forward, side of the band]
+                "md": self.ctl.get("md"),               # 31 Dec: mem_day: the falls it knows and has used, as finished JSON text
                 "reentry": self.ctl.get("reentry"),
                 "lapsed_signals": self.ctl.get("lapsed_signals"),   # 25 Dec (docs/193): record only
                 "owner": self.ctl.get("owner")}      # 8 Nov: the Conductor's pending owner (apex/engine/conductor.py)
@@ -156,6 +157,8 @@ class Book:
             b.ctl["orb_done"] = d["orb_done"]
         if d.get("nb"):
             b.ctl["nb"] = d["nb"]
+        if d.get("md"):
+            b.ctl["md"] = d["md"]
         if d.get("reentry"):
             b.ctl["reentry"] = d["reentry"]
         if d.get("lapsed_signals"):

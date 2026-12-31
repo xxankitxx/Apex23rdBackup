@@ -74,15 +74,19 @@ def read_record(path=None):
     try:
         with open(RECORD if path is None else path, encoding="utf-8") as fh:
             d = json.load(fh)
-        return d if isinstance(d, dict) and isinstance(d.get("days"), dict) else {"days": {}}
-    except (OSError, ValueError):
+        return d if isinstance(d, dict) and isinstance(d.get("days"), dict) else None
+    except FileNotFoundError:
         return {"days": {}}
+    except (OSError, ValueError):
+        return None                                        # 31 Dec: locked or damaged is not "empty": it must not be written over
 
 
 def record(v, path=None):
     """Put today's trades into the record (only when they changed) and add the totals to the view."""
     path = RECORD if path is None else path
     J = read_record(path)
+    if J is None:
+        return v                                           # no totals this minute; the next one reads again
     today = {r["book"]: r["trades"] for r in v["books"]}
     if J["days"].get(v["day"]) != today:
         J["days"][v["day"]] = today

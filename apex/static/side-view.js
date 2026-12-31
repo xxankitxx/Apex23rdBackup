@@ -36,7 +36,7 @@
     if (!num(o.px)) return `<div class="sv-card"><header><b>${name}</b><span>no reading</span></header></div>`;
     const sellers = o.state === 1 ? 'its sellers are losing' : o.state === 0 ? 'its sellers are winning' : 'no whole candle on one side yet';
     return `<div class="sv-card" data-k="${k}"><header><b>${name}</b><strong>₹${n1(o.px)}</strong><span>line ₹${n1(o.line)} · ${o.gap_pct >= 0 ? '+' : '−'}${Math.abs(o.gap_pct).toFixed(1)} %</span></header>` +
-      chart(o, d) + `<p><i class="sv-dot"></i>${o.state === -1 ? 'Undecided' : (o.state ? 'Above' : 'Below') + ' its line' + (o.since ? ' since ' + esc(o.since) : '')}: ${sellers}</p></div>`;
+      chart(o, d) + `<p><i class="sv-dot"></i>${o.state === -1 ? 'Undecided' : 'Last whole candle ' + (o.state ? 'above' : 'below') + ' its line' + (o.since ? ' since ' + esc(o.since) : '')}: ${sellers}</p></div>`;
   }
   // What is still missing before a side turns clear: a whole 15-minute candle, on which chart, on which side of which price.
   function missing(v, side) {

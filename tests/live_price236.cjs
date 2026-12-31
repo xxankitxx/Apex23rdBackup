@@ -174,7 +174,9 @@ async function run(browser,dir,label){
       const after=current();
       push([row(10,3,500),row(700,4)]);await settle();
       const late=current();
-      push([row(900)],tm()-6);await settle();
+      // 31 Dec: an old quote is one whose own age says so. Frames on one socket keep their order, so a frame time that
+      // runs backwards is the server's clock being set back, and app.js accepts that price on purpose (30 Dec, lost ticks).
+      push([row(900,3,6000)]);await settle();
       const stale=current();
       push([row(135)]);state();await settle();
       const olderState=current();

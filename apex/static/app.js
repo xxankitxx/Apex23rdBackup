@@ -189,7 +189,7 @@ function tickSampleAt(d, received) {
 const tickLink = { socket: null, heard: 0, next: 0, delay: 6000, request: null };
 function recoverTicks() {
   const old = tickLink.socket;
-  if (!old || old.readyState === 3 || S?.mode !== "live" || S.phase !== "CTS" || S.feed !== "LIVE") return;
+  if (!old || old.readyState === 3 || S?.mode !== "live" || !/^(CTS|CAS)/.test(S.phase) || S.feed !== "LIVE") return;
   const now = performance.now(), limit = old.readyState === 0 ? 12000 : QUOTE_MS;
   if (now < tickLink.next || now - tickLink.heard < limit) return;
   tickLink.next = now + tickLink.delay;
@@ -850,7 +850,7 @@ function setAtmIds(s, now = Date.now()) {
   const model = active && validPrice(s.atm) && s.atm % 50 === 0 ? s.atm : null;
   const [ce, pe] = weeklyPair(s, strike);
   const [modelCE, modelPE] = model === strike ? [ce, pe] : weeklyPair(s, model);
-  const missing = !expiry ? "Awaiting expiry" : !active ? "Awaiting market" :
+  const missing = !expiry ? "Awaiting expiry" : !active ? /^CAS/.test(s.phase) ? "Closing auction" : "Awaiting market" :
     !trusted ? validPrice(s.spot) ? "Spot out of date" : "Awaiting spot" : "Pair unavailable";
   const until = trusted ? live.sourceSeen + Math.min(QUOTE_MS, 5000 - age * 1000) : 0;
   Object.assign(ATM, { strike, ce, pe, model, modelCE, modelPE, missing, elapsed, until, expiry: expiry ? s.w0 : null });

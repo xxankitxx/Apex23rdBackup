@@ -6,6 +6,8 @@
   const num = x => typeof x === 'number' && Number.isFinite(x), inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
   const word = s => /^(CE|CALL)$/i.test(s || '') ? 'CALL' : /^(PE|PUT)$/i.test(s || '') ? 'PUT' : '';
   const istDay = s => new Date((s + 19800) * 1000).toISOString().slice(0, 10);
+  // `state` is the last whole 15-minute candle that stood on one side, not the price now, and before 09:30 it is the last session's
+  // (`since` then carries the date). The words must say so: the price beside them can be on the other side.
   const SIDE_OLD = 200, PIN_OLD = 12;
   const none = (title, why) => ({ tone: 'none', mark: '○', title, why });
 
@@ -19,7 +21,8 @@
     const w = word(t.side), k = w === 'CALL' ? v.calls : w === 'PUT' ? v.puts : null;
     if (!k) return none('Side watch: no reading', 'The side of the trade is not known');
     if (t.expiry && v.expiry && t.expiry !== v.expiry) return none('Side watch: no reading', 'It reads another expiry');
-    const leg = o => o && num(o.px) && num(o.line) ? `${o.strike} ${word(o.side)} is ${o.state === 1 ? 'above' : o.state === 0 ? 'below' : 'on neither side of'} its line` : '';
+    const leg = o => o && num(o.px) && num(o.line) ? o.state === 1 || o.state === 0 ?
+      `${o.strike} ${word(o.side)}: last whole candle ${o.state === 1 ? 'above' : 'below'} its line${o.since ? ' (since ' + o.since + ')' : ''}` : `${o.strike} ${word(o.side)}: no whole candle on one side yet` : '';
     const why = [leg(v.put), leg(v.call)].filter(Boolean).join(' · ');
     return k === 'clear' ? { tone: 'for', mark: '✓', title: `Side watch supports this ${w}`, why } :
       k === 'away' ? { tone: 'against', mark: '✗', title: `Side watch does not support this ${w}`, why } :

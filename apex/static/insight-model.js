@@ -801,7 +801,9 @@
   }
   // One exact purchase, one current estimate, one clearly dated prior observation.
   // The latter never supplies a live net, exit decision, score or account mark.
-  const SALE=Object.freeze({fresh_s:3});
+  // 28 and 31 Dec: on a healthy feed the bids carry stamps 3 to 5 s old. At 3 s the figure turned from live to past and back
+  // about 20 times a minute (30 Dec's five trades). A bid that changed, shrank or was withdrawn still ends it at once, below.
+  const SALE=Object.freeze({fresh_s:6});
   function saleLine(prev,s,pack,now,local,tick) {
     const p=s?.pos;
     if(!p || p.adjustment || p.unresolved || s.phase==='CLOSED' || s.feed==='DONE')

@@ -75,8 +75,8 @@ test('a changed top, stale mark or silence marks the last result historical unti
     const v=E.saleLine(k,state,q,110.2,null,tick);
     assert.equal(v.view.net,null);assert.equal(v.state,'old');assert.equal(v.view.full.net,-859.4);
   }
-  assert.equal(E.saleLine(k,S(pos),null,112.7).view.net,-859.4);
-  assert.equal(E.saleLine(k,S(pos),null,112.71).view.net,null);
+  assert.equal(E.saleLine(k,S(pos),null,115.7).view.net,-859.4);
+  assert.equal(E.saleLine(k,S(pos),null,115.71).view.net,null);
   assert.equal(E.saleLine(k,S({...pos,buy_fee:68}),null,111).view.full,null);
   assert.equal(E.saleLine(k,{...S(pos),phase:'CLOSED'},null,111).view,null);
 });
@@ -97,7 +97,7 @@ test('the browser-only estimator agrees with the five-level observer independent
       const fake={...l,result:{...l.result,...o}};
       assert.equal(E.saleLine(null,s,null,now,fake).view.net,null);
     }
-    assert.equal(E.saleLine(null,s,null,now+3,l).view.net,null);
+    assert.equal(E.saleLine(null,s,null,now+6,l).view.net,null);
     assert.equal(browser.ApexHeldSale({...s,pos:{...s.pos,id:-1}})?.result,undefined);
     assert.equal(browser.ApexHeldSale({...s,pos:{...s.pos,expiry:'2026-12-22'}})?.result,undefined);
   }
