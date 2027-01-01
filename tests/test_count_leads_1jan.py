@@ -41,3 +41,15 @@ def test_nothing_is_decided_before_thirty_trades():
 def test_the_nightly_list_has_it():
     import nightly_all as NA
     s = next(s for s in NA.STEPS if s[0] == "leads_1jan"); assert os.path.exists(os.path.join(ROOT, s[1]))
+
+
+def test_two_counts_share_a_days_prices(tmp_path, monkeypatch):
+    """The second count asks for another option: the saved file is open, must be replaced, and keeps the first one's."""
+    sys.path.insert(0, os.path.join(ROOT, "research", "loss30")); import count_checks as K
+    asked = []
+    def day_(a):
+        day, keys = a; asked.append(keys); k = ["NIFTY|SPOT"] + [x for x in keys if x != "NIFTY|SPOT"]
+        np.savez(os.path.join(str(tmp_path), "px", f"{day}.npz"), a=np.zeros((len(k), 3, 4)), keys=np.array(k), base=5)
+    monkeypatch.setattr(K, "H", tmp_path); monkeypatch.setattr(K.X, "parts", lambda d: True); monkeypatch.setattr(K.X, "day_", day_)
+    K.prices("2099-01-01", {"A"}); K.prices("2099-01-01", {"B"}); K.prices("2099-01-01", {"A"}); K.prices("2099-01-01", {"B"})
+    assert asked == [["A"], ["A", "B"]]

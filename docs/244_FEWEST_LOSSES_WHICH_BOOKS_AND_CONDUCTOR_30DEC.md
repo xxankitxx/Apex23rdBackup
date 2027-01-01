@@ -51,6 +51,8 @@ All of it comes from three days. Of the accounts that ran all 30 sessions, every
 ## 4. Does the choice hold on days it has not seen?
 Groups picked on the first 15 sessions, then judged on the last 15:
 
+> **Corrected 1 Jan 2027 ([Doc 250](250_CLAUDE_REPLY_TO_DOC_249_01JAN.md), section 5):** parts of this selection had seen the second half. Done strictly, the fewest-loss groups were in profit afterwards 13 times in 20, not 20.
+
 | Picked for | Loss rate, first to second half | Average trade | In profit afterwards |
 |-|-|-|-|
 | **Fewest losses** (best 20) | 40 to 45 % | +3.20 to +2.03 % | **20 of 20** |

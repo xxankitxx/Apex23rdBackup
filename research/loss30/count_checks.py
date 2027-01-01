@@ -10,14 +10,17 @@ R = Path(__file__).resolve().parents[2]; H = R / "research/loss30/px"; sys.path[
 from feat import feat
 import px_extract as X
 def prices(day, keys):
+    keys = set(keys)
     for p in (R / f"research/books25dec/px/{day}.npz", H / f"{day}.npz"):
         if p.exists():
-            z = np.load(p); k = [str(x) for x in z["keys"]]
-            if set(keys) <= set(k): return z["a"], k, int(z["base"])
-            if p.parent == H: p.unlink()
+            with np.load(p) as z:                      # closed before it is replaced: Windows refuses otherwise (1 Jan 2027)
+                k = [str(x) for x in z["keys"]]
+                if keys <= set(k): return z["a"], k, int(z["base"])
+            if p.parent == H: keys |= set(k) - {"NIFTY|SPOT"}      # keep what another count already needed
     if not X.parts(day): return None
     (H / "px").mkdir(parents=True, exist_ok=True); X.H = str(H).replace("\\", "/") + "/"; X.day_((day, sorted(keys)))
-    (H / "px" / f"{day}.npz").replace(H / f"{day}.npz"); z = np.load(H / f"{day}.npz"); return z["a"], [str(x) for x in z["keys"]], int(z["base"])
+    (H / "px" / f"{day}.npz").replace(H / f"{day}.npz")
+    with np.load(H / f"{day}.npz") as z: return z["a"], [str(x) for x in z["keys"]], int(z["base"])
 def rows(a, z):
     for p in sorted((R / "data/paper").glob("20??-??-??.json")):
         if not a <= p.stem <= z: continue
