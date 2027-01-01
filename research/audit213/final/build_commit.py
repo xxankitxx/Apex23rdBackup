@@ -28,7 +28,8 @@ CUT = time.mktime((2026, 12, 26, 13, 56, 0, 0, 0, -1))            # the snapshot
 SNAP_PRE = ("data/evidence/", "data/ticks/", "data/paper/", "data/forecast_lab/collect/", "data/forecast_lab/brains/",
             "data/sim/", "data/recovered/", "graphify-out/", "output/", "tmp/")
 ALWAYS = ("research/ui30/build/B6_work/mk.py", "research/ui30/build/B6_work/css.py",
-          "research/conductor/overnight_credit.py", "research/spreads31dec/night.py", "research/spreads31dec/price.py")   # 31 Dec: a nightly step and its pricing
+          "research/conductor/overnight_credit.py", "research/spreads31dec/night.py", "research/spreads31dec/price.py",
+          "research/box1jan/count_leads.py")   # 31 Dec: a nightly step and its pricing
 README = R / "research/audit213/final/README_snapshot.md"
 
 
