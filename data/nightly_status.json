@@ -1,118 +1,123 @@
 {
- "day": "2026-12-30",
- "started": "2026-12-30 16:30:01",
+ "day": "2027-01-01",
+ "started": "2027-01-01 18:27:13",
  "steps": {
-  "2026-12-30 lab": {
+  "2027-01-01 lab": {
    "status": "ok",
-   "secs": 251.1,
+   "secs": 81.9,
    "why": null
   },
-  "2026-12-30 hazard": {
+  "2027-01-01 hazard": {
    "status": "ok",
-   "secs": 791.1,
+   "secs": 154.0,
    "why": null
   },
-  "2026-12-30 label_parity": {
+  "2027-01-01 label_parity": {
    "status": "ok",
-   "secs": 22.1,
+   "secs": 2.1,
    "why": null
   },
-  "2026-12-30 lab_parity": {
+  "2027-01-01 lab_parity": {
    "status": "skip",
    "secs": 0,
    "why": "research/forecast_lab/decision_card.py not present"
   },
-  "2026-12-30 standard": {
+  "2027-01-01 standard": {
    "status": "ok",
-   "secs": 121.4,
+   "secs": 27.6,
    "why": null
   },
-  "2026-12-30 reprice": {
+  "2027-01-01 reprice": {
    "status": "ok",
-   "secs": 21.0,
+   "secs": 4.2,
    "why": null
   },
-  "2026-12-30 straddle_clock": {
+  "2027-01-01 straddle_clock": {
    "status": "ok",
-   "secs": 2.2,
+   "secs": 0.6,
    "why": null
   },
-  "2026-12-30 prob_record": {
+  "2027-01-01 prob_record": {
    "status": "ok",
-   "secs": 36.8,
+   "secs": 14.2,
    "why": null
   },
-  "2026-12-30 win_chance": {
+  "2027-01-01 win_chance": {
    "status": "ok",
-   "secs": 30.7,
+   "secs": 7.1,
    "why": null
   },
-  "2026-12-30 noise_band": {
+  "2027-01-01 noise_band": {
    "status": "ok",
-   "secs": 10.2,
+   "secs": 3.5,
    "why": null
   },
-  "2026-12-30 side_now": {
+  "2027-01-01 side_now": {
    "status": "ok",
-   "secs": 126.5,
+   "secs": 23.8,
    "why": null
   },
-  "2026-12-30 conditions": {
-   "status": "ok",
-   "secs": 382.2,
-   "why": null
-  },
-  "2026-12-30 avwap": {
-   "status": "ok",
-   "secs": 399.4,
-   "why": null
-  },
-  "2026-12-30 opt_extract": {
-   "status": "ok",
-   "secs": 60.8,
-   "why": null
-  },
-  "2026-12-30 fall_levels": {
-   "status": "ok",
-   "secs": 29.7,
-   "why": null
-  },
-  "2026-12-30 indicators": {
-   "status": "ok",
-   "secs": 470.0,
-   "why": null
-  },
-  "2026-12-30 spot_extract": {
-   "status": "ok",
-   "secs": 12.2,
-   "why": null
-  },
-  "2026-12-30 premium_hold": {
-   "status": "ok",
-   "secs": 21.6,
-   "why": null
-  },
-  "2026-12-30 premium_pcr": {
-   "status": "ok",
-   "secs": 10.9,
-   "why": null
-  },
-  "2026-12-30 premium_sat": {
-   "status": "ok",
-   "secs": 15.4,
-   "why": null
-  },
-  "2026-12-30 premium_grid": {
-   "status": "ok",
-   "secs": 28.6,
-   "why": null
-  },
-  "2026-12-30 premium_prob": {
+  "2027-01-01 conditions": {
    "status": "ok",
    "secs": 101.2,
    "why": null
   },
-  "2026-12-30 replay_parity": {
+  "2027-01-01 avwap": {
+   "status": "ok",
+   "secs": 111.5,
+   "why": null
+  },
+  "2027-01-01 opt_extract": {
+   "status": "ok",
+   "secs": 24.5,
+   "why": null
+  },
+  "2027-01-01 overnight_credit": {
+   "status": "ok",
+   "secs": 0.6,
+   "why": null
+  },
+  "2027-01-01 fall_levels": {
+   "status": "ok",
+   "secs": 15.1,
+   "why": null
+  },
+  "2027-01-01 indicators": {
+   "status": "ok",
+   "secs": 327.4,
+   "why": null
+  },
+  "2027-01-01 spot_extract": {
+   "status": "ok",
+   "secs": 8.8,
+   "why": null
+  },
+  "2027-01-01 premium_hold": {
+   "status": "ok",
+   "secs": 15.8,
+   "why": null
+  },
+  "2027-01-01 premium_pcr": {
+   "status": "ok",
+   "secs": 8.0,
+   "why": null
+  },
+  "2027-01-01 premium_sat": {
+   "status": "ok",
+   "secs": 10.1,
+   "why": null
+  },
+  "2027-01-01 premium_grid": {
+   "status": "ok",
+   "secs": 36.7,
+   "why": null
+  },
+  "2027-01-01 premium_prob": {
+   "status": "ok",
+   "secs": 99.3,
+   "why": null
+  },
+  "2027-01-01 replay_parity": {
    "status": "skip",
    "secs": 0,
    "why": "research/conductor/parity.py not present"
@@ -120,34 +125,35 @@
  },
  "missed_days": [],
  "processed_days": [
-  "2026-12-30"
+  "2027-01-01"
  ],
  "outcome": "ok",
- "end_t": "2026-12-30 17:19:10",
+ "end_t": "2027-01-01 18:45:13",
  "notes": [],
  "history": {
-  "lab": 251.1,
-  "label_parity": 22.1,
-  "reprice": 21.0,
-  "straddle_clock": 2.2,
-  "hazard": 791.1,
-  "standard": 121.4,
-  "prob_record": 36.8,
-  "noise_band": 10.2,
-  "side_now": 126.5,
-  "conditions": 382.2,
-  "avwap": 399.4,
-  "opt_extract": 60.8,
-  "indicators": 470.0,
-  "spot_extract": 12.2,
-  "premium_hold": 21.6,
-  "premium_pcr": 10.9,
-  "premium_sat": 15.4,
-  "premium_grid": 28.6,
-  "premium_prob": 101.2,
-  "win_chance": 30.7,
-  "fall_levels": 29.7
+  "lab": 81.9,
+  "label_parity": 2.1,
+  "reprice": 4.2,
+  "straddle_clock": 0.6,
+  "hazard": 154.0,
+  "standard": 27.6,
+  "prob_record": 14.2,
+  "noise_band": 3.5,
+  "side_now": 23.8,
+  "conditions": 101.2,
+  "avwap": 111.5,
+  "opt_extract": 24.5,
+  "indicators": 327.4,
+  "spot_extract": 8.8,
+  "premium_hold": 15.8,
+  "premium_pcr": 8.0,
+  "premium_sat": 10.1,
+  "premium_grid": 36.7,
+  "premium_prob": 99.3,
+  "win_chance": 7.1,
+  "fall_levels": 15.1,
+  "overnight_credit": 0.6
  },
  "pending_steps": {},
- "planned_end": "2026-12-30 17:01:41"
+ "planned_end": "2027-01-01 18:52:56"
 }

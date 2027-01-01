@@ -86,7 +86,7 @@
       history=[];open=[];nextDue=Infinity;latest=new Map();gen=null;lastStamp=0;
     }
     clear();
-    const x={v:1,at:0,publications:0,interruptions:0,opportunities:0,duplicates:0,quoted:0,missed:0,
+    const x={v:1,at:0,publications:0,interruptions:0,pauses:0,opportunities:0,duplicates:0,quoted:0,missed:0,
       missing:0,marked:0,positive:0,projected:0,entryPairs:0,exitPairs:0,limitPairs:0};
     function step(s,frame,accounts,terminal,breakout,sequenceBreak=false,heroes=null){
       const t=s.published_s,day=s.now.slice(0,10),rows=[];
@@ -95,7 +95,11 @@
       const changed=gen!==null&&(gen!==stream||t-x.at>4.5||sequenceBreak);
       const ok=s.mode==='live'&&s.phase==='CTS'&&s.feed==='LIVE'&&!s.blackout?.on&&s.conductor&&
         !s.conductor.inputs?.paused&&num(s.health?.lag_s)&&Math.abs(s.health.lag_s)<=5&&
-        units(s.lot_size)&&units(s.slice_limit)&&positive(s.fut_ltp)&&isFresh(t,s.fut_trade_stamp_s)&&
+        units(s.lot_size)&&units(s.slice_limit);
+      // A late or misdated futures print pauses new signals and the forecast history. It says nothing
+      // about the option's own bid, so results already waiting are still read: their quote and depth
+      // are checked for age by themselves (docs/249 section 4, 1 Jan 2027).
+      const futures=positive(s.fut_ltp)&&isFresh(t,s.fut_trade_stamp_s)&&
         [s.fut_age,s.fut_trade_age_s].every(v=>num(v)&&v>=0&&v<=3)&&
         (changed||s.fut_trade_stamp_s>=lastStamp);
       x.at=t;x.day=day;x.publications++;
@@ -121,13 +125,14 @@
         if(terminal){x.ended=true;return {rows,x};}
         if(!ok)return {rows,x};
       }
-      lastStamp=s.fut_trade_stamp_s;gen=stream;
-      if(!history.length||Math.floor(history.at(-1).t)!==Math.floor(t)){
+      gen=stream;
+      if(futures)lastStamp=s.fut_trade_stamp_s;else x.pauses++;
+      if(futures&&(!history.length||Math.floor(history.at(-1).t)!==Math.floor(t))){
         heroes??=root.ApexFlows.heroRows(s);
         history.push(remember(s,heroes));
         if(history.length>690)history.shift();
       }
-      const d=detector.step(s,frame,heroes), comparisons=execution.step(s,frame,accounts,false);
+      const d=futures?detector.step(s,frame,heroes):{candidates:[],status:'Waiting for a fresh futures price'}, comparisons=execution.step(s,frame,accounts,false);
       for(const ev of comparisons.events)pair(ev);
       const allowed=eligible(s,settings);
       x.active=comparisons.active;
@@ -139,8 +144,8 @@
         for(const u of open){
           if(!u.buy){
             if(!allowed||t-u.signal>5){miss(u,!allowed?'Pair unavailable':'No later full ask');continue;}
-            const q=api.shadowQuote(s,u.leg,u.signal,settings.start);
-            if(positive(q.price)){
+            const q=futures&&api.shadowQuote(s,u.leg,u.signal,settings.start);
+            if(positive(q?.price)){
               u.buy=q;u.t=t;u.horizons=[60,180];u.fee=round(api.fees(q.qty,q.qty*q.price,true,s.slice_limit));
               const bid=api.shadowQuote(s,{...u.leg,qty:q.qty},u.signal,0);
               const model=forecast(s,history,u.leg,q,bid,u.fee,heroes);
@@ -171,7 +176,7 @@
         }
         open.length=kept;
       }
-      if(allowed){
+      if(allowed&&futures){
         const leg=d.candidates[0];
         const br=breakout?.signal===t?breakout:null;
         if(leg&&br&&leg.rr!==br.rr){

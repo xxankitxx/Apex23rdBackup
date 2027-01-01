@@ -35,7 +35,12 @@ function run(dir,kind,rr){
       send(308,kind==='recovery'?126:90,119);send(309,kind==='recovery'?127:89,118);
       if(kind==='interrupted')seq+=2;
       if(kind==='restart')r.start();
-      for(let i=310;i<=486;i+=2)send(i,kind==='recovery'?125:92,117);
+      // late: from here every futures print is old, while the option keeps quoting.
+      // lost: the same, and the feed itself drops for one publication.
+      for(let i=310;i<=486;i+=2){
+        const t=base+i,old=kind==='late'||kind==='lost'?{fut_trade_stamp_s:t-9,fut_trade_age_s:9,fut_age:9}:{};
+        send(i,kind==='recovery'?125:92,117,kind==='lost'&&i===330?{...old,feed:'STALE'}:old);
+      }
       send(487,90,118,{phase:'CLOSED',feed:'DONE'});
     }
     const x=r.read();
@@ -54,6 +59,17 @@ function run(dir,kind,rr){
       const entry=events.find(e=>e.kind==='entry'&&e.at===base+301);
       assert.ok(Number.isFinite(entry?.model?.expected),JSON.stringify(entry));
       assert.equal(entry.qty,975);
+      if(kind==='late'){
+        // 1 Jan 2027: 0 of 138 results were ever read, because a late futures print threw the waiting ones away.
+        assert.equal(events.filter(e=>e.kind==='reset').length,0);
+        for(const h of [60,180])assert.ok(events.some(e=>e.kind==='outcome'&&e.h===h&&Number.isFinite(e.net)&&e.id===entry.id),h+'s result');
+        assert.ok(!events.some(e=>e.kind==='signal'&&e.at>=base+310),'no new signal on a late print');
+        assert.ok(x.opportunity.pauses>50);
+      }
+      if(kind==='lost'){
+        assert.ok(events.some(e=>e.kind==='reset'));
+        assert.ok(events.filter(e=>e.kind==='outcome'&&e.id===entry.id).every(e=>e.net===null),'a lost feed still voids the result');
+      }
       if(kind==='interrupted')assert.ok(events.some(e=>e.kind==='reset'));
       if(kind==='restart')assert.equal(events.filter(e=>e.kind==='start').length,2);
       if(kind==='fade'||kind==='recovery'){
@@ -66,7 +82,7 @@ function run(dir,kind,rr){
 }
 if(process.argv[2])run(process.argv[2],process.argv[3],process.argv[4]||'CE');
 else{
-  for(const kind of ['fade','recovery','rotation','covering','interrupted','restart'])for(const rr of ['CE','PE']){
+  for(const kind of ['fade','recovery','rotation','covering','interrupted','restart','late','lost'])for(const rr of ['CE','PE']){
     const dir=fs.mkdtempSync(path.join(os.tmpdir(),'forward234-'));
     try{const out=run(dir,kind,rr);console.log('PASS',kind,rr,out.length,'events');}
     finally{fs.rmSync(dir,{recursive:true,force:true});}

@@ -1,0 +1,77 @@
+PULLBACK                                       older two years (rebuilt)               | recorded since 9 Nov
+all                                            n  950 lost  62% avg -0.70 ±0.79 | n   95 lost  48% avg +2.79 ±2.64
+impulse made the day high/low                  n  727 lost  62% avg -0.65 ±0.91 | n   71 lost  49% avg +2.72 ±3.21
+  not (inside the day range)                   n  223 lost  61% avg -0.84 ±1.55 | n   24 lost  46% avg +2.99 ±4.37
+broke the 45 min before it                     n  426 lost  62% avg -1.22 ±1.09 | n   38 lost  47% avg +1.85 ±3.81
+  did not                                      n  178 lost  58% avg +0.56 ±1.93 | n   11 lost  45% avg +4.12 ±7.17
+opposite side to last signal <90 min           n  265 lost  60% avg -0.54 ±1.44 | n   28 lost  50% avg +1.79 ±4.13
+  same side <90 min                            n  167 lost  57% avg +0.57 ±1.95 | n   21 lost  57% avg +0.75 ±5.59
+same box: day range grew <10 % since last      n  260 lost  60% avg -0.19 ±1.51 | n   31 lost  55% avg +0.65 ±4.18
+  box and flip                                 n  165 lost  59% avg -0.21 ±1.84 | n   20 lost  55% avg +0.62 ±4.80
+signal no. 1                                   n  382 lost  63% avg -0.80 ±1.28 | n   31 lost  39% avg +5.35 ±4.97
+signal no. 2                                   n  240 lost  62% avg -0.77 ±1.56 | n   25 lost  60% avg +0.68 ±5.20
+signal no. 3                                   n  156 lost  61% avg -0.40 ±1.91 | n   19 lost  47% avg +4.00 ±5.38
+signal no. 4+                                  n  172 lost  59% avg -0.63 ±1.78 | n   20 lost  50% avg +0.28 ±5.00
+impulse took 0-10 min                          n  131 lost  64% avg -0.41 ±2.27 | n   16 lost  31% avg +8.56 ±6.81
+impulse took 10-20 min                         n  243 lost  65% avg -1.74 ±1.49 | n   19 lost  47% avg +3.53 ±5.67
+impulse took 20-45 min                         n  472 lost  61% avg -0.91 ±1.07 | n   53 lost  55% avg +0.57 ±3.29
+pullback took 0-5 min                          n  228 lost  66% avg -1.57 ±1.61 | n   30 lost  50% avg +3.41 ±4.87
+pullback took 5-15 min                         n  424 lost  61% avg -0.72 ±1.14 | n   35 lost  51% avg +1.45 ±4.28
+pullback took 15-45 min                        n  281 lost  60% avg -0.10 ±1.51 | n   28 lost  43% avg +3.69 ±4.62
+impulse 0-75 pts                               n  293 lost  62% avg -1.24 ±1.36 | n    9 lost  44% avg +5.06 ±8.51
+impulse 75-100 pts                             n  336 lost  65% avg -1.28 ±1.29 | n   23 lost  57% avg +0.03 ±4.59
+impulse 100-999 pts                            n  321 lost  58% avg +0.41 ±1.44 | n   63 lost  46% avg +3.47 ±3.36
+with the day (side of open)                    n  656 lost  62% avg -0.64 ±0.95 | n   67 lost  45% avg +4.18 ±3.35
+  against the day                              n  294 lost  63% avg -0.82 ±1.42 | n   28 lost  57% avg -0.55 ±3.71
+right side of average price                    n  620 lost  64% avg -1.16 ±0.98 | n   67 lost  52% avg +1.96 ±3.22
+  wrong side                                   n  330 lost  58% avg +0.17 ±1.33 | n   28 lost  39% avg +4.76 ±4.46
+bought 10-60 min after open                    n  459 lost  62% avg -0.14 ±1.22 | n   52 lost  52% avg +2.43 ±3.85
+bought 60-120 min after open                   n  171 lost  65% avg -2.21 ±1.69 | n   15 lost  47% avg +3.02 ±6.49
+bought 120-240 min after open                  n  153 lost  66% avg -1.95 ±1.78 | n   11 lost  45% avg +4.96 ±6.60
+bought 240-400 min after open                  n  167 lost  54% avg +0.46 ±1.77 | n   17 lost  41% avg +2.27 ±5.21
+ended at the 30 min limit                      n  234 lost  32% avg +3.46 ±0.84 | n   29 lost  34% avg +2.04 ±1.97
+reasons older {'TIME': 'n  234 lost  32% avg +3.46 ±0.84', 'STOP': 'n  514 lost 100% avg -10.52 ±0.01', 'TARGET': 'n  202 lost   0% avg +19.50 ±0.01'}
+reasons recent {'TIME': 'n   29 lost  34% avg +2.04 ±1.97', 'STOP': 'n   36 lost 100% avg -10.85 ±0.22', 'TARGET': 'n   30 lost   0% avg +19.87 ±0.29'}
+
+OPENING RANGE
+all                                            n  570 lost  57% avg +0.37 ±1.14 | n   39 lost  41% avg +2.56 ±7.11
+bought by 10:30                                n  306 lost  59% avg -0.41 ±1.49 | n   21 lost  48% avg +4.75 ±11.10
+10:30-12                                       n  133 lost  57% avg +0.59 ±2.46 | n   11 lost  27% avg +1.00 ±11.36
+after 12                                       n  131 lost  52% avg +1.97 ±2.47 | n    7 lost  43% avg -1.58 ±10.99
+
+SELL A TRADE THAT DOES NOT MOVE (Pullback, each trade paired with its own exit)
+min  5 best so far < +0 %          cut  35 change +0.05 ±0.09 lost  63% avg -0.65 | cut   0 change +0.00 ±0.00 lost  48% avg +2.79
+min  5 best so far < +3 %          cut 171 change -0.02 ±0.24 lost  66% avg -0.71 | cut  14 change -0.14 ±0.77 lost  53% avg +2.64
+min  5 best so far < +5 %          cut 318 change +0.08 ±0.35 lost  65% avg -0.62 | cut  23 change -0.04 ±0.98 lost  52% avg +2.75
+min  5 best so far < +8 %          cut 446 change +0.07 ±0.44 lost  62% avg -0.63 | cut  44 change -1.40 ±1.53 lost  54% avg +1.39
+min 10 best so far < +0 %          cut  11 change +0.01 ±0.04 lost  62% avg -0.69 | cut   0 change +0.00 ±0.00 lost  48% avg +2.79
+min 10 best so far < +3 %          cut  84 change -0.08 ±0.15 lost  64% avg -0.77 | cut   6 change +0.03 ±0.24 lost  49% avg +2.81
+min 10 best so far < +5 %          cut 174 change +0.05 ±0.22 lost  64% avg -0.65 | cut  13 change +0.21 ±0.44 lost  49% avg +3.00
+min 10 best so far < +8 %          cut 277 change +0.02 ±0.30 lost  62% avg -0.67 | cut  27 change -0.20 ±0.75 lost  52% avg +2.59
+min 15 best so far < +0 %          cut   2 change -0.00 ±0.00 lost  62% avg -0.70 | cut   0 change +0.00 ±0.00 lost  48% avg +2.79
+min 15 best so far < +3 %          cut  47 change -0.13 ±0.12 lost  63% avg -0.83 | cut   4 change -0.10 ±0.21 lost  51% avg +2.68
+min 15 best so far < +5 %          cut  96 change -0.03 ±0.16 lost  63% avg -0.73 | cut   9 change -0.12 ±0.28 lost  53% avg +2.67
+min 15 best so far < +8 %          cut 172 change -0.10 ±0.22 lost  63% avg -0.80 | cut  15 change -0.13 ±0.39 lost  53% avg +2.66
+min 20 best so far < +0 %          cut   1 change +0.00 ±0.00 lost  62% avg -0.70 | cut   0 change +0.00 ±0.00 lost  48% avg +2.79
+min 20 best so far < +3 %          cut  23 change -0.04 ±0.07 lost  63% avg -0.74 | cut   2 change -0.03 ±0.07 lost  48% avg +2.76
+min 20 best so far < +5 %          cut  66 change +0.02 ±0.11 lost  63% avg -0.68 | cut   5 change -0.01 ±0.19 lost  48% avg +2.77
+min 20 best so far < +8 %          cut 117 change +0.03 ±0.15 lost  63% avg -0.67 | cut  12 change +0.11 ±0.33 lost  48% avg +2.90
+min 25 best so far < +0 %          cut   0 change +0.00 ±0.00 lost  62% avg -0.70 | cut   0 change +0.00 ±0.00 lost  48% avg +2.79
+min 25 best so far < +3 %          cut  13 change -0.03 ±0.04 lost  62% avg -0.72 | cut   1 change +0.03 ±0.05 lost  48% avg +2.81
+min 25 best so far < +5 %          cut  39 change +0.00 ±0.06 lost  62% avg -0.70 | cut   4 change -0.05 ±0.11 lost  51% avg +2.73
+min 25 best so far < +8 %          cut  82 change +0.04 ±0.08 lost  62% avg -0.65 | cut   8 change -0.03 ±0.14 lost  51% avg +2.75
+min  5 price now < -5 %            cut  78 change +0.05 ±0.11 lost  63% avg -0.64 | cut   8 change -0.59 ±0.82 lost  52% avg +2.19
+min  5 price now < +0 %            cut 272 change +0.17 ±0.30 lost  69% avg -0.53 | cut  28 change -0.84 ±1.21 lost  61% avg +1.95
+min  5 price now < +3 %            cut 402 change +0.09 ±0.40 lost  65% avg -0.60 | cut  38 change -1.04 ±1.43 lost  56% avg +1.75
+min 10 price now < -5 %            cut  63 change -0.04 ±0.12 lost  63% avg -0.74 | cut   6 change +0.10 ±0.23 lost  49% avg +2.89
+min 10 price now < +0 %            cut 192 change -0.05 ±0.24 lost  68% avg -0.75 | cut  17 change -0.18 ±0.55 lost  55% avg +2.61
+min 10 price now < +3 %            cut 279 change -0.03 ±0.31 lost  65% avg -0.72 | cut  30 change -0.94 ±1.11 lost  52% avg +1.84
+min 15 price now < -5 %            cut  45 change -0.09 ±0.10 lost  63% avg -0.79 | cut   2 change -0.05 ±0.08 lost  48% avg +2.74
+min 15 price now < +0 %            cut 139 change -0.14 ±0.19 lost  67% avg -0.83 | cut  14 change -0.19 ±0.39 lost  55% avg +2.60
+min 15 price now < +3 %            cut 208 change -0.07 ±0.25 lost  64% avg -0.76 | cut  18 change -0.30 ±0.45 lost  55% avg +2.49
+min 20 price now < -5 %            cut  34 change -0.02 ±0.08 lost  63% avg -0.72 | cut   1 change -0.03 ±0.06 lost  48% avg +2.75
+min 20 price now < +0 %            cut 122 change +0.01 ±0.17 lost  65% avg -0.69 | cut  11 change -0.40 ±0.57 lost  53% avg +2.39
+min 20 price now < +3 %            cut 179 change -0.02 ±0.20 lost  65% avg -0.71 | cut  17 change -0.27 ±0.69 lost  51% avg +2.52
+min 25 price now < -5 %            cut  23 change +0.02 ±0.03 lost  62% avg -0.68 | cut   2 change -0.07 ±0.10 lost  48% avg +2.72
+min 25 price now < +0 %            cut  85 change +0.07 ±0.08 lost  63% avg -0.63 | cut   8 change -0.10 ±0.17 lost  51% avg +2.69
+min 25 price now < +3 %            cut 120 change +0.04 ±0.10 lost  63% avg -0.65 | cut  15 change -0.24 ±0.36 lost  49% avg +2.55

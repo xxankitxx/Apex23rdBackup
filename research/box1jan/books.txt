@@ -1,0 +1,58 @@
+37 2026-11-09 2027-01-01 127 books
+
+MONEY
+c20_9x_r004              since 11-09 | lost  89/164  54% days lost 13/31 | avg +1.60 | Rs  +380,102 w/o best3  -142,383 worst  -79% | halves  +365,488   +14,614 | 24Dec+ +103,756 9/20
+c20_9x_r002              since 11-09 | lost  71/129  55% days lost  3/ 9 | avg +1.86 | Rs  +351,514 w/o best3  -155,680 worst  -79% | halves  +410,295   -58,781 | 24Dec+  +61,351 7/15
+pgb_c20_9y               since 11-16 | lost  92/172  53% days lost 14/30 | avg +1.41 | Rs  +347,912 w/o best3  -162,053 worst  -71% | halves  +373,802   -25,890 | 24Dec+  +89,660 10/23
+lw_c20_9y                since 11-16 | lost  92/172  53% days lost 14/30 | avg +1.37 | Rs  +342,238 w/o best3  -167,727 worst  -71% | halves  +369,727   -27,489 | 24Dec+  +89,660 10/23
+c20_9y                   since 11-09 | lost 106/193  55% days lost 16/34 | avg +1.27 | Rs  +331,481 w/o best3  -178,484 worst  -71% | halves  +358,970   -27,489 | 24Dec+  +89,660 10/23
+tp_c20_9y                since 11-16 | lost  93/174  53% days lost 15/30 | avg +1.25 | Rs  +331,090 w/o best3  -195,838 worst  -71% | halves  +386,690   -55,600 | 24Dec+  +85,615 10/23
+rx_c20_9y                since 11-12 | lost  98/179  55% days lost 15/32 | avg +1.12 | Rs  +313,321 w/o best3  -196,644 worst  -71% | halves  +342,263   -28,942 | 24Dec+  +89,660 10/23
+pm_c20_9y                since 11-16 | lost  76/145  52% days lost 14/30 | avg +1.72 | Rs  +312,323 w/o best3   -94,941 worst  -64% | halves  +274,624   +37,699 | 24Dec+  +98,351 6/18
+c20_9x                   since 11-09 | lost 114/207  55% days lost 16/34 | avg +0.92 | Rs  +308,265 w/o best3  -201,700 worst  -79% | halves  +349,772   -41,507 | 24Dec+  +80,775 11/24
+fr_c20_9y                since 11-11 | lost 104/181  57% days lost 17/33 | avg +0.94 | Rs  +291,586 w/o best3  -220,742 worst  -73% | halves  +338,052   -46,466 | 24Dec+  +87,825 10/23
+c20_9s                   since 11-09 | lost 108/195  55% days lost 17/34 | avg +0.90 | Rs  +285,535 w/o best3  -227,015 worst  -79% | halves  +341,660   -56,126 | 24Dec+  +14,572 12/24
+c20_9v                   since 11-09 | lost 115/210  55% days lost 16/34 | avg +0.75 | Rs  +273,414 w/o best3  -233,779 worst  -79% | halves  +346,304   -72,889 | 24Dec+  +38,629 11/25
+c20_8x                   since 11-09 | lost 133/222  60% days lost 19/34 | avg +0.71 | Rs  +264,106 w/o best3  -243,942 worst  -82% | halves  +332,980   -68,874 | 24Dec+  +80,068 13/24
+apex_edge                since 11-09 | lost  46/ 95  48% days lost 10/31 | avg +2.79 | Rs  +235,050 w/o best3   +96,287 worst  -36% | halves  +195,537   +39,513 | 24Dec+   +7,876 11/19
+
+MONEY WITHOUT THE BEST 3 DAYS
+apex_edge                since 11-09 | lost  46/ 95  48% days lost 10/31 | avg +2.79 | Rs  +235,050 w/o best3   +96,287 worst  -36% | halves  +195,537   +39,513 | 24Dec+   +7,876 11/19
+spot_dc12_t12_first_r002 since 11-09 | lost   9/ 16  56% days lost  2/ 2 | avg -0.37 | Rs   -10,556 w/o best3        +0 worst   -9% | halves   -10,556        +0 | 24Dec+       +0 -
+orbfade                  since 11-16 | lost  10/ 26  38% days lost 10/26 | avg +3.22 | Rs   +83,812 w/o best3    -5,499 worst  -15% | halves   +23,171   +60,641 | 24Dec+  +16,740 1/5
+spot_orb45_r003          since 11-09 | lost  13/ 35  37% days lost  9/30 | avg +3.57 | Rs  +120,140 w/o best3   -13,226 worst  -60% | halves      -966  +121,106 | 24Dec+  +39,229 2/7
+sq_expand                since 11-17 | lost  41/ 74  55% days lost 17/30 | avg +2.63 | Rs  +197,027 w/o best3   -16,337 worst  -40% | halves  +140,733   +56,294 | 24Dec+  +46,133 8/15
+n01_release              since 11-11 | lost  15/ 25  60% days lost 11/18 | avg -0.24 | Rs    -6,699 w/o best3   -27,731 worst   -9% | halves   +12,632   -19,331 | 24Dec+   -4,280 2/3
+edge_bracket_only        since 11-09 | lost 142/247  57% days lost 17/36 | avg +1.20 | Rs  +160,477 w/o best3   -29,980 worst  -43% | halves  +224,263   -63,786 | 24Dec+  +22,624 25/42
+m1.5_s0.4_r002           since 11-09 | lost   9/ 16  56% days lost  6/ 9 | avg +0.77 | Rs    -2,962 w/o best3   -30,521 worst  -17% | halves   -20,843   +17,881 | 24Dec+   -1,450 1/1
+m2.0_s0.5_bookexit       since 11-09 | lost  18/ 33  55% days lost 13/22 | avg +0.58 | Rs   +18,680 w/o best3   -32,845 worst  -10% | halves   -30,495   +49,175 | 24Dec+  +22,976 3/7
+spot_orb45               since 11-09 | lost  16/ 39  41% days lost 12/34 | avg +2.56 | Rs   +94,811 w/o best3   -38,555 worst  -60% | halves    -3,333   +98,144 | 24Dec+  +39,229 2/7
+spot_orb45_r005          since 11-09 | lost  16/ 39  41% days lost 12/34 | avg +2.56 | Rs   +94,811 w/o best3   -38,555 worst  -60% | halves    -3,333   +98,144 | 24Dec+  +39,229 2/7
+spot_dc12_t12_r002       since 11-09 | lost  98/159  62% days lost  9/20 | avg +1.31 | Rs  +132,404 w/o best3   -41,824 worst  -43% | halves    -4,418  +136,822 | 24Dec+  +30,927 12/21
+itm_vw                   since 12-07 | lost  13/ 27  48% days lost  3/ 4 | avg -1.51 | Rs   -26,683 w/o best3   -42,004 worst  -42% | halves        +0   -26,683 | 24Dec+  -36,793 4/6
+m1.5_s0.5                since 11-09 | lost  19/ 33  58% days lost 14/22 | avg +0.85 | Rs   +17,066 w/o best3   -43,716 worst  -17% | halves   -41,489   +58,554 | 24Dec+  +18,644 4/7
+
+FEWEST LOSSES, profitable
+spot_orb45_r003          since 11-09 | lost  13/ 35  37% days lost  9/30 | avg +3.57 | Rs  +120,140 w/o best3   -13,226 worst  -60% | halves      -966  +121,106 | 24Dec+  +39,229 2/7
+orbfade                  since 11-16 | lost  10/ 26  38% days lost 10/26 | avg +3.22 | Rs   +83,812 w/o best3    -5,499 worst  -15% | halves   +23,171   +60,641 | 24Dec+  +16,740 1/5
+spot_orb45               since 11-09 | lost  16/ 39  41% days lost 12/34 | avg +2.56 | Rs   +94,811 w/o best3   -38,555 worst  -60% | halves    -3,333   +98,144 | 24Dec+  +39,229 2/7
+spot_orb45_r005          since 11-09 | lost  16/ 39  41% days lost 12/34 | avg +2.56 | Rs   +94,811 w/o best3   -38,555 worst  -60% | halves    -3,333   +98,144 | 24Dec+  +39,229 2/7
+c20_9t                   since 11-09 | lost  99/219  45% days lost 16/34 | avg +0.37 | Rs   +89,439 w/o best3  -213,279 worst  -68% | halves   +85,536    +3,904 | 24Dec+  +43,511 10/25
+ch_break                 since 11-18 | lost  56/117  48% days lost 13/26 | avg -0.01 | Rs   +19,048 w/o best3  -182,582 worst  -52% | halves  -142,209  +161,257 | 24Dec+ +102,336 12/30
+apex_edge                since 11-09 | lost  46/ 95  48% days lost 10/31 | avg +2.79 | Rs  +235,050 w/o best3   +96,287 worst  -36% | halves  +195,537   +39,513 | 24Dec+   +7,876 11/19
+c20_9h                   since 11-09 | lost 110/216  51% days lost 16/34 | avg +0.10 | Rs    +8,937 w/o best3  -159,937 worst  -86% | halves   -10,553   +19,490 | 24Dec+  +83,681 10/24
+pm_c20_9y                since 11-16 | lost  76/145  52% days lost 14/30 | avg +1.72 | Rs  +312,323 w/o best3   -94,941 worst  -64% | halves  +274,624   +37,699 | 24Dec+  +98,351 6/18
+tp_c20_9y                since 11-16 | lost  93/174  53% days lost 15/30 | avg +1.25 | Rs  +331,090 w/o best3  -195,838 worst  -71% | halves  +386,690   -55,600 | 24Dec+  +85,615 10/23
+pgb_c20_9y               since 11-16 | lost  92/172  53% days lost 14/30 | avg +1.41 | Rs  +347,912 w/o best3  -162,053 worst  -71% | halves  +373,802   -25,890 | 24Dec+  +89,660 10/23
+lw_c20_9y                since 11-16 | lost  92/172  53% days lost 14/30 | avg +1.37 | Rs  +342,238 w/o best3  -167,727 worst  -71% | halves  +369,727   -27,489 | 24Dec+  +89,660 10/23
+m2.0_s0.5_trend          since 11-09 | lost  13/ 24  54% days lost 12/19 | avg +2.00 | Rs   +58,051 w/o best3   -45,790 worst  -17% | halves   -33,880   +91,931 | 24Dec+   -3,013 3/5
+c20_9x_r004              since 11-09 | lost  89/164  54% days lost 13/31 | avg +1.60 | Rs  +380,102 w/o best3  -142,383 worst  -79% | halves  +365,488   +14,614 | 24Dec+ +103,756 9/20
+
+PROFIT IN BOTH HALVES AND WITHOUT BEST 3
+apex_edge                since 11-09 | lost  46/ 95  48% days lost 10/31 | avg +2.79 | Rs  +235,050 w/o best3   +96,287 worst  -36% | halves  +195,537   +39,513 | 24Dec+   +7,876 11/19
+
+LIVE
+spot_orb45               since 11-09 | lost  16/ 39  41% days lost 12/34 | avg +2.56 | Rs   +94,811 w/o best3   -38,555 worst  -60% | halves    -3,333   +98,144 | 24Dec+  +39,229 2/7
+apex_edge                since 11-09 | lost  46/ 95  48% days lost 10/31 | avg +2.79 | Rs  +235,050 w/o best3   +96,287 worst  -36% | halves  +195,537   +39,513 | 24Dec+   +7,876 11/19
+spot_orb45_r003          since 11-09 | lost  13/ 35  37% days lost  9/30 | avg +3.57 | Rs  +120,140 w/o best3   -13,226 worst  -60% | halves      -966  +121,106 | 24Dec+  +39,229 2/7
+books with 15+ trades 117 in profit 41

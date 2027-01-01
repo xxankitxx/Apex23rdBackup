@@ -1,7 +1,7 @@
 {
  "rule": "sell 50 away, buy 100 further, behind the day's move at 10:00; to expiry, out when the loss reaches the premium; 2 lots",
  "since": "2026-12-31",
- "asof": null,
+ "asof": "2027-01-01",
  "need": 40,
  "trades": 0,
  "lost": 0,
@@ -10,7 +10,64 @@
  "opposite_rs": 0,
  "deepest_fall_rs": 0.0,
  "verdict": "counting: 0 of 40 trades",
- "open": null,
+ "open": {
+  "day": "2026-12-31",
+  "time": "10:00",
+  "expiry": "2027-01-05",
+  "side": "up",
+  "nifty": 25125.65,
+  "moved": 34.15,
+  "legs": [
+   [
+    -1,
+    25100.0,
+    "PE"
+   ],
+   [
+    1,
+    25000.0,
+    "PE"
+   ]
+  ],
+  "paid": [
+   129.10000610351562,
+   90.0999984741211
+  ],
+  "premium": 5070.000991821289,
+  "opposite": {
+   "legs": [
+    [
+     -1,
+     25200.0,
+     "CE"
+    ],
+    [
+     1,
+     25300.0,
+     "CE"
+    ]
+   ],
+   "paid": [
+    109.30000305175781,
+    73.0999984741211
+   ],
+   "premium": 4706.000595092773,
+   "result": null
+  },
+  "marks": [
+   [
+    "2026-12-31",
+    "15:20",
+    1771.2
+   ],
+   [
+    "2027-01-01",
+    "15:20",
+    2812.04
+   ]
+  ],
+  "sessions_missing": []
+ },
  "closed_waiting": [],
  "settled": [],
  "not_settled": [],

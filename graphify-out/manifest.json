@@ -2448,9 +2448,9 @@
     "semantic_hash": "d6906e931154283945855f396c5d5ccc"
   },
   "research/nightly_all.py": {
-    "mtime": 1798663649.0736103,
-    "seen": 1798664089.8242042,
-    "ast_hash": "5e157a01083d7018d6fc0fa99f2dfdd2",
+    "mtime": 1798811490.3590264,
+    "seen": 1798811910.922276,
+    "ast_hash": "589343127a5b14843f01e35b02abb978",
     "semantic_hash": ""
   },
   "research/predict/build_candidates.py": {
@@ -59274,9 +59274,9 @@
     "semantic_hash": ""
   },
   "apex/conductor/ideas.py": {
-    "mtime": 1798663649.074726,
-    "seen": 1798664089.814652,
-    "ast_hash": "acfef9dfa5f2559a4156c9ed22260d2b",
+    "mtime": 1798811669.9683459,
+    "seen": 1798811910.9126947,
+    "ast_hash": "bd7e1f76a7924055592a98e325e9defd",
     "semantic_hash": ""
   },
   "apex/static/evolution.css": {
@@ -59646,9 +59646,9 @@
     "semantic_hash": ""
   },
   "apex/static/forward234.js": {
-    "mtime": 1798562107.0316186,
-    "seen": 1798598785.7114348,
-    "ast_hash": "0bc274d665b51b360859b18eed223426",
+    "mtime": 1798811317.670997,
+    "seen": 1798811910.9132185,
+    "ast_hash": "da2d1ebbf29a1fccebc1462b58ddd8ed",
     "semantic_hash": ""
   },
   "apex/static/premium-lab.js": {
@@ -60048,9 +60048,9 @@
     "semantic_hash": ""
   },
   "tests/forward234.cjs": {
-    "mtime": 1798561878.1425376,
-    "seen": 1798598785.852385,
-    "ast_hash": "2090686de772ad500d5c7bb9a9193e3d",
+    "mtime": 1798811242.6651716,
+    "seen": 1798811910.936071,
+    "ast_hash": "f04f72d66f00210f2acbf297b349f612",
     "semantic_hash": ""
   },
   "tests/forward_lab233.cjs": {
@@ -60252,9 +60252,9 @@
     "semantic_hash": ""
   },
   "tests/test_opportunity234.py": {
-    "mtime": 1798562542.5593016,
-    "seen": 1798598785.8559704,
-    "ast_hash": "8b455740d702880a0a177397ed3da70f",
+    "mtime": 1798811242.6651716,
+    "seen": 1798811910.9371665,
+    "ast_hash": "7edd466a4c032d6b19ad304265558471",
     "semantic_hash": ""
   },
   "tests/test_premium232.py": {
@@ -61767,6 +61767,84 @@
     "mtime": 1798658657.4149377,
     "seen": 1798664089.8397388,
     "ast_hash": "4d5ef6a7eb526393629d46710554d7ac",
+    "semantic_hash": ""
+  },
+  "research/box1jan/choices.py": {
+    "mtime": 1798810406.8242044,
+    "seen": 1798810877.4640489,
+    "ast_hash": "2b03f2b86d847ca3e34d2630cf29f0b3",
+    "semantic_hash": ""
+  },
+  "research/box1jan/load.py": {
+    "mtime": 1798810333.608446,
+    "seen": 1798810877.464061,
+    "ast_hash": "432123899010d2f630631d70523b1e25",
+    "semantic_hash": ""
+  },
+  "research/box1jan/test.py": {
+    "mtime": 1798810380.1089592,
+    "seen": 1798810877.4640646,
+    "ast_hash": "1a7f93ce2e5aeb27b476352a9ff085cb",
+    "semantic_hash": ""
+  },
+  "research/box1jan/books.py": {
+    "mtime": 1798810657.5853596,
+    "seen": 1798811910.9200006,
+    "ast_hash": "b97f0b8d853a9d3914c322bb7f06b6ef",
+    "semantic_hash": ""
+  },
+  "research/box1jan/count_leads.py": {
+    "mtime": 1798811662.5010612,
+    "seen": 1798811910.9200068,
+    "ast_hash": "aa2f263f9dc7dfa2aed0b78d7ebd1533",
+    "semantic_hash": ""
+  },
+  "research/box1jan/expiry.py": {
+    "mtime": 1798810928.1263335,
+    "seen": 1798811910.920009,
+    "ast_hash": "ecf075e4e60913053331551654ab8d92",
+    "semantic_hash": ""
+  },
+  "research/box1jan/greek.py": {
+    "mtime": 1798810995.116485,
+    "seen": 1798811910.9200113,
+    "ast_hash": "08ac683fd9ce7ffabe1cad7e00d128d5",
+    "semantic_hash": ""
+  },
+  "research/box1jan/leads.py": {
+    "mtime": 1798811129.0809977,
+    "seen": 1798811910.9200134,
+    "ast_hash": "b56e97c2835c449ff24aa186c8da341e",
+    "semantic_hash": ""
+  },
+  "research/box1jan/noise.py": {
+    "mtime": 1798811102.3356133,
+    "seen": 1798811910.9200187,
+    "ast_hash": "b99a1cc5e847dbad78972d4372257ea4",
+    "semantic_hash": ""
+  },
+  "research/box1jan/when.py": {
+    "mtime": 1798811099.0346482,
+    "seen": 1798811910.9200234,
+    "ast_hash": "3b6705633ec06f211e65cc95c754d86f",
+    "semantic_hash": ""
+  },
+  "tests/test_count_leads_1jan.py": {
+    "mtime": 1798811490.3692906,
+    "seen": 1798811910.9367228,
+    "ast_hash": "30cb8efcd4506253a7f866436305f56e",
+    "semantic_hash": ""
+  },
+  "docs/249_VIBE_TRADING_AND_APEXOPTIONS_CLAUDE_REVIEW_01JAN.md": {
+    "mtime": 1798810821.0655665,
+    "seen": 1798811910.9381185,
+    "ast_hash": "cd13b2079faf4bfe8440bc6f34a95b6b",
+    "semantic_hash": ""
+  },
+  "docs/249_VIBE_TRADING_AND_APEXOPTIONS_CLAUDE_REVIEW_01JAN.pdf": {
+    "mtime": 1798810821.074854,
+    "seen": 1798811910.9414632,
+    "ast_hash": "e559a304cefbf600b1b2f4c584ac1d1d",
     "semantic_hash": ""
   }
 }

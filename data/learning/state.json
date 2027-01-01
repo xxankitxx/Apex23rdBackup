@@ -86,6 +86,30 @@
      "to": "edge_bracket_only"
     }
    ]
+  },
+  {
+   "day": "2026-12-31",
+   "event": "record-only",
+   "would_have": [
+    {
+     "day": "2026-12-31",
+     "event": "champion",
+     "from": "conductor",
+     "to": "t28_fill"
+    }
+   ]
+  },
+  {
+   "day": "2027-01-01",
+   "event": "record-only",
+   "would_have": [
+    {
+     "day": "2027-01-01",
+     "event": "champion",
+     "from": "conductor",
+     "to": "t28_fill"
+    }
+   ]
   }
  ],
  "status": "KILL",
@@ -96,13 +120,13 @@
   "conductor",
   "2026-11-09"
  ],
- "looked_day": "2026-12-30",
+ "looked_day": "2027-01-01",
  "scoreboard": {
-  "n": 204,
-  "sum": 196.14,
-  "go_line": 1253.1,
-  "kill_line": -305.9,
-  "sd_obs": 16.98
+  "n": 215,
+  "sum": 170.21,
+  "go_line": 1266.9,
+  "kill_line": -292.2,
+  "sd_obs": 16.73
  },
- "learned_day": "2026-12-30"
+ "learned_day": "2027-01-01"
 }

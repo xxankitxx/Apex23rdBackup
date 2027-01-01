@@ -36,14 +36,17 @@ def rows(path):
 
 @pytest.mark.parametrize("kind,side", [("fade","CE"), ("recovery","CE"), ("fade","PE"),
                                        ("rotation","PE"), ("covering","CE"),
-                                       ("interrupted","CE"), ("restart","PE")])
+                                       ("interrupted","CE"), ("restart","PE"), ("late","CE"), ("lost","PE")])
 def test_priced_and_reconciled(kind, side, evidence):
     path = evidence(kind, side)
     result = review(path, DAY)
     print(kind, side, json.dumps(result, ensure_ascii=False))
     assert result['signals'] >= 1
-    if kind in ('interrupted','restart'):
+    if kind in ('interrupted','restart','lost'):
         assert not result['continuous']
+        if kind == 'lost':
+            assert result['checks']['reset'] >= 1
+            return
         if kind == 'interrupted':
             assert result['clocks']['gaps'] == 1 and result['checks']['reset'] == 1
         else:

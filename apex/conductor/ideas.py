@@ -54,6 +54,17 @@ LEDGER = [
          measure="Judged once at 40 settled trades: money above zero, also without the best trade, under half lost, "
                  "and more than the opposite side at the same moments. Dropped at a fall of Rs 50,000."),
 
+    dict(id="L-expiry-room", day="2027-01-01", who="Claude", status="lead",
+         where="counted nightly in data/learning/leads_1jan.md, from 4 Jan 2027",
+         idea="Pullback on expiry day: sell at -20 % / +40 % in place of -10 % / +20 %",
+         result="Older minute bars 118 lost for 128 of 197, gain not proven; worse on the recorded prices of 22 and 29 Dec, 7 lost for 5 of 9",
+         measure="Judged once at 30 trades: fewer losers, a better average, and still better without the trade it helped most."),
+    dict(id="L-orb-vix", day="2027-01-01", who="Claude", status="lead",
+         where="counted nightly in data/learning/leads_1jan.md, from 4 Jan 2027",
+         idea="Opening range loses more often when India VIX is above 14.82",
+         result="Lost 63 % and 61 % in the two older years against 52 % and 54 % when it was low; not seen in the live weeks",
+         measure="Judged once at 30 such trades: 60 % or more lost, average below zero, also without the worst one."),
+
     # --- waiting, tied to a figure measured every night ----------------------------------------------------------------
     dict(id="W-entry", day="2026-12-28", who="Claude (docs/225 H-03)", status="waiting", leak="entry_rs",
          idea="Investigate expensive entries where the rule print was inside the spread",
@@ -120,6 +131,9 @@ LEDGER = [
          idea="Forecast Lab lean at entry", result="Does not help the pair."),
     dict(id="X-settings", day="2026-12-25", who="Claude", status="rejected", doc="docs/192",
          idea="About 1,300 settings on 171 shadow books", result="None beats luck."),
+    dict(id="X-when-fails", day="2027-01-01", who="owner", status="rejected", doc="research/box1jan/when.txt",
+         idea="A regime, volatility or Greek reading at the buy that says when Pullback fails",
+         result="28 readings, 1,654 trades: the direction held on the unseen year for 14 of 28, what luck gives."),
     dict(id="X-price-check", day="2026-12-25", who="Claude", status="rejected", doc="docs/193",
          idea="A price check that stops straight losers", result="Straight losers are chance; no price check pays."),
 ]

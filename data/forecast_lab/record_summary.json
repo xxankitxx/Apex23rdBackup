@@ -1,17 +1,17 @@
 {
- "written": "2026-12-30 16:34:12",
+ "written": "2027-01-01 18:28:36",
  "rule": "PR-003",
  "metric": "80 % range score of the futures move at 5 min, per day",
  "all": {
-  "days": 44,
-  "trained_better": 21,
+  "days": 46,
+  "trained_better": 22,
   "walk_days": 11,
-  "mean_log_ratio": -0.0081,
+  "mean_log_ratio": -0.0077,
   "best_day": "2026-11-06",
-  "best_day_share": 0.401,
+  "best_day_share": 0.404,
   "interval90": [
-   -0.0192,
-   0.0021
+   -0.0176,
+   0.0026
   ]
  },
  "strata": {
@@ -28,22 +28,22 @@
    ]
   },
   "dte2+": {
-   "days": 27,
-   "trained_better": 13,
+   "days": 29,
+   "trained_better": 14,
    "walk_days": 7,
-   "mean_log_ratio": -0.0084,
+   "mean_log_ratio": -0.0078,
    "best_day": "2026-11-06",
-   "best_day_share": 0.563,
+   "best_day_share": 0.569,
    "interval90": [
-    -0.0209,
+    -0.0196,
     0.004
    ]
   }
  },
- "line": "trained better than plain on 21 of 44 days (90 % day-block interval of the log-ratio -0.019 to +0.002; below 0 favours trained)",
+ "line": "trained better than plain on 22 of 46 days (90 % day-block interval of the log-ratio -0.018 to +0.003; below 0 favours trained)",
  "last_decision": {
   "kind": "decision",
-  "day": "2026-12-30",
+  "day": "2027-01-01",
   "rule": "PR-003",
   "live_procedure": "P-plain",
   "use_brain": false,
@@ -53,14 +53,14 @@
    "lost": 1,
    "of": 5,
    "days": [
-    "2026-12-23",
-    "2026-12-24",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01"
    ],
    "lost_days": [
-    "2026-12-23"
+    "2026-12-31"
    ],
    "bases": [
     "offline",
@@ -73,38 +73,38 @@
   },
   "slow_on": {
    "met": false,
-   "n": 33,
-   "mean_log_ratio": -0.0005,
+   "n": 35,
+   "mean_log_ratio": -0.0004,
    "interval": [
     -0.0093,
-    0.0089
+    0.0085
    ],
    "horizons_better": 5,
-   "why": "P-candidate against the plain clock over 33 common forward days: mean log-ratio -0.000, 90 % interval -0.009 to +0.009, better on 5 of 7 horizons"
+   "why": "P-candidate against the plain clock over 35 common forward days: mean log-ratio -0.000, 90 % interval -0.009 to +0.009, better on 5 of 7 horizons"
   },
   "switch": {
    "met": false,
-   "n": 33,
+   "n": 35,
    "mean_log_ratio": 0.0,
    "interval": [
     0.0,
     0.0
    ],
    "horizons_better": 0,
-   "why": "P-incumbent against P-candidate over 33 common forward days: mean log-ratio +0.000, 90 % interval +0.000 to +0.000, better on 0 of 7 horizons"
+   "why": "P-incumbent against P-candidate over 35 common forward days: mean log-ratio +0.000, 90 % interval +0.000 to +0.000, better on 0 of 7 horizons"
   },
   "actions": [],
   "proposals": [],
   "why": "the live trained layer lost to the plain clock on 1 of the last 5 days on the 5-minute 80 % range score",
-  "brain_action": "installed f2eca434392c (trained through 2026-12-30)",
-  "incumbent": "61a1b3319dd1",
-  "candidate": "61a1b3319dd1",
-  "next_brain": "f2eca434392c",
+  "brain_action": "installed 041486fc9bfb (trained through 2027-01-01)",
+  "incumbent": "ad257416d115",
+  "candidate": "ad257416d115",
+  "next_brain": "041486fc9bfb",
   "held_out": {
    "ok": true,
-   "why": "weights finite; its 80 % range caught 73 % on the unseen day"
+   "why": "weights finite; its 80 % range caught 82 % on the unseen day"
   },
-  "written": "2026-12-30 16:34:12",
-  "secs": 151.7
+  "written": "2027-01-01 18:28:36",
+  "secs": 43.5
  }
 }
