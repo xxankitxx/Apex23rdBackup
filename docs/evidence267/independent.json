@@ -1,0 +1,17 @@
+{
+ "faultJS": {
+  "output": "{\"checks\":13,\"publications\":21,\"detailRows\":13,\"failures\":7,\"readerRefused\":true,\"prepared\":true}\n",
+  "cmd": "node tests/io265.cjs",
+  "exit": 0
+ },
+ "delayJS": {
+  "output": "{\"injectedDelayMs\":1387,\"heldForMs\":1399.9,\"beforeOpenReturned\":6,\"readyCount\":2,\"publications\":9,\"handlerMs\":[43.154,4.258,2.115,1.779,3.202,2.589,2.287,2.155,1.652]}\n",
+  "cmd": "node tests/snapshot265.cjs",
+  "exit": 0
+ },
+ "journals": {
+  "output": "before worker PID 10992\nafter worker PID 9812\n{\"states\":211,\"calls\":33,\"entry\":[11,9,10],\"sale\":[11,9,10]}\n",
+  "cmd": "node tests/journals267.cjs $env:APEX_ORIG",
+  "exit": 0
+ }
+}

@@ -86,13 +86,15 @@ class BackupAnchors:
 
 
 class Recorder:
-    # Keep gateway I/O off the engine, socket and browser loops. The pipe holds
-    # at most one in-flight write. Its watchdog owns only this recorder's child.
+    # Keep gateway I/O off the engine, socket and browser loops. There is
+    # one pending writer, plus bounded bytes in the OS pipe.
     POLL_S = 0.20
     WRITE_LIMIT_S = 8.0
     # 25 Dec: the first write waits until Node itself has started and reads. Beside heavy jobs that took over 8 s:
     # the observer was stopped and started again and again and never took a publication (K6, 15:19 to 15:41).
     START_LIMIT_S = 45.0
+    # Windows input pipe. A write that fits in it says nothing about whether the worker has started to read.
+    PIPE_BYTES = 256 * 1024
     MIN_NODE = 20
     # 25 Dec: one answer of `node --version` that came after 3 s at a busy start ended the observer for the whole
     # day. Node gets longer to answer, and a check that failed is asked again; a Node that is not there is not.
@@ -141,6 +143,71 @@ class Recorder:
             options.append("--single-threaded")
         return [node, *options, str(cls.SCRIPT), str(cls.directory()),
                 str(cls.public_dir()), cls.suffix()]
+
+    @staticmethod
+    def _windows_pipe():
+        """One private bounded byte stream. Neither end is inheritable by default."""
+        import _winapi
+        import msvcrt
+        from contextlib import ExitStack
+
+        # Popen's Windows anonymous pipe uses the system default capacity.
+        # A wide second publication can otherwise wait for Node's cold first
+        # calculation. StateBlob only retains the latest commit during a wait.
+        # Never change the reader clock, FIFO order or the age gate in Node.
+        def take(handle, flags, mode):
+            try:
+                fd = msvcrt.open_osfhandle(handle, flags | os.O_BINARY | os.O_NOINHERIT)
+            except BaseException:
+                _winapi.CloseHandle(handle)
+                raise
+            try:
+                return os.fdopen(fd, mode)
+            except BaseException:
+                os.close(fd)
+                raise
+
+        read, write = _winapi.CreatePipe(None, Recorder.PIPE_BYTES)
+        with ExitStack() as stack:
+            try:
+                reader = stack.enter_context(take(read, os.O_RDONLY, "rb"))
+            except BaseException:
+                _winapi.CloseHandle(write)
+                raise
+            writer = stack.enter_context(take(write, os.O_WRONLY, "wb"))
+            stack.pop_all()
+            return reader, writer
+
+    @classmethod
+    def _launch(cls, command, **kwargs):
+        pair = None
+        initial = kwargs.pop("initial_worker", True)
+        hold = kwargs.pop("hold", None)
+        if os.name == "nt":
+            if kwargs.get("env") and str(cls.SCRIPT) in command:
+                # A missing optional accelerator must not disable observation.
+                try:
+                    from .observer_prepare import launch
+                    command, kwargs["env"] = launch(cls.SCRIPT, command, kwargs["env"], first=initial, hold=hold)
+                except (ImportError, OSError, ValueError):
+                    pass
+            try:
+                pair = cls._windows_pipe()
+            except (ImportError, AttributeError, OSError, ValueError):
+                pass  # Still start with the standard pipe if unavailable.
+        if pair is None:
+            return subprocess.Popen(command, stdin=subprocess.PIPE, **kwargs)
+        reader, writer = pair
+        try:
+            with reader:
+                # Popen duplicates only the read end into the child. Closing
+                # our copy lets a child exit interrupt a blocked writer.
+                proc = subprocess.Popen(command, stdin=reader, **kwargs)
+            proc.stdin = writer
+            return proc
+        except BaseException:
+            writer.close()
+            raise
 
     @staticmethod
     def child_env():
@@ -215,9 +282,11 @@ class Recorder:
         self.started_ns = 0
         self.worker_tag = None
         self._pending = None
+        self._unconfirmed_hold = None
         # For the log only: what was sent to this worker, and when it last took a publication.
         self.sent = 0
         self.sent_bytes = 0
+        self.accepted_bytes = 0
         self.last_sent = None
         self.spawned = None
         self.ended = None
@@ -274,8 +343,10 @@ class Recorder:
             self.log("evidence-stall", "Session observer stopped accepting input. Restarting it. " + account)
 
     def _write_limit(self):
-        """Seconds one write may wait. A worker that has taken nothing yet is still starting (START_LIMIT_S)."""
-        return self.WRITE_LIMIT_S if self.sent else self.START_LIMIT_S
+        """Seconds one write may wait. Until more has gone in than the pipe can hold, the worker may not have
+        read anything and is still starting (START_LIMIT_S). 2 Jan: counting publications ended that allowance
+        as soon as the first one fitted in the pipe."""
+        return self.WRITE_LIMIT_S if self.accepted_bytes > self.PIPE_BYTES else self.START_LIMIT_S
 
     def _retry_wait(self, ran):
         """Seconds before the next worker: short after a long healthy run, long when it keeps dying."""
@@ -326,6 +397,12 @@ class Recorder:
                 if thread.is_alive():
                     self.log("evidence-stop", "Observer shutdown is incomplete")
                     return
+        if self._unconfirmed_hold is not None:
+            if self.worker is not None and self.worker.poll() is None:
+                self.log("evidence-stop", "Observer child exit is still unconfirmed")
+                return
+            self._unconfirmed_hold.close()
+            self._unconfirmed_hold = self.worker = None
         self._close_wait()
         self.status = "stopped"
 
@@ -333,11 +410,14 @@ class Recorder:
         self.sent_bytes = len(data) + (len(extra) if extra else 0)
         self._pending = (proc, time.monotonic())
         try:
+            # Assemble each exact line once, without an intermediate copy of
+            # the entire payload. Keep the anchor before its state and flush both.
             if extra:
-                proc.stdin.write(b"anchors\t" + extra + b"\n")
-            proc.stdin.write(str(sequence).encode("ascii") + b"\t" + data + b"\n")
+                proc.stdin.write(b"".join((b"anchors\t", extra, b"\n")))
+            proc.stdin.write(b"".join((str(sequence).encode("ascii"), b"\t", data, b"\n")))
             proc.stdin.flush()
             self.sent += 1
+            self.accepted_bytes += self.sent_bytes
             self.last_sent = time.monotonic()
         except OSError:
             # A failed buffered write can wedge close() if the child is alive.
@@ -369,9 +449,12 @@ class Recorder:
         # StateBlob exposes only the newest publication. Time already spent
         # sending one counts toward the interval before the next read. After
         # a slow write, check once immediately and start a fresh interval.
-        delay = self.POLL_S
         self._read_sequence = None
         ready = self._ready
+        # A publication may already exist when a new native wake handle
+        # opens (or when a child restarts). Check the slot before the first
+        # timeout. Clear-before-read still retains a wake during the send.
+        delay = 0.0 if ready is not None else self.POLL_S
         while True:
             if ready is None:
                 if self.done.wait(delay):
@@ -401,16 +484,39 @@ class Recorder:
             self.readings = False
             self.log("readings", f"minute lines stopped: {type(error).__name__}")
 
+    @classmethod
+    def _startup_runtime(cls):
+        # Only the first worker can use the exact executable checked at
+        # preparation. Preflight and every recovery still start a fresh probe.
+        if os.name == "nt":
+            try:
+                from .observer_prepare import prepared_version
+                node = shutil.which("node")
+                if node and os.path.isabs(node) and cls.SCRIPT.is_file():
+                    version = prepared_version(cls.SCRIPT, node, cls.observer_env("check"), cls.MIN_NODE)
+                    if version:
+                        cls._single_cpu_node = None
+                        return node, f"Node.js {version}"
+            except (ImportError, OSError, AttributeError, TypeError, ValueError):
+                pass
+        return cls.runtime()
+
     def run(self):
+        from contextlib import ExitStack
         directory = self.directory()
         flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)
+        first = True
         while not self.done.is_set():
             reader = proc = None
+            hold = ExitStack()
             backup = BackupAnchors()
             backup.path = self.breadth_path()
             try:
                 self.status = "starting"
-                node, reason = self.runtime()
+                initial = first
+                check = self._startup_runtime if initial else self.runtime
+                first = False
+                node, reason = check()
                 if not node:
                     self.status = "unavailable"
                     if reason == self.CHECK_FAILED:
@@ -426,12 +532,13 @@ class Recorder:
                 with (directory / "worker.log").open("ab") as log:
                     self.started_ns = time.time_ns()
                     self.worker_tag = str(self.started_ns)
-                    proc = subprocess.Popen(
+                    proc = self._launch(
                         self.command(node),
-                        stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=log, creationflags=flags,
+                        initial_worker=initial, hold=hold,
+                        stdout=subprocess.DEVNULL, stderr=log, creationflags=flags,
                         env=self.observer_env(self.worker_tag))
                     self.worker = proc
-                    self.sent = self.sent_bytes = 0
+                    self.sent = self.sent_bytes = self.accepted_bytes = 0
                     self.last_sent = None
                     self.spawned = time.monotonic()
                     self.status = "running"
@@ -463,15 +570,26 @@ class Recorder:
                         self._terminate(proc)
                 if proc is not None and proc.poll() is None:
                     self.log("evidence-stop", "No replacement until previous observer exits")
+                    # Retain the deny-write handle with the still-owned child.
+                    # Its launch may still be opening the prepared image.
+                    self._unconfirmed_hold = hold
                     self.done.set()
                 else:
                     self.worker = None
+                    # This also covers a stop or exception before the first poll.
+                    # Do not release the image while closing the input pipe.
+                    hold.close()
                 backup.close()
                 if reader is not None:
                     reader.close()
             if not self.done.is_set():
                 ran = self.ended - self.spawned if self.spawned is not None and self.ended is not None else 0.
                 self.spawned = None
-                wait = self._retry_wait(ran)
+                # At most one immediate fallback, only after a failed image
+                # launch and after the old child has definitely exited.
+                args = getattr(proc, "args", None)
+                failed_image = (initial and ran < self.START_LIMIT_S and isinstance(args, (list, tuple))
+                                and any(str(a).startswith("--snapshot-blob=") for a in args))
+                wait = 0.0 if failed_image else self._retry_wait(ran)
                 self.log("evidence-retry", f"Session observer interrupted after {ran:.0f} s. Retrying in {wait:.0f}s")
                 self.done.wait(wait)

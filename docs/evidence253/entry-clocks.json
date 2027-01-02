@@ -1,0 +1,62 @@
+[
+  {
+    "date": "2026-12-28",
+    "observed": 17993,
+    "freshIncludingRepeats": 14471,
+    "regressedAmongFresh": 260,
+    "distinctAdvancingStamps": 9471,
+    "minutesWithStamps": 318,
+    "medianDistinctStampsPerObservedMinute": 30.0,
+    "printGapsOver4p5s": 452,
+    "sixAdjacentMinutesWithStamps": 303,
+    "denseSixMinuteWindows": 5
+  },
+  {
+    "date": "2026-12-29",
+    "observed": 19232,
+    "freshIncludingRepeats": 10926,
+    "regressedAmongFresh": 141,
+    "distinctAdvancingStamps": 6989,
+    "minutesWithStamps": 321,
+    "medianDistinctStampsPerObservedMinute": 21,
+    "printGapsOver4p5s": 1109,
+    "sixAdjacentMinutesWithStamps": 316,
+    "denseSixMinuteWindows": 0
+  },
+  {
+    "date": "2026-12-30",
+    "observed": 18315,
+    "freshIncludingRepeats": 14776,
+    "regressedAmongFresh": 349,
+    "distinctAdvancingStamps": 9112,
+    "minutesWithStamps": 318,
+    "medianDistinctStampsPerObservedMinute": 28.0,
+    "printGapsOver4p5s": 669,
+    "sixAdjacentMinutesWithStamps": 308,
+    "denseSixMinuteWindows": 9
+  },
+  {
+    "date": "2026-12-31",
+    "observed": 19307,
+    "freshIncludingRepeats": 12045,
+    "regressedAmongFresh": 315,
+    "distinctAdvancingStamps": 7377,
+    "minutesWithStamps": 320,
+    "medianDistinctStampsPerObservedMinute": 20.0,
+    "printGapsOver4p5s": 1010,
+    "sixAdjacentMinutesWithStamps": 315,
+    "denseSixMinuteWindows": 3
+  },
+  {
+    "date": "2027-01-01",
+    "observed": 19293,
+    "freshIncludingRepeats": 8830,
+    "regressedAmongFresh": 196,
+    "distinctAdvancingStamps": 5123,
+    "minutesWithStamps": 321,
+    "medianDistinctStampsPerObservedMinute": 14,
+    "printGapsOver4p5s": 1321,
+    "sixAdjacentMinutesWithStamps": 316,
+    "denseSixMinuteWindows": 0
+  }
+]

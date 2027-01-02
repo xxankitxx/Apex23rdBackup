@@ -1,0 +1,157 @@
+{
+  "created": "2027-01-01T18:33:19.412604+00:00",
+  "scope": "Doc 256 follow-up. Generated checks and direct saved receipt counts, no historical replay. Checksums describe current file bytes, including previously pending work. No live market performance claims.",
+  "finalPythonPassed": 404,
+  "usedPython": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+  "commands": {
+    "catchup": {
+      "cmd": "py -3.13 -B -m pytest -p no:cacheprovider -q -rs --tb=short tests/test_evolution257.py tests/test_learning254.py tests/test_round253.py tests/test_challenge254.py tests/test_review229.py tests/test_evolution_223.py",
+      "exit": 0,
+      "out": "........................................................................ [ 46%]\r\n........................................................................ [ 92%]\r\n............                                                             [100%]\r\n156 passed in 94.38s (0:01:34)"
+    },
+    "finishSuite": {
+      "cmd": "py -3.13 -B -m pytest -p no:cacheprovider -q -rs --tb=short tests/test_studies253.py tests/test_rounds_28dec.py tests/test_policy226.py tests/test_policy229.py tests/test_integration226.py tests/test_eight_observer233.py tests/test_calibration234.py tests/test_opportunity234.py tests/test_gateway252.py tests/test172_feed.py tests/test172_continuity.py tests/test_publication241.py tests/test_observer_wake240.py tests/test_live_price236.py tests/test_protect257.py",
+      "exit": 0,
+      "out": "........................................................................ [ 29%]\r\n........................................................................ [ 58%]\r\n........................................................................ [ 87%]\r\n................................                                         [100%]\r\n248 passed in 184.21s (0:03:04)"
+    },
+    "proofUI": {
+      "cmd": "node tests/evolution254.cjs",
+      "exit": 0,
+      "out": "PASS · 6 Evolution views · pending, malformed, stale, sealed, released, escaped · 10 setups and 40-row overflow fixture\nPASS · JS recorder → Python → browser · 2 priced · 25 metrics · 10 setups · 5 regimes · 10 trials + 24 older reviews · sealed\nPASS · offline Chromium 159.0.8154.113 · 12 widths × 6 views · keyboard, refresh, seals, 6 legacy views · 1 initial + 5 manual reads · 1 existing timer",
+      "env": "UI_BROWSER_EVO=1 with NODE_PATH, UI_CHROME, EV254_SHOT, EV254_PAYLOAD_SHOT and EV257_DECISION_SHOT set to local paths"
+    },
+    "ledgers": {
+      "cmd": "py -3.13 -B tests/evidence254.py --doc257",
+      "exit": 0,
+      "out": "generated-ledgers.json 436ed8a0330319d2c715521c8908f4c3b8d8885cdbeba04c602d88341fad0aaf\r\nA -12199.75 256.0 1 1 {}\r\nA0 -12318.55 256.05 1 1 {}\r\nB 6002.44 291.31 1 0 {'extra': 0.0, 'omitted': 0.0, 'protected': 18320.99, 'other': 0.0, 'protectedSales': 1, 'reversed': 0}\r\nC 13369.26 551.99 2 1 {'extra': 25687.81, 'omitted': 0.0, 'protected': 0.0, 'other': 0.0, 'protectedSales': 0, 'reversed': 1}\r\nD 37629.11 644.64 2 0 {'extra': 31626.67, 'omitted': 0.0, 'protected': 18320.99, 'other': 0.0, 'protectedSales': 1, 'reversed': 0}"
+    },
+    "auditFinal": {
+      "cmd": "py -3.13 -B research/audits/doc257_receipts.py",
+      "exit": 0,
+      "out": "See associated evidence JSON."
+    },
+    "speed1": {
+      "cmd": "node tests/timing254.cjs --doc257 1",
+      "exit": 0,
+      "out": "See associated evidence JSON."
+    },
+    "speed2": {
+      "cmd": "node tests/timing254.cjs --doc257 2",
+      "exit": 0,
+      "out": "See associated evidence JSON."
+    },
+    "speed5": {
+      "cmd": "node tests/timing254.cjs --doc257 5",
+      "exit": 0,
+      "out": "See associated evidence JSON."
+    },
+    "trace1": {
+      "cmd": "node tests/timing254.cjs --doc257 1 --profile257",
+      "exit": 0,
+      "out": "See associated evidence JSON."
+    },
+    "trace2": {
+      "cmd": "node tests/timing254.cjs --doc257 2 --profile257",
+      "exit": 0,
+      "out": "See associated evidence JSON."
+    },
+    "labCheck": {
+      "cmd": "py -3.13 -B tests/learning_checks257.py",
+      "exit": 0,
+      "out": "See associated evidence JSON."
+    },
+    "wideAccounts": {
+      "cmd": "node tests/accounts254.cjs --bench",
+      "exit": 0,
+      "out": "See associated evidence JSON."
+    }
+  },
+  "generatedPublicationChecks": {
+    "total": 20416,
+    "runs": 40,
+    "unexpectedGaps": 0,
+    "unexpectedSkipped": 0,
+    "unexpectedFailures": 0
+  },
+  "earlierAttempts": [
+    "Old tests expected the pre-repair 17 fields, prior shrinkage and exception behavior. Updated expectations, retained independent read rejection tests.",
+    "One interim run had 389 passes and a refusal to seal during a concurrent source edit. Twelve boundary tests passed after edits ended.",
+    "403 passed before adding the final late-recovery regression. The final two disjoint commands supersede the interim count.",
+    "Used the installed Python 3.13 test environment. The project virtual environment does not include pytest."
+  ],
+  "sha256": {
+    "apex/conductor/challenge254.py": "fbe2a0eba03277078f648a47a477529ed0c3686af5daecb617d3f09e0c763216",
+    "apex/conductor/evolution.py": "419b5c37b773dbcfb7fc9af0da1290e233f484ff5745fdcf2ba1c8386f68ddc8",
+    "apex/conductor/evolution_accounts.py": "9b0fdce0af0cbe25c2d08a4a536720b17d55e6c7bf92942f274592ee4b42b59f",
+    "apex/conductor/evolution_learning.py": "d0316419d779e72a8fb513d8a58323f23934cabeb9541ebec6815721b8b59b01",
+    "apex/conductor/evolution_model257.py": "28a4580cc2c0024e7463b95dc860bc465460cc184b0e726ae548a91f7c4f2136",
+    "apex/conductor/evolution_round.py": "32fe9a4a87d554a74934193704f3599e196e1848f204ccf32b7fc5e49b8d1c50",
+    "apex/conductor/evolution_studies.py": "97025a3e8757fb2f9995b4ce1da4e1ba9a21114bbdc7aff00d985f350b9b9fde",
+    "apex/conductor/rounds.py": "388cfdfcd4382632ed5c95d4377eeaa463ff55aebf459173cd9102e9e18c92e7",
+    "apex/conductor/scorecard.py": "c25c134eb210ef5d8ef15c63f1bf80e5f412e48b8fbc366d30bbcf67c970472e",
+    "apex/config.py": "e11fa361b5657e42f9c3f313c75c70ddd7524d7ef0b7cc22091851f06f235593",
+    "apex/engine_main.py": "812b87ef3bcc1aab98edd016da921bf25d1ca730d8b003390f3236567577d64f",
+    "apex/feed_breeze.py": "798763aee9af1a2d27e56e7dbae72cef81beeb03d1f4602dd5502f5af4f81a89",
+    "apex/feed_core.py": "65dd8611d08cad868379eaa1f62e93317f2e69e128bf1b7e63494fac5c23f334",
+    "apex/session_evidence.cjs": "49ba3f6df05a6b5a25e4ee91205c7bff8a98598677141083985af7d8e54a8087",
+    "apex/static/accounts254.js": "b6ec397a9edde153c19f997d4e8d00b72472f4903cec3a118e53e28c1bfe73ec",
+    "apex/static/entry253.js": "c610bc3ffac9c57a48a8c0db941dac5e1ef23c598ade4b592ad999e8b03a6c3c",
+    "apex/static/evolution.css": "43b44410c0a6621ec855e416cc070d54bb4d51b48ce9d80f19052704e0705758",
+    "apex/static/evolution.js": "031b21958f8d239999b5405444873417a852ed5e1a5bc766fd4581c644a55d27",
+    "apex/static/learning254.js": "df3e1d9e1353acbe3cfe9228ee1ef626b1197e29af5648734b4e05a0a0505559",
+    "docs/254_AUTOMATED_EVOLUTION_AND_FUNDED_COMPARISONS_01JAN.md": "43796cdbd73b590b584fe1d67cc7c8487b94405b85c32a06450da7a3cf391ee8",
+    "docs/255_CLAUDE_INDEPENDENT_AUDIT_PROMPT_FOR_DOC254_01JAN.md": "c8be75eb1572d590446d8a281e49e84975c7399fbeab910a30c7662527ecc726",
+    "docs/256_CLAUDE_AUDIT_OF_DOC_254_01JAN.md": "65311ba3334c2d1f581f11c362c3900e4d4c3e18bdbc0dc713c33219aec92103",
+    "docs/257_DOC256_VERIFICATION_REPAIRS_AND_EVIDENCE_01JAN.md": "1f219419711faba74b60e672c88a486a04ad53bb2271f95ecb9b436de6591b4e",
+    "docs/evidence257/account-policy.md": "30ec5241faaa289e6b9d1bb5017e29bea20a6a4c8d72cb128d8a6cd15cbb9986",
+    "docs/evidence257/account-timing.json": "1a58fe074e2a6c423c97fb49e5d800db91803813cb1fc2cae8a78fbb627dc62b",
+    "docs/evidence257/challenge-power.json": "88d445f36810b0d3f1a2bd87a38d3b02b5bd9ba5898e8eab76fd4a42b4fbc51d",
+    "docs/evidence257/clock-audit.json": "b719c7c8271f0022129342977820bd76ea63048d55244c7e019299452337fdfd",
+    "docs/evidence257/generated-decision.png": "99d158456649ad293e967369b54dcf97cd0ef857b7b5a96fc62674e21f2197ce",
+    "docs/evidence257/generated-ledgers.json": "436ed8a0330319d2c715521c8908f4c3b8d8885cdbeba04c602d88341fad0aaf",
+    "docs/evidence257/generated-payload.png": "1840d625bfba5f9ed3c0684a7557015702f069ade224fa6eb8799c6c4d0c4a12",
+    "docs/evidence257/generated-release.png": "81a51b5ae1cec44443af447e12b390455934a5e32f5ea209ea44cc6672e4584d",
+    "docs/evidence257/learning-checks.json": "e812a59a49e353bbd7a531225b54e774ccaa5bf4d7d8c3ba02fadcff6b140765",
+    "docs/evidence257/learning-policy.md": "14e67f497359504faf3b0111de360e024fa2e4ea85abd9414ea789770b5d75a9",
+    "docs/evidence257/profile-1hz.json": "596ad4e30ab4c1507ffd607ac5d6c06ae85ed04851c2a78cee956c99d235e02c",
+    "docs/evidence257/profile-2hz.json": "2545848f958772faf411892857bf1e560f1f58966bf2b2fa9d533d3c413efd54",
+    "docs/evidence257/protection.json": "246b7a077f921d23e405004a25883c658086e0409c39f0d4fd3fa392ff2f55e1",
+    "docs/evidence257/timing-1hz.json": "817a14caaf1a05a811a05f0ea09661f79d2c93257b3bb92ca522535738f64c35",
+    "docs/evidence257/timing-2hz.json": "4e23d8adfabb1b5b7d4f54ee3b0e13fb22f796b8ac53048295348914199a7a91",
+    "docs/evidence257/timing-5hz.json": "ae79a9f00f8dd298b158f591597d85641070133da700b829cbcc6686dd3bf330",
+    "research/audits/doc257_receipts.py": "2227e04350c0cc662597837bfa69ddd32d6e226de4f2f9c1ea5a36324be3949c",
+    "tests/accounts254.cjs": "2a643a0b02f347629869c3cd5a1eb9ac0e629a7447acc9f2a9e808836cfff891",
+    "tests/challenge_power257.py": "c3b816a50b25e6d8d6ddb74c9ba319750e2a084b906f9082e482519bdb3091ce",
+    "tests/entry253.cjs": "00ad2a8610ad11120c048d3fdb8f52e259498a9a2f24d9543ea1d09e7dbd64a6",
+    "tests/evidence254.py": "034ba0ab841e84c8f62d11c9d282dfe81d1e0b32838c80dbf4ba14f16bebd081",
+    "tests/evolution254.cjs": "40df5c50f13410674d71d8d416a31932ee38c928cd4ad214e96e1767071ede70",
+    "tests/handoff254.cjs": "65c959b4f0ffe914c3a872989083ae7121bd50db454db1593a312a0662483632",
+    "tests/learning254.cjs": "98d362803e569c4b5cbc54272e877015528fd95a04de7ef50393b7deadf404f3",
+    "tests/learning_checks257.py": "3f5906018cf99119385021f64f80dc158f0d688b9e45b69293d69d3cf44f2857",
+    "tests/observer257.cjs": "91e46076bf5f0fc897bd7375d585543efbf74fd4cf8d6bf804f5f7c2ad2e96c3",
+    "tests/payload254.py": "559f0cfd7ddfe5fb22b040ce1bb231abf0d5233b1ab58c03f5bed8ab0acfc681",
+    "tests/protect257.cjs": "95c12273fdb9d7662d919459b1c090365de11702940289b64980c99657b9f5fd",
+    "tests/test172_continuity.py": "c28a0c998fc809da4876f264beb1ea417c3591226d31ae9d43b6445c5dc74c64",
+    "tests/test172_feed.py": "9bf66f720d51ea5a015013095c9361e914f7bcf42c5c941a325f98f20ec94b16",
+    "tests/test_calibration234.py": "ba6b3d4085e9cdd8a42f2443acd2629e2b44a4a197935caf8e06a1135ba75d10",
+    "tests/test_challenge254.py": "7ab3bd953acc1692df96c5b61b919a8a042754d622fb03490d494db3379343b9",
+    "tests/test_eight_observer233.py": "d1d9f59c90fe46c7bbdc33d1d56d6fde56554555ec140a67108589ad797edd9f",
+    "tests/test_evolution257.py": "b0f8152535143aaca24f1f886a5e4fc34bcd45fa17d24cc4c76d585c9258e44d",
+    "tests/test_evolution_223.py": "6b2e914e167f81dc17c0806a959ab37250a05ce7e1b18b1a8f0817119eb6e7db",
+    "tests/test_gateway252.py": "d22ebafb562076b94d5f08af4dc43d72daad474e86ed42c0ae7cce2f162c8e72",
+    "tests/test_integration226.py": "cc49a02505a6fac7f8412a992a0b717d5eb53301738c8a2b41727ef37dd50619",
+    "tests/test_learning254.py": "9264a6df20867f49a41c4cdb67e4c0af8d1cdc62d32c79452714c08a360765af",
+    "tests/test_live_price236.py": "306fecad2498eecd559fa26f3e4e2a5624aeafcc353b176ecd8fb587d51edf1e",
+    "tests/test_observer_wake240.py": "9af82cb05cf00a06f3c32ab29240376f7b23f88b125a681411d705d6205d375a",
+    "tests/test_opportunity234.py": "22aa947f9c9e224e459c18528853f4f50b5cdedc68845206694727d7611d14bb",
+    "tests/test_policy226.py": "9eb8eeecf08b60f54fe0be4c31cd7532bf563b175774fc13b21a0a63248448df",
+    "tests/test_policy229.py": "4408cf72ef6e7845d8c3ecd8b8462db4292234727b7d3ac9b8b1f3ea7c1f1cd3",
+    "tests/test_protect257.py": "c008b415ae23cc5be2f0aa13938d7821d43ccb41e56eaeb32e081f386df54924",
+    "tests/test_publication241.py": "fc2bcc7aa130572f3de95eb9b2c8b250e50158337fc971beb11595b3a9d7ef3d",
+    "tests/test_review229.py": "e3cc92e6ff6c6307d3913e4d74427a48150e5c773866cfd0577b449b02bdf828",
+    "tests/test_round253.py": "8c2ea91e836bae21a0ffcd2f7f7a883b9ec5cd9c8d75623e98995a77c9e7a20e",
+    "tests/test_rounds_28dec.py": "829eb08b2a87884cea4df4afbdbeabe15bab34f3521ff822beb1f13d40ecfa21",
+    "tests/test_studies253.py": "0726e626d9095f7a311f0e6606b912786f9aafcd7e7d9279eb615a8a6f08f5a6",
+    "tests/timing254.cjs": "da7028522687aae8beed07bca4ef571969c199f17d6ff2216e55b229b79ed5cc"
+  }
+}

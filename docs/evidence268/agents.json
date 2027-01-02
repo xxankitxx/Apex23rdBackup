@@ -1,0 +1,122 @@
+{
+ "books": {
+  "started": 1798889519.344514,
+  "ended": 1798889769.6566849,
+  "status": "done",
+  "progress": "Two 848-frame passes matched, 4,650 fewer depth pairs and unchanged checks"
+ },
+ "booksB": {
+  "started": 1798889520.9217868,
+  "ended": 1798890453.8931093,
+  "status": "done",
+  "progress": "648 cash cases, 28,832 mutation checks and 936 peak checks matched"
+ },
+ "boot": {
+  "started": 1798889375.217835,
+  "ended": 1798889519.9091864,
+  "status": "done",
+  "progress": "192 pairs validated across eight groups, launch268.py ready"
+ },
+ "bootB": {
+  "started": 1798889520.185556,
+  "ended": 1798891889.4061508,
+  "status": "done",
+  "progress": "384 launch and 96 arrival receipts verified across 10 groups"
+ },
+ "flow": {
+  "started": 1798889519.2172205,
+  "ended": 1798889766.003759,
+  "status": "done",
+  "progress": "3 frozen passes \u00d7 3,597 readings, all exact"
+ },
+ "flowB": {
+  "started": 1798889520.7527714,
+  "ended": 1798890514.5447137,
+  "status": "done",
+  "progress": "202 integrated plus 126 direct states matched"
+ },
+ "guard": {
+  "started": 1798889375.3318815,
+  "ended": 1798889543.4292207,
+  "status": "done",
+  "progress": "244 wire and 2,000 random cases passed. Schema lookups 90,578 to 29,125"
+ },
+ "guardB": {
+  "started": 1798889520.3124063,
+  "ended": 1798891152.7963648,
+  "status": "done",
+  "progress": "2 warm outliers reviewed, 42 source hashes and 300 encoder cases matched"
+ },
+ "loader": {
+  "started": 1798889519.0941622,
+  "ended": 1798889873.7822273,
+  "status": "done",
+  "progress": "2 bootstrap probes, 8 generated launches and 13 matching files. Scratch cleared."
+ },
+ "loaderB": {
+  "started": 1798889520.6128948,
+  "ended": 1798890297.034575,
+  "status": "done",
+  "progress": "24 generated states, 13 matched files and 13 rejected cache cases. Scratch cleared."
+ },
+ "matrix": {
+  "started": 1798889520.0495043,
+  "ended": 1798890284.7751105,
+  "status": "done",
+  "progress": "37 workloads, 92 suite names, 17 prior phase groups and 211 register rows checked"
+ },
+ "matrixB": {
+  "started": 1798889521.6303039,
+  "ended": 1798892754.0542169,
+  "status": "done",
+  "progress": "42 source hashes, 192 launch pairs, 72 arrival pairs, 24 independent trials, 38 shared trials and 2,020 paced states"
+ },
+ "preflight": {
+  "started": 1798889519.6978095,
+  "ended": 1798890038.9645045,
+  "status": "done",
+  "progress": "38/38 passed twice"
+ },
+ "preflightB": {
+  "started": 1798889521.2717965,
+  "ended": 1798890938.3179777,
+  "status": "done",
+  "progress": "48/48 passed twice"
+ },
+ "proof": {
+  "started": 1798889375.44053,
+  "ended": 1798889551.585185,
+  "status": "done",
+  "progress": "5324 target sets and 8 invalid inputs passed, 425038 to 336617 projection calls"
+ },
+ "proofB": {
+  "started": 1798889520.4536612,
+  "ended": 1798890325.6990428,
+  "status": "done",
+  "progress": "50000 target sets, 6000 cost pairs, 135 integrated publications and 60 null guards verified"
+ },
+ "stock": {
+  "started": 1798889519.5154765,
+  "ended": 1798890015.7059586,
+  "status": "done",
+  "progress": "3/3 generated comparisons matched 524 readings each \u2022 4/4 prior stock tests passed twice"
+ },
+ "stockB": {
+  "started": 1798889521.103835,
+  "ended": 1798890470.5653381,
+  "status": "done",
+  "progress": "800 direct reads and 80 integrated reads matched \u2022 64 malformed packets and 28,460 output mutations"
+ },
+ "transport": {
+  "started": 1798889519.8857143,
+  "ended": 1798890124.4614522,
+  "status": "done",
+  "progress": "63/63 passed, including two new Windows admission and recovery regressions"
+ },
+ "transportB": {
+  "started": 1798889521.4433053,
+  "ended": 1798892443.1228871,
+  "status": "done",
+  "progress": "2,020/2,020 generated publications in order across 28 trials"
+ }
+}

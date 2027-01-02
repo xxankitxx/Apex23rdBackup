@@ -19,7 +19,9 @@ def only_temp_outputs(tmp_path, monkeypatch):
 
 
 def series(lead=4000, touch=(), bases=None):
-    spec, dates = er.window("2027-01-25")
+    # Preserve the original uninterrupted Dec 29–Jan 25 calendar used in this fixture.
+    saved = {k: v for k, v in er.rounds.ROUNDS[0].items() if k != "interrupted_after"}
+    spec, dates = er.window("2027-01-25", [saved])
     values = bases or [500 * i - 9000 for i in range(20)]
     rows = {}
     for i, (d, amount) in enumerate(zip(dates,values)):
@@ -64,7 +66,8 @@ def test_no_depth_proof_and_zero_differences_are_not_execution_support():
 
 
 @pytest.mark.parametrize("proof", ["touch", "missing", "depth"])
-def test_only_depth_supported_repeat_can_confirm(tmp_path, proof):
+def test_only_depth_supported_repeat_can_confirm(tmp_path, proof, monkeypatch):
+    monkeypatch.delitem(er.rounds.ROUNDS[0], "interrupted_after")
     spec, days, records = series(10000, range(20) if proof == "touch" else ())
     base = er.folder(tmp_path)
     for d, row in records.items():

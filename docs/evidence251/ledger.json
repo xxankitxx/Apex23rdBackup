@@ -1,0 +1,442 @@
+{
+  "cash": {
+    "daily_net": {
+      "conductor": {
+        "2026-12-24": "18631.08",
+        "2026-12-28": "13870.18",
+        "2026-12-29": "35958.18",
+        "2026-12-30": "3220.05",
+        "2026-12-31": "-40058.46",
+        "2027-01-01": "20674.81"
+      },
+      "conductor_pp": {
+        "2026-12-24": "27363.59",
+        "2026-12-28": "8706.11",
+        "2026-12-29": "46643.12",
+        "2026-12-30": "8738.43",
+        "2026-12-31": "-40058.46",
+        "2027-01-01": "24275.38"
+      },
+      "conductor_pf": {
+        "2026-12-24": "216.44",
+        "2026-12-28": "-22160.44",
+        "2026-12-29": "23447.00",
+        "2026-12-30": "-10200.14",
+        "2026-12-31": "-47353.76",
+        "2027-01-01": "3510.54"
+      },
+      "conductor_fd": {
+        "2026-12-24": "12058.77",
+        "2026-12-28": "50621.22",
+        "2026-12-29": "55315.71",
+        "2026-12-30": "5930.36",
+        "2026-12-31": "-50204.52",
+        "2027-01-01": "17753.04"
+      },
+      "conductor_p4": {
+        "2026-12-24": "12058.77",
+        "2026-12-28": "17191.11",
+        "2026-12-29": "-19585.55",
+        "2026-12-30": "-4177.62",
+        "2026-12-31": "-25859.41",
+        "2027-01-01": "5428.23"
+      },
+      "conductor_y23": {
+        "2026-12-24": "18631.08",
+        "2026-12-28": "-19246.26",
+        "2026-12-29": "-59581.31",
+        "2026-12-30": "-484.39",
+        "2026-12-31": "4600.55",
+        "2027-01-01": "8634.94"
+      },
+      "conductor_pl": {
+        "2026-12-28": "13870.18",
+        "2026-12-29": "35958.18",
+        "2026-12-30": "3220.05",
+        "2026-12-31": "-40058.46",
+        "2027-01-01": "20674.81"
+      },
+      "conductor_cp": {
+        "2026-12-31": "-39964.73",
+        "2027-01-01": "22682.70"
+      }
+    },
+    "totals": {
+      "conductor": {
+        "trades": 26,
+        "losses": 13,
+        "net_rs": "52295.84",
+        "fees_rs": "7244.16",
+        "rule_rs": "69166.50",
+        "sweep_both": 6,
+        "touch": 20
+      },
+      "conductor_pp": {
+        "trades": 26,
+        "losses": 13,
+        "net_rs": "75668.17",
+        "fees_rs": "7388.83",
+        "rule_rs": "91607.75",
+        "sweep_both": 7,
+        "touch": 19
+      },
+      "conductor_pf": {
+        "trades": 26,
+        "losses": 14,
+        "net_rs": "-52540.36",
+        "fees_rs": "6630.86",
+        "rule_rs": "-40995.50",
+        "sweep_both": 7,
+        "touch": 19
+      },
+      "conductor_fd": {
+        "trades": 59,
+        "losses": 27,
+        "net_rs": "91474.58",
+        "fees_rs": "17523.92",
+        "rule_rs": "133562.00",
+        "sweep_both": 22,
+        "touch": 37
+      },
+      "conductor_p4": {
+        "trades": 34,
+        "losses": 16,
+        "net_rs": "-14944.47",
+        "fees_rs": "9461.72",
+        "rule_rs": "4771.00",
+        "sweep_both": 9,
+        "touch": 25
+      },
+      "conductor_y23": {
+        "trades": 27,
+        "losses": 13,
+        "net_rs": "-47445.39",
+        "fees_rs": "7268.89",
+        "rule_rs": "-40696.50",
+        "sweep_both": 10,
+        "touch": 17
+      },
+      "conductor_pl": {
+        "trades": 22,
+        "losses": 11,
+        "net_rs": "33664.76",
+        "fees_rs": "5923.49",
+        "rule_rs": "50537.50",
+        "sweep_both": 5,
+        "touch": 17
+      },
+      "conductor_cp": {
+        "trades": 11,
+        "losses": 7,
+        "net_rs": "-17282.03",
+        "fees_rs": "2777.28",
+        "rule_rs": "-12883.00",
+        "sweep_both": 4,
+        "touch": 7
+      }
+    },
+    "matches": {
+      "conductor_pp": {
+        "count": 26,
+        "different_lots": 4,
+        "different_paid": 1
+      },
+      "conductor_pf": {
+        "count": 26,
+        "different_lots": 11,
+        "different_paid": 2
+      }
+    },
+    "orb": [
+      {
+        "at": "1798086613.5764892",
+        "lead": "13338.3",
+        "pp": "23260.96",
+        "gain": "9922.66"
+      },
+      {
+        "at": "1798432526.7965367",
+        "lead": "-11473.16",
+        "pp": "-11473.16",
+        "gain": "0.00"
+      },
+      {
+        "at": "1798433387.6623363",
+        "lead": "22998.89",
+        "pp": "17834.82",
+        "gain": "-5164.07"
+      },
+      {
+        "at": "1798523484.7346346",
+        "lead": "14911.63",
+        "pp": "25596.57",
+        "gain": "10684.94"
+      },
+      {
+        "at": "1798609151.6399693",
+        "lead": "5482.29",
+        "pp": "12151.46",
+        "gain": "6669.17"
+      },
+      {
+        "at": "1798691878.849958",
+        "lead": "-8347.04",
+        "pp": "-8347.04",
+        "gain": "0.00"
+      },
+      {
+        "at": "1798778301.0214288",
+        "lead": "7491.12",
+        "pp": "11091.69",
+        "gain": "3600.57"
+      }
+    ],
+    "orb_delta": "25713.27",
+    "other_delta": "-2340.94",
+    "stops_dec31": {
+      "apex_edge": 5,
+      "spot_orb45": 1
+    },
+    "breadth_n": {
+      "14": 26
+    },
+    "lead_without_top_three": "-12560.04",
+    "fade60": {
+      "trades": 5,
+      "losses": 2,
+      "net_rs": "-987.34",
+      "fees_rs": "1315.59",
+      "rule_rs": "770.25",
+      "sweep_both": 3,
+      "touch": 2
+    },
+    "handovers": [
+      {
+        "day": "2026-12-28",
+        "at": "1798431332.995861",
+        "net": "28997.18",
+        "replacement": "NIFTY|OPT|2026-12-29|25350|PE",
+        "paid": "124.45",
+        "qty": 975,
+        "cash": "129219.16",
+        "debit": "121417.01",
+        "sha256": "0c6cc0f4b7343be2dc5a1039e0238d8ce027f364719dbb764658363076730526",
+        "ask_0_to_5": [
+          124.45,
+          121.0,
+          121.0,
+          120.45,
+          120.15,
+          120.15
+        ],
+        "top_qty_0_to_5": [
+          260,
+          130,
+          130,
+          715,
+          325,
+          325
+        ],
+        "top_qty_sufficient_bins_1_to_5": 0
+      },
+      {
+        "day": "2026-12-30",
+        "at": "1798605195.9318252",
+        "net": "11771.36",
+        "replacement": "NIFTY|OPT|2027-01-05|25450|CE",
+        "paid": "179.31",
+        "qty": 650,
+        "cash": "117965.48",
+        "debit": "116627.60",
+        "sha256": "f9edb3e4571eb0e9846ec4241686dccc6392738191d438830bad647d9dc77bb2",
+        "ask_0_to_5": [
+          179.2,
+          179.2,
+          178.3,
+          178.3,
+          177.6,
+          178.0
+        ],
+        "top_qty_0_to_5": [
+          195,
+          195,
+          520,
+          520,
+          260,
+          1040
+        ],
+        "top_qty_sufficient_bins_1_to_5": 1
+      },
+      {
+        "day": "2027-01-01",
+        "at": "1798776190.669494",
+        "net": "6594.2",
+        "replacement": "NIFTY|OPT|2027-01-05|25150|CE",
+        "paid": "150.4",
+        "qty": 650,
+        "cash": "106594.2",
+        "debit": "97827.63",
+        "sha256": "5742053d52c5b930c3d26c0a4f70551ac95529254b19e1e2cf29ba0fb754f12d",
+        "ask_0_to_5": [
+          151.5,
+          151.5,
+          151.75,
+          151.75,
+          151.2,
+          151.7
+        ],
+        "top_qty_0_to_5": [
+          130,
+          130,
+          650,
+          650,
+          455,
+          780
+        ],
+        "top_qty_sufficient_bins_1_to_5": 3
+      }
+    ]
+  },
+  "opportunities": {
+    "2026-12-30": {
+      "counts": {
+        "start": 10,
+        "reset": 5462,
+        "signal": 72,
+        "miss": 45,
+        "pair_open": 49,
+        "exit_pair": 49,
+        "execution_pair": 49,
+        "limit_pair": 49,
+        "entry": 27,
+        "outcome": 54,
+        "execution_fill": 11,
+        "limit_fill": 7,
+        "limit_miss": 2,
+        "finish": 1
+      },
+      "max_history": "14.51",
+      "max_wait": "11.92",
+      "valid": 0,
+      "exact_clock": {
+        "ahead": 198,
+        "old": 1360,
+        "in_range": 228,
+        "unmatched": 3377
+      },
+      "arms": {
+        "execution_pair": {
+          "unknown": 49
+        },
+        "limit_pair": {
+          "unknown": 49
+        },
+        "exit_pair": {
+          "unknown": 49
+        }
+      },
+      "matched_buy_groups": []
+    },
+    "2026-12-31": {
+      "counts": {
+        "start": 2,
+        "reset": 3012,
+        "pair_open": 80,
+        "execution_fill": 36,
+        "limit_miss": 13,
+        "exit_signal": 6,
+        "exit_fill": 6,
+        "exit_pair": 80,
+        "execution_pair": 80,
+        "limit_pair": 80,
+        "execution_miss": 5,
+        "limit_fill": 19,
+        "signal": 37,
+        "entry": 29,
+        "outcome": 58,
+        "miss": 8,
+        "finish": 1
+      },
+      "max_history": "78.48",
+      "max_wait": "51.45",
+      "valid": 0,
+      "exact_clock": {
+        "old": 1729,
+        "in_range": 308,
+        "ahead": 11,
+        "unmatched": 951
+      },
+      "arms": {
+        "execution_pair": {
+          "unknown": 74,
+          "missed": 4,
+          "matched": 2
+        },
+        "limit_pair": {
+          "unknown": 74,
+          "missed": 4,
+          "matched": 2
+        },
+        "exit_pair": {
+          "unknown": 76,
+          "matched": 4
+        }
+      },
+      "matched_buy_groups": [
+        {
+          "identity": [
+            "NIFTY|OPT|2027-01-05|25150|PE",
+            "1798693662.8087509",
+            520,
+            "1798693665.318875",
+            "155.75",
+            "237.36"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "2027-01-01": {
+      "counts": {
+        "start": 1,
+        "reset": 3205,
+        "signal": 19,
+        "entry": 13,
+        "outcome": 26,
+        "miss": 6,
+        "pair_open": 57,
+        "exit_pair": 57,
+        "execution_pair": 57,
+        "limit_pair": 57,
+        "execution_fill": 10,
+        "limit_fill": 3,
+        "limit_miss": 7,
+        "execution_miss": 4,
+        "finish": 1
+      },
+      "max_history": "17.37",
+      "max_wait": "7.78",
+      "valid": 0,
+      "exact_clock": {
+        "in_range": 290,
+        "old": 2601,
+        "unmatched": 310
+      },
+      "arms": {
+        "execution_pair": {
+          "unknown": 53,
+          "missed": 4
+        },
+        "limit_pair": {
+          "unknown": 53,
+          "missed": 4
+        },
+        "exit_pair": {
+          "unknown": 56,
+          "matched": 1
+        }
+      },
+      "matched_buy_groups": []
+    }
+  }
+}

@@ -1,0 +1,627 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -1283,16 +1283,6 @@
+       }
+     }
+   });
+-  // Once the observer has finished a held publication, only a possible
+-  // sale can read its scores again. Preserve vector() and callTotal() inputs
+-  // without pinning the stock, level and quote tables for the whole window.
+-  // Never change the published reading or the current row's identity.
+-  function saleReading(a){
+-    const rows=a.rows.map(r=>({id:r.id,budget:r.budget,quality:r.quality,points:r.points,reason:r.reason}));
+-    return {at:a.at,side:a.side,strike:a.strike,net:a.net,coverage:a.coverage,score:a.score,grade:a.grade,
+-      gradeVersion:a.gradeVersion,strictGrade:a.strictGrade,essential:a.essential,pending:a.pending,rows,
+-      qty:a.qty,bidQty:a.bidQty,sizeBasis:a.sizeBasis,exitVerdict:a.exitVerdict,heldQuote:a.heldQuote,context:a.context};
+-  }
+   function note(s,f,x,sequence,received,recovery){
+     const t=s.published_s,p=s.pos&&!s.pos.adjustment?s.pos:null,a=f?.current;
+     const paused=s.pos?causes(s,a):f?.candidates?[]:causes(s,a);
+@@ -1354,10 +1344,6 @@
+       m.why=m.pause||a?.holdReason||null;
+       held.seen.push(m);
+       while(held.seen.length>1&&t-held.seen[0].s.published_s>KEEP_S)held.seen.shift();
+-      if(held.seen.length>1 && win.evidenceObserver && win.observerInputs?.state===s){
+-        const prev=held.seen.at(-2);
+-        prev.a=prev.good?saleReading(prev.a):null;
+-      }
+       if(frames.length)frames=[];
+     }else{
+       frames.push(m);
+@@ -1602,8 +1588,8 @@
+   const active=b=>b?.pulses?.length||b?.pulse||b?.strongest;
+   const books=a=>a.some(active)?list(a,printBook):plain(a);
+   const printQueue=q=>q.events?.length||q.strongest||q.strongestAny?object(q,queue):plain(q);
+-  // A warm publication repeats the journal. Copy each unchanged range
+-  // once, including its separators. Save
++  // A warm publication repeats the journal and the completed part of the
++  // chart. Copy each unchanged range once, including its separators. Save
+   // private bytes, never a view into the next write or limit compaction.
+   // Leave short lists on the ordinary path and bound the extra storage.
+   function range(print,match,capture){
+@@ -1626,35 +1612,9 @@
+   }
+   // Only past chart points are immutable. The last point may change
+   // in place, even when the number and identity of the rows stay put.
+-  // A growing or rolling chart used to flatten and UTF-8 encode all
+-  // 360 past points again. Reuse the exact common prefix, allowing
+-  // for the normal one-point shift at the 30-minute boundary.
+-  let chart,storage;
+-  function past(a){
+-    const count=a.length-1,cache=count>=7&&count<=360;
++  const past=range(a=>{
+     text+='[';
+-    let i=0,from;
+-    if(cache){
+-      flush();
+-      from=n;
+-      if(chart){
+-        const {keys,size}=chart;
+-        let offset=0,skip=0;
+-        if(a[0]!==keys[0]&&a[0]===keys[1]&&typeof lasting.get(keys[0])==='string'){
+-          skip=1;offset=Buffer.byteLength(lasting.get(keys[0]))+1;
+-        }
+-        const length=keys.length-skip;
+-        if(count>=length){
+-          while(i<length&&a[i]===keys[i+skip])i++;
+-          if(i===length){
+-            room(size-offset);storage.copy(out,n,offset,size);n+=size-offset;
+-            if(!skip&&count===i)return;
+-          }else i=0;
+-        }
+-      }
+-    }
+-    chart=null;
+-    for(;i<count;i++){
++    for(let i=0;i<a.length-1;i++){
+       const r=a[i];
+       if(r!==null && typeof r==='object'){
+         let s=lasting.get(r);
+@@ -1663,16 +1623,11 @@
+       }else plain(r===undefined?null:r);
+       text+=',';
+     }
+-    if(cache){
+-      flush();
+-      const size=n-from;
+-      if(size<=262144){
+-        if(!storage||storage.length<size)storage=Buffer.allocUnsafe(Math.min(262144,2*size));
+-        out.copy(storage,0,from,n);
+-        chart={keys:a.slice(0,-1),size};
+-      }
+-    }
+-  }
++  },(a,keys)=>{
++    if(a.length!==keys.length+1)return false;
++    for(let i=0;i<keys.length;i++)if(a[i]!==keys[i])return false;
++    return true;
++  },a=>a.length<=361?a.slice(0,-1):null);
+   const series=a=>{
+     if(!a.length){text+='[]';return;}
+     past(a);
+--- a/apex/static/insight-flows.js
++++ b/apex/static/insight-flows.js
+@@ -25,9 +25,8 @@
+ 
+   // Keep only the first and last references per second and one set per chain
+   // publication. Several sides and strikes can be queried in the same frame.
+-  const frames = new Map(), noPolls = [];
+-  let chains = noPolls;
+-  let session, stream, last, latestChain, heroIndex;
++  const frames = new Map(), chains = [];
++  let session, stream, last, latestChain;
+   // Counts breaks in the websocket stream. A quote taken on one side of a
+   // break is never compared with a quote from the other side.
+   let epoch=0;
+@@ -48,14 +47,13 @@
+   //               side of the break compare OI only, at the proxy weight.
+   function interrupt() {
+     epoch++;
+-    heroIndex=null;
+     ladder.prev=new Map();ladder.events.clear();
+     frames.clear();
+   }
+   function reset() {
+     interrupt();
+     session = stream = last = latestChain = null;
+-    chains=noPolls;
++    chains.length = 0;
+   }
+ 
+   // Idea 4. The quotes published with one REST receipt. A poll first seen
+@@ -77,7 +75,7 @@
+     const skew = s.pressure?.pair_skew_s;
+     if (!fresh(age, 135) || (skew != null && (!fresh(skew, 5) || age+skew>135)) || s.pressure.chain_rejected || s.chain_expiry !== s.w0 ||
+         !Array.isArray(s.chain) || !s.chain.length) {
+-      chains=noPolls;
++      chains.length = 0;
+       return;
+     }
+     acceptChain(s,t,age,skew);
+@@ -87,20 +85,20 @@
+     // REST receipt age increases between polls. A new ATM can change the set
+     // of published strikes without a new poll. Never treat that as a change.
+     const stamp = s.chain_stamp_s ?? (s.mode==='live' ? null : t-age);
+-    if (!positive(stamp) || stamp > t || t-stamp+(skew??0)>135 || Math.abs(t-stamp-age)>2) { chains=noPolls; return; }
++    if (!positive(stamp) || stamp > t || t-stamp+(skew??0)>135 || Math.abs(t-stamp-age)>2) { chains.length=0; return; }
+     const prior = chains[0];
+     // A kept poll is re-validated here: same expiry, or it is dropped.
+-    if (prior && prior.expiry !== s.w0) { chains=noPolls; latestChain=null; return; }
+-    if (latestChain && stamp < latestChain) { chains=noPolls; latestChain=null; return; }
++    if (prior && prior.expiry !== s.w0) { chains.length=0; latestChain=null; return; }
++    if (latestChain && stamp < latestChain) { chains.length=0; latestChain=null; return; }
+     latestChain=stamp;
+     if (prior && stamp === prior.stamp) {
+       // A repeated publication cannot make the older leg any younger.
+-      if(Math.max(age,t-stamp)+(prior.skew??0)>135)chains=noPolls;
++      if(Math.max(age,t-stamp)+(prior.skew??0)>135)chains.length=0;
+       return;
+     }
+     if (prior && stamp === prior.echo) return;                    // set only with the repair on
+-    if (prior && stamp>prior.stamp && stamp-prior.stamp<1) {chains=noPolls;return;}
+-    if (prior && !repeatRule() && stamp - prior.stamp > 200) chains=noPolls;
++    if (prior && stamp>prior.stamp && stamp-prior.stamp<1) {chains.length=0;return;}
++    if (prior && !repeatRule() && stamp - prior.stamp > 200) chains.length = 0;
+     const pairs = new Map();
+     for (const row of s.chain) {
+       if (!Array.isArray(row)) continue;
+@@ -122,17 +120,14 @@
+       const again=!moved && legs>=20;
+       if (repeatRule()) {
+         if (again) { prior.echo=stamp; return; }
+-        if (stamp - prior.stamp > 200) chains=noPolls;
++        if (stamp - prior.stamp > 200) chains.length = 0;
+       } else if (again) same=prior.same??prior.stamp;
+     }
+     const ref=positive(s.spot)?s.spot:positive(s.fut)?s.fut:s.atm;
+-    if(!positive(ref)){ chains=noPolls; return; }
++    if(!positive(ref)){ chains.length=0; return; }
+     const index=ref/step, floor=Math.floor(index);
+     const center=(index-floor===.5 && floor%2===0 ? floor : Math.round(index))*step;
+-    // Replace the list only on a new poll. Older prepared views retain
+-    // their exact window without copying up to 48 references every tick.
+-    const poll={stamp, same, pairs, center, ref, skew, seen:t, expiry:s.w0, mark:t-stamp<=5?snapshot(s,t):null};
+-    chains=[poll,...chains];
++    chains.unshift({stamp, same, pairs, center, ref, skew, seen:t, expiry:s.w0, mark:t-stamp<=5?snapshot(s,t):null});
+     if (chains.length > 48) chains.pop();
+   }
+ 
+@@ -178,47 +173,19 @@
+     const frame=window.observerInputs;
+     return rows.size>11 && frame?.state===s && frame.heroes===rows && frame.heroActive || rows;
+   }
+-  // A wide observer feed usually publishes the same ordered contracts.
+-  // Remember only their validated identities, never a quote or the returned
+-  // maps. Any difference, even at a distant strike, needs full alias checks.
+-  function indexedRows(s,inputs,frame) {
+-    const list=heroIndex.list;
+-    if(heroIndex.expiry!==s.w0 || list.length!==inputs.length)return null;
+-    for(let i=0;i<list.length;i++){
+-      const r=inputs[i],ref=list[i];
+-      if(!r || r.id!==ref.id || r.strike!==ref.strike || r.rr!==ref.rr ||
+-         r.key!==ref.key || r.expiry!==ref.expiry)return null;
+-    }
+-    const rows=new Map(),active=new Map(),validATM=strikeOK(s.atm);
+-    for(let i=0;i<list.length;i++){
+-      const {leg,strike}=list[i];
+-      const r=validATM && Math.abs(strike-s.atm)<=2*step ? inputs[i] : null;
+-      rows.set(leg,r);
+-      if(r!==null)active.set(leg,r);
+-    }
+-    frame.heroes=rows;
+-    frame.heroActive=active;
+-    return rows;
+-  }
+   function heroRows(s) {
+     // Only the synchronous observer owns this frame. Keep explicit nulls
+     // for rejected contracts and never put held-only substitutions in it.
+     const frame=window.observerInputs;
+     if(frame && frame.state===s && frame.heroes)return frame.heroes;
+-    const inputs=Array.isArray(s.heroes)?s.heroes:[];
+-    const wide=inputs.length>11 && frame?.state===s;
+-    if(wide && heroIndex){
+-      const rows=indexedRows(s,inputs,frame);
+-      if(rows)return rows;
+-    }
+     const rows = new Map(), ids=new Map();
+     const prefix='NIFTY|OPT|'+s.w0+'|', validATM=strikeOK(s.atm);
++    const inputs=Array.isArray(s.heroes)?s.heroes:[];
+     // Keep the full rejection map, including out-of-band aliases. Only ten
+     // strike/side pairs can have a quote, so remember their insertion order.
+-    const candidates=wide ? [] : null;
+-    let list=wide && inputs.length<=150 && typeof s.w0==='string' ? [] : null;
++    const candidates=inputs.length>11 && frame?.state===s ? [] : null;
+     for (const r of inputs) {
+-      if (!r) {list=null;continue;}
++      if (!r) continue;
+       const id = r.strike + r.rr;
+       const expected=r.key==null ? null : prefix+r.strike+'|'+r.rr;
+       if(typeof r.key==='string' && r.key!==expected && r.key.startsWith(prefix)){
+@@ -230,22 +197,18 @@
+         // first mapping even on a conflict, including out-of-band tokens.
+         const prior=ids.get(r.id);
+         if(prior!==undefined && prior!==id){
+-          list=null;
+           rows.set(prior,null); rows.set(id,null); continue;
+         }
+         if(prior===undefined)ids.set(r.id,id);
+       }
+-      if(!strikeOK(r.strike)||(r.rr!=='CE'&&r.rr!=='PE')){list=null;continue;}
+-      const rejected=rows.has(id) || r.id!=null && !rowID(r.id) ||
+-        r.expiry!=null && r.expiry!==s.w0 || r.key!=null && r.key!==expected;
+-      if(rejected)list=null;
+-      else if(list)list.push({leg:id,strike:r.strike,rr:r.rr,id:r.id,key:r.key,expiry:r.expiry});
+-      const value=rejected || !validATM || Math.abs(r.strike-s.atm)>2*step ? null : r;
++      if(!strikeOK(r.strike)||(r.rr!=='CE'&&r.rr!=='PE'))continue;
++      const value=rows.has(id) || !validATM || Math.abs(r.strike-s.atm)>2*step ||
++        r.id!=null && !rowID(r.id) || r.expiry!=null && r.expiry!==s.w0 ||
++        r.key!=null && r.key!==expected ? null : r;
+       rows.set(id,value);
+       if(candidates && value!==null)candidates.push(id);
+     }
+     if(frame && frame.state===s){
+-      heroIndex=list ? {expiry:s.w0,list} : null;
+       frame.heroes=rows;
+       frame.heroActive=null;
+       if(candidates && rows.size>11){
+@@ -1320,7 +1283,7 @@
+     const {now,endpoints}=observe(s), shared=new Map();
+     // Fix both comparison windows and the poll list at publication time.
+     // A later call to prepare cannot change an already prepared reading.
+-    const prior=before(now,10), wings=before(now,60), polls=chains;
++    const prior=before(now,10), wings=before(now,60), polls=chains.slice();
+     // Seller checkpoints are used only when the minute endpoint exists.
+     const path=wings ? [before(now,45),before(now,30),before(now,15)] : null;
+     // Per publication only. Never retain a linked chain of frame objects.
+--- a/apex/static/insight-model.js
++++ b/apex/static/insight-model.js
+@@ -89,9 +89,6 @@
+     return row;
+   }
+   function assess(raw, essential, pending, kept, slim) {
+-    return assessRows(raw,essential,pending,kept,slim,false);
+-  }
+-  function assessRows(raw, essential, pending, kept, slim, reading) {
+     const rows=[scoredRow(raw.anchor,0,kept,slim),scoredRow(raw.stocks,1,kept,slim),
+       scoredRow(raw.flow,2,kept,slim),scoredRow(raw.position,3,kept,slim),
+       scoredRow(raw.structure,4,kept,slim),scoredRow(raw.sellers,5,kept,slim)];
+@@ -101,7 +98,7 @@
+       coverage += r.quality*r.budget;
+     }
+     const counter=rows[0].quality>0 && raw.anchor?.confirmation*(p-n)<0;
+-    return verdict(p,n,coverage,essential,rows[2].quality>0,pending,counter,rows,reading?raw:null);
++    return verdict(p,n,coverage,essential,rows[2].quality>0,pending,counter,rows);
+   }
+ 
+   // Evidence grade v2. Six signed net votes, each counted once. No future prices,
+@@ -146,8 +143,7 @@
+       ', with missing evidence against it '+pct(v.adverse)+'. Each needs 35%.';
+   }
+   // Resolve a restored entry by the same unrounded arithmetic as the live display.
+-  const exitVerdicts=['top','sweep','short','unknown'];
+-  function verdict(p,n,coverage,essential,queue,pending,counter,rows,reading) {
++  function verdict(p,n,coverage,essential,queue,pending,counter,rows) {
+     coverage=Math.min(100,coverage);
+     if (Math.abs(coverage-75)<1e-12) coverage=75;
+     const gross=p+n, net=p-n, missing=100-coverage, lo=net-missing, hi=net+missing;
+@@ -166,24 +162,10 @@
+     const r=rows[4], gap=r.budget*(1-r.quality);
+     const other=Math.max(0,100-coverage-gap);
+     const directionLo=net-(other+(r.remainingAgainst??gap)), directionHi=net+(other+(r.remainingFor??gap));
+-    // Standalone scores and paused publications have no quote fields.
+-    const direction=classify(coverage,directionLo,directionHi);
+-    if(!reading)return {p, n, net,coverage, lo, hi, conflict, contested, pending, essential,counter,robust,
+-      score,grade:support.grade,strictGrade,gradeVersion:2,support,directionLo,directionHi,direction,rows};
+-    // Allocate the candidate's fixed fields together. Flat publications
+-    // keep up to 16 of these per frame for a possible later purchase.
+-    const {side,strike,qty,flow}=reading;
++    // Build each candidate in its final field order, keeping the strict grade for comparison.
+     return {p, n, net,coverage, lo, hi, conflict, contested, pending, essential,counter,robust,
+-      score,grade:support.grade,strictGrade,gradeVersion:2,support,directionLo,directionHi,direction,rows,
+-      side,strike,qty,bidQty:flow.bidQty,
+-      // A valid top alone does not guarantee a full sale.
+-      exitVerdict:exitVerdicts.includes(flow.exitVerdict)?flow.exitVerdict:null,
+-      sweepAvg:valid(flow.sweepAvg)&&flow.sweepAvg>0?flow.sweepAvg:null,
+-      flowReady:flow.ready===true,
+-      // docs/187 item 8: the size test grading this reading ('top' before SWEEP_FROM).
+-      sizeBasis:flow.sizeBasis==='sweep'?'sweep':'top',
+-      depthShort:flow.depthShort===true,depthUnknown:flow.depthUnknown===true,
+-      at:reading.s.published_s,clock:reading.base.clock,text:null};
++      score,grade:support.grade,strictGrade,gradeVersion:2,support,directionLo,directionHi,
++      direction:classify(coverage,directionLo,directionHi),rows};
+   }
+ 
+   // ---- Idea 7 (docs/181 section 7): one reading, three adjacent explanations ----
+@@ -1092,11 +1074,22 @@
+     let anchor;
+     try { anchor=base.anchor?.forStrike?.(strike,display,slim||!!brief) || base.anchor; }
+     catch { anchor={reason:'Strike-specific anchor calculation failed.'}; }
+-    const result=assessRows({anchor,stocks:base.stocks,flow,position:same && f.position || unavailable,
+-      structure:base.structure,sellers:same && f.sellers || unavailable,side,strike,qty,s,base}, essential,
+-      anchor?.pending!==false || anchor?.value==null, kept, slim, true);
++    const result=assess({anchor,stocks:base.stocks,flow,position:same && f.position || unavailable,
++      structure:base.structure,sellers:same && f.sellers || unavailable}, essential,
++      anchor?.pending!==false || anchor?.value==null, kept, slim);
+     // Unselected candidates are frozen numerically. Format their paragraphs
+     // only if the corresponding trade actually arrives.
++    // assess returns a fresh object. Only the weighted rows can be shared.
++    result.side=side;result.strike=strike;result.qty=qty;result.bidQty=flow.bidQty;
++    // Idea 3: what a sweep of the visible bids would do. Shown beside the
++    // selected quote check. A valid top alone does not guarantee a full sale.
++    result.exitVerdict=['top','sweep','short','unknown'].includes(flow.exitVerdict)?flow.exitVerdict:null;
++    result.sweepAvg=valid(flow.sweepAvg)&&flow.sweepAvg>0?flow.sweepAvg:null;
++    result.flowReady=flow.ready===true;
++    // docs/187 item 8: which size test graded this reading ('top' before SWEEP_FROM).
++    result.sizeBasis=flow.sizeBasis==='sweep'?'sweep':'top';
++    result.depthShort=flow.depthShort===true;result.depthUnknown=flow.depthUnknown===true;
++    result.at=s.published_s;result.clock=base.clock;result.text=null;
+     // Only a displayed reading carries the drill-down tables.
+     if(!slim)result.context=context(s);
+     if(holdReason)result.holdReason=holdReason;
+@@ -1432,10 +1425,7 @@
+         let n=0;
+         for (const t of s.trades || []) {
+           if(t.adjustment)continue;
+-          // The oldest retained publication must be at or before the
+-          // trigger. Count older trades toward the same three-row limit
+-          // without rebuilding identities and scanning impossible frames.
+-          if(valid(t.trigger_t) && t.trigger_t>=frames[0].at)pin(s,t);
++          pin(s,t);
+           if(++n===3)break;
+         }
+       }
+--- a/apex/static/insight-stocks.js
++++ b/apex/static/insight-stocks.js
+@@ -427,30 +427,29 @@
+   function explain(m,dir) {
+     if (!m?.weight) return [];
+     const sorted=m.moves;
+-    const withSide=[],against=[],flat=[],sectors=new Map();
+-    let gross=0,top=0,outsideFor=0,outsideAgainst=0;
+-    for(let i=0;i<sorted.length;i++){
+-      const x=sorted[i],bp=dir*x.bp;
+-      if(bp>0){withSide.push(x.sym+' '+sign(bp));if(i>=3)outsideFor++;}
+-      else if(bp<0){against.push(x.sym+' '+sign(bp));if(i>=3)outsideAgainst++;}
+-      else flat.push(x.sym);
+-      gross+=Math.abs(x.bp);
+-      if(i<3)top+=Math.abs(x.bp);
+-      if(x.group)sectors.set(x.group,(sectors.get(x.group)||0)+bp);
+-    }
+-    const names = a => a.join(' · ') || 'none';
++    const withSide = sorted.filter(x=>dir*x.bp>0), against = sorted.filter(x=>dir*x.bp<0);
++    const names = a => a.map(x => `${x.sym} ${sign(dir*x.bp)}`).join(' · ') || 'none';
+     const items = [
+       `Support (bp) · ${names(withSide)}`,
+       `Against (bp) · ${names(against)}`
+     ];
+-    if (flat.length) items.push('Unchanged · ' + flat.join(', '));
++    const flat=sorted.filter(x=>!x.bp);
++    if (flat.length) items.push('Unchanged · ' + flat.map(x=>x.sym).join(', '));
++    const sectors = new Map();
++    let gross = 0, top = 0;
++    sorted.forEach((x,i) => {
++      gross += Math.abs(x.bp);
++      if (i<3) top += Math.abs(x.bp);
++      if (x.group) sectors.set(x.group,(sectors.get(x.group)||0)+dir*x.bp);
++    });
+     if (sectors.size) {
+       const ranked = Array.from(sectors).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+       items.push('Sectors (bp) · ' + ranked.map(([k,v]) => k+' '+sign(v)).join(' · '));
+     }
+     if (gross && sorted.length>=3) {
++      const rest=sorted.slice(3);
+       items.push(`Top three account for ${pct(100*top/gross)} of absolute movement.` +
+-        (sorted.length>3 ? ` Outside them, ${outsideFor} support and ${outsideAgainst} oppose.` : ''));
++        (rest.length ? ` Outside them, ${rest.filter(x=>dir*x.bp>0).length} support and ${rest.filter(x=>dir*x.bp<0).length} oppose.` : ''));
+     }
+     return items;
+   }
+@@ -534,10 +533,9 @@
+     // only from minutes that had ended before that interval began.
+     let support=0,opposition=0,covered=0,tilt=0,bridged=0,kept=0;
+     let forSide=0,against=0,leader,drag;
+-    const attribution=[],paired=[];
++    const attribution=[];
+     const horizons=[0,0,0], fractions=[.60,.25,.15];
+     for(const q of one.moves) {
+-      if(q.source==='primary')paired.push(q.sym);
+       const bp=dir*q.bp;
+       if(bp>0){forSide++;leader??=q;}
+       if(bp<0){against++;drag??=q;}
+@@ -562,35 +560,27 @@
+     // Quality is the share of the whole index allocation that was matched,
+     // whichever path matched it. Unseen weight is never assumed to agree.
+     const quality=Math.min(1,covered/100);
++    const paired=one.moves.filter(q=>q.source==='primary').map(q=>q.sym);
+     if(paired.length) items.push('Primary at both 1m endpoints · '+paired.join(', '));
+     items.push(`Matched weight · last 1m ${pct(horizons[0])} · preceding 4m ${pct(horizons[1])} · preceding 10m ${pct(horizons[2])}.`);
+     if(bridged) items.push(bridged+' matched intervals span a new connection of the candle stream. Both ends are candles of the same name and weight date.');
+     if(kept) items.push(kept+' matched intervals start at a candle stored before an interruption or reconnect of the main feed. Both ends are exchange-stamped candles of the same name and weight date. No main-feed quote crosses it.');
+-    const unmatched=[];
+-    for(const k of frame.quotes.keys())if(!scored.has(k))unmatched.push(k);
++    const unmatched=[...frame.quotes.keys()].filter(k=>!scored.has(k));
+     if(unmatched.length)items.push('Fresh but no matching 1m endpoint · '+unmatched.join(', '));
+     const byWeight=attribution.slice();
+     attribution.sort((a,b)=>Math.abs(b.net)-Math.abs(a.net));
+-    // Accumulate each signed group in stable rank order, including the
+-    // original summation order at weight rounding boundaries.
+-    const withSide=[],againstSide=[],neutral=[],sectors=new Map();
+-    let total=0,top=0,proWeight=0,conWeight=0,flip;
+-    for(let i=0;i<attribution.length;i++){
+-      const x=attribution[i];
+-      if(x.net>0){withSide.push(x);proWeight+=scored.get(x.sym).w;}
+-      else if(x.net<0){againstSide.push(x);conWeight+=scored.get(x.sym).w;}
+-      else if(!x.net)neutral.push(x);
+-      if(!flip && x.net*x.bp<0)flip=x;
+-      total+=Math.abs(x.net);
+-      if(i<3)top+=Math.abs(x.net);
+-      if(x.group)sectors.set(x.group,(sectors.get(x.group)||0)+x.net);
+-    }
++    const withSide=attribution.filter(x=>x.net>0), againstSide=attribution.filter(x=>x.net<0);
++    const neutral=attribution.filter(x=>!x.net), flip=attribution.find(x=>x.net*x.bp<0);
+     const point=v=>v!==0&&Math.abs(v)<.0005?(v>0?'+<0.0005':'−<0.0005'):(v>0?'+':'')+near(v,3);
+     const list=rows=>rows.map(x=>x.sym+' '+point(x.net)+' ('+x.windows+'/3)').join(' · ')||'none';
++    const sectors=new Map();
++    for(const x of attribution)if(x.group)sectors.set(x.group,(sectors.get(x.group)||0)+x.net);
+     const sorted=[...sectors].sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+     if(!brief) items.push('Scored contribution · points in the 20-point budget, with matched intervals in brackets.',
+       'For · '+list(withSide),'Against · '+list(againstSide),'Neutral · '+list(neutral));
+     if(sorted.length)items.push('Net by sector · '+sorted.map(([k,v])=>k+' '+point(v)).join(' · '));
++    const total=attribution.reduce((n,x)=>n+Math.abs(x.net),0);
++    const top=attribution.slice(0,3).reduce((n,x)=>n+Math.abs(x.net),0);
+     const concentrated=total && attribution.length>3 && top/total>.5
+       ? ' Three names account for '+pct(100*top/total)+' of absolute net stock points.' : '';
+     const leaders=[withSide[0],againstSide[0]].filter(Boolean).map(x=>x.sym+' '+point(x.net)).join(' · ');
+@@ -613,11 +603,10 @@
+     // Keep each ordering for the shared list, but check missing names afresh.
+     if(faceRank?.from!==frame.listed)
+       faceRank={from:frame.listed,top10:frame.listed.slice().sort((a,b)=>b.w-a.w).slice(0,10)};
+-    const gone=[];
+-    for(const n of faceRank.top10)if(!scored.has(n.sym))gone.push(n.sym);
++    const gone=faceRank.top10.filter(n=>!scored.has(n.sym)).map(n=>n.sym);
+     const share=total?100*top/total:0;
+-    const seen=Math.round(horizons[0]), ours=Math.round(proWeight);
+-    const theirs=Math.max(0,Math.min(Math.round(conWeight),seen-ours));   // rounding never adds up to more than was seen
++    const weigh=rows=>rows.reduce((n,x)=>n+scored.get(x.sym).w,0), seen=Math.round(horizons[0]), ours=Math.round(weigh(withSide));
++    const theirs=Math.max(0,Math.min(Math.round(weigh(againstSide)),seen-ours));   // rounding never adds up to more than was seen
+     const face=ours+'% of Nifty for it · '+theirs+'% against'+(seen<80?' · '+seen+'% seen':'')+
+       (gone.length?' · '+gone.slice(0,2).join(', ')+(gone.length>2?' +'+(gone.length-2):'')+' missing':'');
+     return {value,quality,face,top3:share,gone,detail:detail+split+' '+direction.trim(),reason,items,observer,attribution,scope:one.moves.length+'/50 scored',
+@@ -773,14 +762,11 @@
+         x ? r3(x.pro) : null, x ? r3(-x.con) : null, q ? (q.prices.length-1)+'/3' : sources[i][3],sources[i][4],sources[i][5]];
+     });
+     const top10=ranked.top10;
+-    // Both baskets and minute order are independent of option side. Their
+-    // primitive values are copied into separate output rows below.
+-    const lead=scored ? batch?.lead ?? leadership(frame,t,moves,top10,base) : null;
+-    const all=scored ? batch?.all ?? leadership(frame,t,moves,listed,base) : null;
++    const lead=scored ? leadership(frame,t,moves,top10,base) : null;
++    const all=scored ? leadership(frame,t,moves,listed,base) : null;
+     const bp=n=>n==null ? null : r2(100*n);
+     const leadRow=(label,x)=>[label,r2(x.weight),bp(x.basket),bp(x.future),bp(x.gap),bp(x.usual),r2(x.ratio),x.seen,x.rel];
+-    const seq=batch?.seq ?? order(listed,t);
+-    if(batch){batch.lead=lead;batch.all=all;batch.seq=seq;}
++    const seq=order(listed,t);
+     const badges=[];
+     const count=moves.size, scoredN=score ? score.byWeight.length : 0;
+     const since=cutAt==null ? null : t-cutAt, kept=score?.kept||0;
+--- a/apex/static/premium-lab.js
++++ b/apex/static/premium-lab.js
+@@ -5,15 +5,11 @@
+   const num=Number.isFinite,pos=n=>num(n)&&n>0,round=n=>Math.round(n*100)/100;
+   const fresh=(age,max=3)=>num(age)&&age>=0&&age<=max;
+   const side=p=>p.rr==='CE'?1:-1, key=p=>p.strike+'|'+p.rr;
+-  const midpoint=b=>{const m=b.length>>1;return b.length%2?b[m]:(b[m]+b[m-1])/2;};
+-  const ascending=(x,y)=>x-y;
+-  const validCutoff=value=>typeof value==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+-  const peerKeys=['BANKNIFTY|FUT','BANKNIFTY|SPOT','FINNIFTY|SPOT'];
++  const median=a=>{const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m]+b[m-1])/2;};
+   const modes=['expansion','continuation','protection'];
+   function until(s){
+-    const first=s.conductor?.buys_until,second=s.voice?.buys_until;
+-    if(validCutoff(first))return first;
+-    if(validCutoff(second))return second;
++    for(const value of [s.conductor?.buys_until,s.voice?.buys_until])
++      if(typeof value==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value))return value;
+     return s.champion==='conductor'&&s.conductor?.policy==='pair'?'14:45':null;
+   }
+   function context(s){
+@@ -46,7 +42,7 @@
+       pos(a.made)&&fresh(t-a.made,3.5)?a.context?.markets:null;
+     const peers={};
+     let hasPeer=false,hasIV=false;
+-    for(const k of peerKeys){
++    for(const k of ['BANKNIFTY|FUT','BANKNIFTY|SPOT','FINNIFTY|SPOT']){
+       const v=markets?.[k];
+       if(pos(v?.[0])&&pos(v[1])&&v[1]<=a.made&&fresh(t-v[1],5)){peers[k]=v[0];hasPeer=true;}
+     }
+@@ -150,8 +146,7 @@
+         end=start;
+       }
+       if(moves.length<4)return {...entry,why:'Need four same-contract price and IV changes'};
+-      // Sort only fresh projection arrays. The paired price/IV moves stay ordered.
+-      const center=midpoint(moves.map(z=>z[0]).sort(ascending)), cap=midpoint(moves.map(z=>Math.abs(z[0])).sort(ascending));
++      const center=median(moves.map(z=>z[0])), cap=median(moves.map(z=>Math.abs(z[0])));
+       const drift=d*Math.min(cap,Math.max(0,d*(s.fut_ltp-a.f)),Math.max(0,d*(s.fut_ltp-b60.f)/2));
+       // Stress a minute with one capped 30s impulse plus sqrt(2) innovations.
+       // This is a scenario range. No probability or fitted confidence is implied.
+@@ -159,9 +154,9 @@
+         const px=Math.max(0,b.price+api.move(h,dx,1,Math.max(-h.iv,iv)));
+         return (px-q.price)*q.qty-entry.buyFee-api.fees(q.qty,px*q.qty,false,s.slice_limit);
+       };
+-      const pnl=moves.map(([df,iv])=>value(drift+Math.SQRT2*(df-center),Math.SQRT2*iv)).sort(ascending);
++      const pnl=moves.map(([df,iv])=>value(drift+Math.SQRT2*(df-center),Math.SQRT2*iv)).sort((a,b)=>a-b);
+       if(!pnl.every(num))return {...entry,why:'Invalid premium estimate'};
+-      const mid=round(midpoint(pnl)), neutral=round(value(drift,0));
++      const mid=round(median(pnl)), neutral=round(value(drift,0));
+       const range={...entry,bid:b.price,blocks:moves.length,drift:round(drift),low:round(pnl[0]),mid,
+         high:round(pnl.at(-1)),stableIV:neutral,delta:h.delta,gamma:h.gamma,theta:h.theta,vega:h.vega,iv:h.iv};
+       return {...range,why:mid<=0?'Median scenario fails costs':neutral<=0?'Requires IV expansion to cover costs':''};
+@@ -193,17 +188,16 @@
+       publication=s;
+       const t=s.published_s;
+       if(!x||t<=x.at||x.disabled||x.ended)return;
+-      const gen=`${s.w0??''}/${s.reconnects??''}/${s.blackout?.gaps_today??''}`;
++      const gen=[s.w0,s.reconnects,s.blackout?.gaps_today].join('/');
+       const ok=!terminal&&healthy(s);
+       const good=ok&&usable(s)&&(gen!==stream||!x.lastStamp||s.fut_trade_stamp_s>=x.lastStamp);
+       const gap=x.at&&(t-x.at>4.5||stream!==gen||healthyBefore!==ok||lastGood&&t-lastGood>4.5);
+       frame=f;op=null;x.at=t;x.seen++;stream=gen;active=good;healthyBefore=ok;
+       const live=context(s),state=terminal?'closed':live.state;
+-      const signature=live.books.map(b=>b.state).join('/');
+       if(!minute||gap||minute.state!==state||minute.minute!==Math.floor(t/60)||
+-          minute.last.refusals!==live.refusals||minute.signature!==signature){
++          minute.last.refusals!==live.refusals||minute.signature!==live.books.map(b=>b.state).join('/')){
+         flush();minute={minute:Math.floor(t/60),state,first:t,count:0,valid:0,ready:0,gapBefore:!!gap,
+-          signature};
++          signature:live.books.map(b=>b.state).join('/')};
+       }
+       minute.count++;minute.last=live;minute.lastAt=t;x.live=live;
+       if(!ok||gap){
+--- a/apex/static/sr-level-books.js
++++ b/apex/static/sr-level-books.js
+@@ -326,7 +326,7 @@
+       const t=s.published_s;
+       if(!x||!positive(t)||t<=x.at||s.mode!=='live'||!(t>=dayStart&&t<dayStart+86400))return;
+       if(x.disabled)frozen=true;
+-      const prev=x.at, stream=`${s.reconnects??''}/${s.blackout?.gaps_today??''}`;
++      const prev=x.at, stream=[s.reconnects,s.blackout?.gaps_today].join('/');
+       const gap=prev&&(t-prev>4.5||stream!==x.stream||expiry!==null&&expiry!==s.w0);
+       expiry=s.w0;
+       x.at=t;x.stream=stream;
+--- a/apex/static/sr-paper.js
++++ b/apex/static/sr-paper.js
+@@ -187,7 +187,7 @@
+       const t=s.published_s;
+       if(!x||!positive(t)||t<=x.at||s.mode!=='live'||!(t>=dayStart&&t<dayStart+86400))return;
+       if(x.disabled)frozen=true;
+-      const prev=x.at, stream=`${s.reconnects??''}/${s.blackout?.gaps_today??''}`;
++      const prev=x.at, stream=[s.reconnects,s.blackout?.gaps_today].join('/');
+       const gap=prev&&(t-prev>4.5||stream!==x.stream);
+       x.at=t;x.stream=stream;
+       if(frozen)return;
+@@ -202,7 +202,7 @@
+       if(x.ended)return;
+       const ok=s.feed==='LIVE'&&!s.blackout?.on&&!s.conductor?.inputs?.paused&&Number.isFinite(s.health?.lag_s)&&
+         Math.abs(s.health.lag_s)<=5&&units(s.slice_limit)&&units(s.lot_size)&&s.w0>=x.day;
+-      const point=!model&&ranks?.day===x.day&&ranks.expiry===s.w0&&ranks.last===t&&
++      const point=model?{fut:s.fut_ltp}:ranks?.day===x.day&&ranks.expiry===s.w0&&ranks.last===t&&
+         ranks.rows?.[0]?.at===t&&(!ranks.mode||ranks.mode===s.mode)?ranks.rows[0]:null;
+       if(x.pos){
+         if(gap)warn('Observation gap while holding');
+@@ -248,13 +248,12 @@
+           if(model)x.pos.test=wait.fillTest;
+           x.pending=null;x.why='Bought · awaiting full-size bid';event('bought',{position:{...x.pos}});return;
+         }
+-        const fut=model?s.fut_ltp:point.fut;
+-        if(!positive(fut)||!(s.fut_trade_stamp_s>wait.at)||dir(wait)*(fut-wait.fut)<=0)return;
++        if(!positive(point.fut)||!(s.fut_trade_stamp_s>wait.at)||dir(wait)*(point.fut-wait.fut)<=0)return;
+         if(model){
+           const q=price(s,{...wait,qty:wait.test.econ.qty},wait.at);
+           if(!q||q.price<=wait.ask)return;
+           x.pending={...wait,action:'buy',at:t,reason:'Futures advanced and full bid cleared the signal ask',
+-            confirmBid:q.price,confirmFut:fut,confirmQuote:q.quoteAt,confirmDepth:q.depthAt};
++            confirmBid:q.price,confirmFut:point.fut,confirmQuote:q.quoteAt,confirmDepth:q.depthAt};
+           x.arm=null;x.why='Confirmed · waiting for a later quote';event('confirmed',x.pending);return;
+         }
+         const q=quote(s,wait,null,x.cash);

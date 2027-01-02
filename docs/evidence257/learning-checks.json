@@ -1,0 +1,81 @@
+{
+  "command": "py -3.13 -B tests/learning_checks257.py",
+  "seed": 257,
+  "policySHA256": "14e67f497359504faf3b0111de360e024fa2e4ea85abd9414ea789770b5d75a9",
+  "explanation": "Generated observations only. Simulated coverage assumes independent Normal day means with SD 4 percentage points. Decisions use the fixed production screens. No market inference.",
+  "critical": {
+    "5": {
+      "t": 4.604094871349992,
+      "containsTruth": 999,
+      "draws": 1000
+    },
+    "15": {
+      "t": 2.9768427343708344,
+      "containsTruth": 999,
+      "draws": 1000
+    },
+    "30": {
+      "t": 2.756385903670605,
+      "containsTruth": 998,
+      "draws": 1000
+    }
+  },
+  "stress": {
+    "-5 / all marks": {
+      "avoid": 300
+    },
+    "-5 / one mark missing per path": {
+      "avoid": 300
+    },
+    "-5 / 28 marks out of 36": {
+      "observe": 300
+    },
+    "-5 / one missing endpoint": {
+      "avoid": 123,
+      "observe": 177
+    },
+    "-5 / four missing endpoints": {
+      "observe": 300
+    },
+    "-5 / adverse tail missing": {
+      "observe": 300
+    },
+    "0 / all marks": {
+      "observe": 300
+    },
+    "0 / one mark missing per path": {
+      "observe": 300
+    },
+    "0 / 28 marks out of 36": {
+      "observe": 300
+    },
+    "0 / one missing endpoint": {
+      "observe": 300
+    },
+    "0 / four missing endpoints": {
+      "observe": 300
+    },
+    "0 / adverse tail missing": {
+      "observe": 300
+    },
+    "5 / all marks": {
+      "prefer": 300
+    },
+    "5 / one mark missing per path": {
+      "prefer": 300
+    },
+    "5 / 28 marks out of 36": {
+      "observe": 300
+    },
+    "5 / one missing endpoint": {
+      "observe": 243,
+      "prefer": 57
+    },
+    "5 / four missing endpoints": {
+      "observe": 300
+    },
+    "5 / adverse tail missing": {
+      "observe": 300
+    }
+  }
+}

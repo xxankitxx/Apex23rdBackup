@@ -37,6 +37,7 @@ function fixture(rr='CE',{all=false}={}){
     const {s,packet}=input(i,{price,f,rr,qty:opts.qty??4000,age:opts.age??.1,extra:opts.extra||{}});
     s.champion='conductor';
     const t=s.published_s,h=s.heroes[0],d=packet.anchors.context.depth['25000|'+rr];
+    if(opts.instrument!=null)h.id=opts.instrument;
     if(opts.asks){h.aqty=opts.asks[0][1];d.asks=opts.asks;}
     if(opts.depthAge!=null)d.stamp=t-opts.depthAge;
     if(opts.bids){h.bqty=h.depth_bqty=opts.bids[0][1];d.bids=opts.bids;}
@@ -64,6 +65,20 @@ function fixture(rr='CE',{all=false}={}){
   assert.equal(open.active,all?8:3);
   assert.ok(open.events.every(e=>e.kind==='pair_open'&&e.entry===102.25&&e.qty===975&&e.cash===settings.start));
   return {send,events,get:k=>events.find(e=>e.kind===k&&e.book==='labContinuation')};
+}
+// A good price for another instrument must never validate a delayed purchase,
+// a price cap or a control sale. The eight real source ledgers remain untouched.
+for(const rr of ['CE','PE'])for(const atExit of [false,true]){
+  const {send,events}=fixture(rr,{all:true});
+  send(183,101,73);
+  send(184,95,74,atExit?{}:{instrument:99});
+  if(atExit){
+    send(185,124,82);
+    send(186,125,83,{bids:[[125,975],[124,65]],instrument:99});
+  }else assert.ok(!events.some(e=>e.kind==='execution_fill'||e.kind==='limit_fill'));
+  const outcomes=events.filter(e=>e.kind.endsWith('_pair'));
+  assert.equal(outcomes.length,3*names.length);
+  assert.ok(outcomes.every(e=>e.state==='unknown'&&e.delta===null&&/Instrument/.test(e.reason)));
 }
 function verify(e){
   assert.equal(e.state,'matched');
@@ -218,6 +233,24 @@ for(const extra of [{reconnects:1},{blackout:{on:true}},{lot_size:30},{slice_lim
   assert.equal(get('exit_signal').pressure,null,'other side cannot tighten protection');
   send(185,106,75,{terminal:true});
   assert.ok(!get('exit_fill'));assert.equal(get('exit_pair').state,'unknown');
+}
+{
+  const {send,get}=fixture();
+  send(183,115,89);
+  send(184,108,79,{extra:{fut_trade_age_s:7}});
+  send(185,105,77);send(186,90,73);send(187,90,73);
+  assert.equal(get('exit_pair').state,'unknown','no adaptive floor across an interrupted path');
+  assert.equal(get('exit_pair').delta,null);
+  verify(get('execution_pair')); // fresh option-only receipts remain independent
+}
+{
+  const {send,get}=fixture();
+  send(183,115,89);send(184,108,79);
+  assert.ok(get('exit_signal'));
+  send(185,105,77,{extra:{fut_trade_age_s:7}});
+  send(186,90,73);send(187,90,73);
+  assert.equal(get('exit_fill').altExit,105,'a decided sale needs only the later option receipt');
+  verify(get('exit_pair'));
 }
 {
   const {send,get}=fixture();send(183,115,89);send(184,108,79,{extra:{fut_trade_age_s:7}});

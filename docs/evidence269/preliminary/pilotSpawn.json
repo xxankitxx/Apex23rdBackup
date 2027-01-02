@@ -1,0 +1,51 @@
+{
+  "hash": "726eb3f16a0365e2449914b58818861c1ed97de8a1fdbfe27bc9c123f6271d83",
+  "stderrFile": false,
+  "siblings": true,
+  "node": "v24.22.1",
+  "windows": true,
+  "prepMs": {
+    "before": 379.3762999999999,
+    "after": 442.8073999999997
+  },
+  "rows": [
+    {
+      "build": "before",
+      "n": 0,
+      "origin": 25315816.182,
+      "preload": 97.714,
+      "image": true,
+      "listener": 137.3527,
+      "created": 137.6444,
+      "anchor": 138.625,
+      "anchorMs": 0.26900000000000546,
+      "state": 138.9138,
+      "placed": 170.929,
+      "stateMs": 35.927599999999984,
+      "total": 197.9284,
+      "first": 35.83,
+      "scores": 6.99,
+      "books": 12.02,
+      "record": 0.15
+    },
+    {
+      "build": "after",
+      "n": 0,
+      "origin": 25316463.316,
+      "preload": 148.3239,
+      "image": true,
+      "listener": 217.6191,
+      "created": 218.1016,
+      "anchor": 219.5567,
+      "anchorMs": 0.40619999999998413,
+      "state": 219.9912,
+      "placed": 284.0485,
+      "stateMs": 69.67840000000001,
+      "total": 327.2056,
+      "first": 69.53,
+      "scores": 14.88,
+      "books": 20.92,
+      "record": 0.5
+    }
+  ]
+}

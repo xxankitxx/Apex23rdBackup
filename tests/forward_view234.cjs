@@ -24,7 +24,11 @@ const obs={v:1,day,at,opportunities:14,quoted:11,positive:6,marked:9,missed:3,mi
     await page.setContent(html);
     await page.addScriptTag({content:read('sr-paper-view.js')});
     const show=async (o,now=at,ended=false)=>page.evaluate(({o,day,at,now,ended})=>{
-      const x={day,at,forward:o,ended:!!o?.ended,ready:true,breaks:9};
+      const studies={day,at,ended:!!o?.ended,trial:!o?.partial,partial:o?.partial,minutes:17,unknown:1,
+        latest:{minute:'10:52',books:[{book:'apex_edge',state:'waiting',points:2},{book:'spot_orb45',state:'done today'}]},
+        entry:{counts:{breaches:9,recoveries:4,signals:2,filled:1,matched:1},refused:{minute_avwap:3}},
+        exit:{opened:3,signalled:1,matched:1,unknown:1,segmentedFills:1}};
+      const x={day,at,forward:o,studies:o?studies:null,ended:!!o?.ended,ready:true,breaks:9};
       ApexSRPaperView.render(null,now,ended,null,false,null,null,x);
       const root=document.querySelector('#srPaper .pl-review');
       const panels=[...root.querySelectorAll('.pl-test')];
@@ -34,7 +38,9 @@ const obs={v:1,day,at,opportunities:14,quoted:11,positive:6,marked:9,missed:3,mi
         return [r.x,r.y,r.right,r.bottom];
       });
       const all=[root,...panels,...panels.flatMap(n=>[...n.children])];
-      return {fields,rects,
+      const extra=document.querySelector('#srPaper .pl-studies');
+      all.push(extra,...extra.querySelectorAll('*'));
+      return {fields,rects,study:extra.textContent,
         n:document.querySelectorAll('#srPaper .pl-review').length,
         invalid:all.filter(n=>!n.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})||
           !n.getBoundingClientRect().height||n.clientWidth&&n.scrollWidth>n.clientWidth+1||
@@ -45,7 +51,12 @@ const obs={v:1,day,at,opportunities:14,quoted:11,positive:6,marked:9,missed:3,mi
     for(const width of [1440,1051,1050,390,320]){
       await page.setViewportSize({width,height:930});
       const test=async (...args)=>{
-        const {fields,rects,n,invalid,oldBooks}=await show(...args);
+        const {fields,rects,n,invalid,oldBooks,study}=await show(...args);
+        assert.doesNotMatch(study,/NaN|undefined|Infinity/);
+        if(args[0]&&args[1]!==at+86400){
+          assert.match(study,/17 idle samples.*Pullback.*Opening range.*2 signals.*AVWAP not confirmed.*Triggers 1 · trades 3.*1 matched, 1 unknown/);
+          assert.match(study,args[0].partial?/Calibration/:/Trial/);
+        }else assert.match(study,/Awaiting observations/);
         assert.equal(n,1);
         assert.equal(oldBooks,6);
         assert.deepEqual(invalid,[],'Clipping or invisible elements at '+width+' px: '+invalid.join(','));
@@ -60,6 +71,9 @@ const obs={v:1,day,at,opportunities:14,quoted:11,positive:6,marked:9,missed:3,mi
         return fields.map(f=>f.slice(1).join(' '));
       };
       const live=await test(obs);
+      const resumed=await test({...obs,partial:true,marked180:7,positive180:4,gapMarks:5});
+      assert.match(resumed[0],/Partial session.*16\/22 bids measured.*4 pending.*5 across futures pauses/);
+      assert.match(resumed[2],/4 of 7 positive at 180s/);
       assert.match(live[0],/14 signals.*11 priced.*Watching.*Monitoring OI/);
       assert.match(live[1],/11:19:00.*Possible covering.*25000 CALL.*₹102\.25 × 975.*Median \+₹2,183\.45.*IV unchanged −₹32\.00.*6\.5 futures pts/);
       assert.match(live[2],/6 of 9 positive at 60s.*3 unfilled.*2 missing marks.*4 delayed.*5 limit.*2 exit comparisons.*No booked P&L/);

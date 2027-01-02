@@ -36,20 +36,27 @@
   // Retain only the bounded hero band on the first publication of a second.
   function sample(s,rows){
     const prices=new Map();
-    for(const [k,h] of rows)if(validQuote(h))prices.set(k,{id:h.id,bid:h.bid,ask:h.ask,ttq:h.ttq,ss:h.ss});
+    const frame=root.observerInputs;
+    const band=frame?.state===s&&frame.heroes===rows&&frame.heroActive;
+    for(const [k,h] of band||rows)if(validQuote(h))prices.set(k,{id:h.id,bid:h.bid,ask:h.ask,ttq:h.ttq,ss:h.ss});
     return {t:s.published_s,f:s.fut_ltp,prices};
   }
   function create(){
     const path=[];
-    let link,last,lastTrade,chain,pending,seen,rotationAt,coverAt;
+    let link,last,lastTrade,chain,pending,seen,rotationAt,coverAt,range;
     function clear(){
-      path.length=0;link=last=lastTrade=chain=pending=null;
+      path.length=0;link=last=lastTrade=chain=pending=range=null;
       seen=rotationAt=coverAt=0;
     }
     clear();
     const prior=t=>{
-      for(let i=path.length-1;i>=0;i--)if(path[i].t<=t)return t-path[i].t<=4.5?path[i]:null;
-      return null;
+      let lo=0,hi=path.length;
+      while(lo<hi){
+        const mid=(lo+hi)>>>1;
+        if(path[mid].t<=t)lo=mid+1;else hi=mid;
+      }
+      const point=path[lo-1];
+      return point&&t-point.t<=4.5?point:null;
     };
 
     // Non-breakout: futures turned back INSIDE the preceding minute's sampled
@@ -59,12 +66,18 @@
       const t=s.published_s, f=s.fut_ltp, k=s.atm;
       const start=prior(t-60);
       if(!start)return null;
-      let high=start,low=start;
-      for(let i=path.length-1;i>=0&&path[i].t>start.t;i--){
-        const x=path[i];
-        if(x.f>high.f)high=x;
-        if(x.f<low.f)low=x;
+      // Intrasecond quotes can change both support and the retracement.
+      // Only reuse extrema of the identical immutable sample window.
+      if(range?.start!==start){
+        let high=start,low=start;
+        for(let i=path.length-1;i>=0&&path[i].t>start.t;i--){
+          const x=path[i];
+          if(x.f>high.f)high=x;
+          if(x.f<low.f)low=x;
+        }
+        range={start,high,low};
       }
+      const {high,low}=range;
       if(f<=low.f||f>=high.f)return null;
       for(const rr of both){
         const turn=rr==='CE'?low:high, d=sign(rr);
@@ -177,6 +190,7 @@
       const turn=quiet&&warm&&t-rotationAt>10?rotation(s,frame,read):null;
       if(save){
         path.push(sample(s,read()));
+        range=null;
         while(path.length&&t-path[0].t>66)path.shift();
       }
       // One underlying opportunity per publication. An opposing turn makes

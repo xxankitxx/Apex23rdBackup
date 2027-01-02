@@ -1,0 +1,201 @@
+{
+ "base": "19acc0ff4de66727e44f65698aa6f430a2184c85",
+ "note": "Only application files changed or untracked versus the base. Includes earlier work. Git object IDs describe original tracked files. SHA256 hashes describe the current UTF-8 text normalized to LF.",
+ "files": {
+  "apex/conductor/evolution.py": {
+   "status": " M",
+   "gitObject": "47251d72d4bd94569a797f06b9b20c937abbcfdd",
+   "sha256LF": "419b5c37b773dbcfb7fc9af0da1290e233f484ff5745fdcf2ba1c8386f68ddc8"
+  },
+  "apex/conductor/evolution_round.py": {
+   "status": " M",
+   "gitObject": "514beb90d1a5edadd019624c361887db5b72b7cb",
+   "sha256LF": "9ee721f67b0139a6d14203a612c88a73eabbc3074ae1de4a081ba663e57ed9ca"
+  },
+  "apex/conductor/ideas.py": {
+   "status": " M",
+   "gitObject": "695c1de1a81b097ee57bd1056393e1d13e20751e",
+   "sha256LF": "e0d6d794bc6680670dfb469b264e066f65fe57dff53d1a5b7b617f58e2dc6057"
+  },
+  "apex/conductor/opportunity234.py": {
+   "status": " M",
+   "gitObject": "eea576d5010ebb98703fc66e6bdf6b3d0dceceb2",
+   "sha256LF": "e5b6164bd00e91fd8c3b1adafed48e8be8b9b5c4b500d1fc7cbfd9248b279241"
+  },
+  "apex/conductor/rounds.py": {
+   "status": " M",
+   "gitObject": "dbba9e49869c7eae3a3175c6a6c284148c40e04b",
+   "sha256LF": "164ed93fad2306c41e1a46afe55041442c8ea8ebdf4ce4ec37822823a8b9965a"
+  },
+  "apex/evidence_recorder.py": {
+   "status": " M",
+   "gitObject": "af44a584196c07e594a0928899177dccba11aaa9",
+   "sha256LF": "b6a1f09b9b05252c951e4787ab54a1a8d11f7414714882df2b7a3d66712bd93b"
+  },
+  "apex/gateway.py": {
+   "status": " M",
+   "gitObject": "d226aac6e4759311b5661872f28bc7388fde10af",
+   "sha256LF": "3dcfe45aeb4ac76d859aee6fb40f1e07c0b12c780fb2455546c55ade3f01bf41"
+  },
+  "apex/session_evidence.cjs": {
+   "status": " M",
+   "gitObject": "b9812f2885ce3bf297837ad8967aa89466422439",
+   "sha256LF": "e46e64b2d23df95044dfcf3531adb7d6817997c1e8b9e1400b12a2f639f80a12"
+  },
+  "apex/static/app.js": {
+   "status": " M",
+   "gitObject": "36d9ecb16cf4281ac544b44d523ab88aa827aea6",
+   "sha256LF": "694b68c425f2d265c86db73b794bdbd968a43190e6ca223950f25afb3144c0e7"
+  },
+  "apex/static/dashboard-health.js": {
+   "status": " M",
+   "gitObject": "b5f54885fb98a53284146ea8682219321af46cfd",
+   "sha256LF": "85e8f2385bde69b69f5d935a3df2d99650c1eb0992c46006adebfd99af7d9870"
+  },
+  "apex/static/discovery234.js": {
+   "status": " M",
+   "gitObject": "3abe0aef1ff8950c521a759f99de86991e957aeb",
+   "sha256LF": "d46dee8e597fd80b0811b6ccf8eb53001b024a57b90abe7d833224f65076f04e"
+  },
+  "apex/static/evolution.css": {
+   "status": " M",
+   "gitObject": "cf65a86ea2c8280aa8520888547866347799ebb8",
+   "sha256LF": "c7f3ee94135be5d5d80a28fc4547af276ea938b4f896118fe3a8a28445fa2290"
+  },
+  "apex/static/evolution.js": {
+   "status": " M",
+   "gitObject": "5afe9aaa4fd6d29aea705a9d1ba30462f6cf31f9",
+   "sha256LF": "031b21958f8d239999b5405444873417a852ed5e1a5bc766fd4581c644a55d27"
+  },
+  "apex/static/execution234.js": {
+   "status": " M",
+   "gitObject": "0383e330070286cba2b3aee41c0a73947a067c8c",
+   "sha256LF": "5bfdf0f75dae56fdf7ba7cdbda12233e4b137dea17894f62ea37948f133161d6"
+  },
+  "apex/static/forward234.js": {
+   "status": " M",
+   "gitObject": "5669213aa01f1f31961823e0fdca36a7bf65b8b4",
+   "sha256LF": "0128eaa75db1cc304eefc95e23b276628294549c18b7fe109944c224f9200951"
+  },
+  "apex/static/insight-flows.js": {
+   "status": " M",
+   "gitObject": "c3770aeb700e6a4025773fed7364462511586c6e",
+   "sha256LF": "efc2f4752f96432998a579603059a1e2a1d6033bf97871b875212f99a0a762be"
+  },
+  "apex/static/insight-levels.js": {
+   "status": " M",
+   "gitObject": "0e27faf3bcad2d4dc0b0e94db308dfa22dede82f",
+   "sha256LF": "9835450ee841c08092cbad4ce5633f8a3f4dfb5f383381b13858f2bf785cda1b"
+  },
+  "apex/static/insight-model.js": {
+   "status": " M",
+   "gitObject": "014dfd01bafe1ed52e55b9d1dd333e751f713ca0",
+   "sha256LF": "5ce75c9a77baa6d14993f691fa64afe07025562b142145f8c09a7dce5e19c11b"
+  },
+  "apex/static/insight-research.js": {
+   "status": " M",
+   "gitObject": "f73ae71c981d6e00e1031963a966ff3460909254",
+   "sha256LF": "d55870942ff330d7b4b261cbb34fb7e61f88066c6cebbf1f2be7125b5025ed32"
+  },
+  "apex/static/insight-stocks.js": {
+   "status": " M",
+   "gitObject": "491916edbda582b25723e45dbd20bba11b1d057a",
+   "sha256LF": "3f3bdb63273f1be5c1d2e4847a997a7515ef75978f0a4b536f8ae57d1dcf1e00"
+  },
+  "apex/static/insights.js": {
+   "status": " M",
+   "gitObject": "aadb67bc10a80ddddc26780313c39c147348cfbe",
+   "sha256LF": "faa43e742b51e6a9af5231f8cd653b562c5f8333afb930fc66617d580af308e0"
+  },
+  "apex/static/live-card.css": {
+   "status": " M",
+   "gitObject": "7478f5c4d6e33a462f1073119044ebbf3305fc49",
+   "sha256LF": "ea552ce6b74d1013b5fbc99346b717a581b0301c250f031740e7534bf8b5b6c6"
+  },
+  "apex/static/live-card.js": {
+   "status": " M",
+   "gitObject": "6071d0fda0263e490cb1d25f08454a88818a30a0",
+   "sha256LF": "80e73c8f318c694fe5085a7a94c46c5cbb01dcc0eba7742844833de6370ddc9a"
+  },
+  "apex/static/premium-lab.js": {
+   "status": " M",
+   "gitObject": "de91ea8ef538656e4313a829730bc326e188da03",
+   "sha256LF": "8ef7fb4c02e3136543aa9c87e82a9042ed7435d4cd083d18f87f8f43b315af3d"
+  },
+  "apex/static/session-panel.js": {
+   "status": " M",
+   "gitObject": "a7383148994f65dfdf837f645b75d708ca493cda",
+   "sha256LF": "d3f609b4ba8def51d97a341e503dd305b0a86645b227f5582a86e6a9ac3c80b8"
+  },
+  "apex/static/sr-level-books.js": {
+   "status": " M",
+   "gitObject": "1ddeb0bfbef801d141d28bbea2ce16d7d6f046dc",
+   "sha256LF": "e6c72a2aa5214fe4d7473ea77ba9c74a5b56abebbfc6aec81f4810a3a81d823d"
+  },
+  "apex/static/sr-paper-view.js": {
+   "status": " M",
+   "gitObject": "c659526de6df7349c00bc36b1ec7122a4f2a5734",
+   "sha256LF": "e1c2eaaa64367d9f69374ef3f8dba02bacea8055088f97cd98bfae76b5e96a4f"
+  },
+  "apex/static/sr-paper.css": {
+   "status": " M",
+   "gitObject": "0e690514ffafdf4bc9d90f3e54ba33ac4694410f",
+   "sha256LF": "e224149b827b58f1be779715180bc97a7087717e1c3ae956bc4d33385ebc562e"
+  },
+  "apex/static/sr-paper.js": {
+   "status": " M",
+   "gitObject": "6c2f18efac2fd6924a19452979df344cfced0084",
+   "sha256LF": "f6e67b56e0d170b3d6d0cd596a03b94ee52b29c03b02dbfbeb9369b9f6b1867b"
+  },
+  "apex/conductor/challenge254.py": {
+   "status": "??",
+   "gitObject": null,
+   "sha256LF": "fbe2a0eba03277078f648a47a477529ed0c3686af5daecb617d3f09e0c763216"
+  },
+  "apex/conductor/evolution_learning.py": {
+   "status": "??",
+   "gitObject": null,
+   "sha256LF": "d0316419d779e72a8fb513d8a58323f23934cabeb9541ebec6815721b8b59b01"
+  },
+  "apex/conductor/evolution_model257.py": {
+   "status": "??",
+   "gitObject": null,
+   "sha256LF": "28a4580cc2c0024e7463b95dc860bc465460cc184b0e726ae548a91f7c4f2136"
+  },
+  "apex/conductor/evolution_studies.py": {
+   "status": "??",
+   "gitObject": null,
+   "sha256LF": "97025a3e8757fb2f9995b4ce1da4e1ba9a21114bbdc7aff00d985f350b9b9fde"
+  },
+  "apex/observer_prepare.py": {
+   "status": "??",
+   "gitObject": null,
+   "sha256LF": "d4c71faa12a2609fce50c99f91e59af63c527de46bfb9c8164501d22e84367cb"
+  },
+  "apex/static/accounts254.js": {
+   "status": "??",
+   "gitObject": null,
+   "sha256LF": "a6de0c35ac7d082d6f274d6ef21d002bbd9b9dcd8dbfe6e06b0faf379c1cd867"
+  },
+  "apex/static/entry253.js": {
+   "status": "??",
+   "gitObject": null,
+   "sha256LF": "c610bc3ffac9c57a48a8c0db941dac5e1ef23c598ade4b592ad999e8b03a6c3c"
+  },
+  "apex/static/exit253.js": {
+   "status": "??",
+   "gitObject": null,
+   "sha256LF": "8ea2913f4ae129dc5328287b9bdeeb94e0c5f55d21db404f81a82c2d9730f9e5"
+  },
+  "apex/static/learning254.js": {
+   "status": "??",
+   "gitObject": null,
+   "sha256LF": "1763dd8ca5dc59939830dc20b2b72285821b2707c32cbda637691ff61bfaba0a"
+  },
+  "apex/static/studies253.js": {
+   "status": "??",
+   "gitObject": null,
+   "sha256LF": "a557f889582f7bf2a22377ccdf2c0e233892c84814b4fb014e7da338a6966e41"
+  }
+ }
+}

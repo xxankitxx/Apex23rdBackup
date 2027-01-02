@@ -1,0 +1,45 @@
+{
+  "scope": "Generated tests, browser checks and observer measurements. No historical replay or live performance claims.",
+  "py": {
+    "command": "py -3.13 -B -m pytest -p no:cacheprovider -q -rs --tb=short tests/test_round253.py tests/test_studies253.py tests/test_rounds_28dec.py tests/test_evolution_223.py tests/test_policy226.py tests/test_policy229.py tests/test_review229.py tests/test_integration226.py tests/test_eight_observer233.py tests/test_calibration234.py tests/test_opportunity234.py tests/test_gateway252.py tests/test172_feed.py tests/test172_continuity.py tests/test_publication241.py tests/test_observer_wake240.py tests/test_live_price236.py tests/test_challenge254.py tests/test_learning254.py",
+    "exitCode": 0,
+    "output": "........................................................................ [ 20%]\r\n........................................................................ [ 41%]\r\n........................................................................ [ 62%]\r\n........................................................................ [ 83%]\r\n.........................................................                [100%]\r\n345 passed in 177.77s (0:02:57)"
+  },
+  "browser": {
+    "command": "UI_BROWSER_EVO=1 node tests/evolution254.cjs",
+    "exitCode": 0,
+    "output": "PASS \u00b7 6 Evolution views \u00b7 pending, malformed, stale, sealed, released, escaped \u00b7 10 setups and 40 proposed changes\nPASS \u00b7 JS recorder \u2192 Python \u2192 browser \u00b7 2 priced \u00b7 17 metrics \u00b7 10 setups \u00b7 5 regimes \u00b7 34 changes \u00b7 sealed\nPASS \u00b7 offline Chromium 159.0.8154.113 \u00b7 12 widths \u00d7 6 views \u00b7 keyboard, refresh, seals, 6 legacy views \u00b7 1 initial + 5 manual reads \u00b7 1 existing timer",
+    "legacy": "UI_BROWSER_EVO=1 node tests/evolution_223.cjs verified by the dashboard reviewer at 11 widths \u00d7 6 views."
+  },
+  "node": {
+    "command": "py -3.13 -B tests/evidence254.py",
+    "exitCode": 0,
+    "output": "generated-ledgers.json d3a7eafd7b55629e6305e603cf3136d429571de0911747dac36006765ca50482\r\nA -12199.75 256.0 1 1 {}\r\nA0 -12318.55 256.05 1 1 {}\r\nB 6002.44 291.31 1 0 {'extra': 0.0, 'omitted': 0.0, 'protected': 18320.99, 'other': 0.0, 'protectedSales': 1, 'reversed': 0}\r\nC 13369.26 551.99 2 1 {'extra': 25687.81, 'omitted': 0.0, 'protected': 0.0, 'other': 0.0, 'protectedSales': 0, 'reversed': 1}\r\nD 37629.11 644.64 2 0 {'extra': 31626.67, 'omitted': 0.0, 'protected': 18320.99, 'other': 0.0, 'protectedSales': 1, 'reversed': 0}"
+  },
+  "sha256": {
+    "apex/static/learning254.js": "4346d0d89fc41e53cc0c0a3951f6bfa3c8452b29651aea11abdf9a2fdbd14db5",
+    "apex/static/accounts254.js": "5fcd277f942a1295be3fb5a80df201ec9f93edf5b95192011f2d669cfa05d776",
+    "apex/static/evolution.js": "a9a35d10069d0d7786679a5d07ac5889eb7c9f58880704996568c98147465cce",
+    "apex/static/evolution.css": "39b5e29d6a39181c81e73ac8ea551e6339dbcdd9a163e596ba362b2d4c68bb7e",
+    "apex/session_evidence.cjs": "987191425d76e26f530d60d3b2e72077de7fd96aa3c60db8324c3c52a0e5fecc",
+    "apex/conductor/challenge254.py": "aced3f76864c1cb62b3b838382c41f446c119b319d3ec01cfba4d66ed15b5a5a",
+    "apex/conductor/evolution_learning.py": "ecac8393c17ed1d426f611c9f60c87e538e769826182fc97c33d737b0b7b46d4",
+    "apex/conductor/evolution.py": "0b8f8c108fd9bf418301e2e51e64f8ad019d8bd7ae351c1bf5fb91db33da7623",
+    "tests/observer187.cjs": "28c40f56eadb791d905e55bd9a32ae2a626a1bcf05239978f5dde7822028ea72",
+    "tests/evolution_223.cjs": "7135cef6bb6e1f6f7d22b3a31cb8a09607232c8ef849431b06cafb31ba7e68da",
+    "tests/accounts254.cjs": "69f5af43be20eb197a68e674ed1915eca24ecfb720ac4375cf0f3607b016e1e0",
+    "tests/evidence254.py": "10981dedfda1d3279d747383f28f172f19da68011546fc16f71329bfa5e1114f",
+    "tests/evolution254.cjs": "7015b04b710484edd25399836b423f3c544a0a62d15352c48ef818ca8deb8bbb",
+    "tests/handoff254.cjs": "65c959b4f0ffe914c3a872989083ae7121bd50db454db1593a312a0662483632",
+    "tests/learning254.cjs": "314849caf1779134c345ed84afe663443cf23cb7592b4bcf975e5736bb050cc4",
+    "tests/payload254.py": "7452e058c486668312e356ac51de245aa68490b62935ad907da0e2dcd19cce4f",
+    "tests/test_challenge254.py": "acc76c0541eaba23aeaa2ad338350cac508c10b55acf94b012d04c04735ab930",
+    "tests/test_learning254.py": "96556656aa4e782dd148a18473cd327c75e9c7f32f65aefb76efa1ad90fb505c",
+    "tests/timing254.cjs": "90ada50542e1cbd67193346a65e215eff9cc3b649729aa6c4eb96b23af1ce5ef",
+    "docs/evidence254/generated-evolution.png": "149aea177934abf4782a23dbb25d6e40e8f4c412f815ed3a65828e4067c72625",
+    "docs/evidence254/generated-ledgers.json": "d3a7eafd7b55629e6305e603cf3136d429571de0911747dac36006765ca50482",
+    "docs/evidence254/generated-payload.png": "18ab8fa0e9249df57e6352da9c520940648f08b3dd6c1768746d93c625a973c6",
+    "docs/evidence254/stress.json": "5667bfa1a2547e7a771e2f9efce1ab17e3df1aa7edb2d52372cdf16c316e561f",
+    "docs/evidence254/timing.json": "9bca1c73a1d68895d3c703b205dbd1fbf147043b51063fe012c02b64427515df"
+  }
+}

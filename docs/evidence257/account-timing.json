@@ -1,0 +1,102 @@
+{
+  "command": "node tests/accounts254.cjs --bench",
+  "utc": "2027-01-01T18:27:35.289Z",
+  "node": "v24.22.1",
+  "units": "ms per observer publication",
+  "source": "Generated prices on one synthetic option at 5 publications per second simulated time. No tape or market connection.",
+  "scope": "ApexFlows.heroRows and concurrent ApexAccounts254.step only. Excludes generation, detector, IPC, engine and disk. Each round asserts a verified buy in every account, no invalid or missing full bids and no exits during measurement. This is not a tick-loss check.",
+  "twenty": [
+    {
+      "round": 1,
+      "publications": 1201,
+      "buys": 20,
+      "maxOpen": 20,
+      "firstThree": [
+        4.1056,
+        1.1274,
+        9.2681
+      ],
+      "p50": 0.2813,
+      "p95": 1.1274,
+      "p99": 2.3177,
+      "max": 9.2681
+    },
+    {
+      "round": 2,
+      "publications": 1201,
+      "buys": 20,
+      "maxOpen": 20,
+      "firstThree": [
+        0.4436,
+        0.4643,
+        2.2681
+      ],
+      "p50": 0.2052,
+      "p95": 0.953,
+      "p99": 2.0617,
+      "max": 3.519
+    },
+    {
+      "round": 3,
+      "publications": 1201,
+      "buys": 20,
+      "maxOpen": 20,
+      "firstThree": [
+        0.0194,
+        0.0806,
+        0.3937
+      ],
+      "p50": 0.5143,
+      "p95": 1.2258,
+      "p99": 2.0763,
+      "max": 2.9464
+    }
+  ],
+  "twentyFour": [
+    {
+      "round": 1,
+      "publications": 1201,
+      "buys": 24,
+      "maxOpen": 24,
+      "firstThree": [
+        0.0256,
+        0.1128,
+        0.5796
+      ],
+      "p50": 0.1967,
+      "p95": 0.5383,
+      "p99": 1.0448,
+      "max": 3.4641
+    },
+    {
+      "round": 2,
+      "publications": 1201,
+      "buys": 24,
+      "maxOpen": 24,
+      "firstThree": [
+        0.0179,
+        0.0856,
+        0.4169
+      ],
+      "p50": 0.2151,
+      "p95": 0.5889,
+      "p99": 1.2379,
+      "max": 4.1983
+    },
+    {
+      "round": 3,
+      "publications": 1201,
+      "buys": 24,
+      "maxOpen": 24,
+      "firstThree": [
+        0.0133,
+        0.085,
+        1.1493
+      ],
+      "p50": 0.2022,
+      "p95": 0.6156,
+      "p99": 1.3109,
+      "max": 3.492
+    }
+  ]
+}

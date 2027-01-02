@@ -1,0 +1,389 @@
+{
+ "score258": {
+  "cmd": [
+   "node",
+   "tests/score258.cjs",
+   "<control>\\apex\\static"
+  ],
+  "exit": 0,
+  "result": "{\"frames\":128,\"held\":21,\"candidates\":1506,\"full\":197,\"slim\":1309,\"exact\":128,\"cache\":{\"entries\":8,\"arrays\":0},\"originalCache\":{\"entries\":8,\"arrays\":0}}\n"
+ },
+ "flow258": {
+  "cmd": [
+   "node",
+   "tests/flow258.cjs",
+   "<control>\\apex\\static\\insight-flows.js"
+  ],
+  "exit": 0,
+  "result": "{\n  cases: 22,\n  views: 704,\n  fullComparison: true,\n  peerBuilds: 18,\n  controlBuilds: 18\n}\n"
+ },
+ "probes258": {
+  "cmd": [
+   "node",
+   "tests/probes258.cjs"
+  ],
+  "exit": 0,
+  "result": "[{\"width\":8,\"faults\":false,\"frames\":1213,\"capacity\":32,\"extendedCapacity\":48,\"far\":96,\"result\":[{\"build\":\"current\",\"calls\":1697,\"rows\":738,\"hash\":\"e50b0ebd811ef7d026905a41a94281fdc681fe0e261c0401a98b01bce1ad46fd\",\"median\":0.167,\"p95\":0.4027,\"p99\":1.3012,\"max\":2.4382}]},{\"width\":150,\"faults\":false,\"frames\":1213,\"capacity\":32,\"extendedCapacity\":48,\"far\":96,\"result\":[{\"build\":\"current\",\"calls\":1697,\"rows\":738,\"hash\":\"e50b0ebd811ef7d026905a41a94281fdc681fe0e261c0401a98b01bce1ad46fd\",\"median\":0.1696,\"p95\":0.3699,\"p99\":1.0558,\"max\":4.1485}]},{\"width\":150,\"faults\":true,\"frames\":401,\"capacity\":16,\"extendedCapacity\":0,\"far\":0,\"result\":[{\"build\":\"current\",\"calls\":1582,\"rows\":281,\"hash\":\"437def2d17690073c39d9e7bb61d5a6ab786775468de08c6ce10cf9c5f61c148\",\"median\":0.1679,\"p95\":0.7815,\"p99\":1.4693,\"max\":1.7195}]}]\n"
+ },
+ "cash258": {
+  "cmd": [
+   "node",
+   "tests/cash258.cjs"
+  ],
+  "exit": 0,
+  "result": "{\"width\":8,\"mode\":\"same\",\"suiteSteps\":198,\"control\":false,\"venueRequests\":[154,14]}\n{\"width\":8,\"mode\":\"split\",\"suiteSteps\":198,\"control\":false,\"venueRequests\":[154,28]}\n{\"width\":8,\"mode\":\"interrupt\",\"suiteSteps\":198,\"control\":false,\"venueRequests\":[55,25]}\n{\"width\":150,\"mode\":\"same\",\"suiteSteps\":198,\"control\":false,\"venueRequests\":[154,14]}\n{\"width\":150,\"mode\":\"split\",\"suiteSteps\":198,\"control\":false,\"venueRequests\":[154,28]}\n{\"width\":150,\"mode\":\"interrupt\",\"suiteSteps\":198,\"control\":false,\"venueRequests\":[55,25]}\n"
+ },
+ "ladder258": {
+  "cmd": [
+   "node",
+   "tests/ladder258.cjs",
+   "<control>"
+  ],
+  "exit": 0,
+  "result": "{\"steps\":400,\"checks\":3440,\"crosses\":20000,\"levels\":3970,\"pulses\":12739,\"resting\":6933,\"absorbed\":1900}\n"
+ },
+ "limits258": {
+  "cmd": [
+   "node",
+   "tests/limits258.cjs"
+  ],
+  "exit": 0,
+  "result": "PASS \u00b7 generated snapshot limits {\"checks\":276,\"fast\":34,\"omitted\":226,\"rejected\":16}\n"
+ },
+ "parity258": {
+  "cmd": [
+   "node",
+   "tests/parity258.cjs",
+   "<control>"
+  ],
+  "exit": 0,
+  "result": "[{\"width\":8,\"side\":\"CE\",\"injectedGaps\":0,\"publications\":127,\"held\":22,\"sameSecondHeldInputs\":6,\"maxCandidates\":8,\"identicalSnapshots\":114,\"identicalLedgers\":13,\"identicalLedgerRows\":178,\"identityFields\":{\"scoreBuild\":113,\"study\":1,\"lab\":1},\"combinedHash\":\"4e383e547252eeb7392907bcab7861fc348540bada7e8e024a547df2e53dd1a8\"},{\"width\":150,\"side\":\"CE\",\"injectedGaps\":0,\"publications\":127,\"held\":22,\"sameSecondHeldInputs\":6,\"maxCandidates\":16,\"identicalSnapshots\":114,\"identicalLedgers\":13,\"identicalLedgerRows\":178,\"identityFields\":{\"scoreBuild\":113,\"study\":1,\"lab\":1},\"combinedHash\":\"6e2178e5ea0bd85a8d1d6d674957ff1e92a1b51e891615ef4f821f224dc2ce48\"},{\"width\":150,\"side\":\"PE\",\"injectedGaps\":1,\"publications\":127,\"held\":22,\"sameSecondHeldInputs\":6,\"maxCandidates\":16,\"identicalSnapshots\":114,\"identicalLedgers\":13,\"identicalLedgerRows\":179,\"identityFields\":{\"scoreBuild\":113,\"study\":1,\"lab\":1},\"combinedHash\":\"77eec672ceaf9bdec5a32485b21cef9074379ddac5af98504bb3390c86ea8f8a\"}]\n"
+ },
+ "observer187": {
+  "cmd": [
+   "node",
+   "tests/observer187.cjs"
+  ],
+  "exit": 0,
+  "result": "PASS 202 \u00b7 sampled and unsampled flat seconds retain both signed AVWAP setups and held retains its own\nPASS rows, journal and snapshot are the same as before the change for the same publications\nPASS worker log: start, session, a failure with its place, the end; never a publication\nPASS a publication that takes over a second is logged once with where the time went\nPASS a reader holding the snapshot delays the swap, it does not fail it\nPASS the next publication replaces a swap that is still waiting, with one row a second\nPASS refused for a whole second, or for another reason, is still a counted failure\nPASS a swap still waiting when the input closes gets a last try\nPASS restart in the session carries on; the next morning starts clean with yesterday's files present\nPASS the snapshot interval: one second unless set; set, the row is still every second and a trade is never delayed\nPASS on a real disk the day record is one open file: every row whole, the counted size exact\nPASS same-second close reaches both S/R cards and never adds another market sample\nPASS weighted journal failure leaves raw account and evidence stream running\nPASS independent S/R paper observer writes its terminal checkpoint and fails closed on a damaged journal\n{ passed: 14, failed: 0 }\n"
+ },
+ "observer_24dec": {
+  "cmd": [
+   "node",
+   "tests/observer_24dec.cjs"
+  ],
+  "exit": 0,
+  "result": "PASS the quick rounding is the number toFixed gives, in every file that has it\nPASS the snapshot encoder writes exactly the bytes of JSON.stringify, again and again\nPASS a reading the observer throws away leaves the next trade the same record and the same words\nPASS the call kept with a fill has its version and every reading, side files included\nPASS missing, half-written, old, or about another fill: the reading is missing, never zero\nPASS the forecaster's file as it is written live: its `day`, and a disk copy up to 22 s old; older, stopped or yesterday's is missing\nPASS while flat the files about a trade are never opened (docs/194: the two about the market are, for the record); held, only when a trade opens or a file changed\nPASS the call record keeps versions apart; a record without one is version 1\nPASS after a restart both the old and the larger call come back whole, and a full day stays inside the limits\n{ passed: 9, failed: 0 }\n"
+ },
+ "observer235": {
+  "cmd": [
+   "node",
+   "tests/observer235.cjs"
+  ],
+  "exit": 0,
+  "result": "PASS 245 ms full update retained in summary with no per-event log\nPASS same-second peak does not borrow the last snapshot timings\nPASS shared and mutated facts encode identically, including unusual numbers\nPASS side data appears, disappears, breaks and recovers on real temporary disk\nPASS dated breadth weights, ages and option prices survive delayed fill and sale records\n"
+ },
+ "observer236": {
+  "cmd": [
+   "node",
+   "tests/observer236.cjs"
+  ],
+  "exit": 0,
+  "result": "PASS observed GC time is clipped, distinct and limited to a measured peak\nPASS cached keys, own fields, failed encoding, changed facts and bounded schema\n"
+ },
+ "observer237": {
+  "cmd": [
+   "node",
+   "tests/observer237.cjs"
+  ],
+  "exit": 0,
+  "result": "PASS one-publication validation, account prices, held exclusions, duplicates and recovery\nPASS cold startup and later slowest state remain separately visible\n"
+ },
+ "observer238": {
+  "cmd": [
+   "node",
+   "tests/observer238.cjs"
+  ],
+  "exit": 0,
+  "result": "PASS 30 wide quote scenarios with entry, sale and alias guards\nPASS off-band explicit rejection, missing-row fallback and fresh invalidation\n"
+ },
+ "observer241": {
+  "cmd": [
+   "node",
+   "tests/observer241.cjs"
+  ],
+  "exit": 0,
+  "result": "PASS 9387 cross readings, 149 OI comparisons; same receipt strike reads across 13 publications 0 \n"
+ },
+ "observer242": {
+  "cmd": [
+   "node",
+   "tests/observer242.cjs"
+  ],
+  "exit": 0,
+  "result": "PASS 40750 rounding values including signed zero and half steps\nPASS startup, first held, changed fill, continuing and wide phases\nPASS distinct before/signal/fill records and receipt deadline on four trigger cases\n"
+ },
+ "observer257": {
+  "cmd": [
+   "node",
+   "tests/observer257.cjs"
+  ],
+  "exit": 0,
+  "result": "PASS \u00b7 one thrown frame recorded \u00b7 seven valid research frames \u00b7 eight independent observer publications\n"
+ },
+ "eight_observer233": {
+  "cmd": [
+   "node",
+   "tests/eight_observer233.cjs"
+  ],
+  "exit": 0,
+  "result": "PASS all eight snapshots, same-second buy/sell, one detail sample and nonblocking lock retry\n"
+ },
+ "snap240": {
+  "cmd": [
+   "node",
+   "tests/snap240.cjs"
+  ],
+  "exit": 0,
+  "result": "PASS 132 snapshots, five same-second updates, 16 journal lines\n"
+ },
+ "snap241": {
+  "cmd": [
+   "node",
+   "tests/snap241.cjs"
+  ],
+  "exit": 0,
+  "result": "PASS 150 generated held/flat snapshots including quiet, mixed and active ladders\n"
+ },
+ "wide242": {
+  "cmd": [
+   "node",
+   "tests/wide242.cjs"
+  ],
+  "exit": 0,
+  "result": "Raw-map rows revisited after validation on a fresh 150-row receipt undefined \u2192 0\nQuote field reads in one target search undefined \u2192 5\nPASS 1024 readings and 12000 Greek moves and target searches \n"
+ },
+ "held242": {
+  "cmd": [
+   "node",
+   "tests/held242.cjs"
+  ],
+  "exit": 0,
+  "result": "{\n  observer: true,\n  width: 8,\n  checked: 23,\n  first: { matches: 1, ids: 1, scans: 0 },\n  held: { matches: 1, ids: 1, scans: 0 },\n  prior: undefined\n}\n{\n  observer: true,\n  width: 10,\n  checked: 23,\n  first: { matches: 1, ids: 1, scans: 0 },\n  held: { matches: 1, ids: 1, scans: 0 },\n  prior: undefined\n}\n{\n  observer: true,\n  width: 150,\n  checked: 23,\n  first: { matches: 1, ids: 1, scans: 0 },\n  held: { matches: 1, ids: 1, scans: 0 },\n  prior: undefined\n}\n{\n  observer: false,\n  width: 8,\n  checked: 23,\n  first: { matches: 2, ids: 2, scans: 0 },\n  held: { matches: 2, ids: 2, scans: 0 },\n  prior: undefined\n}\n{\n  observer: false,\n  width: 10,\n  checked: 23,\n  first: { matches: 2, ids: 2, scans: 0 },\n  held: { matches: 2, ids: 2, scans: 0 },\n  prior: undefined\n}\n{\n  observer: false,\n  width: 150,\n  checked: 23,\n  first: { matches: 2, ids: 2, scans: 0 },\n  held: { matches: 2, ids: 2, scans: 0 },\n  prior: undefined\n}\n"
+ },
+ "ideas182_queue": {
+  "cmd": [
+   "node",
+   "tests/ideas182_queue.cjs"
+  ],
+  "exit": 0,
+  "result": "PASS 47 queue, price-level, full-exit and model cases (ideas182_queue)\n"
+ },
+ "ideas182_model": {
+  "cmd": [
+   "node",
+   "tests/ideas182_model.cjs"
+  ],
+  "exit": 0,
+  "result": "PASS 8 idea-7 cases: paragraph, three explanations, thin guard, mirror, stages, facts\n"
+ },
+ "ideas184_pipeline": {
+  "cmd": [
+   "node",
+   "tests/ideas184_pipeline.cjs"
+  ],
+  "exit": 0,
+  "result": "ok the three routes agree on an uninterrupted stream\nok a completed level survives an ordinary reconnect through the shared calculator and the observer\nok a completed level survives a counted feed gap through the shared calculator and the observer\nok a completed level survives 4.6 seconds of silence through the shared calculator and the observer\nok a blackout pauses the reading and the completed level returns after it; nothing is scored while dark\nok a visit that was open when the stream broke cannot settle through the break\nok a reversed clock, a new expiry and a new day leave no earlier level behind\nok after a full loss of history the reading cannot be numeric at once, and says what it waits for\nPASS 8 whole-pipeline cases (ideas184_pipeline): tab, observer and module routes through one interruption each\n"
+ },
+ "ideas186_model": {
+  "cmd": [
+   "node",
+   "tests/ideas186_model.cjs"
+  ],
+  "exit": 0,
+  "result": "\u2714 C1 a profit lock of 0 is not listed; a real one is (39.2483ms)\n\u2714 B1 a stale mark after the decision does not hide the reading before it (10.796ms)\n\u2714 B1 a stale mark before the decision is still a gap, and is named (3.8342ms)\n\u2714 B2 a late closed row after a silence that began after the sale keeps the close reading (3.1801ms)\n\u2714 B2 a silence that began before the sale is still a publication break (3.9794ms)\n\u2714 E3 a sale before the first paused publication is not behind a break (5.7826ms)\n\u2714 B3 a restored record without a split needs a grade its net and coverage allow (12.4255ms)\n\u2714 B3 the extras of a restored record are checked (12.2374ms)\n\u2714 B7 a Pressure row without a coherent delay is not an exact decision (9.7911ms)\n\u2714 B6 a recorded decision the closed row did not confirm is kept as superseded, also after a reload (9.2433ms)\n\u2714 C4 a pending exit with an unusable time is still said, and Pressure is not called armed (2.8373ms)\n\u2714 C2 a published holding limit is listed before the flatten time, and nothing when absent (7.7022ms)\n\u2714 C8 each peer row carries the instance actually reported (1.6981ms)\n\u2139 tests 13\n\u2139 suites 0\n\u2139 pass 13\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 133.3153\n"
+ },
+ "accounts254": {
+  "cmd": [
+   "node",
+   "tests/accounts254.cjs"
+  ],
+  "exit": 0,
+  "result": "{\"suites\":16,\"steps\":96,\"events\":24}\n"
+ },
+ "protect257": {
+  "cmd": [
+   "node",
+   "tests/protect257.cjs"
+  ],
+  "exit": 0,
+  "result": "{\n  \"scope\": \"Doc 256 generated cases only. No market data. End-of-path marks are offered afresh to close remaining positions.\",\n  \"command\": \"node tests/protect257.cjs\",\n  \"cases\": [\n    {\n      \"name\": \"runner\",\n      \"rule\": \"Source exit\",\n      \"mark\": null,\n      \"floor\": null,\n      \"noise\": null,\n      \"best\": 28671.6,\n      \"delaySeconds\": 1,\n      \"exit\": 130,\n      \"net\": 28671.6\n    },\n    {\n      \"name\": \"reversal\",\n      \"rule\": \"retrace\",\n      \"mark\": 104,\n      \"floor\": 9470.39,\n      \"noise\": 1265.0659999999998,\n      \"best\": 15534.38,\n      \"delaySeconds\": 1,\n      \"exit\": 97,\n      \"net\": -3441.61\n    },\n    {\n      \"name\": \"flat\",\n      \"rule\": \"premium\",\n      \"mark\": 105,\n      \"floor\": 4663.4,\n      \"noise\": 1050.9768,\n      \"best\": 14074.69,\n      \"delaySeconds\": 1,\n      \"exit\": 101,\n      \"net\": 450.91\n    },\n    {\n      \"name\": \"onePoint\",\n      \"rule\": \"retrace\",\n      \"mark\": 105,\n      \"floor\": 4909.7,\n      \"noise\": 1050.9768,\n      \"best\": 14074.69,\n      \"delaySeconds\": 1,\n      \"exit\": 105,\n      \"net\": 4343.42\n    },\n    {\n      \"name\": \"breadth\",\n      \"rule\": \"retrace\",\n      \"mark\": 107,\n      \"floor\": 8490.29,\n      \"noise\": 949.7732799999999,\n      \"best\": 15047.82,\n      \"delaySeconds\": 1,\n      \"exit\": 107,\n      \"net\": 6289.67\n    },\n    {\n      \"name\": \"volatility\",\n      \"rule\": \"retrace\",\n      \"mark\": 112,\n      \"floor\": 11777.13,\n      \"noise\": 474.8838399999996,\n      \"best\": 16994.07,\n      \"delaySeconds\": 1,\n      \"exit\": 112,\n      \"net\": 11155.31\n    },\n    {\n      \"name\": \"thin\",\n      \"rule\": \"Source exit\",\n      \"mark\": null,\n      \"floor\": null,\n      \"noise\": null,\n      \"best\": 12153.39,\n      \"delaySeconds\": 1,\n      \"exit\": 113.02564102564102,\n      \"net\": 12153.39\n    },\n    {\n      \"name\": \"stale\",\n      \"rule\": \"retrace\",\n      \"mark\": 104,\n      \"floor\": 8952.1,\n      \"noise\": 1058.7634399999997,\n      \"best\": 15047.82,\n      \"delaySeconds\": 1,\n      \"exit\": 97,\n      \"net\": -3441.61\n    },\n    {\n      \"name\": \"jump\",\n      \"rule\": \"retrace\",\n      \"mark\": 96,\n      \"floor\": 10006.8,\n      \"noise\": 0,\n      \"best\": 15047.82,\n      \"delaySeconds\": 1,\n      \"exit\": 95,\n      \"net\": -5387.86\n    },\n    {\n      \"name\": \"unavailable\",\n      \"rule\": \"premium\",\n      \"mark\": 105,\n      \"floor\": 4663.4,\n      \"noise\": 1050.9768,\n      \"best\": 14074.69,\n      \"delaySeconds\": 1,\n      \"exit\": 101,\n      \"net\": 450.91\n    },\n    {\n      \"name\": \"interrupted\",\n      \"rule\": \"retrace\",\n      \"mark\": 104,\n      \"floor\": 8983.24,\n      \"noise\": 934.2028,\n      \"best\": 15047.82,\n      \"delaySeconds\": 1,\n      \"exit\": 97,\n      \"net\": -3441.61\n    },\n    {\n      \"name\": \"fast\",\n      \"rule\": \"premium\",\n      \"mark\": 105,\n      \"floor\": 4663.4,\n      \"noise\": 1050.9768,\n      \"best\": 14074.69,\n      \"delaySeconds\": 0.2,\n      \"exit\": 105,\n      \"net\": 4343.42\n    },\n    {\n      \"name\": \"put\",\n      \"rule\": \"retrace\",\n      \"mark\": 104,\n      \"floor\": 8952.1,\n      \"noise\": 1058.7634399999997,\n      \"best\": 15047.82,\n      \"delaySeconds\": 1,\n      \"exit\": 97,\n      \"net\": -3441.61\n    }\n  ]\n}\n"
+ },
+ "learning254": {
+  "cmd": [
+   "node",
+   "tests/learning254.cjs"
+  ],
+  "exit": 0,
+  "result": "{\"cases\":61,\"steps\":22439,\"idle\":30,\"lead\":32,\"detectors\":10}\n"
+ },
+ "flow259": {
+  "cmd": [
+   "node",
+   "tests/flow259.cjs",
+   "<control>"
+  ],
+  "exit": 0,
+  "result": "{\n  views: 2781,\n  oi: 113,\n  sweeps: 1562,\n  directional: 7,\n  fullComparison: true,\n  normal: 40,\n  normalCalls: { current: 400, control: 400 },\n  totalWingCalls: 472,\n  priorWingCalls: 472,\n  oiCalls: 20\n}\n"
+ },
+ "model259": {
+  "cmd": [
+   "node",
+   "tests/model259.cjs",
+   "<control>\\apex\\static"
+  ],
+  "exit": 0,
+  "result": "{\"frames\":160,\"held\":24,\"candidates\":2176,\"sweeps\":1106,\"exact\":160,\"after\":{\"contracts\":2566,\"dialsInText\":0},\"before\":{\"contracts\":2566,\"dialsInText\":0},\"restored\":2}\n"
+ },
+ "stocks259": {
+  "cmd": [
+   "node",
+   "tests/stocks259.cjs",
+   "<control>"
+  ],
+  "exit": 0,
+  "result": "{\"exact\":1080,\"brief\":300,\"held\":78,\"full15m\":346,\"primary\":481,\"bridged\":198,\"kept\":192}\n"
+ },
+ "budget259": {
+  "cmd": [
+   "node",
+   "tests/budget259.cjs",
+   "<control>"
+  ],
+  "exit": 0,
+  "result": "{\n  compared: 2784,\n  rows: 174,\n  reference: true,\n  medianHeapDeltaBytes: {\n    entry: { n: 5, control: 42656, current: 41328 },\n    buy: { n: 5, control: 56784, current: 55520 },\n    heldSample: { n: 261, control: 56576, current: 53456 },\n    heldSplit: { n: 262, control: 35656, current: 33656 },\n    postSample: { n: 500, control: 31840, current: 32000 },\n    postSplit: { n: 494, control: 4440, current: 4472 }\n  }\n}\n"
+ },
+ "encode259": {
+  "cmd": [
+   "node",
+   "tests/encode259.cjs"
+  ],
+  "exit": 0,
+  "result": "{\n  checks: 180,\n  count: [ { writes: 0, stringify: 0 }, { writes: 21312, stringify: 7706 } ]\n}\n"
+ },
+ "levels259": {
+  "cmd": [
+   "node",
+   "tests/levels259.cjs"
+  ],
+  "exit": 0,
+  "result": "{\"counts\":{\"views\":760,\"charts\":19000,\"cashPairs\":7400,\"optionPairs\":738,\"approaches\":744,\"balances\":452},\"futures\":{\"speed\":377,\"balance\":367},\"otherAfter\":{\"speed\":0,\"balance\":0}}\n"
+ },
+ "depth259": {
+  "cmd": [
+   "node",
+   "tests/depth259.cjs"
+  ],
+  "exit": 0,
+  "result": "{\"samples\":120,\"width\":150,\"quietSamples\":30,\"quiet\":{\"maps\":123},\"pulses\":5088,\"unknown\":3481,\"signed\":1607,\"maps\":1355}\n"
+ },
+ "sample239": {
+  "cmd": [
+   "node",
+   "tests/sample239.cjs",
+   "<control>\\apex\\static"
+  ],
+  "exit": 0,
+  "result": "PASS flat 180 samples identical to reference {\"untimed\":40,\"n\":140,\"order\":\"p50 p95 p99 max ms\",\"prior\":[0.8981,2.942,4.0954,5.2776],\"next\":[0.7843,2.467,3.7326,4.3995]}\nPASS held 180 samples identical to reference {\"untimed\":40,\"n\":140,\"order\":\"p50 p95 p99 max ms\",\"prior\":[0.5161,0.7982,5.2239,6.0849],\"next\":[0.482,0.8281,3.4931,4.2366]}\nPASS 121 irregular microstructure windows\nPASS 750 changing, repeated and missing five-level ladder comparisons\n"
+ },
+ "levels237": {
+  "cmd": [
+   "node",
+   "tests/levels237.cjs",
+   "<control>\\apex\\static"
+  ],
+  "exit": 0,
+  "result": "PASS S/R levels, both directions, interruption, quote identity and size \u00b7 identical to baseline\n"
+ },
+ "stocks260": {
+  "cmd": [
+   "node",
+   "tests/stocks260.cjs",
+   "<control>"
+  ],
+  "exit": 0,
+  "result": "{\"exact\":152,\"brief\":76,\"cold\":{\"before\":{\"series\":0,\"changeSince\":0,\"endpoint\":0},\"after\":{\"series\":0,\"changeSince\":0,\"endpoint\":0}}}\n"
+ },
+ "paper260": {
+  "cmd": [
+   "node",
+   "tests/paper260.cjs",
+   "<control>"
+  ],
+  "exit": 0,
+  "result": "{\n  reference: true,\n  compared: 911,\n  rows: 27,\n  first: [\n    { ivVisits: 10, accountVisits: 0 },\n    { ivVisits: 10, accountVisits: 0 }\n  ],\n  total: [\n    { ivVisits: 1839, accountVisits: 1084 },\n    { ivVisits: 1839, accountVisits: 1082 }\n  ]\n}\n"
+ },
+ "flow260": {
+  "cmd": [
+   "node",
+   "tests/flow260.cjs",
+   "<doc259>"
+  ],
+  "exit": 0,
+  "result": "{ frames: 464, matched: 464, held: 20, lookups: 1597, reference: 2320 }\n"
+ },
+ "research260": {
+  "cmd": [
+   "node",
+   "tests/research260.cjs",
+   "<control>"
+  ],
+  "exit": 0,
+  "result": "{\"samples\":1780,\"windows\":3,\"reference\":true,\"warmPairs\":297,\"medianHeapDelta\":{\"before\":30016,\"after\":29800}}\n"
+ },
+ "history261": {
+  "cmd": [
+   "node",
+   "tests/history261.cjs",
+   "<control>"
+  ],
+  "exit": 0,
+  "result": "{\"samples\":460,\"held\":399,\"peaks\":397,\"comparisons\":69,\"pauses\":2,\"writerRows\":930,\"before\":{\"means\":9040,\"checks\":859},\"after\":{\"means\":1548,\"checks\":460},\"scans\":[{\"deny\":false,\"before\":560,\"after\":5},{\"deny\":true,\"before\":560,\"after\":5}]}\n"
+ },
+ "score261": {
+  "cmd": [
+   "node",
+   "tests/score261.cjs",
+   "<control>"
+  ],
+  "exit": 0,
+  "result": "{\"exact\":150,\"full\":134,\"brief\":16,\"matched\":74,\"index32\":[248,50],\"lookups\":[24174,6700]}\n"
+ },
+ "snapshot261": {
+  "cmd": [
+   "node",
+   "tests/snapshot261.cjs",
+   "<control>"
+  ],
+  "exit": 0,
+  "result": "{\"checks\":98,\"comparisons\":320,\"bytes\":168019,\"metrics\":[{\"copies\":160,\"writes\":161},{\"copies\":3,\"writes\":4}],\"warmUs\":[{\"n\":300,\"p50\":288.60000000003083,\"p95\":429.7000000000253,\"max\":1453.300000000013},{\"n\":300,\"p50\":39.499999999975444,\"p95\":84.09999999997808,\"max\":748.299999999972}]}\n"
+ },
+ "level261": {
+  "cmd": [
+   "node",
+   "tests/level261.cjs",
+   "<control>"
+  ],
+  "exit": 0,
+  "result": "{\"totals\":2880,\"paired\":1256,\"missing\":2,\"rotated\":280,\"msForBothViews\":{\"rich\":{\"current\":{\"n\":640,\"p50\":0.098,\"p95\":0.2084},\"prior\":{\"n\":640,\"p50\":0.1395,\"p95\":0.2853}},\"variable\":{\"current\":{\"n\":640,\"p50\":0.3928,\"p95\":1.4176},\"prior\":{\"n\":640,\"p50\":0.4307,\"p95\":1.768}}}}\n"
+ },
+ "books261": {
+  "cmd": [
+   "node",
+   "tests/books261.cjs",
+   "<control>"
+  ],
+  "exit": 0,
+  "result": "{\"reference\":true,\"compared\":448,\"normalTrade\":[{\"signals\":4,\"keys\":248},{\"signals\":1,\"keys\":1}]}\n"
+ }
+}

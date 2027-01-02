@@ -326,7 +326,7 @@
       const t=s.published_s;
       if(!x||!positive(t)||t<=x.at||s.mode!=='live'||!(t>=dayStart&&t<dayStart+86400))return;
       if(x.disabled)frozen=true;
-      const prev=x.at, stream=[s.reconnects,s.blackout?.gaps_today].join('/');
+      const prev=x.at, stream=`${s.reconnects??''}/${s.blackout?.gaps_today??''}`;
       const gap=prev&&(t-prev>4.5||stream!==x.stream||expiry!==null&&expiry!==s.w0);
       expiry=s.w0;
       x.at=t;x.stream=stream;

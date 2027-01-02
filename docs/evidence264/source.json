@@ -1,0 +1,30 @@
+{
+  "apex/session_evidence.cjs": {
+    "before": "347c10229a447f9317a8fe32a9a29486f304c9f7330542e1b66792c09dabe9d7",
+    "after": "a7f62a35983aed95d6e418c01e153cb811a5d3599a4277b2fa43afcdee2255e4"
+  },
+  "apex/static/insight-flows.js": {
+    "before": "12823bb462d9ec40766641c53798bb30e14c68931d1db9fa7ed688033e021665",
+    "after": "b6d23902f298a8aad74b3f5ced73eb5f782db9bd455a751ac439d123c0338ea7"
+  },
+  "apex/static/insight-model.js": {
+    "before": "346cbe39dd01d2d42150cea63aad33192a4e14b7d16e96fa9f1396491aacf4fb",
+    "after": "1411986f2caf5630a208958fea006cc2bb364f298f835d6f4fe1ec436396d7c2"
+  },
+  "apex/static/insight-stocks.js": {
+    "before": "c87d63287fe4479cc82d53c0bf7f68d0e1f30d1b06413ae41258da676733c7de",
+    "after": "dc560a69caa2f688102924e29e4e84487e9be508d01c6babd67819f579f7f30d"
+  },
+  "apex/static/premium-lab.js": {
+    "before": "dbb12cd0d0635932b46d8c2deb0df6772b68831128a9b8ba8fc1abe8a12b9088",
+    "after": "8ef7fb4c02e3136543aa9c87e82a9042ed7435d4cd083d18f87f8f43b315af3d"
+  },
+  "apex/static/sr-level-books.js": {
+    "before": "76f5d0174994678b5b55bd1c8b0320e636e33ba9625376de01647fdb5748d854",
+    "after": "e6c72a2aa5214fe4d7473ea77ba9c74a5b56abebbfc6aec81f4810a3a81d823d"
+  },
+  "apex/static/sr-paper.js": {
+    "before": "cfad1514f3b234e664d61561f4c02d33bbf5d91a35bdc02c89f2a871ff07a1a1",
+    "after": "f6e67b56e0d170b3d6d0cd596a03b94ee52b29c03b02dbfbeb9369b9f6b1867b"
+  }
+}

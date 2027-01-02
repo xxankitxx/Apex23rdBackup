@@ -1,0 +1,22 @@
+{
+  "apex/observer_prepare.py": {
+    "before": "497a5f12e406239bf6aff4521b9dd9930b47c91b6b975d125f78617ce438a565",
+    "after": "b3b1a8cb9c499fd72b3da3c24c5c5860281e99374f4865f2488863a996cd78b5"
+  },
+  "apex/session_evidence.cjs": {
+    "before": "a7f62a35983aed95d6e418c01e153cb811a5d3599a4277b2fa43afcdee2255e4",
+    "after": "4bcf40c70a97e1db382c95e69fe575e9faffc20ae8131cf3b055e9e219d9dcc3"
+  },
+  "apex/static/accounts254.js": {
+    "before": "d0ede2fa6923bb65aeafb30f091c799122bd61196d84ac261998677872b87873",
+    "after": "be371bbe151774909f7aedf1f09ad0e09c36e6611a150be0549cfd53fb34535e"
+  },
+  "apex/static/exit253.js": {
+    "before": "cb4ba18be82ed714a56e9ec8e6fddf157a952ff5eb2aac180f73c9f3242366f1",
+    "after": "8ea2913f4ae129dc5328287b9bdeeb94e0c5f55d21db404f81a82c2d9730f9e5"
+  },
+  "apex/static/insight-research.js": {
+    "before": "b9c1c0962cea37ebbc1ba1fc2c0fdf25ba046feae0e5dc96072945f51614c8cb",
+    "after": "3a70dff6645bc75971c8cbe8ec7742667ece57658f728606ca30751fb2976db6"
+  }
+}

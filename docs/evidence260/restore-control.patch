@@ -1,0 +1,418 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -28,7 +28,7 @@
+   let slowLogged=0,slowHeld=0,slowNext=0,slowEnd=0,served=0;
+   const usage=()=>{try{return process.cpuUsage();}catch{return null;}};
+   const freshTally=()=>({since:mono(),n:0,rows:0,total:0,worst:0,stage:stageNames.map(()=>0),cpu:usage(),
+-    first:{worst:0},steady:{worst:0},entry:{worst:0},wide:{worst:0},held:{worst:0},over20:0,over40:0,over200:0});
++    steady:{worst:0},entry:{worst:0},wide:{worst:0},held:{worst:0},over20:0,over40:0,over200:0});
+   let tally=freshTally(),firstState=true;
+   let previousPosition=null;
+   // Deliveries are asynchronous. Report only the collection time actually
+@@ -40,7 +40,6 @@
+     collections=new PerformanceObserver(events=>{
+       const entries=events.getEntries();
+       overlap(tally,entries);
+-      overlap(tally.first,entries);
+       overlap(tally.steady,entries);
+       overlap(tally.entry,entries);
+       overlap(tally.wide,entries);
+@@ -87,8 +86,6 @@
+       (t.steady.peak && t.steady.peak!==t.peak?
+         ' · after first '+t.steady.worst.toFixed(1)+' ms'+peakParts(t.steady):'')+
+       ' · states >=20/40/200 ms '+t.over20+'/'+t.over40+'/'+t.over200+heap()+
+-      (t.first.peak && t.first.peak!==t.entry.peak && t.first.peak!==t.wide.peak?
+-        ' · first state '+t.first.worst.toFixed(2)+' ms'+peakParts(t.first):'')+
+       specificPeak('first held',t.entry)+specificPeak('continuing',t.held)+specificPeak('wide',t.wide));
+     tally=freshTally();
+   }
+@@ -116,8 +113,7 @@
+       if(total>=20)tally.over20++;
+       if(total>=40)tally.over40++;
+       if(total>=200)tally.over200++;
+-      if(firstState)retainPeak(tally.first,tm,line,total);
+-      else if(total>tally.steady.worst)retainPeak(tally.steady,tm,line,total);
++      if(!firstState && total>tally.steady.worst)retainPeak(tally.steady,tm,line,total);
+       if(tm.entry && total>tally.entry.worst)retainPeak(tally.entry,tm,line,total);
+       if(tm.held && total>tally.held.worst)retainPeak(tally.held,tm,line,total);
+       if(tm.width>=100 && total>tally.wide.worst)retainPeak(tally.wide,tm,line,total);
+--- a/apex/static/insight-model.js
++++ b/apex/static/insight-model.js
+@@ -1452,15 +1452,7 @@
+           frames.push({at:now,data});
+         }
+       }
+-      // Clock reversals reset the history above. Expired rows therefore
+-      // form a prefix, and the exact five-second boundary stays eligible.
+-      if(pos)frames.length=0;
+-      else{
+-        let drop=Math.max(0,frames.length-192);
+-        while(drop<frames.length && now-frames[drop].at>5)drop++;
+-        if(drop===1)frames.shift();
+-        else if(drop>1)frames=frames.slice(drop);
+-      }
++      frames=pos ? [] : frames.filter(f=>now-f.at<=5).slice(-192);
+       if (fresh) { try { stage(s,pos?current:null,sequence,worker,confirmed); } catch { /* the reading itself is unaffected */ } }
+       const reviews=nextReviews(s,confirmed);
+       // The journal already evaluated the contracts in this publication.
+--- a/apex/static/premium-lab.js
++++ b/apex/static/premium-lab.js
+@@ -36,30 +36,24 @@
+       num(h.delta)&&side(p)*h.delta>0&&Math.abs(h.delta)<=1&&num(h.gamma)&&h.gamma>=0&&
+       num(h.theta)&&h.theta<=0&&pos(h.bid)&&num(h.ask)&&h.ask>=h.bid?h:null;
+   }
+-  function sample(s,heroes,replacement){
++  function sample(s,heroes){
+     const t=s.published_s, a=root.ApexLevels?.source?.(s)?.a;
+     const markets=a?.day===s.now.slice(0,10)&&a.expiry===s.w0&&a.generation===s.reconnects&&
+       pos(a.made)&&fresh(t-a.made,3.5)?a.context?.markets:null;
+     const peers={};
+-    let hasPeer=false,hasIV=false;
+     for(const k of ['BANKNIFTY|FUT','BANKNIFTY|SPOT','FINNIFTY|SPOT']){
+       const v=markets?.[k];
+-      if(pos(v?.[0])&&pos(v[1])&&v[1]<=a.made&&fresh(t-v[1],5)){peers[k]=v[0];hasPeer=true;}
+-    }
+-    // A second sample can only replace the first when complete. Without
+-    // peers it cannot qualify, regardless of the option rows.
+-    if(replacement&&!hasPeer)return null;
++      if(pos(v?.[0])&&pos(v[1])&&v[1]<=a.made&&fresh(t-v[1],5))peers[k]=v[0];
++    }
+     const iv={};
+     // Use the same identity and duplicate checks as the execution ladder.
+     // A mismatched expiry or duplicate token must not enter subsequent IV blocks.
+-    const frame=root.observerInputs;
+-    const band=frame?.state===s&&frame.heroes===heroes&&frame.heroActive;
+-    if(fresh(s.greek_age_s,2))for(const h of (band||heroes).values()){
++    if(fresh(s.greek_age_s,2))for(const h of heroes.values()){
+       if(!h||!fresh(h.age_s)||!pos(h.iv))continue;
+-      iv[key(h)]=h.iv;hasIV=true;
++      iv[key(h)]=h.iv;
+     }
+     return {t,f:s.fut_ltp,hi:s.fut_ltp,lo:s.fut_ltp,peers,iv,
+-      incomplete:!hasPeer||!hasIV};
++      incomplete:!Object.keys(peers).length||!Object.keys(iv).length};
+   }
+   function evidence(frame,s,p){
+     const a=[frame?.current,frame?.other,frame?.candidates?.get?.(p.key)]
+@@ -77,7 +71,7 @@
+     const quotes=new Map(), checks=new Map();
+     let heroRows,observation,publication;
+     const heroes=s=>heroRows??=root.ApexFlows.heroRows(s);
+-    const current=(s,replacement=false)=>observation??=sample(s,heroes(s),replacement);
++    const current=s=>observation??=sample(s,heroes(s));
+     function quote(s,p,after,cash){
+       const id=[p.key,p.qty,after,cash].join('/');
+       if(!quotes.has(id))quotes.set(id,api.shadowQuote(s,p,after,cash));
+@@ -225,8 +219,8 @@
+         // Only replace it with a complete, coherent sample at the later
+         // publication time. Keep all actual highs/lows, never backdate IV.
+         if(prev.incomplete){
+-          const next=current(s,true);
+-          if(next&&!next.incomplete){
++          const next=current(s);
++          if(!next.incomplete){
+             next.hi=prev.hi;next.lo=prev.lo;history[history.length-1]=next;
+           }
+         }
+--- a/apex/static/insight-stocks.js
++++ b/apex/static/insight-stocks.js
+@@ -46,7 +46,7 @@
+   let gens = new Map(), marks = new Map(), futMarks = [], names = [], dark = 0;
+   // Counts changes of the minute marks. Between two of them (nearly every publication) a
+   // figure drawn from past minutes is the same figure, so it is kept, not worked out again.
+-  let marked = 0, ranked = null, faceRank = null;
++  let marked = 0, ranked = null;
+   // Interruptions since the last reset, the last publication accepted before
+   // the latest one, and whether anything has been accepted since it.
+   let cuts = 0, cutAt = null, open = false;
+@@ -55,7 +55,7 @@
+   function reset() {
+     slots.fill(null);
+     session = last = roster = null;
+-    gens = new Map(); marks = new Map(); futMarks = []; names = []; dark = 0; marked++; ranked = faceRank = null;
++    gens = new Map(); marks = new Map(); futMarks = []; names = []; dark = 0; marked++; ranked = null;
+     cuts = 0; cutAt = null; open = false;
+   }
+   // The main feed or the page lost continuity (reconnect, gap, blackout, feed
+@@ -383,14 +383,6 @@
+     const moves=collect ? [] : null, base=bases?.[0];
+     const estimates=collect ? [] : null;
+     let weight=0, net=0, untagged=0;
+-    // A scored path cannot pass an empty window on either source. Limit
+-    // both searches to its reachable prefix. The standalone 5m and 15m
+-    // summaries still receive their own windows, and close has no bases.
+-    if (base) {
+-      const gap=bases.findIndex(b=>!b.frames.length);
+-      if (gap===0) return {moves, weight, net, pts:null, estimates, untagged};
+-      if (gap>0) bases=bases.slice(0,gap);
+-    }
+     for (const q of frame.quotes.values()) {
+       let move,change;
+       if(!bases) change=q.day;
+@@ -598,11 +590,7 @@
+     // The card's one line, in figures: how much of Nifty by index WEIGHT votes for THIS option and how much against it,
+     // from the same stocks and the same net votes that make the points. The rest is neutral or was not seen: the share
+     // seen is said under 80 %, a missing top-ten name always. Who drives the points is told in the detail.
+-    // The card breaks weight ties by subscription order, the tables by symbol.
+-    // Keep each ordering for the shared list, but check missing names afresh.
+-    if(faceRank?.from!==frame.listed)
+-      faceRank={from:frame.listed,top10:frame.listed.slice().sort((a,b)=>b.w-a.w).slice(0,10)};
+-    const gone=faceRank.top10.filter(n=>!scored.has(n.sym)).map(n=>n.sym);
++    const gone=frame.listed.slice().sort((a,b)=>b.w-a.w).slice(0,10).filter(n=>!scored.has(n.sym)).map(n=>n.sym);
+     const share=total?100*top/total:0;
+     const weigh=rows=>rows.reduce((n,x)=>n+scored.get(x.sym).w,0), seen=Math.round(horizons[0]), ours=Math.round(weigh(withSide));
+     const theirs=Math.max(0,Math.min(Math.round(weigh(againstSide)),seen-ours));   // rounding never adds up to more than was seen
+--- a/apex/static/insight-flows.js
++++ b/apex/static/insight-flows.js
+@@ -78,10 +78,6 @@
+       chains.length = 0;
+       return;
+     }
+-    acceptChain(s,t,age,skew);
+-  }
+-  // Keep the large poll and scoring routines lazy on feeds without a chain.
+-  function acceptChain(s,t,age,skew) {
+     // REST receipt age increases between polls. A new ATM can change the set
+     // of published strikes without a new poll. Never treat that as a change.
+     const stamp = s.chain_stamp_s ?? (s.mode==='live' ? null : t-age);
+@@ -303,9 +299,6 @@
+   function judge(r, old, future=false) {
+     const ready=future?depth:synced;
+     if (!ready(r) || !ready(old) || !sameInstrument(r,old)) return {x:null,kind:'unknown',why:'No matched endpoints'};
+-    return matchedChange(r,old);
+-  }
+-  function matchedChange(r,old) {
+     // A disappearing wall alone does not show a trade. A volume increase
+     // is necessary, but still cannot attribute a fill to a particular order.
+     if(!units(r.ttq) || !units(old.ttq) || r.ttq<old.ttq) return {x:null,kind:'unknown',why:'Traded quantity unavailable'};
+@@ -735,18 +728,15 @@
+   }
+ 
+   function openInterest(s, side, polls) {
++    // Freeze the band at receipt. A later spot move cannot re-score an old poll.
++    const [current, prior] = polls;
++    const k=current?.center;
+     if (s.pressure?.pair_skew_s > 5) return {...missing('Chain out of sync','Call and put receipts were over five seconds apart.'),
+       facts:oiFacts([{text:'Call and put polls '+(+s.pressure.pair_skew_s).toFixed(1)+'s apart · limit 5s',tone:'need'}],
+         {oi_polls:0,oi_skew_s:+s.pressure.pair_skew_s})};
+-    if (!polls[0]) return {...missing('Chain unavailable','Need a fresh, accepted chain for the same expiry.'),
++    if (!current) return {...missing('Chain unavailable','Need a fresh, accepted chain for the same expiry.'),
+       facts:oiFacts([{text:'No accepted poll within 135s · no OI reading',tone:'need'}],
+         {oi_polls:0,oi_age_s:finite(s.pressure?.chain_age)?s.pressure.chain_age:null})};
+-    return polledInterest(s,side,polls);
+-  }
+-  function polledInterest(s,side,polls) {
+-    // Freeze the band at receipt. A later spot move cannot re-score an old poll.
+-    const [current, prior] = polls;
+-    const k=current.center;
+     const skew=current.skew;
+     const elapsed=Math.max(s.pressure.chain_age,s.published_s-current.stamp);
+     const age = Math.round(elapsed), receipt = 'Chain received ' + age + 's ago' +
+@@ -1195,10 +1185,7 @@
+       return {...missing('IV reference unavailable','Need two fresh futures midpoints within one strike of each other.'),facts};
+     if(!greeks)
+       return {...missing('Stale option model','Both observations need Greeks updated within two seconds.'),facts};
+-    return wingPressure(now,old,side,k,facts,told.wings);
+-  }
+-  function wingPressure(now,old,side,k,facts,wings) {
+-    const {center,ivs,moving,fixed,lines}=wings;
++    const {center,ivs,moving,fixed,lines}=told.wings;
+     if(!center) return {...missing('ATM IV unavailable','Waiting for valid quotes, IV and vega at the current ATM strike at both observations.'),facts};
+     const {scored,q}=moving,contracts=ivs.size;
+     const items=[`ATM ${k} · local smile adjusted for a ${sign(now.forward-old.forward)} point futures move. Common IV change removed ${sign(center.move,2)} points.`,
+@@ -1257,9 +1244,7 @@
+     const {now,endpoints}=observe(s), shared=new Map();
+     // Fix both comparison windows and the poll list at publication time.
+     // A later call to prepare cannot change an already prepared reading.
+-    const prior=before(now,10), wings=before(now,60), polls=chains.slice();
+-    // Seller checkpoints are used only when the minute endpoint exists.
+-    const path=wings ? [before(now,45),before(now,30),before(now,15)] : null;
++    const prior=before(now,10), wings=before(now,60), polls=chains.slice(), path=[45,30,15].map(x=>before(now,x));
+     // Per publication only. Never retain a linked chain of frame objects.
+     const futureKind=judge(now.fut,prior?.fut,true);
+     const batch={...now,baseline:prior,changes:new Map(),kinds:new Map(),futureChange:futureKind.x,futureKind,
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -1015,17 +1015,12 @@
+   }
+ 
+   function micro(frame,history){
+-    return fitMicro(frame,history,[],[],[]);
+-  }
+-  function fitMicro(frame,history,pairs,lags,mids){
+     // Estimates use a sampled trade direction proxy. Only print a Roll
+     // spread for negative serial covariance. No synthetic impact coefficient.
+     // Compact adjacent x,y values in chronological order. Keep the
+     // original two-pass centred arithmetic, including the summation
+     // order, without allocating a tuple per point and a map per moment.
+-    // Each count starts at zero. Only the numeric prefix written by
+-    // this pass participates, even after a partial window or a reset.
+-    let paired=0,lagged=0,quoted=0;
++    const pairs=[],lags=[],mids=[];
+     let prev=null,skipped=0,n=0,previous=null;
+     for(const b of history){
+       if(!(b.t>=frame.t-90))continue;
+@@ -1037,38 +1032,37 @@
+         prev=null;skipped++;continue;
+       }
+       const dx=b.px-a.px;
+-      if(prev!=null){lags[lagged++]=prev;lags[lagged++]=dx;}
++      if(prev!=null)lags.push(prev,dx);
+       n++;prev=dx;
+       if(!positive(a.bid)||!ok(a.ask)||!(a.ask>a.bid)||a.ask-a.bid>30||!age(a.t,a.quoteAt,3))continue;
+       const side=b.px>=a.ask?1:b.px<=a.bid?-1:0;
+       if(!side)continue;
+       const signed=side*(b.vol-a.vol);
+-      pairs[paired++]=signed;pairs[paired++]=dx;
++      pairs.push(signed,dx);
+       // The same signed volume against the change in the quote midpoint,
+       // which a bounce between bid and ask cannot move.
+-      if(positive(b.bid)&&ok(b.ask)&&b.ask>b.bid&&b.ask-b.bid<=30&&age(b.t,b.quoteAt,3)){
+-        mids[quoted++]=signed;mids[quoted++]=(b.bid+b.ask)/2-(a.bid+a.ask)/2;
+-      }
+-    }
+-    const out={n,paired:paired/2,rollPairs:lagged/2,skipped,unsigned:n-paired/2,
+-      midPairs:quoted/2,need:20,window:90,rollWhy:null,lambdaWhy:null,lambdaMidWhy:null};
++      if(positive(b.bid)&&ok(b.ask)&&b.ask>b.bid&&b.ask-b.bid<=30&&age(b.t,b.quoteAt,3))
++        mids.push(signed,(b.bid+b.ask)/2-(a.bid+a.ask)/2);
++    }
++    const out={n,paired:pairs.length/2,rollPairs:lags.length/2,skipped,unsigned:n-pairs.length/2,
++      midPairs:mids.length/2,need:20,window:90,rollWhy:null,lambdaWhy:null,lambdaMidWhy:null};
+     if(out.rollPairs>=20){
+       let pre=0,post=0,cov=0;
+-      for(let i=0;i<lagged;i+=2){pre+=lags[i];post+=lags[i+1];}
++      for(let i=0;i<lags.length;i+=2){pre+=lags[i];post+=lags[i+1];}
+       pre/=out.rollPairs;post/=out.rollPairs;
+-      for(let i=0;i<lagged;i+=2)cov+=(lags[i]-pre)*(lags[i+1]-post);
++      for(let i=0;i<lags.length;i+=2)cov+=(lags[i]-pre)*(lags[i+1]-post);
+       cov/=out.rollPairs;
+       if(cov<0)out.roll=price(2*Math.sqrt(-cov));
+       else out.rollWhy='Serial covariance is not negative';
+     }else out.rollWhy='Fewer than 20 adjacent trade changes';
+     // Ordinary least-squares slope and the share of variance it explains.
+-    const slope=(rows,length)=>{
+-      const size=length/2;
++    const slope=rows=>{
++      const size=rows.length/2;
+       if(size<20)return {why:'Fewer than 20 signed pairs'};
+       let q=0,y=0,variance=0,cov=0,spread=0;
+-      for(let i=0;i<length;i+=2){q+=rows[i];y+=rows[i+1];}
++      for(let i=0;i<rows.length;i+=2){q+=rows[i];y+=rows[i+1];}
+       q/=size;y/=size;
+-      for(let i=0;i<length;i+=2){
++      for(let i=0;i<rows.length;i+=2){
+         const x=rows[i]-q,d=rows[i+1]-y;
+         variance+=x**2;cov+=x*d;spread+=d**2;
+       }
+@@ -1076,7 +1070,7 @@
+       if(!(variance>0))return {why:'Signed volume does not vary'};
+       return {b:price(1000*cov/variance),r2:spread>0?price(cov*cov/(variance*spread)):null};
+     };
+-    const last=slope(pairs,paired),mid=slope(mids,quoted);
++    const last=slope(pairs),mid=slope(mids);
+     if(last.b!=null){out.lambda=last.b;out.lambdaR2=last.r2;}else out.lambdaWhy=last.why;
+     if(mid.b!=null){out.lambdaMid=mid.b;out.lambdaMidR2=mid.r2;}else out.lambdaMidWhy=mid.why;
+     return out;
+@@ -1248,9 +1242,6 @@
+   }
+   function create(){
+     let token=null,prev=new Map(),events=new Map(),hist=[],lastSec=0,series=[],peak=null,counts=null,ledger=[];
+-    // Private numeric work space for ordinary windows. Larger histories
+-    // still use every point, without retaining the larger buffers.
+-    const pairs=[],lags=[],mids=[];
+     let markerTimes=[],revision=0;
+     function sample(s,frame,b,restore){
+       const t=s.published_s,sec=Math.floor(t);
+@@ -1385,7 +1376,7 @@
+       hist.push(point);
+       while(hist.length && hist[0].t<t-100)hist.shift();
+       exits(s,hist,ledger);
+-      const microView=hist.length<=512?fitMicro(point,hist,pairs,lags,mids):micro(point,hist);
++      const microView=micro(point,hist);
+       // One row per contract. The distress list is a subset of the same
+       // rows, so no field OI change is described twice.
+       const oiRows=writers(s,c,old,point.px);
+--- a/apex/static/accounts254.js
++++ b/apex/static/accounts254.js
+@@ -371,11 +371,7 @@
+         if(!shape(offer)||!healthy||!hours||t-offer.sourceAt>5)return miss('Source unavailable or delayed');
+         if(sold(offer))miss('Source already sold');
+       }
+-      // Clocks, gaps and source receipts above apply even to an empty
+-      // account. Its first transition needs an offer or a session close.
+-      for(const c of accounts)try{
+-        if(terminal||sourceNew||extras.length||c.held||c.order)observe(c);
+-      }
++      for(const c of accounts)try{observe(c);}
+       catch{
+         // No invented cash or synthetic exit. An exceptional publication
+         // affects this holding or order only. The journal still has to
+--- a/apex/static/learning254.js
++++ b/apex/static/learning254.js
+@@ -374,12 +374,11 @@
+       if(gate)for(const _ of external)refusedNews(gate);
+       if(sample||!gate&&external.length){
+         if(!gate)coverage.quiet++;
+-        let legs;
++        const legs=new Map();
+         function add(h,tag,view,news=false){
+           const code=band(h.rr,h.strike),reason=(h.ask-h.bid)>.02*h.ask?'spread':
+             news&&!(view.x.flow>0)?'flow':null;
+           if(reason){if(news)refusedNews(reason);refuse(reason);return;}
+-          legs??=new Map();
+           if(!legs.has(code))legs.set(code,{h,tags:[],view,news:0});
+           const z=legs.get(code);
+           if(z.tags.includes(tag)){if(news)refusedNews('duplicate');return;}
+@@ -410,11 +409,6 @@
+           if(!tags.length)refuse('noSetup');
+           for(const tag of tags)add(h,tag,view);
+         }
+-        // The first observation has no baseline. Keep its full sample
+-        // and refusal counts, but only rank actual local or news tags.
+-        if(legs)rank(legs);
+-      }
+-      function rank(legs){
+         const candidates=[];
+         function decline(z,why){
+           refuse(why);
+--- a/apex/evidence_recorder.py
++++ b/apex/evidence_recorder.py
+@@ -86,8 +86,8 @@
+ 
+ 
+ class Recorder:
+-    # Keep gateway I/O off the engine, socket and browser loops. There is
+-    # one pending writer, plus bounded bytes in the OS pipe.
++    # Keep gateway I/O off the engine, socket and browser loops. The pipe holds
++    # at most one in-flight write. Its watchdog owns only this recorder's child.
+     POLL_S = 0.20
+     WRITE_LIMIT_S = 8.0
+     # 25 Dec: the first write waits until Node itself has started and reads. Beside heavy jobs that took over 8 s:
+@@ -180,13 +180,6 @@
+     def _launch(cls, command, **kwargs):
+         pair = None
+         if os.name == "nt":
+-            if kwargs.get("env") and str(cls.SCRIPT) in command:
+-                # A missing optional accelerator must not disable observation.
+-                try:
+-                    from .observer_prepare import apply
+-                    command, kwargs["env"] = apply(cls.SCRIPT, command, kwargs["env"])
+-                except (ImportError, OSError, ValueError):
+-                    pass
+             try:
+                 pair = cls._windows_pipe()
+             except (ImportError, AttributeError, OSError, ValueError):
+@@ -432,12 +425,9 @@
+         # StateBlob exposes only the newest publication. Time already spent
+         # sending one counts toward the interval before the next read. After
+         # a slow write, check once immediately and start a fresh interval.
++        delay = self.POLL_S
+         self._read_sequence = None
+         ready = self._ready
+-        # A publication may already exist when a new native wake handle
+-        # opens (or when a child restarts). Check the slot before the first
+-        # timeout. Clear-before-read still retains a wake during the send.
+-        delay = 0.0 if ready is not None else self.POLL_S
+         while True:
+             if ready is None:
+                 if self.done.wait(delay):

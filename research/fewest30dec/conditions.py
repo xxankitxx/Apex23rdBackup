@@ -1,31 +1,29 @@
 """30 Dec 2026: the most profitable book and the fewest-loss book on every taped session, split by day type and market condition.
 Sessions 21 Oct to 27 Nov come from the engine replays of docs/128, later ones from the live record. After 0.52 % a trade."""
-import json, glob, os, pickle, collections, numpy as np
-from datetime import datetime, date
-R = "D:/ApexOptions/"; COST = 0.52
-T = pickle.load(open(R + "research/conductors13dec/trades_full.pkl", "rb"))
-D = {d: v["books"] for d, v in T.items() if v["src"] == "replay"}
+import json, glob, os, sys, pickle, collections, numpy as np
+from datetime import date
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from research.fewest30dec.opening import correct_opening
+R = ROOT.as_posix() + "/"; COST = 0.52
+with open(R + "research/conductors13dec/trades_full.pkl", "rb") as source:
+    T = pickle.load(source)
+D = {d: v["books"] for d, v in T.items() if v["src"] == "replay" and d <= "2026-11-27"}
+last_recorded = max(D)
 for f in sorted(glob.glob(R + "data/paper/2026-??-??.json")):
     d = os.path.basename(f)[:10]
-    if d > max(d for d, v in T.items() if v["src"] == "replay"):
-        j = json.load(open(f, encoding="utf-8")); j = j.get("books") or j
+    if last_recorded < d <= "2026-12-30":
+        j = json.loads(Path(f).read_bytes()); j = j.get("books") or j
         D[d] = {b: v.get("trades") or [] for b, v in j.items() if isinstance(v, dict)}
 days = sorted(D); W = {}
 for d in days:                                   # the day's own facts, from any trade's readings
     w = next((t["weather_trig"] for v in D[d].values() for t in v if t.get("weather_trig") and t["weather_trig"].get("expiry_day") is not None), {})
     W[d] = dict(exp=bool(w.get("expiry_day")), eve=bool(w.get("day_before_expiry")), wd=date.fromisoformat(d).weekday(), gap=w.get("gap_pts"))
-o = pickle.load(open(R + "research/loss30/orb_right.pkl", "rb"))
+with open(R + "research/loss30/orb_right.pkl", "rb") as source:
+    o = pickle.load(source)
 for d in days:
-    if d > "2026-12-24": continue
-    t0 = datetime.fromisoformat(d + "T09:00:00+05:30").timestamp()
-    for b in ("spot_orb45", "spot_orb45_r002", "spot_orb45_r003", "spot_orb45_r005"):
-        old = D[d].get(b) or []; new = []
-        for t in o:
-            m = [x for x in old if x["rr"] == t["rr"]]
-            if t["day"] == d and (b == "spot_orb45" or m):
-                x = next((x for x in m if abs(x["t_in"] - t0 - t["a"]) < 300), None)
-                new.append(dict(rr=t["rr"], t_in=t0 + t["a"], t_out=t0 + t["z"], ret_pct=t["cost"] + COST, reason=t["reason"], weather_trig=(x or {}).get("weather_trig"), regime=(x or {}).get("regime")))
-        D[d][b] = new
+    D[d] = correct_opening(d, D[d], o, COST)
 def rows(b): return [(d, t["ret_pct"] - COST, t) for d in days for t in D[d].get(b) or [] if t.get("ret_pct") is not None and t.get("t_out")]
 def st(r, nd=None):
     a = np.array([x[1] for x in r]); g = collections.defaultdict(lambda: 1.)
@@ -42,7 +40,12 @@ if __name__ == "__main__":
     print("FEWEST LOSSES"); [pr(b, S[b]) for b in sorted(al, key=lambda b: S[b]["lost"] / S[b]["n"])[:14]]
     top = max(al, key=lambda b: S[b]["money"]); 
     for b in dict.fromkeys((top, "pm_c20_9y", "apex_edge", "spot_orb45_r003")):
-        r = rows(b); print("\n=====", b, "missing days", [d for d in days if b not in D[d]][:3]); pr("all", st(r))
+        missing = [d for d in days if b not in D[d]]
+        print("\n=====", b, "missing days", missing)
+        if missing or not rows(b):
+            print("No complete comparison. Missing trigger evidence is unknown.")
+            continue
+        r = rows(b); pr("all", st(r))
         w = lambda k: (lambda x: (x[2].get("weather_trig") or {}).get(k)); hm = lambda x: ((x[2]["t_in"] + 19800) % 86400) / 60
         best = sorted(((st([x for x in r if x[0] == d])["money"], d) for d in {x[0] for x in r}), reverse=True)[:4]; print("  best days", [(d, round(m, 2), "expiry" if W[d]["exp"] else "") for m, d in best])
         def cut(title, f):

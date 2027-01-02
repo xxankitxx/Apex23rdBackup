@@ -171,7 +171,7 @@
     if(page==='shadow'){
       const rows=objects(d.shadow);
       if(rows.some(r=>r.status==='Sealed'))return block('Active round',note('Challenger results are sealed until round close. Other rows show the change against their own original. Absolute amounts and duplicate trade sets are withheld. Do not add these differences.')+
-        table('Revised books against originals',['Book','Result','Difference'],rows.map(r=>[txt(book(r.name)),txt(r.status),r.status==='No effect'?'—':money(r.delta_rs)])));
+        table('Revised books against originals',['Book','Result','Difference'],rows.map(r=>[txt(book(r.name)),txt(r.status),r.status==='No effect'||r.status==='Sealed'?'—':money(r.delta_rs)])));
       const outcomes=['Better','Worse','Equal','No effect','Excluded'], quiet=s=>s==='Equal'||s==='No effect';
       rows.sort((a,b)=>Number(quiet(a.status))-Number(quiet(b.status)));
       const counts=outcomes.map(key=>[rows.filter(r=>r.status===key).length,key]).filter(x=>x[0]).map(x=>`${x[0]} ${x[1].toLowerCase()}`).join(' · ');
@@ -189,15 +189,266 @@
     return findings(d);
   }
 
-  function render(d,page='summary',open=true){
+  // The prospective account trial has its own release flag. The original challenger
+  // round (and days elapsed in either trial) never releases these results.
+  const steps={trial:'All-in trial', learning:'Entry & exit', opportunities:'New setups', variants:'Book changes', regimes:'Regimes', decision:'Decision'};
+  const accounts={A:'Champion', A0:'Champion mirror', B:'Adaptive exits', C:'New entries', D:'Entries + exits'};
+  const purpose={A:'Actual paper fills', A0:'Repeat A at later quotes', B:'Protect gains when momentum fades',
+    C:'Change which trades qualify', D:'Test entry and exit changes together'};
+  const ids=Object.keys(accounts);
+  const candidates=['B','C','D'];
+  const sources={apex_edge:'Pullback',spot_orb45:'Opening range',srPaper:'S/R · raw score',srPaperWeighted:'S/R · coverage-weighted',
+    srLevel:'Buy at the level',srAgree:'Level and score agree',srTrap:'Failed break',labExpansion:'Premium after costs',
+    labContinuation:'Trend confirmation',labProtection:'Protect gains earlier'};
+  const readable=s=>typeof s==='string'?s.replace(/\b\w+\b/g,k=>Object.hasOwn(sources,k)?sources[k]:k):s;
+  const released=a=>a.released===true;
+  const dateLabel=x=>validDay(x)?day(x):txt(x,'Pending');
+  const nextClose='Waiting for the first after-close analysis. The champion keeps its current rules.';
+
+  const reasons={up:'Rising',down:'Falling',range:'Two-way',quiet:'Quiet',unknown:'Inputs incomplete',
+    quote:'No current quote',sourceQuote:'Missing source quote',optionQuote:'Missing option quote',
+    spot:'Missing spot',token:'Different contract',flow:'Flow failed',spread:'Spread above 2%',
+    baseline:'No baseline',noSetup:'No setup',cooldown:'Repeat signal',duplicate:'Duplicate signal',
+    lowerRank:'Higher-ranked strike',conflict:'Opposite directions',veto:'Research veto',
+    invalid:'Invalid event',capacity:'Path limit',missingBook:'Missing book',breaks:'Feed breaks',
+    failures:'Invalid observations',extendedCapacity:'Extended path limit'};
+  function counts(map){
+    if(!map||typeof map!=='object'||Array.isArray(map))return 'Pending';
+    return Object.entries(map).map(([k,v])=>txt(Object.hasOwn(reasons,k)?reasons[k]:k.replace(/([a-z])([A-Z])/g,'$1 $2'))+' · '+n(v)).join('  /  ')||'None recorded';
+  }
+  function slotCoverage(slots){
+    const rows=[];
+    for(const side of ['CE','PE'])for(const [key,label] of [['0','ATM'],['1','1 ITM'],['2','2 ITM'],['-1','1 OTM']]){
+      const slot=slots?.[side+'/'+key];
+      if(slot)rows.push([side+' · '+label,n(slot.samples),n(slot.misses)]);
+    }
+    return rows.length?table('Strike coverage',['Spot reference','Quotes available','Missing or rejected'],rows):'';
+  }
+  function observations(c){
+    if(!c)return '';
+    const e=c.external||{};
+    return disclosure('Observation quality · '+n(e.accepted)+' of '+n(e.seen)+' external signals accepted',
+      note('<b>External refusals</b> · '+counts(e.refused))+
+      note('<b>All refusal checks</b> · '+counts(c.refusals))+
+      note('<b>Market readings</b> · '+counts(c.regimes))+
+      slotCoverage(c.bySlot)+
+      note('<b>Recording limits</b> · '+counts(Object.fromEntries(['breaks','missingBook','capacity','extendedCapacity','failures'].map(k=>[k,c[k]]))))+
+      note('These are checks in the reviewed session. One idea can fail several checks. Do not add the counts to estimate missed trades.'));
+  }
+  function splitBooks(rows){
+    return [rows.filter(r=>Object.hasOwn(sources,r.book)),rows.filter(r=>!Object.hasOwn(sources,r.book))];
+  }
+
+  function coverage(label,done,total,detail){
+    const known=num(n(done))&&num(n(total))&&done<=total;
+    const track=known&&total>0?`<progress aria-label="${label}" value="${done}" max="${total}"></progress>`:'';
+    return `<div class="ev-coverage"><span>${label}</span><strong>${known?n(done)+' / '+n(total):'Pending'}</strong>${track}<small>${detail}</small></div>`;
+  }
+
+  function trial(a){
+    const rows=objects(a.rows);
+    const cards=ids.map(id=>{
+      const r=rows.find(x=>x.id===id)||{};
+      const detail=['Results sealed until the block closes','Closed block'].includes(r.detail)?purpose[id]:r.detail;
+      return `<li><div><b>${id}</b><strong>${txt(r.name,accounts[id])}</strong></div>
+        <small>${txt(r.status,'Pending')}${num(n(r.days))?' · '+count(r.days,'day'):''}</small>
+        ${detail?'<span>'+txt(detail)+'</span>':''}</li>`;
+    }).join('');
+    const seal=released(a)?'Comparison closed · see Decision for results and evidence gaps.':rows.length?'Results sealed · only coverage is shown until the comparison closes.':'Waiting for account records.';
+    const state=[validDay(a.day)&&day(a.day),a.phase&&txt(a.phase),a.status&&txt(a.status),
+      candidates.includes(a.testing)&&'Testing '+a.testing+' for confirmation',a.comparable===false&&'Latest session incomplete'].filter(Boolean);
+    return `<div class="ev-guide"><h3>Four all-in accounts and one mirror</h3><strong>${seal}</strong></div>${state.length?note(state.join(' · ')):''}
+      <ul class="ev-accounts">${cards}</ul>`+note('A0 checks the effect of the observer’s delay. B, C and D must beat both A and A0 after charges. Each uses its own full balance. Never add their profits.');
+  }
+
+  function outcome(a){
+    const results=ids.filter(id=>a.books?.[id]?.totals).map(id=>[id,a.books[id].totals]);
+    if(!results.length)return note('Released totals are unavailable.');
+    const p=x=>num(x)&&x>=0&&x<=1?(x>0&&x<.0001?'&lt;0.01%':(100*x).toFixed(2)+'%'):'—';
+    const displacement=results.filter(([id])=>candidates.includes(id));
+    const impact=displacement.length?block('Champion entries missed while occupied',
+      table('Released displacement',['Against A','Orders missed','Winners missed','Net forgone','Runner money in A','Retained on same entries'],
+        displacement.map(([id,t])=>[id+' · '+accounts[id],n(t.displacedSources),n(t.displacedWinners),
+          num(t.displacedCost)?(t.displacedCost<0?'Loss avoided ':'')+amount(t.displacedCost):'—',
+          money(t.runnerBaseline),money(t.runnerRetained)]))+
+      note('A held position or pending order prevented the purchase. Net forgone is what the champion booked on those entries after charges. Runner money covers every matched champion runner. These figures overlap and are already in the comparison.')):'';
+    const detail=candidates.map(id=>{
+      const row=a.books?.[id]||{}, t=row.totals, issues=lines(row.issues);
+      const refs=[['A',t],['A0',row.mirror]].filter(([,r])=>r);
+      const changes=refs.filter(([,r])=>r.changes);
+      return disclosure(id+' · '+accounts[id]+' · '+txt(row.status,'Pending'),
+        (issues.length?list(issues):'')+(t?note('Missed purchases · '+n(t.missed)+' · displaced purchases · '+n(t.displaced)+
+          ' · late sales · '+n(t.delayedSales)+' · interruptions · '+n(t.interruptions)+' · malformed readings · '+n(t.malformed)):'')+
+        (refs.length?table('Released displacement detail '+id,['Against','Profit forgone','Loss avoided','Runner baseline','Runner retained'],
+          refs.map(([k,r])=>[k,amount(r.displacedProfit),amount(r.displacedLoss),money(r.runnerBaseline),money(r.runnerRetained)])):'')+
+        (changes.length?table('Sources of change '+id,['Against','Extra entries','Skipped originals','Protected trades','Other shared trades','Total change'],
+          changes.map(([k,r])=>[k,money(r.changes.extra),money(r.changes.omitted),money(r.changes.protected),
+            money(r.changes.other),money(r.delta)]))+
+          note('Each column includes charges. Skipping a winner counts against the result. Shared trades include differences in fills and available cash. '+
+            n(changes[0][1].changes.protectedSales)+' protected pair sales. '+n(changes[0][1].changes.reversed)+
+            ' shared pair trades turned an observed gain into a loss.'):'')+
+        (refs.length?table('Released comparison '+id,['Against','Change','Without best day','Stressed lead','Full-depth lead','Adjusted p'],
+          refs.map(([k,r])=>[k,money(r.delta),money(r.withoutBest),money(r.stressed),money(r.depthDelta),p(r.adjustedP)]))+
+          table('Released evidence '+id,['Against','Full depth','Top quote only','Excluded','Depth without best day','Depth adjusted p'],
+            refs.map(([k,r])=>[k,...[['depthTrades','depthDelta'],['estimatedTrades','touchDelta'],['excludedTrades','excludedDelta']].map(([size,value])=>n(r[size])+' · '+money(r[value])),
+              money(r.depthWithoutBest),p(r.depthAdjustedP)]))+
+          note('Counts are source comparisons including extra entries. Full depth, top quote and excluded changes sum to the total. Excluded trades stay in the account and risk checks.')+
+          refs.map(([k,r])=>note('Exclusions vs '+k+' · '+counts(r.exclusionReasons))).join('')+
+          table('Released safety checks '+id,['Against','Ahead / behind','Different days','Full-depth differences','Runners cut','New losses'],
+            refs.map(([k,r])=>[k,n(r.better)+' / '+n(r.worse),n(r.different),n(r.depthDifferent),n(r.cutRunners),n(r.newLoss)])):''));
+    }).join('');
+    const a0=a.books?.A0?.totals||{}, official=a.books?.A?.totals||{};
+    return impact+note('Each change uses the same dates as the named reference. Totals with different day counts cannot be compared directly.')+
+      table('Released all-in account results',['Account','Days','Net after charges','Change vs A','Change vs A0','Charges','Trades'],
+      results.map(([id,t])=>[id+' · '+accounts[id],n(a.books[id].days),money(t.net),id==='A'?'Reference':money(t.delta),
+        id==='A0'?'Reference':money(a.books[id].mirror?.delta),amount(t.fees),n(t.trades)]))+
+      table('Released risk checks',['Account','Losing trades','Losing days','Worst day','Booked fall','Runners'],
+        results.map(([id,t])=>[id,n(t.lost),n(t.losingDays),money(t.worstDay),amount(t.drawdown),n(t.runners)]))+
+      table('Released costs of losses',['Account','Money lost','Loss rate','Net from runners'],
+        results.map(([id,t])=>[id,amount(t.lossMoney),n(t.trades)>=12?p(t.lossRate):'Pending',money(t.runnerNet)]))+
+      note('Booked fall measures the largest drop in closed cash within one day. Runners earned at least 20% after charges. Loss rates need 12 trades.')+
+      note('Champion fills · '+n(official.depthTrades)+' full depth · '+n(official.estimatedTrades)+' top quote. Mirror · '+n(a0.missing)+' missing.')+detail+
+      note('The checks remove the strongest relative day, stress turnover costs and isolate full-depth differences. Adjusted p accounts for multiple comparisons. It does not predict the chance of a profit.');
+  }
+
+  function decision(a){
+    const show=released(a), watch=objects(a.watch);
+    const pick=show&&candidates.includes(a.recommendation)?a.recommendation:null;
+    const nominee=show&&candidates.includes(a.nomination)?a.nomination:null;
+    const heading=pick?'Review '+pick+' · '+accounts[pick]:nominee?'Confirm '+nominee+' in a new trial':show?'No change recommended':objects(a.rows).length?'Results sealed':'Decision pending';
+    const follow=watch.length?table('Follow-up after adoption',['Book','Status','Sessions','Reason'],
+      watch.map(x=>[txt(book(x.book)),txt(x.status),n(x.sessions),txt(x.reason)])):'';
+    const testing=candidates.includes(a.testing)?'Only '+a.testing+' can qualify in this confirmation trial. ':'';
+    return `<div class="ev-insights">${block(heading,note(show?txt(a.decision,'Decision pending.'):testing+'The trial needs 15 clean dates and 8 days with different results. A qualifying account must repeat the result in a fresh trial.'))}
+      ${block('Follow-up',note(txt(a.followup,'Waiting for the next comparison.')))}</div>`+
+      (show?outcome(a):'')+follow+note('A recommendation requires owner review. This dashboard cannot switch the champion.');
+  }
+
+  function learning(l,generated){
+    const rows=objects(l.forecasts);
+    const questions=[],targets=[];
+    for(const r of rows){
+      const hit=typeof r.label==='string'&&r.label.match(/^Reached ([+\-]\d+%) net$/);
+      if(hit)targets.push({r,threshold:hit[1]});
+      else questions.push(r);
+    }
+    const lead=r=>typeof r.label==='string'&&r.label.endsWith(' · lead entries');
+    questions.sort((a,b)=>Number(lead(b))-Number(lead(a)));
+    const thin=r=>!num(n(r.n))||r.n<12;
+    const estimate=r=>thin(r)&&String(r.value).includes('%')?'Pending':txt(r.value,'Pending').replace(/^₹([+-])/u,(_,s)=>s==='+'?'+₹':'−₹');
+    const evidence=r=>thin(r)&&String(r.detail).includes('%')?'At least 12 cases needed.':txt(r.detail,'');
+    const grid=questions.length?table('Entry, exit and calibration evidence',['Question','Cases','Estimate','Evidence and uncertainty'],
+      questions.map(r=>[txt(readable(r.label)),n(r.n),estimate(r),evidence(r)])):'';
+    // These thresholds overlap. A +20% path can also have reached +10% and +5%.
+    const plot=targets.length?block('How far did the premium move after charges?',
+      note('Observed frequencies only. One case can reach several thresholds. '+[...new Set(targets.map(x=>evidence(x.r)))].join(' '))+
+      '<ul class="ev-targets">'+targets.map(({r,threshold})=>{
+        const pct=typeof r.value==='string'&&/^\d+(\.\d+)?%$/.test(r.value)?parseFloat(r.value):NaN;
+        const known=num(pct)&&pct<=100&&!thin(r);
+        const progress=known?`<progress aria-label="Reached ${threshold} net" value="${pct}" max="100"></progress>`:'';
+        return `<li data-move="${threshold[0]==='+'?'up':'down'}"><span>${threshold}</span><strong>${known?txt(r.value):'Pending'}</strong>${progress}<small>${count(r.n,'case')}</small></li>`;
+      }).join('')+'</ul>'):'';
+    return block((generated?'Invented example · ':'')+'Observed outcomes and forecast checks · '+dateLabel(l.asOf),
+      note('A later bid values the full holding after charges. Missing prices stay unresolved. Samples overlap. Percentages need at least 12 cases. These estimates do not change champion orders.')+
+      (rows.length?grid+plot:note('No measured forecasts yet.')));
+  }
+
+  function stepBody(x,step,round){
+    const a=x.accounts||{}, l=x.learning||{};
+    if(step==='trial')return trial(a);
+    if(step==='decision')return decision(a);
+    if(step==='learning')return learning(l,x.generated===true);
+    let rows=objects(x[step]);
+    if(step==='variants'){
+      // A prospective trial and the older challenger round can close on
+      // different dates. Respect both seals, even with a mixed report.
+      const legacy=round?.over===true?new Set():new Set(objects(round?.rows).map(r=>r.account).filter(Boolean));
+      rows=rows.map(r=>!released(a)||legacy.has(r.book)?
+        {...r,status:'Sealed',reason:'Review after the comparison closes.'}:r);
+      const [primary,other]=splitBooks(rows);
+      // Stable ties retain registration order. Review urgency never implies a profit ranking.
+      const priority={'Failed · rotate':1,'No effect · rotate':1,'Rework needed':1,'Incomplete · retry':1,
+        'Owner review':2,'Registered for confirmation':2,'Review independently':2};
+      const rank=r=>Object.hasOwn(priority,r.status)?priority[r.status]:3;
+      const grid=(label,entries)=>table(label,['Book','Rule under test','State','Why'],
+        entries.sort((a,b)=>rank(a)-rank(b)).map(r=>[txt(readable(book(r.book))),txt(r.name),txt(r.status),txt(r.reason)+(round?.over&&released(a)&&r.profile?' '+txt(r.profile):'')]));
+      return block('Entry and exit trials · '+primary.length,
+        note('Rework comes first, then independent checks and tests still collecting evidence. Each rule is compared with its own original. The active champion keeps its rules.')+
+        (primary.length?grid('Entry and exit changes',primary):'')+
+        (other.length?disclosure('Existing shadow comparisons · '+other.length,grid('Shadow comparisons',other)):'')+
+        (!rows.length?note('No changes proposed yet.'):''));
+    }
+    const regimes=step==='regimes';
+    const title=regimes?'Performance by market condition':'Potential entries while the champion is flat';
+    function evidence(r){
+      // Older reviews supply a count in the description only.
+      const m=typeof r.detail==='string'&&r.detail.match(/^(\d+)\/(\d+) priced at 180s\./);
+      const size=num(n(r.n))?r.n:m?Number(m[1]):null;
+      if(String(r.detail).includes('%')&&!(size>=12))return (m?txt(m[0])+' ':'')+'At least 12 priced cases needed.';
+      return txt(r.detail);
+    }
+    return block(title,note((regimes?'Compare similar market conditions. A thin sample can depend heavily on the broader group.':'A setup can overlap several others. Counts describe potential entries. Only funded accounts record trades.')+
+      ' Research bands measure uncertainty in the estimated mean. Individual results can fall outside them.')+
+      (rows.length?table(title,[regimes?'Condition':'Setup','State','Evidence'],rows.map(r=>[txt(r.name),txt(r.status),evidence(r)])):note('Waiting for enough observations.')));
+  }
+
+  function automation(d,step){
+    if(!Object.hasOwn(steps,step))step='trial';
+    const x=d?.automation||{}, a=x.accounts||{}, l=x.learning||{};
+    const blockers=[...new Set([...lines(x.blockers),...lines(a.issues)])];
+    if(validDay(x.day)&&validDay(d.day)&&x.day!==d.day)blockers.unshift('The analysis and daily paper report cover different dates.');
+    if(validDay(a.day)&&validDay(x.day)&&a.day!==x.day)blockers.unshift('The account review and learning analysis cover different dates.');
+    const openIssues=blockers.length?`<div class="ev-bottleneck">${disclosure(count(blockers.length,'issue')+' to review',list(blockers))}</div>`:'';
+    const [primary,other]=splitBooks(objects(x.variants));
+    const suffix={opportunities:objects(x.opportunities).length||'',variants:primary.length||other.length?count(primary.length,'trial')+' · '+other.length+' older':''};
+    const buttons=Object.entries(steps).map(([id,name])=>`<button type="button" data-step="${id}" aria-current="${id===step}" aria-controls="ev-step">${name}${suffix[id]?' · '+suffix[id]:''}</button>`).join('');
+    const known=[a.days,a.clean,a.required].every(k=>num(n(k)))&&a.required>0&&a.clean<=a.days&&a.days<=a.required;
+    const running=known&&a.days>0;
+    const show=released(a);
+    const status=a.canPass===true?(show?'Qualified':'Can still qualify on coverage'):a.canPass===false?(show?'Did not qualify':'Cannot qualify'):'Eligibility pending';
+    const dayCount=running?'Day '+a.days+' of '+a.required+' · '+a.clean+' counted · '+(a.days-a.clean)+' missed':'';
+    const counted=a.counted===true?'Counted':a.counted===false?'Did not count':'Count pending';
+    const label=running?dayCount+' · '+status:txt(x.status,'Awaiting analysis');
+    const first=lines(a.issues).find(s=>/^(A0?|session) · /.test(s))||blockers[0];
+    const mismatch=validDay(a.day)&&validDay(x.day)&&a.day!==x.day;
+    const why=a.counted===true?'Champion and mirror ledgers reconciled.'+(a.comparable===false?' Other evidence is incomplete.':''):
+      first?txt(first):a.counted===false?'A verified champion and mirror pair was unavailable.':'Waiting for the account review.';
+    const next=txt(x.next,d&&!d.automation?'This report has no Evolution analysis. Check the next completed review after close.':nextClose);
+    const detail=known?count(a.clean,'comparable day')+' · 15 needed':'Comparable days pending';
+    const unknown=num(n(l.unknown))?n(l.unknown)+' unresolved · full-size value at 180s':'Coverage pending';
+    const prior=x.recovered&&released(x.recovered)&&validDay(x.recovered.day)?note('Recovered block ending '+day(x.recovered.day)+'. '+txt(x.recovered.decision,'Review pending.')):'';
+    return `<div class="ev-auto" role="region" aria-label="Evolution">
+      <div class="ev-lead">
+        <div><small>${x.generated===true?'Invented example · ':''}Evolution · ${dateLabel(mismatch?a.day:x.day)}</small>
+          <h3>${label}</h3>
+          <p>${running?'<strong>'+counted+'</strong> '+(show?'Results released · see Decision.':'Results sealed until the comparison closes.'):next}</p></div>
+        ${coverage('Cases with a price',l.priced,l.eligible,unknown)}
+        ${coverage('Scheduled days elapsed',a.days,a.required,detail)}
+      </div>
+      ${running?`<div class="ev-checks">
+        <div><strong>Did the session count?</strong><span>${counted} · ${dateLabel(a.day)}</span>
+          <small>${count(a.interruptions,'interruption')} · ${count(a.excludedSources,'excluded source')}</small></div>
+        <div><strong>${a.counted===false?'Why it missed':'Evidence check'}</strong><span>${why}</span>
+          <small>${txt(x.status,'Awaiting analysis')}</small></div>
+        <div><strong>What happens next</strong><span>${next}</span></div>
+      </div>`:''}
+      ${prior}${openIssues}${observations(x.coverage)}
+      <div class="ev-steps" role="group" aria-label="Evolution views">${buttons}</div>
+      <div id="ev-step">${stepBody(x,step,d?.round)}</div>
+    </div>`;
+  }
+
+  function render(d,page='summary',open=true,step='trial'){
     if(!valid(d))return note('No valid review available. The latest complete session appears after close.');
     if(!Object.hasOwn(views,page))page='summary';
     const issues=lines(d.issues);
     const notice=issues.length && page!=='summary'?`<button type="button" class="ev-warning" data-view="summary">Review evidence gaps · ${issues.length}</button>`:'';
     const choices=Object.entries(views).map(([id,name])=>`<button type="button" data-view="${id}" aria-pressed="${id===page}" aria-controls="ev-body">${name}</button>`).join('');
+    // Keep the familiar report disclosure within reach below the sticky header.
+    // The larger trial panel sits outside that disclosure and is open by default.
     return overview(d)+`<details class="ev-more"${open?' open':''}><summary>Details · findings, challengers, trades, ideas</summary>
       <div class="ev-nav" role="group" aria-label="Review sections">${choices}</div>${notice}
-      <div id="ev-body">${body(d,page)}</div></details>`;
+      <div id="ev-body">${body(d,page)}</div></details>`+automation(d,step);
   }
 
   function srRanks(sr,source){
@@ -215,8 +466,8 @@
     if(!box||typeof fetcher!=='function')return null;
     box.innerHTML='<div class="ev-bar"><span role="status">After-close review · waiting to load</span><button type="button">Refresh</button></div><div class="ev-report"></div>';
     const status=box.querySelector('[role=status]'), button=box.querySelector('button'), report=box.querySelector('.ev-report');
-    let current=null, page='summary', fingerprint='', loading=false, stopped=false, visible=true, last=0, timer, observer, ctrl, open=false;
-    const draw = () => { report.innerHTML=render(current,page,open); };
+    let current=null, page='summary', step='trial', fingerprint='', loading=false, stopped=false, visible=true, last=0, timer, observer, ctrl, open=false;
+    const draw = () => { report.innerHTML=render(current,page,open,step); };
     function refreshAge(){
       if(!current||stopped)return;
       const chip=report.querySelector?.('[data-review-age]'), old=age(current.day);
@@ -238,6 +489,7 @@
         if(stopped)return;
         if(r.status===204){
           status.textContent=current?'Review unavailable · last saved view retained':'Continuous improvement · first review pending after market close';
+          if(!current&&!report.innerHTML)report.innerHTML=automation(null,step);
           return;
         }
         if(!r.ok)throw Error('unavailable');
@@ -253,11 +505,20 @@
         status.textContent='After-close review · '+(typeof d.generated==='string'&&d.generated?d.generated:day(d.day))+' · paper accounts only';
       } catch {
         if(!stopped)status.textContent=current?'Refresh failed · last saved view retained':'Continuous improvement · review unavailable. Retry after close.';
+        if(!stopped&&!current&&!report.innerHTML)report.innerHTML=automation(null,step);
       } finally{
         clearTimeout(timeout);loading=false;button.disabled=false;
       }
     }
     function click(event){
+      const select=event.target.closest('button[data-step]'), next=select?.dataset.step;
+      if(Object.hasOwn(steps,next)&&step!==next){
+        step=next;
+        report.querySelector('button[data-step][aria-current=true]').setAttribute('aria-current','false');
+        select.setAttribute('aria-current','true');
+        report.querySelector('#ev-step').innerHTML=stepBody(current?.automation||{},step,current?.round);
+        return;
+      }
       const pick=event.target.closest('button[data-view]'), target=pick?.dataset.view;
       if(!current||!Object.hasOwn(views,target)||page===target)return;
       page=target;draw();

@@ -1,0 +1,266 @@
+{
+  "command": "py -3.13 -B tests/challenge_power257.py --write",
+  "policySHA256": "30ec5241faaa289e6b9d1bb5017e29bea20a6a4c8d72cb128d8a6cd15cbb9986",
+  "settings": {
+    "scheduled": 20,
+    "minMatching": 15,
+    "minDifferent": 8,
+    "runnerTotalPct": 99,
+    "runnerEachPct": 95,
+    "gate": {
+      "version": 3,
+      "adjusted_gate_pct": 5,
+      "minimum_lead_rs": 10,
+      "worst_mad_fraction": 0.1,
+      "worst_floor_rs": 10,
+      "worst_cap_rs": 1000,
+      "stress_bps": [
+        25,
+        100,
+        300
+      ],
+      "stress_gate_bps": 25,
+      "depth_different_needed": 8,
+      "require_positive_depth_if_estimated": true
+    }
+  },
+  "interpretation": [
+    "Exact conditional probabilities, 0 to 1. No simulated price paths or real market history.",
+    "Identical references. One fixed losing day, then full-depth changes, then touch changes.",
+    "Every date has one full-depth and one estimated trade. Each change is +/- INR 2000 net.",
+    "Guards on losses, runners, drawdown and costs hold by construction. No new losses, no runners.",
+    "Each candidate has equal probability p. Three independent candidates nominate with 1-(1-p)^3.",
+    "Only one can confirm in the next independent block. If candidates coincide exactly, use p^2.",
+    "Persistence means repeat the last sign with this probability, otherwise draw independently.",
+    "A persistent fair null violates sign independence. Adjusted p-values do not protect against it.",
+    "Exact enumeration has no sampling error. Unknown market dependence, fills, runner and loss",
+    "tradeoffs, and cross-block correlations can materially change these rates. No forecast of profit."
+  ],
+  "cases": [
+    {
+      "matchedDays": 20,
+      "depthChanges": 19,
+      "touchChanges": 0,
+      "fairNullPassingPaths": 5036,
+      "possibleSignPaths": 524288,
+      "cases": [
+        {
+          "winPct": 50,
+          "persistencePct": 0,
+          "expectedDiffRs": 0,
+          "oneCandidateOneBlock": 0.009605407715,
+          "anyOfThreeNomination": 0.028540317804,
+          "frozenNomineeConfirmed": 0.000274141389,
+          "exactlyCorrelatedCandidatesConfirmed": 9.2263857e-05
+        },
+        {
+          "winPct": 70,
+          "persistencePct": 0,
+          "expectedDiffRs": 800,
+          "oneCandidateOneBlock": 0.28222354152,
+          "anyOfThreeNomination": 0.63019938343,
+          "frozenNomineeConfirmed": 0.177857101855,
+          "exactlyCorrelatedCandidatesConfirmed": 0.079650127388
+        },
+        {
+          "winPct": 90,
+          "persistencePct": 0,
+          "expectedDiffRs": 1600,
+          "oneCandidateOneBlock": 0.964805844996,
+          "anyOfThreeNomination": 0.999956407515,
+          "frozenNomineeConfirmed": 0.964763786711,
+          "exactlyCorrelatedCandidatesConfirmed": 0.930850318538
+        },
+        {
+          "winPct": 50,
+          "persistencePct": 65,
+          "expectedDiffRs": 0,
+          "oneCandidateOneBlock": 0.145203062383,
+          "anyOfThreeNomination": 0.375418850278,
+          "frozenNomineeConfirmed": 0.054511966737,
+          "exactlyCorrelatedCandidatesConfirmed": 0.021083929325
+        }
+      ]
+    },
+    {
+      "matchedDays": 20,
+      "depthChanges": 14,
+      "touchChanges": 5,
+      "fairNullPassingPaths": 1851,
+      "possibleSignPaths": 524288,
+      "cases": [
+        {
+          "winPct": 50,
+          "persistencePct": 0,
+          "expectedDiffRs": 0,
+          "oneCandidateOneBlock": 0.003530502319,
+          "anyOfThreeNomination": 0.010554157624,
+          "frozenNomineeConfirmed": 3.7261478e-05,
+          "exactlyCorrelatedCandidatesConfirmed": 1.2464447e-05
+        },
+        {
+          "winPct": 70,
+          "persistencePct": 0,
+          "expectedDiffRs": 800,
+          "oneCandidateOneBlock": 0.141079962098,
+          "anyOfThreeNomination": 0.366337212062,
+          "frozenNomineeConfirmed": 0.051682839993,
+          "exactlyCorrelatedCandidatesConfirmed": 0.019903555706
+        },
+        {
+          "winPct": 90,
+          "persistencePct": 0,
+          "expectedDiffRs": 1600,
+          "oneCandidateOneBlock": 0.839274021757,
+          "anyOfThreeNomination": 0.995847991507,
+          "frozenNomineeConfirmed": 0.835789348891,
+          "exactlyCorrelatedCandidatesConfirmed": 0.704380883597
+        },
+        {
+          "winPct": 50,
+          "persistencePct": 65,
+          "expectedDiffRs": 0,
+          "oneCandidateOneBlock": 0.097181770347,
+          "anyOfThreeNomination": 0.26413023503,
+          "frozenNomineeConfirmed": 0.025668643842,
+          "exactlyCorrelatedCandidatesConfirmed": 0.009444296488
+        }
+      ]
+    },
+    {
+      "matchedDays": 16,
+      "depthChanges": 11,
+      "touchChanges": 4,
+      "fairNullPassingPaths": 66,
+      "possibleSignPaths": 32768,
+      "cases": [
+        {
+          "winPct": 50,
+          "persistencePct": 0,
+          "expectedDiffRs": 0,
+          "oneCandidateOneBlock": 0.002014160156,
+          "anyOfThreeNomination": 0.006030318116,
+          "frozenNomineeConfirmed": 1.2146026e-05,
+          "exactlyCorrelatedCandidatesConfirmed": 4.056841e-06
+        },
+        {
+          "winPct": 70,
+          "persistencePct": 0,
+          "expectedDiffRs": 800,
+          "oneCandidateOneBlock": 0.078867654471,
+          "anyOfThreeNomination": 0.218433207892,
+          "frozenNomineeConfirmed": 0.017227314765,
+          "exactlyCorrelatedCandidatesConfirmed": 0.006220106922
+        },
+        {
+          "winPct": 90,
+          "persistencePct": 0,
+          "expectedDiffRs": 1600,
+          "oneCandidateOneBlock": 0.676136310336,
+          "anyOfThreeNomination": 0.966030685884,
+          "frozenNomineeConfirmed": 0.653168423624,
+          "exactlyCorrelatedCandidatesConfirmed": 0.457160310154
+        },
+        {
+          "winPct": 50,
+          "persistencePct": 65,
+          "expectedDiffRs": 0,
+          "oneCandidateOneBlock": 0.088138316831,
+          "anyOfThreeNomination": 0.241794552242,
+          "frozenNomineeConfirmed": 0.021311364854,
+          "exactlyCorrelatedCandidatesConfirmed": 0.007768362894
+        }
+      ]
+    },
+    {
+      "matchedDays": 20,
+      "depthChanges": 7,
+      "touchChanges": 12,
+      "fairNullPassingPaths": 0,
+      "possibleSignPaths": 524288,
+      "cases": [
+        {
+          "winPct": 50,
+          "persistencePct": 0,
+          "expectedDiffRs": 0,
+          "oneCandidateOneBlock": 0.0,
+          "anyOfThreeNomination": 0.0,
+          "frozenNomineeConfirmed": 0.0,
+          "exactlyCorrelatedCandidatesConfirmed": 0.0
+        },
+        {
+          "winPct": 70,
+          "persistencePct": 0,
+          "expectedDiffRs": 800,
+          "oneCandidateOneBlock": 0.0,
+          "anyOfThreeNomination": 0.0,
+          "frozenNomineeConfirmed": 0.0,
+          "exactlyCorrelatedCandidatesConfirmed": 0.0
+        },
+        {
+          "winPct": 90,
+          "persistencePct": 0,
+          "expectedDiffRs": 1600,
+          "oneCandidateOneBlock": 0.0,
+          "anyOfThreeNomination": 0.0,
+          "frozenNomineeConfirmed": 0.0,
+          "exactlyCorrelatedCandidatesConfirmed": 0.0
+        },
+        {
+          "winPct": 50,
+          "persistencePct": 65,
+          "expectedDiffRs": 0,
+          "oneCandidateOneBlock": 0.0,
+          "anyOfThreeNomination": 0.0,
+          "frozenNomineeConfirmed": 0.0,
+          "exactlyCorrelatedCandidatesConfirmed": 0.0
+        }
+      ]
+    },
+    {
+      "matchedDays": 14,
+      "depthChanges": 10,
+      "touchChanges": 3,
+      "fairNullPassingPaths": 0,
+      "possibleSignPaths": 8192,
+      "cases": [
+        {
+          "winPct": 50,
+          "persistencePct": 0,
+          "expectedDiffRs": 0,
+          "oneCandidateOneBlock": 0.0,
+          "anyOfThreeNomination": 0.0,
+          "frozenNomineeConfirmed": 0.0,
+          "exactlyCorrelatedCandidatesConfirmed": 0.0
+        },
+        {
+          "winPct": 70,
+          "persistencePct": 0,
+          "expectedDiffRs": 800,
+          "oneCandidateOneBlock": 0.0,
+          "anyOfThreeNomination": 0.0,
+          "frozenNomineeConfirmed": 0.0,
+          "exactlyCorrelatedCandidatesConfirmed": 0.0
+        },
+        {
+          "winPct": 90,
+          "persistencePct": 0,
+          "expectedDiffRs": 1600,
+          "oneCandidateOneBlock": 0.0,
+          "anyOfThreeNomination": 0.0,
+          "frozenNomineeConfirmed": 0.0,
+          "exactlyCorrelatedCandidatesConfirmed": 0.0
+        },
+        {
+          "winPct": 50,
+          "persistencePct": 65,
+          "expectedDiffRs": 0,
+          "oneCandidateOneBlock": 0.0,
+          "anyOfThreeNomination": 0.0,
+          "frozenNomineeConfirmed": 0.0,
+          "exactlyCorrelatedCandidatesConfirmed": 0.0
+        }
+      ]
+    }
+  ]
+}

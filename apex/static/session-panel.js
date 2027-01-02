@@ -595,7 +595,9 @@
     if(!saved||!same(s,saved)||saved.premium?.day!==saved.day||saved.premium.at!==saved.at)return null;
     const o=saved.opportunity;
     const forward=o?.day===saved.day&&(o.at===saved.at||o.at<saved.at&&(o.ended||o.disabled))?o:null;
-    return {...saved.premium,forward,expansion:paper(s,saved.labExpansion,'expansion'),
+    const z=saved.studies;
+    const studies=z?.day===saved.day&&(z.at===saved.at||z.at<saved.at&&(z.ended||z.disabled))?z:null;
+    return {...saved.premium,forward,studies,expansion:paper(s,saved.labExpansion,'expansion'),
       continuation:paper(s,saved.labContinuation,'continuation'),protection:paper(s,saved.labProtection,'protection')};
   }
   window.SessionPanel={load,choose,paint,clear,backupCharts,dayExtremes,dayHistory,dayInterrupted,dayPaper,dayPaperWeighted,dayPaperCoverage,dayLevelBooks,dayPremium};

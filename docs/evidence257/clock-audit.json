@@ -1,0 +1,542 @@
+{
+  "records": [
+    {
+      "day": "2026-12-24",
+      "counters": {
+        "gaps": 138,
+        "skipped": 151,
+        "ageRejected": 13,
+        "inputRejected": 0,
+        "seqResets": 1,
+        "reordered": 0
+      },
+      "distinctShadow": 0,
+      "trades": [
+        {
+          "duration": 1016.7,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 33,
+          "strict": 26,
+          "fullStrict": 26,
+          "matched": 26,
+          "impacted": true,
+          "depth": false,
+          "net": 20810.44
+        },
+        {
+          "duration": 1594.83,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 35,
+          "strict": 32,
+          "fullStrict": 32,
+          "matched": 32,
+          "impacted": true,
+          "depth": false,
+          "net": 13338.3
+        },
+        {
+          "duration": 235.67,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 29,
+          "strict": 21,
+          "fullStrict": 21,
+          "matched": 21,
+          "impacted": true,
+          "depth": true,
+          "net": -13463.87
+        },
+        {
+          "duration": 1800.06,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 32,
+          "strict": 31,
+          "fullStrict": 31,
+          "matched": 31,
+          "impacted": true,
+          "depth": false,
+          "net": -2053.79
+        }
+      ],
+      "seconds": 0,
+      "clock": {},
+      "shadow": {}
+    },
+    {
+      "day": "2026-12-28",
+      "counters": {
+        "gaps": 4250,
+        "skipped": 4387,
+        "ageRejected": 137,
+        "inputRejected": 0,
+        "seqResets": 0,
+        "reordered": 0
+      },
+      "distinctShadow": 11,
+      "trades": [
+        {
+          "duration": 524.16,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 35,
+          "strict": 28,
+          "fullStrict": 28,
+          "matched": 28,
+          "impacted": false,
+          "depth": false,
+          "net": 16032.28
+        },
+        {
+          "duration": 236.4,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 35,
+          "strict": 33,
+          "fullStrict": 33,
+          "matched": 33,
+          "impacted": false,
+          "depth": false,
+          "net": -11473.16
+        },
+        {
+          "duration": 64.36,
+          "scheduled": 12,
+          "fullWindows": 12,
+          "marked": 10,
+          "strict": 9,
+          "fullStrict": 9,
+          "matched": 9,
+          "impacted": false,
+          "depth": false,
+          "net": -13687.83
+        },
+        {
+          "duration": 2993.71,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 35,
+          "strict": 30,
+          "fullStrict": 30,
+          "matched": 30,
+          "impacted": true,
+          "depth": false,
+          "net": 22998.89
+        }
+      ],
+      "seconds": 21817,
+      "clock": {
+        "unknown": 21817
+      },
+      "shadow": {
+        "conductor_alt": 0.0,
+        "conductor_f2": 0.0,
+        "conductor_f6": 0.0,
+        "conductor_f8": 0.0,
+        "conductor_fd": -33430.11,
+        "conductor_fo": -2643.06,
+        "conductor_four": 0.0,
+        "conductor_g3": 0.0,
+        "conductor_m": 0.0,
+        "conductor_p4": 0.0,
+        "conductor_rg": 0.0,
+        "conductor_rt": 0.0,
+        "conductor_sl": 0.0,
+        "conductor_ts": 0.0,
+        "conductor_wp60": 0.0,
+        "conductor_xs": 0.0,
+        "fade60": -3207.52,
+        "n01_absorb": 0.0,
+        "n01_ctl_flow": 0.0,
+        "n06_ctl_breadth": -3019.23,
+        "p02_clock": -17952.52,
+        "p05_adaptive": null,
+        "spot_dc12_t12_1130": 0.0,
+        "spot_dc12_t12_first": 4020.97
+      }
+    },
+    {
+      "day": "2026-12-29",
+      "counters": {
+        "gaps": 170,
+        "skipped": 189,
+        "ageRejected": 19,
+        "inputRejected": 0,
+        "seqResets": 0,
+        "reordered": 0
+      },
+      "distinctShadow": 15,
+      "trades": [
+        {
+          "duration": 430.12,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 33,
+          "strict": 28,
+          "fullStrict": 28,
+          "matched": 28,
+          "impacted": false,
+          "depth": true,
+          "net": 21046.55
+        },
+        {
+          "duration": 783.21,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 36,
+          "strict": 34,
+          "fullStrict": 34,
+          "matched": 34,
+          "impacted": true,
+          "depth": false,
+          "net": 14911.63
+        }
+      ],
+      "seconds": 23320,
+      "clock": {
+        "unknown": 23320,
+        "freshWithPrice": 13245,
+        "referenceClockOnly": 13194,
+        "baseline": 1066,
+        "minuteClockOnly": 12770
+      },
+      "shadow": {
+        "conductor_alt": -18152.38,
+        "conductor_f2": -18152.38,
+        "conductor_f6": -17897.31,
+        "conductor_f8": -18152.38,
+        "conductor_fd": -18152.38,
+        "conductor_fo": 0.0,
+        "conductor_four": 0.0,
+        "conductor_g3": 0.0,
+        "conductor_m": -18152.38,
+        "conductor_p4": -8703.11,
+        "conductor_rg": 0.0,
+        "conductor_rt": -18152.38,
+        "conductor_sl": 0.0,
+        "conductor_ts": -18152.38,
+        "conductor_wp60": -10119.99,
+        "conductor_xs": -18152.38,
+        "fade60": 0.0,
+        "n01_absorb": 0.0,
+        "n01_ctl_flow": 0.0,
+        "n06_ctl_breadth": -2233.43,
+        "p02_clock": -34657.36,
+        "p05_adaptive": -11229.61,
+        "spot_dc12_t12_1130": -938.06,
+        "spot_dc12_t12_first": 10534.48
+      }
+    },
+    {
+      "day": "2026-12-30",
+      "counters": {
+        "gaps": 1795,
+        "skipped": 1913,
+        "ageRejected": 118,
+        "inputRejected": 0,
+        "seqResets": 0,
+        "reordered": 0
+      },
+      "distinctShadow": 0,
+      "trades": [
+        {
+          "duration": 1358.7,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 34,
+          "strict": 22,
+          "fullStrict": 22,
+          "matched": 22,
+          "impacted": false,
+          "depth": false,
+          "net": -9866.53
+        },
+        {
+          "duration": 1948.04,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 35,
+          "strict": 32,
+          "fullStrict": 32,
+          "matched": 32,
+          "impacted": true,
+          "depth": false,
+          "net": 5482.29
+        },
+        {
+          "duration": 1341.17,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 31,
+          "strict": 29,
+          "fullStrict": 29,
+          "matched": 29,
+          "impacted": true,
+          "depth": false,
+          "net": 18077.22
+        },
+        {
+          "duration": 686.04,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 35,
+          "strict": 28,
+          "fullStrict": 28,
+          "matched": 28,
+          "impacted": true,
+          "depth": false,
+          "net": -10597.63
+        },
+        {
+          "duration": 1800.11,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 31,
+          "strict": 23,
+          "fullStrict": 23,
+          "matched": 23,
+          "impacted": true,
+          "depth": false,
+          "net": 124.7
+        }
+      ],
+      "seconds": 22426,
+      "clock": {
+        "unknown": 22043,
+        "freshWithPrice": 17888,
+        "referenceClockOnly": 17776,
+        "baseline": 6048,
+        "minuteClockOnly": 17259,
+        "range": 383
+      },
+      "shadow": {}
+    },
+    {
+      "day": "2026-12-31",
+      "counters": {
+        "gaps": 70,
+        "skipped": 73,
+        "ageRejected": 3,
+        "inputRejected": 0,
+        "seqResets": 0,
+        "reordered": 0
+      },
+      "distinctShadow": 0,
+      "trades": [
+        {
+          "duration": 1800.09,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 36,
+          "strict": 33,
+          "fullStrict": 33,
+          "matched": 33,
+          "impacted": true,
+          "depth": true,
+          "net": 6909.8
+        },
+        {
+          "duration": 168.58,
+          "scheduled": 33,
+          "fullWindows": 33,
+          "marked": 32,
+          "strict": 29,
+          "fullStrict": 29,
+          "matched": 29,
+          "impacted": false,
+          "depth": false,
+          "net": -12123.79
+        },
+        {
+          "duration": 105.01,
+          "scheduled": 21,
+          "fullWindows": 20,
+          "marked": 19,
+          "strict": 10,
+          "fullStrict": 10,
+          "matched": 10,
+          "impacted": false,
+          "depth": false,
+          "net": -8347.04
+        },
+        {
+          "duration": 546.43,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 36,
+          "strict": 22,
+          "fullStrict": 22,
+          "matched": 22,
+          "impacted": false,
+          "depth": false,
+          "net": -8765.46
+        },
+        {
+          "duration": 903.83,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 35,
+          "strict": 27,
+          "fullStrict": 27,
+          "matched": 27,
+          "impacted": false,
+          "depth": false,
+          "net": -8130.06
+        },
+        {
+          "duration": 774.44,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 35,
+          "strict": 31,
+          "fullStrict": 31,
+          "matched": 31,
+          "impacted": false,
+          "depth": false,
+          "net": -7343.08
+        },
+        {
+          "duration": 1800.1,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 35,
+          "strict": 33,
+          "fullStrict": 33,
+          "matched": 33,
+          "impacted": false,
+          "depth": true,
+          "net": 5108.33
+        },
+        {
+          "duration": 59.85,
+          "scheduled": 11,
+          "fullWindows": 11,
+          "marked": 11,
+          "strict": 8,
+          "fullStrict": 8,
+          "matched": 8,
+          "impacted": false,
+          "depth": true,
+          "net": -7367.16
+        }
+      ],
+      "seconds": 23363,
+      "clock": {
+        "unknown": 21131,
+        "freshWithPrice": 15029,
+        "referenceClockOnly": 14795,
+        "baseline": 5241,
+        "minuteClockOnly": 13243,
+        "range": 2226,
+        "down": 5,
+        "up": 1
+      },
+      "shadow": {}
+    },
+    {
+      "day": "2027-01-01",
+      "counters": {
+        "gaps": 15,
+        "skipped": 17,
+        "ageRejected": 2,
+        "inputRejected": 0,
+        "seqResets": 0,
+        "reordered": 0
+      },
+      "distinctShadow": 13,
+      "trades": [
+        {
+          "duration": 937.39,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 33,
+          "strict": 30,
+          "fullStrict": 30,
+          "matched": 30,
+          "impacted": false,
+          "depth": false,
+          "net": 20773.02
+        },
+        {
+          "duration": 199.04,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 34,
+          "strict": 22,
+          "fullStrict": 22,
+          "matched": 22,
+          "impacted": false,
+          "depth": true,
+          "net": 7491.12
+        },
+        {
+          "duration": 1800.1,
+          "scheduled": 36,
+          "fullWindows": 36,
+          "marked": 33,
+          "strict": 28,
+          "fullStrict": 28,
+          "matched": 28,
+          "impacted": false,
+          "depth": false,
+          "net": -7589.33
+        }
+      ],
+      "seconds": 23385,
+      "clock": {
+        "unknown": 23368,
+        "freshWithPrice": 11214,
+        "referenceClockOnly": 11021,
+        "baseline": 743,
+        "minuteClockOnly": 9538,
+        "range": 17
+      },
+      "shadow": {
+        "conductor_alt": 0.0,
+        "conductor_f2": 0.0,
+        "conductor_f6": 0.0,
+        "conductor_f8": 0.0,
+        "conductor_fd": 0.0,
+        "conductor_fo": 0.0,
+        "conductor_four": 0.0,
+        "conductor_g3": 0.0,
+        "conductor_m": 0.0,
+        "conductor_p4": 0.0,
+        "conductor_rg": 0.0,
+        "conductor_rt": 0.0,
+        "conductor_sl": 0.0,
+        "conductor_ts": 0.0,
+        "conductor_wp60": 0.0,
+        "conductor_xs": 0.0,
+        "fade60": -5129.84,
+        "n01_absorb": 0.0,
+        "n01_ctl_flow": 0.0,
+        "n06_ctl_breadth": -1028.3,
+        "p02_clock": -7994.99,
+        "p05_adaptive": 18714.86,
+        "spot_dc12_t12_1130": 5305.15,
+        "spot_dc12_t12_first": -292.63
+      }
+    }
+  ],
+  "total": {
+    "net": 52295.84,
+    "netExceptThree": -12560.04,
+    "losses": 13,
+    "count": 26,
+    "long": 22,
+    "depth": 6,
+    "complete": 0,
+    "best": 34,
+    "scheduled": 869,
+    "fullWindows": 868,
+    "marked": 818,
+    "strict": 679,
+    "fullStrict": 679,
+    "matched": 679,
+    "impacted": 11
+  },
+  "scope": "Counts of saved publication clocks, actual receipts and historical availability only. No new orders or simulated outcomes."
+}

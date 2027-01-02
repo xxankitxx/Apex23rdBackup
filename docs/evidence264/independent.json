@@ -1,0 +1,12 @@
+{
+ "boundaryJS": {
+  "output": "{\"publications\":30,\"snapshots\":21}\n",
+  "cmd": "node tests/boundary264.cjs $env:APEX_ORIG",
+  "exit": 0
+ },
+ "indflowJS": {
+  "output": "{ frames: 250, late: 26, reference: true }\n",
+  "cmd": "node tests/indflow264.cjs $env:APEX_ORIG",
+  "exit": 0
+ }
+}

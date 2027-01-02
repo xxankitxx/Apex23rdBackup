@@ -1,0 +1,266 @@
+[
+  {
+    "date": "2026-12-28",
+    "held": 4,
+    "rows": 3824,
+    "freshRows": 3149,
+    "freshAtOpen": 4,
+    "freshThroughout": 0,
+    "freshAndPriced": 2286,
+    "faults": {
+      "missing": 3,
+      "regressed": 295,
+      "ahead": 0,
+      "disagree": 0,
+      "printOnly": 352,
+      "receiptOnly": 0,
+      "both": 25
+    },
+    "oneSecondRegressions": 232,
+    "wholeSecondPrints": 3824,
+    "samples": [
+      {
+        "n": 531,
+        "fresh": 378,
+        "firstFreshS": 0,
+        "longestRun": 20,
+        "withBid": 231
+      },
+      {
+        "n": 237,
+        "fresh": 187,
+        "firstFreshS": 0,
+        "longestRun": 42,
+        "withBid": 122
+      },
+      {
+        "n": 66,
+        "fresh": 54,
+        "firstFreshS": 0,
+        "longestRun": 30,
+        "withBid": 30
+      },
+      {
+        "n": 2990,
+        "fresh": 2530,
+        "firstFreshS": 0,
+        "longestRun": 69,
+        "withBid": 1903
+      }
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "held": 2,
+    "rows": 1219,
+    "freshRows": 770,
+    "freshAtOpen": 0,
+    "freshThroughout": 0,
+    "freshAndPriced": 451,
+    "faults": {
+      "missing": 0,
+      "regressed": 115,
+      "ahead": 0,
+      "disagree": 0,
+      "printOnly": 333,
+      "receiptOnly": 0,
+      "both": 1
+    },
+    "oneSecondRegressions": 87,
+    "wholeSecondPrints": 1219,
+    "samples": [
+      {
+        "n": 432,
+        "fresh": 342,
+        "firstFreshS": 1.24,
+        "longestRun": 35,
+        "withBid": 208
+      },
+      {
+        "n": 787,
+        "fresh": 428,
+        "firstFreshS": 2.93,
+        "longestRun": 20,
+        "withBid": 243
+      }
+    ]
+  },
+  {
+    "date": "2026-12-30",
+    "held": 5,
+    "rows": 6976,
+    "freshRows": 5141,
+    "freshAtOpen": 3,
+    "freshThroughout": 0,
+    "freshAndPriced": 2925,
+    "faults": {
+      "missing": 151,
+      "regressed": 307,
+      "ahead": 0,
+      "disagree": 0,
+      "printOnly": 1360,
+      "receiptOnly": 0,
+      "both": 17
+    },
+    "oneSecondRegressions": 307,
+    "wholeSecondPrints": 6976,
+    "samples": [
+      {
+        "n": 1362,
+        "fresh": 1065,
+        "firstFreshS": 0,
+        "longestRun": 51,
+        "withBid": 692
+      },
+      {
+        "n": 1934,
+        "fresh": 1629,
+        "firstFreshS": 0,
+        "longestRun": 66,
+        "withBid": 906
+      },
+      {
+        "n": 1299,
+        "fresh": 890,
+        "firstFreshS": 0,
+        "longestRun": 33,
+        "withBid": 511
+      },
+      {
+        "n": 585,
+        "fresh": 429,
+        "firstFreshS": 1.71,
+        "longestRun": 43,
+        "withBid": 230
+      },
+      {
+        "n": 1796,
+        "fresh": 1128,
+        "firstFreshS": 2.01,
+        "longestRun": 110,
+        "withBid": 586
+      }
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "held": 8,
+    "rows": 6209,
+    "freshRows": 3469,
+    "freshAtOpen": 8,
+    "freshThroughout": 1,
+    "freshAndPriced": 2118,
+    "faults": {
+      "missing": 6,
+      "regressed": 411,
+      "ahead": 0,
+      "disagree": 0,
+      "printOnly": 2321,
+      "receiptOnly": 0,
+      "both": 2
+    },
+    "oneSecondRegressions": 411,
+    "wholeSecondPrints": 6209,
+    "samples": [
+      {
+        "n": 1809,
+        "fresh": 1471,
+        "firstFreshS": 0,
+        "longestRun": 346,
+        "withBid": 865
+      },
+      {
+        "n": 170,
+        "fresh": 169,
+        "firstFreshS": 0,
+        "longestRun": 168,
+        "withBid": 109
+      },
+      {
+        "n": 108,
+        "fresh": 91,
+        "firstFreshS": 0,
+        "longestRun": 43,
+        "withBid": 42
+      },
+      {
+        "n": 552,
+        "fresh": 272,
+        "firstFreshS": 0,
+        "longestRun": 27,
+        "withBid": 174
+      },
+      {
+        "n": 913,
+        "fresh": 431,
+        "firstFreshS": 0,
+        "longestRun": 17,
+        "withBid": 282
+      },
+      {
+        "n": 781,
+        "fresh": 350,
+        "firstFreshS": 0,
+        "longestRun": 24,
+        "withBid": 224
+      },
+      {
+        "n": 1813,
+        "fresh": 622,
+        "firstFreshS": 0,
+        "longestRun": 27,
+        "withBid": 385
+      },
+      {
+        "n": 63,
+        "fresh": 63,
+        "firstFreshS": 0,
+        "longestRun": 63,
+        "withBid": 37
+      }
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "held": 3,
+    "rows": 2955,
+    "freshRows": 1379,
+    "freshAtOpen": 0,
+    "freshThroughout": 0,
+    "freshAndPriced": 788,
+    "faults": {
+      "missing": 0,
+      "regressed": 242,
+      "ahead": 0,
+      "disagree": 0,
+      "printOnly": 1332,
+      "receiptOnly": 0,
+      "both": 2
+    },
+    "oneSecondRegressions": 241,
+    "wholeSecondPrints": 2955,
+    "samples": [
+      {
+        "n": 941,
+        "fresh": 530,
+        "firstFreshS": 1.71,
+        "longestRun": 23,
+        "withBid": 292
+      },
+      {
+        "n": 199,
+        "fresh": 146,
+        "firstFreshS": 6.51,
+        "longestRun": 17,
+        "withBid": 89
+      },
+      {
+        "n": 1815,
+        "fresh": 703,
+        "firstFreshS": 13.37,
+        "longestRun": 18,
+        "withBid": 407
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+{
+ "books": {
+  "started": 1798870780.136096,
+  "ended": 1798870978.6031468,
+  "status": "done",
+  "progress": "3,056 book parity checks / 911 dense publications / premium cases passed"
+ },
+ "boundary": {
+  "started": 1798871197.8769667,
+  "ended": 1798871383.7942183,
+  "status": "done",
+  "progress": "30 generated publications, 21 boundary snapshots and 2500 seeded shifts passed"
+ },
+ "design": {
+  "started": 1798871263.721255,
+  "ended": 1798871575.5351846,
+  "status": "done",
+  "progress": "14,652 warm pairs and both write peaks checked"
+ },
+ "flow": {
+  "started": 1798870974.5583367,
+  "ended": 1798871254.2486815,
+  "status": "done",
+  "progress": "3,939 views matched across three generated checks"
+ },
+ "indflow": {
+  "started": 1798871261.949327,
+  "ended": 1798871552.3300483,
+  "status": "done",
+  "progress": "250 map checks, 26 deferred views, 2,400 seeded maps matched"
+ },
+ "indmodel": {
+  "started": 1798871262.8955414,
+  "ended": 1798871492.6967282,
+  "status": "done",
+  "progress": "5 scripts reviewed, 330 stock reads, 430 model frames, 1104 book frames, 170 priced estimates"
+ },
+ "model": {
+  "started": 1798870974.3701108,
+  "ended": 1798871294.735874,
+  "status": "done",
+  "progress": "556 paired frames, 8 grade groups, 6 model allocation probes"
+ },
+ "record": {
+  "started": 1798870974.761985,
+  "ended": 1798871212.4468536,
+  "status": "done",
+  "progress": "272 new rows and 138 regression rows byte-identical. 38,789 to 3,232 retained reading objects in four samples."
+ },
+ "stock": {
+  "started": 1798870779.9720643,
+  "ended": 1798870952.0619855,
+  "status": "done",
+  "progress": "390 generated publications matched exactly"
+ },
+ "write": {
+  "started": 1798870780.2996526,
+  "ended": 1798870991.1043158,
+  "status": "done",
+  "progress": "2 passes of 2,149 rolling chart comparisons and 276 snapshot limits"
+ }
+}

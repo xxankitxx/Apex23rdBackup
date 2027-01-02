@@ -1,0 +1,12 @@
+{
+ "faultJS": {
+  "output": "{\"checks\":13,\"publications\":21,\"detailRows\":13,\"failures\":7,\"readerRefused\":true,\"prepared\":true}\n",
+  "cmd": "node tests/io265.cjs",
+  "exit": 0
+ },
+ "delayJS": {
+  "output": "{\"injectedDelayMs\":1387,\"heldForMs\":1398.32,\"beforeOpenReturned\":6,\"readyCount\":2,\"publications\":9,\"handlerMs\":[47.366,2.984,3.692,2.337,3.662,1.987,3.634,6.99,6.652]}\n",
+  "cmd": "node tests/snapshot265.cjs",
+  "exit": 0
+ }
+}

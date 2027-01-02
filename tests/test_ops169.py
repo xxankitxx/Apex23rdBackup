@@ -94,6 +94,7 @@ class ObserverTest(unittest.TestCase):
         proc.terminate.assert_not_called()
         r._pending = (proc, 1.)
         r.sent = 1                  # 25 Dec (K6-2): as in tests/test171_ipc.py, a worker that has taken a publication
+        r.accepted_bytes = 1_000_000   # 2 Jan: more than the pipe holds, so the worker has read
         r._check_pipe(8.)
         proc.terminate.assert_not_called()
         r._check_pipe(9.)

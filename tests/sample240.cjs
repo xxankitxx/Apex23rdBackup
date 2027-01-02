@@ -50,7 +50,8 @@ for(let i=0;i<100;i++){
     assert.notEqual(candidate[0],cost[0]);
     if(i%10===0)assert.deepEqual(candidate,cost);
     else assert.notDeepEqual(candidate,cost);
-    assert.equal(current.counts.required,i%10===0?6:12);
+    // At most one solve per budget and cost ladder. Since 2 Jan the observer solves them without this function.
+    assert.ok(current.counts.required<=(i%10===0?6:12));
     assert.equal(current.counts.heldQuote,1);
     assert.equal(current.counts.heldBasis,1);
     assert.equal(current.counts.minutesLeft,1);

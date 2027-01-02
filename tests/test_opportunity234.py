@@ -74,6 +74,24 @@ def test_past_predictions_and_protection_do_not_see_future(evidence):
     assert delta[0] > 0 > delta[1]
 
 
+@pytest.mark.parametrize("kind,measured,pauses", [
+    ("alias", 2, 0), ("absent", 2, 0), ("ahead", 4, 3), ("late", 4, 3),
+    ("restart", 1, 0), ("restartAfter60", 3, 0), ("restartActive", 1, 0), ("lost", 1, 0),
+])
+def test_reconciled_coverage(kind, measured, pauses, evidence):
+    report = review(evidence(kind), DAY)
+    # Two entries at 182 and 301. The first 60s result precedes every interruption.
+    assert report["measured"] == measured and report["due"] == 4
+    assert report["pause_marks"] == pauses
+    assert sum(report["missing_reasons"].values()) == 4 - measured
+    if kind.startswith("restart"):
+        assert not report["continuous"] and report["starts"] == 2
+        assert report["missing_reasons"] == {"Worker restart": 4 - measured}
+    if kind == "restartActive":
+        assert report["checks"]["unresolved_controls"] > 0
+        assert all(any(v["unknown"] for v in group.values()) for group in report["pairs"].values())
+
+
 def test_report_published_in_evolution(evidence):
     path = evidence('fade')
     report = analyze(path.parent.parent,DAY)
@@ -98,7 +116,8 @@ def test_comparable_dates_only(evidence):
 
 @pytest.mark.parametrize("fault",["truncated","missing","sequence","wrong_day","wrong_cash",
                                   "wrong_contract","early_fill","price","tamper_forecast","tamper_delta",
-                                  "wrong_quantity","wrong_worst","wrong_alt_fee","wrong_sale","missing_journal"])
+                                  "wrong_quantity","wrong_worst","wrong_alt_fee","wrong_sale","missing_journal",
+                                  "moved_deadline","instrument","pair_instrument","forged_gap","overcount","cross_reset"])
 def test_ineligible_evidence_never_credited(evidence, tmp_path, fault):
     src=evidence('fade')
     shutil.copytree(src.parent,tmp_path/'evidence')
@@ -113,6 +132,15 @@ def test_ineligible_evidence_never_credited(evidence, tmp_path, fault):
     if fault=='wrong_contract': one('entry')['key']+='C'
     if fault=='early_fill': one('entry')['depthAt']=one('signal')['signal']
     if fault=='price': one('outcome')['net']+=1
+    if fault=='moved_deadline': one('outcome')['due']+=.1
+    if fault=='instrument': one('outcome')['instrument']+=1
+    if fault=='pair_instrument': one('execution_pair')['instrument']+=1
+    if fault=='forged_gap': one('outcome')['gap']=True
+    if fault=='overcount': one('finish')['summary']['marked180']+=1
+    if fault=='cross_reset':
+        i=data.index(one('outcome'))
+        data.insert(i,dict(data[i],kind='reset',why='Continuity break'))
+        for j,r in enumerate(data,1): r['seq']=j
     if fault=='tamper_forecast':
         next(x for x in data if x["kind"]=='entry' and 'expected' in x['model'])['model']['expected']+=1
     if fault=='tamper_delta': one('exit_pair')['delta']+=.01

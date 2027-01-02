@@ -1,0 +1,37 @@
+{
+  "hash": "fbf757ab15293b9e48e6f85f2b118c1f27e5f08a9274c211506318598300c47f",
+  "rows": [
+    {
+      "build": "before",
+      "total": 245.8176,
+      "first": 75.12,
+      "scores": 30.29,
+      "books": 19.01,
+      "record": 0.52
+    },
+    {
+      "build": "after",
+      "total": 347.1361,
+      "first": 67.67,
+      "scores": 26.82,
+      "books": 16.09,
+      "record": 0.32
+    },
+    {
+      "build": "after",
+      "total": 223.6903000000001,
+      "first": 64.08,
+      "scores": 28.82,
+      "books": 13.81,
+      "record": 0.29
+    },
+    {
+      "build": "before",
+      "total": 237.76690000000008,
+      "first": 70.62,
+      "scores": 33.32,
+      "books": 14.23,
+      "record": 0.33
+    }
+  ]
+}

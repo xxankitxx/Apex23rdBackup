@@ -107,9 +107,17 @@
   }
   function schedule(){
     if(pending)return;
-    pending=true;
-    if(document.hidden)sample();
-    else requestAnimationFrame(sample);
+    if(document.hidden){sample();return;}
+    // Measuring all boxes in the price paint forced synchronous layout.
+    // Let the frame present before auditing it. A visibility transition
+    // supersedes a pending sample and must not get counted twice.
+    const ticket=pending={};
+    requestAnimationFrame(()=>{
+      if(pending!==ticket)return;
+      const check=()=>{if(pending===ticket)sample();};
+      if(current?.holding && window.setTimeout)window.setTimeout(check,0);
+      else check();
+    });
   }
   function shown(n){
     if(!n || n.closest('[hidden]'))return false;
@@ -196,6 +204,29 @@
     const label=window.ApexEvidence?.guardCause?.(reason.split(' · ')[2]);
     return label?'\nLast interruption recorded · '+clock(at)+' IST · data guard · '+label:'';
   }
+  // Per visible purchase. This counts updates of the actual amount nodes.
+  // No measurements of geometry, persistence or extra timers in this path.
+  let counterId=null, marks=null;
+  function quoteMark(s,bid,delay){
+    if(document.hidden||current?.publication!==s||!current.holding||!finite(delay)||delay<0)return;
+    if(counterId!==current.id){
+      counterId=current.id;
+      marks=records.get(counterId)?.cashMarks || {updates:0,full:0,past:0,maxDelay:0,maxAge:0};
+    }
+    marks.updates++;
+    marks.maxDelay=Math.max(marks.maxDelay,Math.ceil(delay));
+    if(finite(bid?.rs)){
+      marks.full++;
+      if(finite(bid.ageMs))marks.maxAge=Math.max(marks.maxAge,Math.ceil(bid.ageMs));
+    }else if(bid?.historical)marks.past++;
+  }
+  function markNote(r){
+    const m=r.cashMarks;
+    return m?.updates?'\nLIVE price updates in this tab · '+m.updates+' · full bids '+m.full+
+      ' · dated bids '+m.past+' · price only '+(m.updates-m.full-m.past)+
+      ' · maximum gateway sample to page update '+m.maxDelay+' ms · oldest live bid input '+(m.full?m.maxAge+' ms':'unknown')+
+      '. Includes browser delivery and writing the number. Excludes screen refresh.':'';
+  }
   function describe(r){
     return r.label+'  ·  first render check '+clock(r.firstCheck)+'  ·  first qualified check '+clock(r.gradeCheck)+
       '  ·  rendered '+frac(r.visible,r.eligible)+'  ·  all values in viewport '+frac(r.viewport,r.visible)+'  ·  six numeric '+frac(r.complete,r.eligible)+
@@ -203,7 +234,7 @@
         '  ·  held cells '+frac(r.heldCells||0,r.peerEligible)+'  ·  complete peers '+frac(r.peers,r.peerEligible)+'  ·  first peer check '+clock(r.peerCheck)+'  ·  pre-trigger '+(r.matched?'captured':'unverified'):'')+
       (r.held?'  ·  complete peers in viewport '+frac(r.peerView||0,r.peerEligible)+
         '  ·  six + grade + peers in viewport '+frac(r.allView||0,r.peerEligible):'')+
-      '  ·  longest display gap '+r.longest+'s'+'\nOne call, checked word for word · right on screen '+(r.call||0)+'s · of these no call yet '+(r.noCall||0)+'s · in viewport '+(r.callView||0)+'s · word changed '+(r.words||0)+' time'+(r.words===1?'':'s')+(r.dwell!=null?' · shortest '+r.dwell+'s':'')+availability(r)+guardNote(r);
+      '  ·  longest display gap '+r.longest+'s'+'\nOne call, checked word for word · right on screen '+(r.call||0)+'s · of these no call yet '+(r.noCall||0)+'s · in viewport '+(r.callView||0)+'s · word changed '+(r.words||0)+' time'+(r.words===1?'':'s')+(r.dwell!=null?' · shortest '+r.dwell+'s':'')+availability(r)+guardNote(r)+markNote(r);
   }
   const sample=safe(()=>{
     pending=false;
@@ -327,6 +358,7 @@
     if(c.mode==='live' && finite(c.t) && !c.closed){
       const r=records.get(c.id)||{label:c.label,held:c.holding,fullBoxCheck:true,flags:{},firstNumber:Array(6).fill(null),
         eligible:0,visible:0,qualified:0,complete:0,peerEligible:0,peers:0,longest:0,viewport:0};
+      if(c.holding && counterId===c.id)r.cashMarks=marks;
       const eligible=focus&&!hidden;
       // Folded rows are worked out, not seen: they never count as six numbers on screen.
       markSecond(r,sec,eligible&&!folded,painted,c.mask,
@@ -388,7 +420,7 @@
     if($('proofDetails').open)$('proofBody').textContent=lines.join('\n');
   });
   window.DashboardHealth={
-    report:safe(report),build,
+    report:safe(report),build,quoteMark,
     received:safe(s=>receipts.set(s,Date.now()/1000)),
     tick:safe(message=>{
       if(issue!==message||Math.floor(Date.now()/1000)!==lastSample){issue=message;schedule();}

@@ -1,0 +1,6 @@
+{
+ "arrivalRecheck": "py -3.13 -B research/audits/arrival268.py $env:APEX_ORIG arrivalRecheck 24",
+ "loaderControl": "node tests/loader268.cjs . 24 --reverse",
+ "clockAB": "node tests/clock268.cjs $env:APEX_ORIG",
+ "clockBA": "node tests/clock268.cjs $env:APEX_ORIG --reverse"
+}

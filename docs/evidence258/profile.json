@@ -1,0 +1,808 @@
+{
+  "scope": "Development sample, generated active depth input including startup and fixture preparation. Hit counts are not elapsed times. Before the final aligned ladder change.",
+  "hits": 3719,
+  "busiest": [
+    {
+      "file": "",
+      "name": "",
+      "line": 785,
+      "self": 268
+    },
+    {
+      "file": "latency258.cjs",
+      "name": "",
+      "line": 41,
+      "self": 238
+    },
+    {
+      "file": "",
+      "name": "plain",
+      "line": 1401,
+      "self": 235
+    },
+    {
+      "file": "",
+      "name": "rename",
+      "line": 0,
+      "self": 203
+    },
+    {
+      "file": "",
+      "name": "(garbage collector)",
+      "line": 0,
+      "self": 136
+    },
+    {
+      "file": "",
+      "name": "writeBuffer",
+      "line": 0,
+      "self": 127
+    },
+    {
+      "file": "",
+      "name": "open",
+      "line": 0,
+      "self": 116
+    },
+    {
+      "file": "child_process",
+      "name": "spawnSync",
+      "line": 1176,
+      "self": 108
+    },
+    {
+      "file": "insight-levels.js",
+      "name": "observe",
+      "line": 150,
+      "self": 107
+    },
+    {
+      "file": "insight-research.js",
+      "name": "bookEvents",
+      "line": 722,
+      "self": 77
+    },
+    {
+      "file": "buffer",
+      "name": "utf8Write",
+      "line": 988,
+      "self": 66
+    },
+    {
+      "file": "insight-research.js",
+      "name": "sample",
+      "line": 1233,
+      "self": 62
+    },
+    {
+      "file": "insight-stocks.js",
+      "name": "stocks",
+      "line": 424,
+      "self": 51
+    },
+    {
+      "file": "",
+      "name": "stat",
+      "line": 0,
+      "self": 49
+    },
+    {
+      "file": "insight-flows.js",
+      "name": "orderFlow",
+      "line": 469,
+      "self": 45
+    },
+    {
+      "file": "insight-levels.js",
+      "name": "structure",
+      "line": 499,
+      "self": 42
+    },
+    {
+      "file": "insight-levels.js",
+      "name": "levels.cross",
+      "line": 1522,
+      "self": 41
+    },
+    {
+      "file": "",
+      "name": "",
+      "line": 0,
+      "self": 41
+    },
+    {
+      "file": "insight-stocks.js",
+      "name": "facts",
+      "line": 627,
+      "self": 38
+    },
+    {
+      "file": "",
+      "name": "writeFileUtf8",
+      "line": 0,
+      "self": 34
+    },
+    {
+      "file": "",
+      "name": "object",
+      "line": 1436,
+      "self": 34
+    },
+    {
+      "file": "latency258.cjs",
+      "name": "fixed",
+      "line": 30,
+      "self": 30
+    },
+    {
+      "file": "insight-flows.js",
+      "name": "",
+      "line": 1295,
+      "self": 30
+    },
+    {
+      "file": "rich258.cjs",
+      "name": "enrich",
+      "line": 9,
+      "self": 29
+    },
+    {
+      "file": "insight-flows.js",
+      "name": "heroRows",
+      "line": 172,
+      "self": 28
+    },
+    {
+      "file": "learning254.js",
+      "name": "step",
+      "line": 138,
+      "self": 27
+    },
+    {
+      "file": "",
+      "name": "close",
+      "line": 0,
+      "self": 27
+    },
+    {
+      "file": "",
+      "name": "(program)",
+      "line": 0,
+      "self": 26
+    },
+    {
+      "file": "loader",
+      "name": "wrapSafe",
+      "line": 1819,
+      "self": 26
+    },
+    {
+      "file": "insight-model.js",
+      "name": "",
+      "line": 2,
+      "self": 25
+    },
+    {
+      "file": "insight-model.js",
+      "name": "next",
+      "line": 1367,
+      "self": 24
+    },
+    {
+      "file": "insight-model.js",
+      "name": "assess",
+      "line": 91,
+      "self": 21
+    },
+    {
+      "file": "insight-flows.js",
+      "name": "tell",
+      "line": 969,
+      "self": 21
+    },
+    {
+      "file": "insight-levels.js",
+      "name": "levels",
+      "line": 1492,
+      "self": 20
+    },
+    {
+      "file": "insight-flows.js",
+      "name": "prepare",
+      "line": 1230,
+      "self": 20
+    },
+    {
+      "file": "insight-model.js",
+      "name": "evaluate",
+      "line": 994,
+      "self": 20
+    },
+    {
+      "file": "",
+      "name": "paperStep",
+      "line": 494,
+      "self": 20
+    },
+    {
+      "file": "rich258.cjs",
+      "name": "",
+      "line": 39,
+      "self": 18
+    },
+    {
+      "file": "realm",
+      "name": "compileForInternalLoader",
+      "line": 383,
+      "self": 16
+    },
+    {
+      "file": "insight-model.js",
+      "name": "describe",
+      "line": 491,
+      "self": 16
+    }
+  ],
+  "doc257": [
+    {
+      "file": "timing-1hz",
+      "trial": 0,
+      "width": 8,
+      "enabled": false,
+      "hz": 1,
+      "peak": 20.0402,
+      "index": 60,
+      "seq": 122,
+      "seconds": 60.0,
+      "held": true,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "timing-1hz",
+      "trial": 1,
+      "width": 8,
+      "enabled": true,
+      "hz": 1,
+      "peak": 23.3703,
+      "index": 131,
+      "seq": 264,
+      "seconds": 131.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": 3.0548
+    },
+    {
+      "file": "timing-1hz",
+      "trial": 2,
+      "width": 8,
+      "enabled": true,
+      "hz": 1,
+      "peak": 23.9404,
+      "index": 140,
+      "seq": 282,
+      "seconds": 140.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": 3.1762
+    },
+    {
+      "file": "timing-1hz",
+      "trial": 3,
+      "width": 8,
+      "enabled": false,
+      "hz": 1,
+      "peak": 26.4628,
+      "index": 200,
+      "seq": 402,
+      "seconds": 200.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "timing-1hz",
+      "trial": 4,
+      "width": 150,
+      "enabled": false,
+      "hz": 1,
+      "peak": 17.0558,
+      "index": 167,
+      "seq": 336,
+      "seconds": 167.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "timing-1hz",
+      "trial": 5,
+      "width": 150,
+      "enabled": true,
+      "hz": 1,
+      "peak": 114.2437,
+      "index": 82,
+      "seq": 166,
+      "seconds": 82.0,
+      "held": true,
+      "directStepAtPeak": null,
+      "learningMax": 6.2163
+    },
+    {
+      "file": "timing-1hz",
+      "trial": 6,
+      "width": 150,
+      "enabled": true,
+      "hz": 1,
+      "peak": 30.6131,
+      "index": 132,
+      "seq": 266,
+      "seconds": 132.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": 2.9305
+    },
+    {
+      "file": "timing-1hz",
+      "trial": 7,
+      "width": 150,
+      "enabled": false,
+      "hz": 1,
+      "peak": 35.3585,
+      "index": 157,
+      "seq": 316,
+      "seconds": 157.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "timing-2hz",
+      "trial": 0,
+      "width": 8,
+      "enabled": false,
+      "hz": 2,
+      "peak": 23.1533,
+      "index": 138,
+      "seq": 278,
+      "seconds": 69.0,
+      "held": true,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "timing-2hz",
+      "trial": 1,
+      "width": 8,
+      "enabled": true,
+      "hz": 2,
+      "peak": 29.8684,
+      "index": 260,
+      "seq": 522,
+      "seconds": 130.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": 1.6324
+    },
+    {
+      "file": "timing-2hz",
+      "trial": 2,
+      "width": 8,
+      "enabled": true,
+      "hz": 2,
+      "peak": 23.3147,
+      "index": 284,
+      "seq": 570,
+      "seconds": 142.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": 3.654
+    },
+    {
+      "file": "timing-2hz",
+      "trial": 3,
+      "width": 8,
+      "enabled": false,
+      "hz": 2,
+      "peak": 19.1564,
+      "index": 272,
+      "seq": 546,
+      "seconds": 136.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "timing-2hz",
+      "trial": 4,
+      "width": 150,
+      "enabled": false,
+      "hz": 2,
+      "peak": 29.0075,
+      "index": 121,
+      "seq": 244,
+      "seconds": 60.5,
+      "held": true,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "timing-2hz",
+      "trial": 5,
+      "width": 150,
+      "enabled": true,
+      "hz": 2,
+      "peak": 19.1029,
+      "index": 190,
+      "seq": 382,
+      "seconds": 95.0,
+      "held": true,
+      "directStepAtPeak": null,
+      "learningMax": 1.8732
+    },
+    {
+      "file": "timing-2hz",
+      "trial": 6,
+      "width": 150,
+      "enabled": true,
+      "hz": 2,
+      "peak": 73.3747,
+      "index": 186,
+      "seq": 374,
+      "seconds": 93.0,
+      "held": true,
+      "directStepAtPeak": null,
+      "learningMax": 6.1173
+    },
+    {
+      "file": "timing-2hz",
+      "trial": 7,
+      "width": 150,
+      "enabled": false,
+      "hz": 2,
+      "peak": 21.3186,
+      "index": 372,
+      "seq": 746,
+      "seconds": 186.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "timing-5hz",
+      "trial": 0,
+      "width": 8,
+      "enabled": false,
+      "hz": 5,
+      "peak": 30.4207,
+      "index": 610,
+      "seq": 1222,
+      "seconds": 122.0,
+      "held": true,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "timing-5hz",
+      "trial": 1,
+      "width": 8,
+      "enabled": true,
+      "hz": 5,
+      "peak": 23.4454,
+      "index": 390,
+      "seq": 782,
+      "seconds": 78.0,
+      "held": true,
+      "directStepAtPeak": null,
+      "learningMax": 2.8065
+    },
+    {
+      "file": "timing-5hz",
+      "trial": 2,
+      "width": 8,
+      "enabled": true,
+      "hz": 5,
+      "peak": 34.1992,
+      "index": 650,
+      "seq": 1302,
+      "seconds": 130.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": 7.743
+    },
+    {
+      "file": "timing-5hz",
+      "trial": 3,
+      "width": 8,
+      "enabled": false,
+      "hz": 5,
+      "peak": 55.5094,
+      "index": 840,
+      "seq": 1682,
+      "seconds": 168.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "timing-5hz",
+      "trial": 4,
+      "width": 150,
+      "enabled": false,
+      "hz": 5,
+      "peak": 36.5823,
+      "index": 680,
+      "seq": 1362,
+      "seconds": 136.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "timing-5hz",
+      "trial": 5,
+      "width": 150,
+      "enabled": true,
+      "hz": 5,
+      "peak": 32.0463,
+      "index": 1030,
+      "seq": 2062,
+      "seconds": 206.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": 3.584
+    },
+    {
+      "file": "timing-5hz",
+      "trial": 6,
+      "width": 150,
+      "enabled": true,
+      "hz": 5,
+      "peak": 23.1041,
+      "index": 780,
+      "seq": 1562,
+      "seconds": 156.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": 2.6534
+    },
+    {
+      "file": "timing-5hz",
+      "trial": 7,
+      "width": 150,
+      "enabled": false,
+      "hz": 5,
+      "peak": 26.3435,
+      "index": 332,
+      "seq": 666,
+      "seconds": 66.4,
+      "held": true,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "profile-1hz",
+      "trial": 0,
+      "width": 8,
+      "enabled": false,
+      "hz": 1,
+      "peak": 52.2904,
+      "index": 60,
+      "seq": 122,
+      "seconds": 60.0,
+      "held": true,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "profile-1hz",
+      "trial": 1,
+      "width": 8,
+      "enabled": true,
+      "hz": 1,
+      "peak": 35.4759,
+      "index": 40,
+      "seq": 82,
+      "seconds": 40.0,
+      "held": true,
+      "directStepAtPeak": 4.2366,
+      "learningMax": 5.7772
+    },
+    {
+      "file": "profile-1hz",
+      "trial": 2,
+      "width": 8,
+      "enabled": true,
+      "hz": 1,
+      "peak": 36.3108,
+      "index": 41,
+      "seq": 84,
+      "seconds": 41.0,
+      "held": true,
+      "directStepAtPeak": 3.9734,
+      "learningMax": 3.9734
+    },
+    {
+      "file": "profile-1hz",
+      "trial": 3,
+      "width": 8,
+      "enabled": false,
+      "hz": 1,
+      "peak": 13.1715,
+      "index": 144,
+      "seq": 290,
+      "seconds": 144.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "profile-1hz",
+      "trial": 4,
+      "width": 150,
+      "enabled": false,
+      "hz": 1,
+      "peak": 73.7265,
+      "index": 15,
+      "seq": 32,
+      "seconds": 15.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "profile-1hz",
+      "trial": 5,
+      "width": 150,
+      "enabled": true,
+      "hz": 1,
+      "peak": 24.7635,
+      "index": 187,
+      "seq": 376,
+      "seconds": 187.0,
+      "held": false,
+      "directStepAtPeak": 0.9619,
+      "learningMax": 2.008
+    },
+    {
+      "file": "profile-1hz",
+      "trial": 6,
+      "width": 150,
+      "enabled": true,
+      "hz": 1,
+      "peak": 33.2956,
+      "index": 165,
+      "seq": 332,
+      "seconds": 165.0,
+      "held": false,
+      "directStepAtPeak": 0.7167,
+      "learningMax": 2.258
+    },
+    {
+      "file": "profile-1hz",
+      "trial": 7,
+      "width": 150,
+      "enabled": false,
+      "hz": 1,
+      "peak": 69.0209,
+      "index": 15,
+      "seq": 32,
+      "seconds": 15.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "profile-2hz",
+      "trial": 0,
+      "width": 8,
+      "enabled": false,
+      "hz": 2,
+      "peak": 65.5925,
+      "index": 336,
+      "seq": 674,
+      "seconds": 168.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "profile-2hz",
+      "trial": 1,
+      "width": 8,
+      "enabled": true,
+      "hz": 2,
+      "peak": 34.2599,
+      "index": 120,
+      "seq": 242,
+      "seconds": 60.0,
+      "held": true,
+      "directStepAtPeak": 2.2078,
+      "learningMax": 2.2078
+    },
+    {
+      "file": "profile-2hz",
+      "trial": 2,
+      "width": 8,
+      "enabled": true,
+      "hz": 2,
+      "peak": 31.2764,
+      "index": 190,
+      "seq": 382,
+      "seconds": 95.0,
+      "held": true,
+      "directStepAtPeak": 1.4345,
+      "learningMax": 4.5389
+    },
+    {
+      "file": "profile-2hz",
+      "trial": 3,
+      "width": 8,
+      "enabled": false,
+      "hz": 2,
+      "peak": 118.9927,
+      "index": 300,
+      "seq": 602,
+      "seconds": 150.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "profile-2hz",
+      "trial": 4,
+      "width": 150,
+      "enabled": false,
+      "hz": 2,
+      "peak": 80.2518,
+      "index": 294,
+      "seq": 590,
+      "seconds": 147.0,
+      "held": false,
+      "directStepAtPeak": null,
+      "learningMax": null
+    },
+    {
+      "file": "profile-2hz",
+      "trial": 5,
+      "width": 150,
+      "enabled": true,
+      "hz": 2,
+      "peak": 25.8481,
+      "index": 154,
+      "seq": 310,
+      "seconds": 77.0,
+      "held": true,
+      "directStepAtPeak": 0.9457,
+      "learningMax": 8.8669
+    },
+    {
+      "file": "profile-2hz",
+      "trial": 6,
+      "width": 150,
+      "enabled": true,
+      "hz": 2,
+      "peak": 91.6477,
+      "index": 434,
+      "seq": 870,
+      "seconds": 217.0,
+      "held": false,
+      "directStepAtPeak": 2.0255,
+      "learningMax": 2.5893
+    },
+    {
+      "file": "profile-2hz",
+      "trial": 7,
+      "width": 150,
+      "enabled": false,
+      "hz": 2,
+      "peak": 59.4248,
+      "index": 94,
+      "seq": 190,
+      "seconds": 47.0,
+      "held": true,
+      "directStepAtPeak": null,
+      "learningMax": null
+    }
+  ]
+}

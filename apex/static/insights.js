@@ -36,23 +36,39 @@
     const t=clockNow(),received=window.ApexTrade?.marketTime?.(s,Date.now());
     return Number.isFinite(received)?Math.max(t,received):t;
   }
-  function saleTick() {
+  function saleTick(direct=null) {
     if(!model?.saleLine) return;
     const s=state, held=s?.mode==='live' && !!s.pos && s.phase!=='CLOSED' && s.feed!=='DONE';
-    // One contract per publication. No fetching, work on raw ticks, new
-    // timers or rescoring. The depth can still arrive if the observer stalls.
+    // Cache the slower publication check. A held tick revalues this one
+    // position without fetching a snapshot or rebuilding any scores.
     if(saleFrame!==s){
       saleFrame=s;bidPreview=null;
       if(held)try{bidPreview=window.ApexHeldSale?.(s);}catch{/* the published sale remains independent */}
     }
-    const v=model.saleLine(sale,held?s:null,held?frame?.pack:null,held?bidNow(s):NaN,bidPreview,
-      held?window.ApexTrade?.bidSample?.(s.pos):null);
+    let now=held?bidNow(s):NaN;
+    // Date.now() is millisecond-quantised and the state and price sockets
+    // can straddle its boundary. Use the actual packet sample as a lower
+    // bound only for that rounding error. Neither book stamp can exceed it.
+    if(direct && direct.sample>now && direct.sample-now<=.002)now=direct.sample;
+    if(direct)direct.preview=window.ApexHeldSale?.(s,direct,direct.book,direct.sample,now);
+    const v=model.saleLine(sale,held?s:null,held&&!direct?frame?.pack:null,now,direct?null:bidPreview,
+      held?direct||window.ApexTrade?.bidSample?.(s.pos):null);
     sale=v.keep;
     saleView=v.view;
-    if(!saleBox) return;
-    saleBox.hidden=!held;
-    text(saleBox,v.text);
-    if(saleBox.dataset.tone!==v.tone) saleBox.dataset.tone=v.tone;
+    if(saleBox){
+      saleBox.hidden=!held;
+      text(saleBox,v.text);
+      if(saleBox.dataset.tone!==v.tone) saleBox.dataset.tone=v.tone;
+    }
+    return saleView;
+  }
+  function tickSale(s,tick,book,sample){
+    if(s!==state||!s?.pos||!tick||!book||!Number.isFinite(sample))return null;
+    return saleTick({...tick,book,sample});
+  }
+  function currentSale(s){
+    if(s!==state||s!==saleFrame||!s?.pos||!saleView)return null;
+    return {...saleView,ageMs:Number.isFinite(saleView.at)?Math.ceil(1000*(bidNow(s)-saleView.at)):null};
   }
   const setting='apex.marketEvidence.hidden';
   try {classic=localStorage.getItem(setting)==='1';} catch { /* private window */ }
@@ -247,7 +263,7 @@
   // Every row keeps the version of the call it was taken under (none saved = version 1). Only this version's trades are
   // counted: a changed weight is a different call.
   const callVersion=callCfg.version||1;
-  let ledgerRows=null, ledgerSig='';
+  let ledgerRows=null, ledgerSig='', ledgerLine=null;
   function recordLoad() {
     if(ledgerRows) return ledgerRows;
     ledgerRows={};
@@ -286,34 +302,43 @@
       if(!old && r.k) row.k=r.k;
       if(Number.isFinite(r.money) && row.m!==r.money){ row.m=r.money; changed=true; }
     }
-    if(changed) try { localStorage.setItem(recordKey,JSON.stringify({v:1,trades:rows})); } catch { /* memory only */ }
+    if(changed){
+      ledgerLine=null;
+      try { localStorage.setItem(recordKey,JSON.stringify({v:1,trades:rows})); } catch { /* memory only */ }
+    }
     return rows;
   }
   const rupees=n=>(n>0?'+':n<0?'−':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN');
   function recordLine(s) {
     const rows=recordUpdate(s,frame?.reviews), day=typeof s?.now==='string'?s.now.slice(0,10):'';
+    // Settlements, late upgrades and newly known money invalidate the
+    // summary in recordUpdate. A date change also changes today's counts.
+    if(ledgerLine?.day===day)return ledgerLine.html;
+    const trades=Object.values(rows);
     const sum=only=>{
       const c={take:[0,0],cheaper:[0,0],away:[0,0]};
-      for(const r of Object.values(rows)) if(c[r.b] && !r.k && r.v===callVersion && (!only || r.d===day)){ c[r.b][1]++; c[r.b][0]+=r.w; }
+      for(const r of trades) if(c[r.b] && !r.k && r.v===callVersion && (!only || r.d===day)){ c[r.b][1]++; c[r.b][0]+=r.w; }
       return c;
     };
     // Money beside the wins: a high share of small wins can still lose. Shown only when every counted trade has its money.
     const WORD={take:'TAKE',cheaper:'NO CLEAR LEAD',away:'STAY AWAY'}, paid=['take','cheaper','away'].map(b=>{
-      const x=Object.values(rows).filter(r=>r.b===b && !r.k && r.v===callVersion);
+      const x=trades.filter(r=>r.b===b && !r.k && r.v===callVersion);
       return [b,x.length && x.every(r=>Number.isFinite(r.m)) ? x.map(r=>r.m) : null];
     }).filter(q=>q[1]);
     const cash=paid.map(([b,x])=>WORD[b]+' '+rupees(x.reduce((n,m)=>n+m,0))).join(' · ');
     // docs/194 row 78: a sum hides its losses. How many trades of each word lost, their average and the worst one.
     const lost=paid.map(([b,x])=>[b,x.filter(m=>m<0)]).filter(q=>q[1].length).map(([b,l])=>WORD[b]+' '+l.length+', '+
       (l.length>1?'average '+rupees(l.reduce((n,m)=>n+m,0)/l.length)+', worst '+rupees(Math.min(...l)):rupees(l[0]))).join(' · ');
-    const mine=Object.values(rows).filter(r=>r.v===callVersion), late=mine.filter(r=>r.k==='late').length, none=mine.filter(r=>r.k==='missing'||!r.k&&r.b==='none').length;
+    const mine=trades.filter(r=>r.v===callVersion), late=mine.filter(r=>r.k==='late').length, none=mine.filter(r=>r.k==='missing'||!r.k&&r.b==='none').length;
     const left=[late?late+' first read late':'',none?none+' without a call':''].filter(Boolean).join(' · ');
-    const older=Object.values(rows).filter(r=>r.v!==callVersion).length;
+    const older=trades.length-mine.length;
     const all=sum(false), today=sum(true), n=c=>c.take[1]+c.cheaper[1]+c.away[1];
     const say=c=>`TAKE ${c.take[0]} won of ${c.take[1]} · NO CLEAR LEAD ${c.cheaper[0]} won of ${c.cheaper[1]} · STAY AWAY ${c.away[0]} won of ${c.away[1]}`;
-    return `<div class="ins-call-record" title="Account trades entered while the call showed each state, and how many ended up after charges. The state is the call within 2 seconds of the purchase. It never decided a trade. Kept in this browser."><small>Its own record</small>`+
+    const html=`<div class="ins-call-record" title="Account trades entered while the call showed each state, and how many ended up after charges. The state is the call within 2 seconds of the purchase. It never decided a trade. Kept in this browser."><small>Its own record</small>`+
       `<span>${say(all)}</span>${cash?`<span>after charges · ${cash}</span>`:''}${lost?`<span>losing trades · ${lost}</span>`:''}<span class="ins-call-today">today · ${say(today)}</span>`+
       (n(all)<20?`<em>${n(all)?'Only '+n(all)+' trade'+(n(all)===1?'':'s')+' counted':'No trade counted yet'} · the call is unproven</em>`:'')+(left?`<span class="ins-call-today">not counted: ${left}</span>`:'')+(older?`<span class="ins-call-today">${older} under an older version of the call, not counted here</span>`:'')+'</div>';
+    ledgerLine={day,html};
+    return html;
   }
   // The six-row score in the fold: a valid one stays, with its age, while the next is momentarily missing.
   function steadyNow() {
@@ -1503,6 +1528,6 @@
     jump('marketEvidence');
   });
   menu(); nav.hidden=false;
-  window.ApexInsights={update,pause,checkAge,view:viewNow,show(){jump('marketEvidence');}};
+  window.ApexInsights={update,pause,checkAge,view:viewNow,tickSale,currentSale,show(){jump('marketEvidence');}};
   if(typeof S!=='undefined' && S) update(S);
 })();

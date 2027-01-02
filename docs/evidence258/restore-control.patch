@@ -1,0 +1,788 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -71,10 +71,7 @@
+     const parts=a.recordEnd==null?'':' scores/books/record '+[
+       a.scoreEnd-a.scoreStart,a.booksEnd-a.scoreEnd,a.recordEnd-a.booksEnd
+     ].map(v=>v.toFixed(2)).join('/');
+-    // These are subdivisions, never additions, of books and encode.
+-    const research=a.learnEnd==null?'':' (books include learning '+(a.learnEnd-a.learnStart).toFixed(2)+' ms)';
+-    const pack=a.packEnd==null||!a[8]?'':' pack/serialize '+(a.packEnd-a[7]).toFixed(2)+'/'+(a[8]-a.packEnd).toFixed(2);
+-    return ' · '+label+' '+t.worst.toFixed(2)+' ms ('+a.width+' rows)'+peakParts(t)+parts+research+pack;
++    return ' · '+label+' '+t.worst.toFixed(2)+' ms ('+a.width+' rows)'+peakParts(t)+parts;
+   }
+   function summary(){
+     const t=tally,secs=Math.max(1,(mono()-t.since)/1000);
+@@ -394,16 +391,14 @@
+         prev?.day===last?.day?prev:null);
+     }catch(e){note('Evolution comparison withheld · '+where(e));}
+   }
+-  function step254(s,f,terminal,details){
++  function step254(s,f,terminal){
+     if(!lab254)return;
+     const fault=gaps+ageRejected+reordered+inputRejected+seqResets;
+     let rows;
+     try{
+-      if(details)details.learnStart=performance.now();
+       rows=lab254.step(s,f,{terminal,sequenceBreak:retry254||!!seq254&&(fault254!==fault||previousSeq!==seq254+2),
+         heroes:premiumLab?.publishedRows?.(s),events:setup254,external:news254,
+         unavailable:books.length!==8||books.some(b=>b.account.snapshot().disabled)||studyView?.disabled||forwardView?.disabled});
+-      if(details)details.learnEnd=performance.now();
+     }catch(e){
+       retry254=true;
+       if(++errors254<=3||terminal)note('Evolution observation failed · '+where(e));
+@@ -494,7 +489,7 @@
+       paperDirty=true;
+     }
+   }
+-  function paperStep(s,terminal,f,details){
++  function paperStep(s,terminal,f){
+     if(!books.length)return;
+     const t=s.published_s, ranks=recentSR.snapshot();
+     if(srObserver&&t<=srObserver.lastAt)return;
+@@ -550,7 +545,7 @@
+     }
+     forwardStep(s,f,terminal);
+     studyStep(s,f,terminal);
+-    step254(s,f,terminal,details);
++    step254(s,f,terminal);
+     if(receiptDue){
+       // One receipt per startup, after journals are open and every account has
+       // consumed its first publication. A process existing is insufficient.
+@@ -863,7 +858,7 @@
+       // Persist both summaries with the next ordinary snapshot.
+       extremes.observe(s,f.current);
+       try{recentSR.observe(s,f.current);}catch(e){recordFault(e);}
+-      paperStep(s,terminal,f,detailTiming?tm:null);
++      paperStep(s,terminal,f);
+       if(detailTiming)tm.booksEnd=performance.now();
+       // Memory only, and never a reason to lose the row or the snapshot.
+       try{record.note(s,f,s.pos?win.apexPanelData:flatPanel,seq,now,calc.recovery?.());}catch(e){recordFault(e);}
+@@ -1025,8 +1020,28 @@
+       // Keep this generation marker last. The gateway checks both ends of
+       // the envelope even when a stale file has a recent modification time.
+       pack.worker=worker;
+-      if(detailTiming)tm.packEnd=performance.now();
+-      const bytes=boundedSnapshot(pack,encode,books,premiumLab,1500000,sec);
++      // Encode once: the same bytes are measured and written.
++      let bytes=encode(pack,sec);
++      if(pack.studies&&bytes.length>1500000){delete pack.studies;bytes=encode(pack,sec);}
++      if(pack.opportunity&&bytes.length>1500000){delete pack.opportunity;bytes=encode(pack,sec);}
++      // Protect the existing charts and raw account under payload pressure.
++      // Omitting a UI copy cannot affect either account or its event journal.
++      if(premiumLab&&bytes.length>1500000){
++        for(const b of books)if(b.lab)delete pack[b.field];
++        delete pack.premium;bytes=encode(pack,sec);
++      }
++      for(const b of books)if(b.level && bytes.length>1500000 && pack[b.field]){delete pack[b.field];bytes=encode(pack,sec);}
++      if(bytes.length>1500000 && pack.srPaperWeighted){
++        delete pack.srPaperWeighted;delete pack.srObserver;bytes=encode(pack,sec);
++      }
++      if(pack.chartInput && bytes.length>1500000){
++        delete pack.chartInput;bytes=encode(pack,sec);
++      }
++      // Keep the established dashboard available even if its optional
++      // additions would exceed the gateway's payload limit.
++      if(bytes.length>1500000 && pack.srPaper){delete pack.srPaper;bytes=encode(pack,sec);}
++      if(bytes.length>1500000 && pack.srHistory){delete pack.srHistory;bytes=encode(pack,sec);}
++      if(bytes.length>1500000)throw Error('snapshot limit');
+       tm[8]=performance.now();
+       cancelSwap();
+       fs.writeFileSync(tmp,bytes);
+@@ -1399,18 +1414,8 @@
+   const flush=()=>{if(text){room(text.length*3);n+=out.write(text,n,'utf8');text='';}};
+   // Finite numbers have the same ECMAScript decimal representation in JSON
+   // (including -0). Leave escaping and non-finite values to the standard writer.
+-  // Only bounded short string literals. The key is the actual value,
+-  // never a strike, price lookup or a previous snapshot's object.
+-  const quoted=new Map();
+   const plain=v=>{
+-    if(v===null){text+='null';return;}
+-    if(typeof v==='boolean'||Number.isFinite(v)){text+=v;return;}
+-    if(typeof v==='string'&&v.length<=64){
+-      let s=quoted.get(v);
+-      if(s===undefined){s=JSON.stringify(v);if(quoted.size<128)quoted.set(v,s);}
+-      text+=s;return;
+-    }
+-    text+=JSON.stringify(v);
++    text+=v===null?'null':typeof v==='boolean'||Number.isFinite(v)?v:JSON.stringify(v);
+   };
+   // The first time through `print`, after that a copy of those bytes. For this snapshot only.
+   function once(o,print){
+@@ -1469,33 +1474,7 @@
+     if(r.id==='flow')plain(r);
+     else once(r,r.facts&&r.id!=='anchor'?fields:plain);
+   };
+-  // Detailed rows still share fact tables with analysis. In compact
+-  // readings, the last three rows often have identical object identities
+-  // for every strike on a side. Reuse just that contiguous byte range.
+-  // A change to any one of the rows takes the ordinary serialization path.
+-  const tails=new Map();
+-  function candidateRows(a){
+-    if(a.length!==6||a[0]?.facts||!a[3]||!a[4]||!a[5])return list(a,row);
+-    const prior=tails.get(a[3]);
+-    if(!prior||prior.structure!==a[4]||prior.sellers!==a[5]){
+-      list(a,row);
+-      const first=seen.get(a[3]),mid=seen.get(a[4]),last=seen.get(a[5]);
+-      if(first&&mid&&last&&first[1]+1===mid[0]&&mid[1]+1===last[0])
+-        tails.set(a[3],{structure:a[4],sellers:a[5],from:first[0],to:last[1]});
+-      return;
+-    }
+-    text+='[';
+-    for(let i=0;i<3;i++){
+-      const r=a[i];
+-      if(r!==null&&typeof r==='object')row(r);else plain(r===undefined?null:r);
+-      text+=',';
+-    }
+-    flush();
+-    const len=prior.to-prior.from;
+-    room(len);out.copyWithin(n,prior.from,prior.to);n+=len;
+-    text+=']';
+-  }
+-  const readingParts={rows:candidateRows};
++  const readingParts={rows:a=>list(a,row)};
+   const reading=r=>object(r,readingParts);
+   // The held reading is a single contract. Its two large shared fact tables
+   // were already printed in analysis. Other rows need no per-field walk,
+@@ -1545,69 +1524,11 @@
+     candidates:a=>list(a,pair(reading))};
+   return pack=>{
+     n=0;text='';
+-    try{object(pack,top);flush();}finally{seen.clear();tails.clear();}
++    try{object(pack,top);flush();}finally{seen.clear();}
+     return out.subarray(0,n);
+   };
+ }
+-// Only an oversized envelope needs this pass. Its top-level fields are
+-// independent JSON values. Locate their original UTF-8 spans once and
+-// compact in place, in the same omission order as the dashboard contract.
+-// No re-encoding, parsing market values or dropping a journal receipt.
+-function boundedSnapshot(pack,encode,books,premiumLab,limit=1500000,sec){
+-  const bytes=encode(pack,sec);
+-  if(bytes.length<=limit)return bytes;
+-  const fields=new Map();
+-  let start=1,depth=0,quoted=false;
+-  for(let i=1;i<bytes.length;i++){
+-    const c=bytes[i];
+-    if(quoted){
+-      if(c===92)i++;
+-      else if(c===34)quoted=false;
+-    }else if(c===34)quoted=true;
+-    else if(c===123||c===91)depth++;
+-    else if(!depth&&(c===44||c===125)){
+-      if(i>start){
+-        // JSON keys may contain colons and escapes. Only decode the key.
+-        let end=start+1;
+-        while(end<i&&bytes[end]!==34){if(bytes[end]===92)end++;end++;}
+-        if(bytes[start]!==34||bytes[end+1]!==58)throw Error('invalid snapshot key');
+-        fields.set(JSON.parse(bytes.toString('utf8',start,end+1)),[start,i]);
+-      }
+-      start=i+1;
+-    }else if(c===125||c===93)depth--;
+-  }
+-  let size=bytes.length;
+-  const drop=k=>{
+-    const span=fields.get(k);
+-    if(span){
+-      size-=span[1]-span[0]+(fields.size>1?1:0);
+-      fields.delete(k);
+-    }
+-    delete pack[k];
+-  };
+-  if(pack.studies)drop('studies');
+-  if(size>limit&&pack.opportunity)drop('opportunity');
+-  if(size>limit&&premiumLab){
+-    for(const b of books)if(b.lab)drop(b.field);
+-    drop('premium');
+-  }
+-  for(const b of books)if(size>limit&&b.level&&pack[b.field])drop(b.field);
+-  if(size>limit&&pack.srPaperWeighted){drop('srPaperWeighted');drop('srObserver');}
+-  if(size>limit&&pack.chartInput)drop('chartInput');
+-  if(size>limit&&pack.srPaper)drop('srPaper');
+-  if(size>limit&&pack.srHistory)drop('srHistory');
+-  if(size>limit)throw Error('snapshot limit');
+-  let n=1;
+-  for(const [from,to] of fields.values()){
+-    if(n>1)bytes[n++]=44;
+-    if(n!==from)bytes.copyWithin(n,from,to);
+-    n+=to-from;
+-  }
+-  bytes[n++]=125;
+-  if(n!==size)throw Error('invalid snapshot size');
+-  return bytes.subarray(0,n);
+-}
+-module.exports={identity,main,encoder,recorder,overlap,boundedSnapshot};
++module.exports={identity,main,encoder,recorder,overlap};
+ if(require.main===module){
+   const background=(fn,ms)=>{const h=setInterval(fn,ms);h.unref?.();return h;};
+   main(process.argv[2],process.argv[3],process.argv[4],{set:(fn,ms)=>setTimeout(fn,ms),clear:h=>clearTimeout(h),every:background});
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -148,14 +148,8 @@
+     if(kept>48)zones.length=48;
+   }
+   function observe(s, now, px, id='FUT', ctx=null, charts=desks) {
+-    // Up to 50 cash charts and the index use the same two session keys.
+-    // Only the worker owns an immutable publication. A fresh object is
+-    // installed before every call chain and discarded in its finally block.
+-    const active=window.observerInputs;
+-    const inputs=active?.state===s ? active : null;
+-    const hard=inputs?.levelHard??[s.now.slice(0,10),s.w0,s.mode].join('/');
+-    const soft=inputs?.levelSoft??[s.reconnects,s.blackout?.gaps_today].join('/');
+-    if(inputs && inputs.levelHard===undefined){inputs.levelHard=hard;inputs.levelSoft=soft;}
++    const hard=[s.now.slice(0,10),s.w0,s.mode].join('/');
++    const soft=[s.reconnects,s.blackout?.gaps_today].join('/');
+     let d=charts.get(id);
+     // The feed accepts an exchange stamp up to two seconds older (feed_core.py px_ok).
+     // A publication-clock rewind must never borrow a test from the future.
+@@ -347,8 +341,7 @@
+     }
+     if(cur)for (const [name,level] of cur) add(level,name);
+     add(below,'round');
+-    // add() is idempotent when both nearest grid points coincide.
+-    if(above!==below)add(above,'round');
++    add(above,'round');
+     // Two complete 15-second buckets on each shoulder. A swing becomes
+     // knowable only on closure of the second bucket to its right.
+     const index = Math.floor(now / 15);
+@@ -412,13 +405,8 @@
+       return out;
+     }
+     function nearest(side) {
+-      // Preserve the exact nearest-first and tie ordering. Most new
+-      // charts have no reactions, so avoid predicates on every empty zone.
+-      for(const z of d.zones){
+-        if(!z.reactions.length || !((px-z.p)*side>=0))continue;
+-        for(const r of z.reactions)if(r.side===side)return rate(z,side);
+-      }
+-      return null;
++      const z = d.zones.find(z => (px - z.p) * side >= 0 && z.reactions.some(r => r.side === side));
++      return z ? rate(z,side) : null;
+     }
+     d.sup = nearest(1);
+     d.res = nearest(-1);
+--- a/apex/static/insight-flows.js
++++ b/apex/static/insight-flows.js
+@@ -188,15 +188,10 @@
+         const named=r.key.slice(prefix.length);
+         if(/^\d+\|(CE|PE)$/.test(named)) rows.set(named.replace('|',''),null);
+       }
+-      if(r.id!=null){
+-        // The concatenated identity above can never be undefined. Keep the
+-        // first mapping even on a conflict, including out-of-band tokens.
+-        const prior=ids.get(r.id);
+-        if(prior!==undefined && prior!==id){
+-          rows.set(prior,null); rows.set(id,null); continue;
+-        }
+-        if(prior===undefined)ids.set(r.id,id);
+-      }
++      if(r.id!=null && ids.has(r.id) && ids.get(r.id)!==id) {
++        rows.set(ids.get(r.id),null); rows.set(id,null); continue;
++      }
++      if(r.id!=null) ids.set(r.id,id);
+       if(!strikeOK(r.strike)||(r.rr!=='CE'&&r.rr!=='PE'))continue;
+       const value=rows.has(id) || !validATM || Math.abs(r.strike-s.atm)>2*step ||
+         r.id!=null && !rowID(r.id) || r.expiry!=null && r.expiry!==s.w0 ||
+@@ -529,13 +524,6 @@
+     const unavailable=moved ? 'ATM moved; queue history for ' + leg + ' restarts for 10 s.' :
+       'Need matching fresh prices and order counts for ' + leg + ' now and about 10 seconds earlier.';
+     if (!old) return Object.assign(missing('Building queue history',unavailable,items),meta);
+-    // No joined queue in this publication. The size, freshness and held
+-    // diagnostics above still belong to this exact leg. Do not construct
+-    // and then discard eight peer labels for each candidate. A measured
+-    // zero (including a quiet book) is an answer and takes the normal path.
+-    const heldOnly=strict && r?.observerHeld;
+-    if(heldOnly) items.push('Held quote outside the engine band. Size and history only. Its 40% of flow is unanswered.');
+-    if(!now.changes.size && future===null) return Object.assign(missing('Depth unavailable',unavailable,items),meta);
+     // The selected book owns 40%. Its own queue cannot reappear in the
+     // 35% peer panel, even when it is also ATM or a reference contract.
+     let pos=0,neg=0,q=0,signed=0,plain=0;
+@@ -546,20 +534,18 @@
+       if(kind==='unverified') plain+=w*Math.abs(x); else signed+=w*Math.abs(x);
+     };
+     // The observer can verify the held bid and continuity, never its signed flow.
+-    if(!heldOnly)add(own,.40,kind?.kind);
++    const heldOnly=strict && r?.observerHeld;
++    if(heldOnly) items.push('Held quote outside the engine band. Size and history only. Its 40% of flow is unanswered.');
++    else add(own,.40,kind?.kind);
+     const peers=now.peerBand??=peerBand(now);
+     let slots=peers.length;
+     for(const peer of peers)if(peer.key===leg)slots--;
+     let count=0;
+-    // Strikes outside the eight references see identical text on each side.
+-    // Share only the immutable string, never a returned array or a vote.
+-    const allPeers=slots===peers.length;
+-    let labels=allPeers ? now.peerLabels[side] : null;
+-    const names=labels==null?[]:null;
++    const names=[];
+     for(const peer of peers) {
+       if(peer.key===leg)continue;
+       const same=peer.rr===side;
+-      if(names)names.push(same?peer.same:peer.opposite);
++      names.push(same?peer.same:peer.opposite);
+       if(peer.x===null)continue;
+       add(same?peer.x:-peer.x,.35/slots,peer.kind);count++;
+     }
+@@ -575,12 +561,8 @@
+     if(adjustedFuture) items.push('Futures · '+kindWord(now.futureKind.kind)+'. The feed carries queue classes for the futures and no signed rate, so its 25% rests on price following the queue alone.');
+     if(kind) items.push('Class of the '+leg+' change · '+kindWord(kind.kind)+(kind.kind==='quiet'?' · no trade in the window, a valid zero':
+       kind.kind==='unverified'?' · signed prints not published':kind.buy!=null?' · engine rates buy '+kind.buy+'/s, sell '+kind.sell+'/s, averaged with a ten-second half-life, may include older prints':'')+'.');
+-    if(names){
+-      labels=names.join(' · ');
+-      if(allPeers)now.peerLabels[side]=labels;
+-    }
+     items.push(`Direction-adjusted queue response · ${leg} ${heldOnly?'quote only':own===null?'missing':sign(own,0)} · futures ${adjustedFuture===null?'missing':sign(adjustedFuture,0)}.`,
+-      labels,'Target 40%, other premiums 35%, futures 25%. Measures change, so sustained imbalances can read zero. Volume cannot identify a particular fill or buyer.');
++      names.join(' · '),'Target 40%, other premiums 35%, futures 25%. Measures change, so sustained imbalances can read zero. Volume cannot identify a particular fill or buyer.');
+     const x=now.changes.get(leg);
+     const face=heldOnly?'Held quote only · peer and futures flow':own===null ? 'Waiting for queue history' : {aggression:x>0?'Buyers lifting the ask':x<0?'Sellers hitting the bid':'Call and put moved together',
+       unverified:'Price followed, trades unproven',withdrawal:'Orders cancelled, not traded',build:'New orders, nothing traded',
+@@ -1249,7 +1231,7 @@
+     // Per publication only. Never retain a linked chain of frame objects.
+     const futureKind=judge(now.fut,prior?.fut,true);
+     const batch={...now,baseline:prior,changes:new Map(),kinds:new Map(),futureChange:futureKind.x,futureKind,
+-      book:null,tracks:new Map(),peerLabels:{CE:null,PE:null}};
++      book:null,tracks:new Map()};
+     if(prior)for(const [key,r] of endpoints){
+       // All input identities, including conflicting IDs well outside the
+       // band, were checked in heroRows. A rejected row never earns a vote.
+@@ -1258,10 +1240,7 @@
+       // A carried ladder has no engine-signed prints. Keep the quote for
+       // the size/continuity check without awarding it an aggression vote.
+       if(r?.observerHeld && kind.kind==='unverified')kind.x=0;
+-      // Keep diagnostic classes even for missing data. Only observed
+-      // responses (including valid zeroes) enter the vote map.
+-      batch.kinds.set(key,kind);
+-      if(kind.x!==null)batch.changes.set(key,kind.x);
++      batch.kinds.set(key,kind);batch.changes.set(key,kind.x);
+     }
+     // Five-level ladders reach the page in the anchors packet. Take the same
+     // causal envelope as the session research and follow the hero band only.
+--- a/apex/static/insight-model.js
++++ b/apex/static/insight-model.js
+@@ -73,25 +73,19 @@
+   // to the worst possible counter-vote. Do not round before comparing thresholds.
+   // `kept` holds this publication's rows: the readings the strikes of one side share are
+   // weighted once. `slim` leaves out the drill-down facts of a reading nobody displays.
+-  function scoredRow(r,i,kept,slim) {
+-    if(!kept || !r)return weight(r,i);
+-    // A missing anchor can be the same object on all strikes of a side.
+-    // Distinct anchors remain distinct by reference. Queue readings are
+-    // always specific to a contract, so skip their map entries entirely.
+-    const shared=slim && i!==2 && (i!==0 || r.value==null);
+-    if(shared){
+-      const prior=kept.get(r);
+-      if(prior && prior.id===owners[i][0])return prior;
+-    }
+-    const row=weight(r,i);
+-    if(slim)row.facts=undefined;
+-    if(shared)kept.set(r,row);
+-    return row;
+-  }
+   function assess(raw, essential, pending, kept, slim) {
+-    const rows=[scoredRow(raw.anchor,0,kept,slim),scoredRow(raw.stocks,1,kept,slim),
+-      scoredRow(raw.flow,2,kept,slim),scoredRow(raw.position,3,kept,slim),
+-      scoredRow(raw.structure,4,kept,slim),scoredRow(raw.sellers,5,kept,slim)];
++    const rows = owners.map(([id],i) => {
++      const r=raw[id];
++      if(!kept || !r) return weight(r,i);
++      let own=kept.get(r);
++      if(!own) kept.set(r,own=[]);
++      const at=2*i+(slim?1:0);
++      if(!own[at]) {
++        own[at]=weight(r,i);
++        if(slim) own[at].facts=undefined;
++      }
++      return own[at];
++    });
+     let p = 0, n = 0, coverage = 0;
+     for (const r of rows) {
+       p += Math.max(0,r.points)+r.overlap; n += Math.max(0,-r.points)+r.overlap;
+@@ -1053,22 +1047,19 @@
+     let anchor;
+     try { anchor=base.anchor?.forStrike?.(strike,display,slim||!!brief) || base.anchor; }
+     catch { anchor={reason:'Strike-specific anchor calculation failed.'}; }
+-    const result=assess({anchor,stocks:base.stocks,flow,position:same && f.position || unavailable,
+-      structure:base.structure,sellers:same && f.sellers || unavailable}, essential,
+-      anchor?.pending!==false || anchor?.value==null, kept, slim);
++    const a=assess({...base, anchor, flow, position:same && f.position || unavailable,
++      sellers:same && f.sellers || unavailable}, essential, anchor?.pending!==false || anchor?.value==null, kept, slim);
+     // Unselected candidates are frozen numerically. Format their paragraphs
+     // only if the corresponding trade actually arrives.
+     // assess returns a fresh object. Only the weighted rows can be shared.
+-    result.side=side;result.strike=strike;result.qty=qty;result.bidQty=flow.bidQty;
+-    // Idea 3: what a sweep of the visible bids would do. Shown beside the
+-    // selected quote check. A valid top alone does not guarantee a full sale.
+-    result.exitVerdict=['top','sweep','short','unknown'].includes(flow.exitVerdict)?flow.exitVerdict:null;
+-    result.sweepAvg=valid(flow.sweepAvg)&&flow.sweepAvg>0?flow.sweepAvg:null;
+-    result.flowReady=flow.ready===true;
+-    // docs/187 item 8: which size test graded this reading ('top' before SWEEP_FROM).
+-    result.sizeBasis=flow.sizeBasis==='sweep'?'sweep':'top';
+-    result.depthShort=flow.depthShort===true;result.depthUnknown=flow.depthUnknown===true;
+-    result.at=s.published_s;result.clock=s.now.slice(11);result.text=null;
++    const result=Object.assign(a,{side,strike,qty,bidQty:flow.bidQty,
++      // Idea 3: what a sweep of the visible bids would do. Shown beside the
++      // selected quote check. A valid top alone does not guarantee a full sale.
++      exitVerdict:['top','sweep','short','unknown'].includes(flow.exitVerdict)?flow.exitVerdict:null,
++      sweepAvg:valid(flow.sweepAvg)&&flow.sweepAvg>0?flow.sweepAvg:null,flowReady:flow.ready===true,
++      // docs/187 item 8: which size test graded this reading ('top' before SWEEP_FROM).
++      sizeBasis:flow.sizeBasis==='sweep'?'sweep':'top',depthShort:flow.depthShort===true,depthUnknown:flow.depthUnknown===true,
++      at:s.published_s,clock:s.now.slice(11),text:null});
+     // Only a displayed reading carries the drill-down tables.
+     if(!slim)result.context=context(s);
+     if(holdReason)result.holdReason=holdReason;
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -751,13 +751,6 @@
+         let groups=[];
+         for(let side=0;side<2;side++){
+           const cur=books[side],was=old.books[side],opposite=books[1-side][0][0];
+-          // Most ladders move in size at the same prices. In that case
+-          // every level maps to the same index. Still examine all sizes,
+-          // signed volume and top-level absorption, even at zero change.
+-          let alignedPrices=was.length===cur.length;
+-          for(let j=0;alignedPrices&&j<was.length;j++)alignedPrices=was[j][0]===cur[j][0];
+-          // The relative size of a detected event uses the old ladder
+-          // average even when all prices matched.
+           const avg=total(was,1)/was.length;
+           // Bids are consumed by seller-initiated prints, asks by buyer-initiated.
+           const lead=rates?Math.sign((side?rates.buy:rates.sell)-(side?rates.sell:rates.buy)):null;
+@@ -767,11 +760,9 @@
+           // unmatched new ones in book order, as in the original union.
+           // Order matters for tied reprices and shared-volume attribution.
+           let matched=0;
+-          const end=alignedPrices?was.length:was.length+cur.length;
+-          for(let i=0;i<end;i++){
++          for(let i=0;i<was.length+cur.length;i++){
+             let x,y;
+-            if(alignedPrices){x=was[i];y=cur[i];}
+-            else if(i<was.length){
++            if(i<was.length){
+               x=was[i];
+               for(let j=0;j<cur.length;j++)if(x[0]===cur[j][0]){
+                 y=cur[j];matched|=1<<j;break;
+@@ -837,8 +828,7 @@
+         }
+         // The single budget. Either the volume covers every claim in full,
+         // or one change claims it, or the allocation is unknown and shared.
+-        const claims=born.length?born.filter(m=>m.claim>0):born;
+-        const want=claims.length?claims.reduce((v,m)=>v+m.claim,0):0;
++        const claims=born.filter(m=>m.claim>0),want=claims.reduce((v,m)=>v+m.claim,0);
+         let spent=0,pooled=0;
+         if(claims.length>1&&want>dv){
+           const loss=claims.reduce((v,m)=>v+m.loss,0),levels=claims.length;
+@@ -890,8 +880,8 @@
+         if(window.evidenceObserver)origins.set(pulse,p);
+         pulses.push(pulse);
+       }
+-      if(pulses.length>1)pulses.sort((x,y)=>y.at-x.at||Math.abs(y.size)-Math.abs(x.size));
+-      const strongest=pulses.length>1?pulses.reduce((m,p)=>!m||(p.rel??0)>(m.rel??0)?p:m,null):pulses[0]??null;
++      pulses.sort((x,y)=>y.at-x.at||Math.abs(y.size)-Math.abs(x.size));
++      const strongest=pulses.reduce((m,p)=>!m||(p.rel??0)>(m.rel??0)?p:m,null);
+       if(entry.budget===undefined){
+         // The same ladder seen again: the last interval's budget still stands.
+         const same=old&&d.stamp===old.stamp&&d.received>=old.received;
+--- a/apex/static/learning254.js
++++ b/apex/static/learning254.js
+@@ -13,7 +13,7 @@
+   const increment=(obj,key)=>obj[key]=(obj[key]||0)+1;
+   const refValid=(x,t)=>x&&t-x.t>=10&&t-x.t<=25;
+   const count=x=>Number.isSafeInteger(x)&&x>0;
+-  const contract=(expiry,k,rr)=>'NIFTY|OPT|'+(expiry??'')+'|'+(k??'')+'|'+(rr??'');
++  const contract=(expiry,k,rr)=>['NIFTY','OPT',expiry,k,rr].join('|');
+   const band=(rr,k)=>k+rr;
+   function row(f,id){
+     const r=Array.isArray(f?.rows)&&f.rows.find(a=>a?.id===id);
+@@ -177,11 +177,10 @@
+       const snapshot=()=>a===undefined?a=source(s):a;
+       const validSpot=pos(s.spot)&&fresh(s.spot_range?.age,5);
+       const k=validSpot?Math.ceil((s.spot-25)/50)*50:0;
+-      let cache;
++      const cache=new Map();
+       function current(h){
+         const code=band(h.rr,h.strike);
+-        const known=cache?.get(code);
+-        if(known)return known;
++        if(cache.has(code))return cache.get(code);
+         let b=null,lastTouch=null,prior=null;
+         // Search at most one minute of points. Old rows or a different
+         // instrument must never supply a baseline, a touch or depletion.
+@@ -196,31 +195,25 @@
+           if(refValid(z,t)){b=z;break;}
+         }
+         const src=snapshot(),depth=depthQty(s,src,h),peer=src?.context?.markets?.['BANKNIFTY|FUT'];
+-        const liveGreeks=fresh(s.greek_age_s,2),sign=direction(h.rr);
+-        // evidence() returns a new object, never the candidate itself. Build
+-        // this publication's record once, in the original receipt order.
+-        const x=evidence(s,f,h);
+-        x.t=t;x.bid=h.bid;x.ask=h.ask;x.aqty=h.aqty;x.ttq=h.ttq;
+-        x.aggression=num(h.agg_b)&&num(h.agg_s)&&h.agg_b>=0&&h.agg_s>=0?h.agg_b-h.agg_s:null;
+-        x.instrument=h.id;x.f=updated?s.fut_ltp:null;x.spot=validSpot?s.spot:null;x.strike=h.strike;
+-        x.peer=Array.isArray(peer)&&pos(peer[0])&&peer[1]<=src.made&&fresh(t-peer[1],5)?peer[0]:null;
+-        x.regime=market();x.reference=b?.t??null;x.fChange=updated&&b?s.fut_ltp-b.f:null;
+-        x.delta=liveGreeks&&num(h.delta)&&sign*h.delta>0&&Math.abs(h.delta)<=1?h.delta:null;
+-        x.iv=liveGreeks&&pos(h.iv)?h.iv:null;
+-        x.gamma=liveGreeks&&num(h.gamma)&&h.gamma>=0?h.gamma:null;
+-        x.vega=liveGreeks&&pos(h.vega)?h.vega:null;
+-        x.theta=liveGreeks&&num(h.theta)&&h.theta<=0?h.theta:null;
+-        x.ivChange=x.iv!==null&&pos(b?.iv)?x.iv-b.iv:null;
+-        x.depthQty=depth?.qty??null;x.depthLevels=depth?.n??null;x.lastTouch=lastTouch;
+-        x.priorDepth=prior&&prior.depthLevels>=2?{t:prior.t,ask:prior.ask,levels:prior.depthLevels,qty:prior.depthQty}:null;
+-        x.askConfirmed=!!(prior&&b&&prior.depthLevels>=2&&prior.depthLevels===b.depthLevels&&
+-          pos(prior.depthQty)&&prior.depthQty*2<=b.depthQty&&prior.ask>b.ask&&h.ask>=prior.ask);
++        const greek=z=>fresh(s.greek_age_s,2)&&num(z)?z:null;
++        const iv=pos(h.iv)?greek(h.iv):null,sign=direction(h.rr);
++        const x={...evidence(s,f,h),t,bid:h.bid,ask:h.ask,aqty:h.aqty,ttq:h.ttq,
++          aggression:num(h.agg_b)&&num(h.agg_s)&&h.agg_b>=0&&h.agg_s>=0?h.agg_b-h.agg_s:null,
++          instrument:h.id,f:updated?s.fut_ltp:null,spot:validSpot?s.spot:null,strike:h.strike,
++          peer:Array.isArray(peer)&&pos(peer[0])&&peer[1]<=src.made&&fresh(t-peer[1],5)?peer[0]:null,
++          regime:market(),reference:b?.t??null,fChange:updated&&b?s.fut_ltp-b.f:null,
++          delta:sign*h.delta>0&&Math.abs(h.delta)<=1?greek(h.delta):null,iv,
++          gamma:h.gamma>=0?greek(h.gamma):null,vega:h.vega>0?greek(h.vega):null,theta:h.theta<=0?greek(h.theta):null,
++          ivChange:iv!==null&&pos(b?.iv)?iv-b.iv:null,
++          depthQty:depth?.qty??null,depthLevels:depth?.n??null,lastTouch,
++          priorDepth:prior&&prior.depthLevels>=2?{t:prior.t,ask:prior.ask,levels:prior.depthLevels,qty:prior.depthQty}:null,
++          askConfirmed:!!(prior&&b&&prior.depthLevels>=2&&prior.depthLevels===b.depthLevels&&
++            pos(prior.depthQty)&&prior.depthQty*2<=b.depthQty&&prior.ask>b.ask&&h.ask>=prior.ask)};
+         // Decompose the *already observed* midpoint change. IV is derived
+         // from price too, so this residual is diagnostic, never a new vote.
+-        if(b&&num(x.fChange)&&num(x.ivChange)&&num(b.delta)&&num(b.gamma)&&num(b.theta)&&num(b.vega)){
++        if(b&&num(x.fChange)&&num(x.ivChange)&&[b.delta,b.gamma,b.theta,b.vega].every(num)){
+           x.premiumMove=((x.bid+x.ask)-(b.bid+b.ask))/2;
+-          x.greekMove=api.move({delta:b.delta,gamma:b.gamma,theta:b.theta,vega:b.vega,rr:h.rr},
+-            x.fChange,(t-b.t)/60,x.ivChange);
++          x.greekMove=api.move({...b,rr:h.rr},x.fChange,(t-b.t)/60,x.ivChange);
+           x.residual=x.premiumMove-x.greekMove;
+         }
+         if(b&&prior&&num(prior.stocks)&&num(b.stocks)&&num(x.fChange)){
+@@ -228,53 +221,28 @@
+           if(x.stocksAhead)x.stockLead={at:prior.t,f:prior.f,stocks:prior.stocks};
+         }
+         const view={x,b};
+-        (cache??=new Map()).set(code,view);
++        cache.set(code,view);
+         return view;
+       }
+       // Fixed grid after the actual funded purchase. A missing level is never
+       // carried forward, and a missing horizon is never turned into zero P&L.
+-      // Several probes may request the very same quote in this publication.
+-      // Reuse only an identical request on this immutable frame. Each probe
+-      // still verifies its own ladder, cost, size and receipt. Nothing here
+-      // is shared with a funded account or survives step().
+-      let lastBid,lastAsk;
+-      function probeQuote(d,after,qty){
+-        const prior=qty===undefined?lastAsk:lastBid;
+-        if(prior&&prior.key===d.key&&prior.instrument===d.instrument&&prior.after===after&&prior.qty===qty&&
+-           prior.strike===d.strike&&prior.rr===d.rr&&prior.expiry===d.expiry)
+-          return prior.quote;
+-        const quote=qty===undefined?api.shadowQuote(s,d,after,cash):
+-          api.shadowQuote(s,{key:d.key,rr:d.rr,strike:d.strike,expiry:d.expiry,id:d.instrument,qty},after,0);
+-        const entry={key:d.key,instrument:d.instrument,strike:d.strike,rr:d.rr,expiry:d.expiry,after,qty,quote};
+-        if(qty===undefined)lastAsk=entry;else lastBid=entry;
+-        return quote;
+-      }
+-      function endProbe(i,u,reason){
+-        if(!u.far)emit('path',{id:u.d.id,reason,marks:u.marks});
+-        else extended--;
+-        probes.splice(i,1);
+-      }
+-      function advance(u){
+-        if(u.far){u.grid=longGrids[++u.far-1];return;}
+-        if(++u.grid<=36)return;
+-        emit('path',{id:u.d.id,reason:'complete',marks:u.marks});
+-        // Long horizons have separate capacity and retain no old ladder.
+-        // They never displace a new short probe or affect its account.
+-        if(extended>=48){coverage.extendedCapacity++;u.grid=null;return;}
+-        u.marks=null;u.far=1;extended++;u.grid=longGrids[0];
+-      }
+       for(let i=probes.length-1;i>=0;i--){
+         const u=probes[i],d=u.d,b=u.buy;
++        function end(reason){
++          if(!u.far)emit('path',{id:d.id,reason,marks:u.marks});
++          else extended--;
++          probes.splice(i,1);
++        }
+         if(terminal||s.w0!==d.expiry||s.lot_size!==d.lot||s.slice_limit!==d.slice||(!b&&(gap||!active))){
+-          endProbe(i,u,terminal?'close':'interrupted');continue;
+-        }
+-        const code=u.code,quotes=read(),h=quotes.get(code);
+-        if(h?h.id!==d.instrument:quotes.has(code)){endProbe(i,u,'changed token');continue;}
++          end(terminal?'close':'interrupted');continue;
++        }
++        const code=band(d.rr,d.strike),h=read().get(code);
++        if(read().has(code)&&(!h||h.id!==d.instrument)){end('changed token');continue;}
+         if(gap||!active){u.blockedThrough=t;continue;}
+         if(b&&t<=b.fill+5*u.grid)continue;
+         if(!b){
+-          if(t>d.signal+5){endProbe(i,u,'no funded ask');continue;}
+-          const q=h&&probeQuote(d,d.signal);
++          if(t>d.signal+5){end('no funded ask');continue;}
++          const q=h&&api.shadowQuote(s,d,d.signal,cash);
+           if(!pos(q?.price))continue;
+           const depth=snapshot()?.context?.depth?.[d.strike+'|'+d.rr];
+           if(!depth||depth.stamp!==q.depthAt)continue;
+@@ -286,9 +254,18 @@
+             key:d.key,instrument:d.instrument,asks};
+           emit('funded',u.buy);continue;
+         }
+-        while(u.grid&&(t>b.fill+5*u.grid+3||b.fill+5*u.grid<=u.blockedThrough))advance(u);
++        function advance(){
++          if(u.far){u.grid=longGrids[++u.far-1];return;}
++          if(++u.grid<=36)return;
++          emit('path',{id:d.id,reason:'complete',marks:u.marks});
++          // Long horizons have separate capacity and retain no old ladder.
++          // They never displace a new short probe or affect its account.
++          if(extended>=48){coverage.extendedCapacity++;u.grid=null;return;}
++          u.marks=null;u.far=1;extended++;u.grid=longGrids[0];
++        }
++        while(u.grid&&(t>b.fill+5*u.grid+3||b.fill+5*u.grid<=u.blockedThrough))advance();
+         if(u.grid&&t>b.fill+5*u.grid){
+-          const due=b.fill+5*u.grid,q=h&&probeQuote(d,due,b.qty);
++          const due=b.fill+5*u.grid,q=h&&api.shadowQuote(s,{...d,id:d.instrument,qty:b.qty},due,0);
+           if(pos(q?.price)&&q.qty===b.qty){
+             const depth=snapshot()?.context?.depth?.[d.strike+'|'+d.rr];
+             if(depth?.stamp!==q.depthAt||!Array.isArray(depth.bids))continue;
+@@ -299,7 +276,7 @@
+             const fee=round(api.fees(b.qty,q.price*b.qty,false,d.slice));
+             let offer=null;
+             if(u.grid<=3&&depth?.stamp===q.depthAt){
+-              const a=probeQuote(d,due);
++              const a=api.shadowQuote(s,d,due,cash);
+               if(pos(a?.price)&&a.depthAt===q.depthAt&&a.quoteAt===q.quoteAt){
+                 const asks=depth.asks.map(([p,m],j)=>[p,j?m:Math.min(m,h.aqty)]);
+                 const price=api.sweep(asks,b.qty,true);
+@@ -310,7 +287,7 @@
+               net:round(q.price*b.qty-fee-b.debit),offer,bids};
+             if(u.far)emit('horizon',{id:d.id,...mark});
+             else u.marks.push(mark);
+-            advance(u);
++            advance();
+           }
+         }
+         if(!u.grid){if(u.far)extended--;probes.splice(i,1);}
+@@ -330,7 +307,7 @@
+         if(probes.length-extended>=24){
+           coverage.capacity++;emit('path',{id:d.id,marks:[],reason:'capacity'});return;
+         }
+-        probes.push({d,code:band(d.rr,d.strike),marks:[],grid:1});
++        probes.push({d,marks:[],grid:1});
+       }
+       function branch(book,d){
+         if(!sources.includes(book))return;
+--- a/apex/static/accounts254.js
++++ b/apex/static/accounts254.js
+@@ -11,24 +11,6 @@
+   const pairId=p=>'pair:'+p.key+':'+p.t_in;
+   const suite={A0:{},B:{adaptive:true},C:{entries:true},D:{entries:true,adaptive:true}};
+ 
+-  // The detached observer creates a new, snapshot-local input context for
+-  // each publication. Simultaneously funded suites can ask for the very
+-  // same sweep. Retain only its scalar venue response, never a fill, ladder
+-  // or decision. Outside that context, or on any changed term, ask again.
+-  const venueByFrame=new WeakMap();
+-  function venue(api,s,leg,after,cash,heroes){
+-    const frame=root.observerInputs;
+-    if(frame?.state!==s||frame.heroes!==heroes)return api.shadowQuote(s,leg,after,cash);
+-    const prior=venueByFrame.get(frame);
+-    if(prior&&prior.api===api&&prior.s===s&&prior.t===s.published_s&&prior.heroes===heroes&&
+-        prior.key===leg.key&&prior.id===leg.id&&prior.qty===leg.qty&&prior.after===after&&
+-        prior.cash===cash&&prior.lot===s.lot_size&&prior.slice===s.slice_limit)return prior.q;
+-    const q=api.shadowQuote(s,leg,after,cash);
+-    if(positive(q?.price)&&!q.why)venueByFrame.set(frame,{api,s,t:s.published_s,heroes,
+-      key:leg.key,id:leg.id,qty:leg.qty,after,cash,lot:s.lot_size,slice:s.slice_limit,q});
+-    return q;
+-  }
+-
+   // The same venue proxy and cost schedule as the existing prospective books.
+   // Require a reproducible full ladder for the journal. A standalone bid, even
+   // when usable as a mark elsewhere, never substitutes for missing depth here.
+@@ -36,7 +18,7 @@
+     const buy=qty===undefined,k=a.strike+a.rr,h=heroes.get(k);
+     if((buy||heroes.has(k))&&h?.id!==a.instrument)return null;
+     const leg={key:a.key,strike:a.strike,rr:a.rr,expiry:a.expiry,id:a.instrument,qty};
+-    const q=venue(api,s,leg,after,cash,heroes);
++    const q=api.shadowQuote(s,leg,after,cash);
+     if(!positive(q?.price)||q.why||!units(q.qty)||q.qty%a.lot||(!buy&&qty!==q.qty)||
+       ![q.depthAt,q.quoteAt].every(v=>v>after+.00005&&fresh(s.published_s-v)))return null;
+     const d=root.ApexLevels.source(s)?.a?.context?.depth?.[a.strike+'|'+a.rr];
+@@ -206,10 +188,7 @@
+       let prior;
+       function price(a,after,cash,qty){
+         if(prior&&prior.key===a.key&&prior.instrument===a.instrument&&prior.after===after&&
+-            prior.qty===qty&&(qty!==undefined||prior.cash===cash)){
+-          const q=prior.q;
+-          return q&&{...q,levels:q.levels.map(([p,n])=>[p,n])};
+-        }
++            prior.qty===qty&&(qty!==undefined||prior.cash===cash))return prior.q;
+         const q=quote(api,s,a,after,cash,lookup(),qty);
+         prior={key:a.key,instrument:a.instrument,after,cash,qty,q};
+         return q;
+--- a/apex/static/app.js
++++ b/apex/static/app.js
+@@ -412,7 +412,7 @@
+ // {"hb":1, engine_age_ms, feed_age_ms} frame when the engine's state has not changed for 1 s.
+ const live = { at: Date.now(), engineAge: undefined, feedAge: undefined, open: false, everOpen: false };
+ function noteAges(d) {
+-  live.at = (live.receivedAt ?? Date.now()) - (live.transit || 0);
++  live.at = Date.now() - (live.transit || 0);
+   live.heard = performance.now();
+   live.accepted = (live.accepted || 0) + 1;
+   live.engineAge = d.engine_age_ms; live.feedAge = d.feed_age_ms; live.loginRefused = !!d.login_refused;
+@@ -420,7 +420,7 @@
+ 
+ // Reject an older state before a new price, holding or diagnostic is painted.
+ // Gateway and publisher share a clock. Browser wall clocks need not agree.
+-function installState(d, deliveryMs) {
++function installState(d) {
+   window.DashboardHealth?.received(d);
+   if(d.mode==='live'){
+     const t=d.published_s, age=d.gateway_time_s-t;
+@@ -437,10 +437,7 @@
+   // delivery. Repeated reads and healthy heartbeats cannot buy it new time.
+   const spent=d.mode==='live' && Number.isFinite(d.gateway_time_s)
+     ? Math.max(0,1000*(d.gateway_time_s-d.published_s)) : 0;
+-  // Use the same corrected receipt as the socket. Work in noteAges,
+-  // health reporting or the browser scheduler must not move the market
+-  // clock backwards and turn a newer, valid depth packet into a future bid.
+-  const observed=(deliveryMs ?? (Date.now()-(live.transit || 0)))-spent;
++  const observed=Date.now()-spent-(live.transit || 0);
+   live.sourceSeen=S?.mode===d.mode && S?.published_s===d.published_s && Number.isFinite(live.sourceSeen)
+     ? Math.min(live.sourceSeen,observed) : observed;
+   live.rejected='';
+@@ -482,9 +479,8 @@
+ 
+ function waited(d) {
+   live.transit = 0;
+-  live.receivedAt = Date.now();
+   if (!Number.isFinite(d.gateway_time_s)) return false;
+-  const late = live.receivedAt / 1000 - d.gateway_time_s;
++  const late = Date.now() / 1000 - d.gateway_time_s;
+   if (localGateway()) {
+     // The page and the gateway read one clock, yet a browser can lag a Windows clock correction by up to a
+     // minute. A queue drains in a burst; a set clock shows the same offset on frames that keep their rhythm.
+@@ -537,7 +533,7 @@
+     if (!localGateway()) live.quick = Date.now()/1000 - d.gateway_time_s - took/1000;
+     if (waited(d) || age + live.transit > STALE_MS) return;
+     noteAges(d);
+-    installState(d, live.at);
++    installState(d);
+   } catch (e) {
+     // The normal stale warning stays visible. Retry on the next budget.
+   } finally {
+@@ -565,7 +561,7 @@
+       live.retryDelay = 6000;
+       noteAges(d);
+       if (d.hb || nil(d.now)) { checkStale(); return; }
+-      installState(d, live.at);
++      installState(d);
+     } catch (e) { console.log(e); }
+   };
+   ws.onclose = () => {
+@@ -3972,7 +3968,7 @@
+     const r = await fetch("/api/state", { cache: "no-store" }); if (!r.ok) return;
+     const d = await r.json();
+     if (S || !d || !d.now || waited(d)) return;
+-    noteAges(d); installState(d, live.at);
++    noteAges(d); installState(d);
+   } catch (e) { /* the socket will bring the state */ }
+ }
+ loadInstruments().then(() => { connectTicks(); connectState(); primeState(); spin(); });

@@ -1,0 +1,577 @@
+[
+ {
+  "name": "concurrent",
+  "info": "Concurrent Python \u00b7 150 options",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "concurrent",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/pressure263.cjs",
+   "<control>",
+   "concurrent",
+   "150@1r",
+   "150@1@1r"
+  ]
+ },
+ {
+  "name": "swap",
+  "info": "Concurrent Python \u00b7 reversed",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "swap",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/pressure263.cjs",
+   "<control>",
+   "swap",
+   "150@1@1r",
+   "150@1r"
+  ]
+ },
+ {
+  "name": "sustained",
+  "info": "Concurrent Python \u00b7 sustained",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "sustained",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/pressure263.cjs",
+   "<control>",
+   "sustained",
+   "150@1r",
+   "150@1@1r",
+   "150@1@1r",
+   "150@1r"
+  ]
+ },
+ {
+  "name": "normal",
+  "info": "8 and 150 options \u00b7 ordinary",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "normal",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/pressure263.cjs",
+   "<control>",
+   "normal",
+   "8@1",
+   "150@1",
+   "8@5",
+   "150@5"
+  ]
+ },
+ {
+  "name": "opposite",
+  "info": "8 and 150 options \u00b7 reversed",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "opposite",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/pressure263.cjs",
+   "<control>",
+   "opposite",
+   "150@5@1",
+   "8@5@1",
+   "150@1@1",
+   "8@1@1"
+  ]
+ },
+ {
+  "name": "exit8",
+  "info": "8-option entries and sales \u00b7 eight trials",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "exit8",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/pressure263.cjs",
+   "<control>",
+   "exit8",
+   "8@1",
+   "8@1@1",
+   "8@1@1",
+   "8@1",
+   "8@1@1",
+   "8@1",
+   "8@1",
+   "8@1@1"
+  ]
+ },
+ {
+  "name": "loadA",
+  "info": "CPU competitor \u00b7 150",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "loadA",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/pressure263.cjs",
+   "<control>",
+   "loadA",
+   "150@1r",
+   "150@1@1r",
+   "--load"
+  ]
+ },
+ {
+  "name": "loadB",
+  "info": "CPU competitor \u00b7 reverse",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "loadB",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/pressure263.cjs",
+   "<control>",
+   "loadB",
+   "150@1@1r",
+   "150@1r",
+   "--load"
+  ]
+ },
+ {
+  "name": "rich",
+  "info": "50 stocks, depth and OI \u00b7 1 and 2 Hz",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "rich",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/pressure263.cjs",
+   "<control>",
+   "rich",
+   "150@1r",
+   "150@2@1r",
+   "150@1@1r",
+   "150@2r"
+  ]
+ },
+ {
+  "name": "packed",
+  "info": "2 Hz populated, buffered generator",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "packed",
+   "node",
+   "--expose-gc",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/pressure263.cjs",
+   "<control>",
+   "packed",
+   "150@2r",
+   "150@2@1r",
+   "--packed"
+  ]
+ },
+ {
+  "name": "packedflat",
+  "info": "Buffer sensitivity \u00b7 8 and 150",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "packedflat",
+   "node",
+   "--expose-gc",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/pressure263.cjs",
+   "<control>",
+   "packedflat",
+   "150@5",
+   "150@5@1",
+   "8@1@1",
+   "8@1",
+   "--packed"
+  ]
+ },
+ {
+  "name": "sameOld",
+  "info": "Doc 262 vs itself",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "sameOld",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/pressure263.cjs",
+   "<control>",
+   "sameOld",
+   "8@1",
+   "8@1@1",
+   "8@1@1",
+   "8@1",
+   "8@1@1",
+   "8@1",
+   "8@1",
+   "8@1@1",
+   "--same"
+  ]
+ },
+ {
+  "name": "sameNew",
+  "info": "Doc 263 vs itself",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "sameNew",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/pressure263.cjs",
+   ".",
+   "sameNew",
+   "8@1",
+   "8@1@1",
+   "8@1@1",
+   "8@1",
+   "8@1@1",
+   "8@1",
+   "8@1",
+   "8@1@1",
+   "--same"
+  ]
+ },
+ {
+  "name": "vflatMatch",
+  "info": "vflatMatch \u00b7 48 new processes",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "vflatMatch",
+   "node",
+   "tests/startup263.cjs",
+   "<control>",
+   "24",
+   "vflatMatch.json",
+   "--primed",
+   "--windows",
+   "--siblings"
+  ]
+ },
+ {
+  "name": "vwideMatch",
+  "info": "vwideMatch \u00b7 48 new processes",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "vwideMatch",
+   "node",
+   "tests/startup263.cjs",
+   "<control>",
+   "24",
+   "vwideMatch.json",
+   "--primed",
+   "--siblings"
+  ]
+ },
+ {
+  "name": "vwide",
+  "info": "vwide \u00b7 48 new processes",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "vwide",
+   "node",
+   "tests/startup263.cjs",
+   "<control>",
+   "24",
+   "vwide.json",
+   "--primed"
+  ]
+ },
+ {
+  "name": "vflat",
+  "info": "vflat \u00b7 48 new processes",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "vflat",
+   "node",
+   "tests/startup263.cjs",
+   "<control>",
+   "24",
+   "vflat.json",
+   "--primed",
+   "--windows"
+  ]
+ },
+ {
+  "name": "logFlat",
+  "info": "logFlat \u00b7 48 new processes",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "logFlat",
+   "node",
+   "tests/startup263.cjs",
+   "<control>",
+   "24",
+   "logFlat.json",
+   "--primed",
+   "--windows",
+   "--siblings",
+   "--log"
+  ]
+ },
+ {
+  "name": "logWide",
+  "info": "logWide \u00b7 48 new processes",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "logWide",
+   "node",
+   "tests/startup263.cjs",
+   "<control>",
+   "24",
+   "logWide.json",
+   "--primed",
+   "--siblings",
+   "--log"
+  ]
+ },
+ {
+  "name": "stages",
+  "info": "stages \u00b7 sequence and startup",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "-u",
+   "research/audits/channel263.py",
+   "<control>",
+   "--phases"
+  ]
+ },
+ {
+  "name": "win",
+  "info": "win \u00b7 sequence and startup",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "-u",
+   "research/audits/channel263.py",
+   "<control>"
+  ]
+ },
+ {
+  "name": "winReverse",
+  "info": "winReverse \u00b7 sequence and startup",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "-u",
+   "research/audits/channel263.py",
+   "<control>",
+   "--reverse"
+  ]
+ },
+ {
+  "name": "pipe",
+  "info": "pipe \u00b7 sequence and startup",
+  "command": [
+   "node",
+   "tests/pipe263.cjs",
+   "<control>"
+  ]
+ },
+ {
+  "name": "pipeReverse",
+  "info": "pipeReverse \u00b7 sequence and startup",
+  "command": [
+   "node",
+   "tests/pipe263.cjs",
+   "<control>",
+   "--reverse"
+  ]
+ },
+ {
+  "name": "singleFlat",
+  "info": "Matched startup \u00b7 quiet 150 basic",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "singleFlat",
+   "node",
+   "tests/startup263.cjs",
+   "<control>",
+   "24",
+   "singleFlat.json",
+   "--primed",
+   "--windows",
+   "--siblings"
+  ]
+ },
+ {
+  "name": "singleWide",
+  "info": "Matched startup \u00b7 quiet 150 populated",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "singleWide",
+   "node",
+   "tests/startup263.cjs",
+   "<control>",
+   "24",
+   "singleWide.json",
+   "--primed",
+   "--siblings"
+  ]
+ },
+ {
+  "name": "scores",
+  "info": "Thread CPU and wall time \u00b7 Windows 4 Hz",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/phase263.py",
+   "<control>"
+  ]
+ },
+ {
+  "name": "reverseFlat",
+  "info": "Basic reversed",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "reverseFlat",
+   "node",
+   "tests/startup263.cjs",
+   "<control>",
+   "24",
+   "reverseFlat.json",
+   "--primed",
+   "--siblings",
+   "--windows",
+   "--reverse"
+  ]
+ },
+ {
+  "name": "reverseWide",
+  "info": "Populated reversed",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "reverseWide",
+   "node",
+   "tests/startup263.cjs",
+   "<control>",
+   "24",
+   "reverseWide.json",
+   "--primed",
+   "--siblings",
+   "--reverse"
+  ]
+ },
+ {
+  "name": "directFlat",
+  "info": "Basic forward",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "directFlat",
+   "node",
+   "tests/startup263.cjs",
+   "<control>",
+   "24",
+   "directFlat.json",
+   "--primed",
+   "--siblings",
+   "--windows"
+  ]
+ },
+ {
+  "name": "directWide",
+  "info": "Populated forward",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host263.py",
+   "directWide",
+   "node",
+   "tests/startup263.cjs",
+   "<control>",
+   "24",
+   "directWide.json",
+   "--primed",
+   "--siblings"
+  ]
+ }
+]

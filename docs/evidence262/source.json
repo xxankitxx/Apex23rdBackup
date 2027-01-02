@@ -1,0 +1,26 @@
+{
+  "apex/session_evidence.cjs": {
+    "before": "44e6dabb7e37af94e9f3bf900006fb6cef8cce95e76c1d9bafe783327af620a5",
+    "after": "41f30356cb199cf4b1b4060181c0a7bfb52a21ebdab964ee2bb445d22cb03472"
+  },
+  "apex/static/discovery234.js": {
+    "before": "b46f5755bbdf60d6a1d989e951e383d7d54616f6b59cd45d08bc6f17569a05fd",
+    "after": "d46dee8e597fd80b0811b6ccf8eb53001b024a57b90abe7d833224f65076f04e"
+  },
+  "apex/static/insight-flows.js": {
+    "before": "03847174b9218560a4d50633eca73ba4dcb7972fa080a0f2db4d0eea291fe098",
+    "after": "a691b09fc59d5c0a55a6478a9a2ef7eb17619e11e7acd0773bd58f647d23b10c"
+  },
+  "apex/static/insight-model.js": {
+    "before": "694f143752eddd263f09c889907d78164662f13ed3b8409d23f99017904ef880",
+    "after": "346cbe39dd01d2d42150cea63aad33192a4e14b7d16e96fa9f1396491aacf4fb"
+  },
+  "apex/static/insight-research.js": {
+    "before": "65a80def83da3a46da3987f2ed77721e765aa196b37d14aa2a8e291590f9c939",
+    "after": "b50602963fec238bfe3c713329be7a19469dbcb777f7ef35ec0c741ee7fecf9c"
+  },
+  "apex/static/learning254.js": {
+    "before": "3f668802b51e95fde1eae40751a9809acdf8b99df15360f39d3dc8ed171ec8db",
+    "after": "6a04749bccbc9d801ef2d8b9b44e5ad2048ed6aab785851d6289174d4a573f98"
+  }
+}

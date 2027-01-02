@@ -103,7 +103,13 @@
       child(box,'strong','pl-heading',title);
       return {value:child(box,'b','pl-value'),detail:child(box,'div','pl-note')};
     });
-    return {raw,weighted,comparison,coverage,label,cards,market,status,detail,stages,panels};
+    const studyRow=child(lab,'div','pl-studies');
+    const studies=['Why the pair waited','Failed breaks · new entries','Protecting gains · earlier exits'].map(title=>{
+      const box=child(studyRow,'div','pl-test');
+      child(box,'strong','pl-heading',title);
+      return {value:child(box,'b','pl-value'),detail:child(box,'div','pl-note')};
+    });
+    return {raw,weighted,comparison,coverage,label,cards,market,status,detail,stages,panels,studies};
     function book(weighted){
       const fold=child(pair,'details'),top=child(fold,'summary');
       fold.dataset.book=weighted?'weighted':'raw';
@@ -167,15 +173,57 @@
     const ago=now-o.at,tag=o.ended?'Session ended':ended?'Close unverified':ago>5?'Last update '+time(o.at):o.status;
     const q=o.last,m=q?.model,pattern={breakout:'Range break',rotation:'Range turn',covering:'Possible covering'};
     const limited=o.interruptions||o.partial;
+    const coverage=[o.marked,o.marked180,o.missing,o.quoted].every(n=>Number.isSafeInteger(n)&&n>=0);
+    const observed=o.marked+o.marked180,scheduled=2*o.quoted;
+    const health=coverage&&scheduled>=observed+o.missing?
+      observed+'/'+scheduled+' bids measured · '+(scheduled-observed-o.missing)+' pending'+
+        (o.gapMarks?' · '+count(o.gapMarks)+' across futures pauses':''):'';
     showRow(0,count(o.opportunities)+' signals · '+count(o.quoted)+' priced',
-      [tag,ago<=5&&!ended&&!o.ended?o.oi:'',limited?'Partial session':''].filter(Boolean).join(' · '));
+      [tag,ago<=5&&!ended&&!o.ended?o.oi:'',limited?'Partial session':'',o.priorMissing?'Since restart':'',
+        health].filter(Boolean).join(' · '));
     showRow(1,q?[time(q.signal),pattern[q.pattern],leg(q)].join(' · '):o.opportunities?'Last forecast unavailable':'No candidate yet',
       !q?'Tests later quotes after costs':q.miss||(!m?(ago>5||ended||o.ended?'Ask unverified':'Waiting for a later ask'):
         [cash(q.entry,false)+' × '+q.qty,m.why||'Median '+cash(m.expected)+' · IV unchanged '+cash(m.stable),
           finite(m.need)?'Needs '+points.format(m.need)+' futures pts at flat IV':'',q.why].filter(Boolean).join(' · ')));
     showRow(2,o.marked?count(o.positive)+' of '+count(o.marked)+' positive at 60s':'No 60s marks yet',
+      (o.marked180?count(o.positive180)+' of '+count(o.marked180)+' positive at 180s · ':'')+
       count(o.missed)+' unfilled · '+count(o.missing)+' missing marks · '+count(o.entryPairs)+' delayed, '+count(o.limitPairs)+' limit and '+
       count(o.exitPairs)+' exit comparisons. Observations may overlap. No booked P&L.');
+  }
+  function studyPanel(x,now,ended){
+    const o=x?.studies;
+    const write=(i,value,note)=>{text(ui.studies[i].value,value);text(ui.studies[i].detail,note);};
+    if(!o||o.disabled||o.day!==x.day||!epoch(o.at)||o.at>now||o.at!==x.at&&!o.ended){
+      const tag=o?.disabled?'Observation stopped':'Awaiting observations';
+      write(0,tag,'One sample per idle minute inside buying hours.');
+      write(1,tag,'A futures reversal needs basket and option confirmation.');
+      write(2,tag,'Only a later full-size bid can price an earlier sale.');
+      return;
+    }
+    const stale=now-o.at>5||ended;
+    const tag=(o.ended?'Closed · ':stale?'Last seen '+time(o.at)+' · ':'')+
+      (o.partial||o.broken?'Partial session · ':'');
+    const a=o.entry,c=a?.counts,b=o.exit;
+    const states=o.latest?.books?.map(v=>(v.book==='apex_edge'?'Pullback':'Opening range')+' · '+
+      v.state+(finite(v.points)?' ('+v.points+' pts)':'')).join(' / ');
+    write(0,tag+count(o.minutes)+' idle samples',
+      states?o.latest.minute+' · '+states+' · '+count(o.unknown)+' samples incomplete.':'No observed idle minute yet.');
+    const why=Object.entries(a?.refused||{}).sort((u,v)=>v[1]-u[1])[0];
+    const reason=k=>({staleFutures:'waiting for a fresh futures trade',minute_avwap:'AVWAP not confirmed',
+      minute_pairPriority:'original pair using capital',minute_basket:'incomplete stock evidence',
+      minute_warmup:'building five minutes',improvement:'basket change too small',breadth:'too few stocks supporting',
+      regressedPrint:'out-of-order futures time',avwap:'AVWAP not confirmed'}[k]||
+      k.replace(/^minute_/,'').replace(/[A-Z]/g,c=>' '+c.toLowerCase()));
+    write(1,tag+(o.trial?'Trial':'Calibration')+' · '+count(c?.signals)+' signals',
+      [a?.status,count(c?.breaches)+' breaks, '+count(c?.recoveries)+' recoveries, '+count(c?.filled)+' full buys',
+       why?'Most frequent check · '+reason(why[0])+' × '+why[1]:'',
+       o.changed?'Study version changed. Previous evidence kept separate.':
+         o.trial?'Matched controls · '+count(c?.matched)+(Number.isInteger(o.prior)?
+           ' · '+o.prior+'/30 enrolled at last close':''):'Trial waits for a verified 60s and 180s record.'].filter(Boolean).join(' · '));
+    write(2,tag+'Triggers '+count(b?.signalled)+' · trades '+count(b?.opened),
+      [b?.status,count(b?.matched)+' matched, '+count(b?.unknown)+' unknown',
+        b?.segmentedFills?count(b.segmentedFills)+' of those matches followed a gap':'',
+        'Comparison only. The original trade keeps its exit.'].filter(Boolean).join(' · '));
   }
   function research(now,ended,level,lab){
     const source=level?.srLevel,m=source?.market,last=m?.last;
@@ -187,6 +235,7 @@
     const x=lab&&lab.day===local(now).slice(0,10)&&epoch(lab.at)&&lab.at<=now&&local(lab.at).slice(0,10)===lab.day?lab:null;
     const beforeOpen=!ended&&time(now)<'09:15:00';
     forwardPanel(x,now,ended);
+    studyPanel(x,now,ended);
     const stale=x&&!x.ended&&now-x.at>5;
     const label=x?.disabled?'Observer stopped':x?.ended?'Session ended':ended?'Close unverified':stale?'Stale':x?.awaitingPrice?'Waiting for futures':
       x?.ready?'Watching':'Collecting 3 minutes';

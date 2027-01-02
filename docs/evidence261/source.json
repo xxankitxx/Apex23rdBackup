@@ -1,0 +1,26 @@
+{
+  "apex/session_evidence.cjs": {
+    "before": "d2744175cdcc7c3d9db173502a5a1d364cb19616d065a4281f26c62c9b9d6b97",
+    "after": "44e6dabb7e37af94e9f3bf900006fb6cef8cce95e76c1d9bafe783327af620a5"
+  },
+  "apex/static/accounts254.js": {
+    "before": "9a3d0df3fe3e3c43d18a3ec412725829cbc8bf8a07ce7d3aa9cd9b7353f728e1",
+    "after": "97bd41cabb25224e2c38db19de29c2b210f61e56449bbe3dee456393a3842f8a"
+  },
+  "apex/static/insight-levels.js": {
+    "before": "0f0b52e76ff8439e1d2450508ba9c665dc31649a903bac3c9653d37cbc084eca",
+    "after": "8f3e2b3e75bdf14531f2445b6789a7b72fc5b6b0ba929d03d611096f0b7c9cad"
+  },
+  "apex/static/insight-research.js": {
+    "before": "3fcc0e333f7c8adf5fe0a4dd7ac1922068ce41f83698e7dff96aa78b8073b51e",
+    "after": "65a80def83da3a46da3987f2ed77721e765aa196b37d14aa2a8e291590f9c939"
+  },
+  "apex/static/insight-stocks.js": {
+    "before": "b539b4e33aeebf4a95447ae4fdbe9cae970b4ac1a0e8746f007031a3e1bb4da7",
+    "after": "c87d63287fe4479cc82d53c0bf7f68d0e1f30d1b06413ae41258da676733c7de"
+  },
+  "apex/static/insights.js": {
+    "before": "14213369780551c8c61b0a5f8a2108a07b1c2ecf0fcb0394901ef0bb3b87436f",
+    "after": "faa43e742b51e6a9af5231f8cd653b562c5f8333afb930fc66617d580af308e0"
+  }
+}

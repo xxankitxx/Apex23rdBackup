@@ -1,0 +1,427 @@
+--- a/apex/observer_prepare.py
++++ b/apex/observer_prepare.py
+@@ -31,13 +31,9 @@
+         folder = location(script, command[0], env)
+         if folder and (folder / "ready").is_file():
+             data = folder / "bytecode"
+-            # Opening the directory also checks that it exists. Windows
+-            # supplies file types with the listing, so stop at the first
+-            # version directory without a second path lookup per entry.
+-            with os.scandir(data) as entries:
+-                if any(entry.is_dir() for entry in entries):
+-                    return ([command[0], "--no-lazy", *command[1:]],
+-                            dict(env, NODE_COMPILE_CACHE=str(data)))
++            if data.is_dir() and any(p.is_dir() for p in data.iterdir()):
++                return ([command[0], "--no-lazy", *command[1:]],
++                        dict(env, NODE_COMPILE_CACHE=str(data)))
+     except (OSError, TypeError, ValueError):
+         pass
+     return command, env
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -2,73 +2,6 @@
+ // One consumer of the public dashboard stream. No engine import, network or broker.
+ // stdin EOF is the lifetime boundary, including when the gateway exits abruptly.
+ const fs=require('node:fs'), path=require('node:path');
+-// At most one *empty*, exclusively created file ahead of the next save.
+-// Only creation overlaps scoring. No payload, revision or commit is queued.
+-// If the handle has not arrived yet, the synchronous path uses a different
+-// name. An old or foreign .ready.tmp is never truncated or unlinked.
+-function snapshotWriter(io,primary,prepare){
+-  const spare=primary.slice(0,-4)+'.ready.tmp';
+-  let opening=false,closed=false,owned=false,ready=null,preparedMs=0;
+-  const discard=()=>{
+-    if(!owned)return;
+-    try{io.unlinkSync(spare);}catch{}
+-    owned=false;
+-  };
+-  function release(){
+-    if(ready!==null){
+-      const fd=ready;ready=null;
+-      try{io.closeSync(fd);}catch{}
+-    }
+-    discard();
+-  }
+-  function warm(){
+-    if(!prepare||closed||opening||owned)return;
+-    const start=performance.now();
+-    opening=true;
+-    try{
+-      io.open(spare,'wx',(err,fd)=>{
+-        opening=false;
+-        if(err){prepare=false;return;}
+-        owned=true;ready=fd;preparedMs=performance.now()-start;
+-        if(closed)release();
+-      });
+-    }catch{opening=false;prepare=false;}
+-  }
+-  function write(bytes,tm){
+-    if(closed)throw Error('Closed snapshot writer');
+-    if(typeof io.openSync!=='function'){
+-      io.writeFileSync(primary,bytes);
+-      return primary;
+-    }
+-    // A previous refused placement was cancelled by the caller. Its
+-    // closed file must never be mistaken for this publication's handle.
+-    if(ready===null)discard();
+-    const cached=ready!==null, target=cached?spare:primary;
+-    const start=performance.now();
+-    let fd;
+-    try{
+-      fd=cached?ready:io.openSync(primary,'w');
+-    }finally{tm.openMs=performance.now()-start;}
+-    if(cached){ready=null;tm.preparedMs=preparedMs;}
+-    const opened=performance.now();
+-    try{
+-      for(let i=0;i<bytes.length;){
+-        const n=io.writeSync(fd,bytes,i,bytes.length-i);
+-        if(!Number.isInteger(n)||n<=0||n>bytes.length-i)throw Error('Snapshot write made no progress');
+-        i+=n;
+-      }
+-    }finally{
+-      const written=performance.now();
+-      tm.dataMs=written-opened;
+-      try{io.closeSync(fd);}finally{tm.closeMs=performance.now()-written;}
+-    }
+-    return target;
+-  }
+-  return {write,placed(file,terminal){
+-    if(file===spare)owned=false;
+-    if(!terminal)warm();
+-  },close(){closed=true;release();}};
+-}
+ // 23 Dec: `timers` is given only by the real process (never by a test double): {set,clear,every}.
+ // With it a refused snapshot swap is retried between publications instead of blocking this one.
+ function main(dir,live,suffix='',timers=null,sources=null) {
+@@ -128,15 +61,8 @@
+     });
+     let part=' · peak seq '+t.seq+' stages ms '+ms.join('/');
+     if(t.peak.length===11)part+=' (encode/write/swap '+[8,9,10].map(i=>Math.round(t.peak[i]-t.peak[i-1])).join('/')+')';
+-    part+=ioParts(t.peak);
+     if(t.gcMs>0)part+=' · GC overlap '+t.gcMs.toFixed(1)+' ms';
+     return part;
+-  }
+-  function ioParts(tm){
+-    if(tm.openMs==null)return '';
+-    return ' (snapshot open/data/close ms '+[tm.openMs,tm.dataMs,tm.closeMs]
+-      .map(x=>x==null?'-':x.toFixed(2)).join('/')+
+-      (tm.preparedMs==null?'':' · prior open '+tm.preparedMs.toFixed(2)+' ms outside callback')+')';
+   }
+   // Separate cold entry, continuing position and wide-chain peaks so a
+   // larger startup callback cannot erase the phase evidence for a trade.
+@@ -205,7 +131,7 @@
+     slowLogged++;slowNext=end+60000;
+     const tab=line.indexOf('\t');
+     note('slow publication '+Math.round(total)+' ms · '+(parts||'before parse')+' · sequence '+(tab>0?line.slice(0,Math.min(tab,16)):'?')+
+-      ' · '+Math.round(line.length/1024)+' KB'+ioParts(tm)+(slowHeld?' · '+slowHeld+' more not listed':'')+heap());
++      ' · '+Math.round(line.length/1024)+' KB'+(slowHeld?' · '+slowHeld+' more not listed':'')+heap());
+     slowHeld=0;
+   }
+   // The day's record stays open: one write a second, not open + write + close on a file of tens of MB.
+@@ -679,9 +605,7 @@
+     method254=digest.digest('hex');
+   }catch(e){note('Evolution method unavailable');}
+   const calc=win.ApexEvidence.create(), history=win.ApexResearch.create(), extremes=win.ApexExtremes.create();
+-  const current=path.join(dir,'current.json'), primary=path.join(dir,'snapshot-'+process.pid+'.tmp');
+-  let tmp=primary;
+-  const writer=snapshotWriter(fs,primary,!!timers && process.platform==='win32' && typeof fs.open==='function');
++  const current=path.join(dir,'current.json'), tmp=path.join(dir,'snapshot-'+process.pid+'.tmp');
+   function get(p){
+     try{ if(fs.statSync(p,{throwIfNoEntry:false})?.size<=1500000)return JSON.parse(fs.readFileSync(p,'utf8')); }catch{}
+     return null;
+@@ -1121,14 +1045,13 @@
+       const bytes=boundedSnapshot(pack,encode,books,premiumLab,1500000,sec);
+       tm[8]=performance.now();
+       cancelSwap();
+-      tmp=writer.write(bytes,tm);
++      fs.writeFileSync(tmp,bytes);
+       tm[9]=performance.now();
+       // Windows can deny a rename while the gateway briefly has the old
+       // snapshot open. Retry only here, in the isolated observer, never on
+       // the engine or gateway. Keep the original market timestamp.
+       const recorded=paperGeneration;
+       const commit=()=>{
+-        writer.placed(tmp,terminal);
+         if(recorded===paperGeneration)paperDirty=false;
+         wrote=snapAt=sec;lastTx=tx;lastLagValid=lagValid;
+         if(!terminal || detailLogged || capped)writtenRevision=revision;
+@@ -1150,10 +1073,9 @@
+   lines.on('close',()=>{
+     collections?.disconnect();
+     // A swap still waiting for a reader gets one last try: it may be the session's final snapshot.
+-    if(pending){cancelSwap();try{fs.renameSync(tmp,current);writer.placed(tmp,true);}catch{}}
++    if(pending){cancelSwap();try{fs.renameSync(tmp,current);}catch{}}
+     closeLog();
+-    writer.close();
+-    try{fs.unlinkSync(primary);}catch{}
++    try{fs.unlinkSync(tmp);}catch{}
+     if(tally.n)summary();
+     note('input closed by the gateway after '+served+' publications · up '+Math.round((mono()-began)/1000)+' s');
+   });
+@@ -1871,7 +1793,7 @@
+ }
+ // External recorder callers may reuse and edit their reason dictionary.
+ // Preserve their historical snapshots. The internal panel replaces its map.
+-module.exports={identity,main,encoder,snapshotWriter,
++module.exports={identity,main,encoder,
+   recorder:(win,reasons)=>recorder(win,reasons===undefined?undefined:()=>({...reasons()})),
+   overlap,boundedSnapshot};
+ if(require.main===module){
+--- a/apex/static/accounts254.js
++++ b/apex/static/accounts254.js
+@@ -154,12 +154,11 @@
+   // one second apart. A split publication cannot count as another second.
+   // Retain the preceding interval as a witness, never smooth the shock
+   // that could cause the current decision into its own allowance.
+-  function sampleNoise(v,t,net,q,keep){
++  function sampleNoise(v,t,net,q){
+     const a=v.sample;
+-    if(a&&t-a.at<1)return;
+-    q=keep(q);
+     if(a){
+       const dt=t-a.at;
++      if(dt<1)return;
+       const keep=.8**dt;
+       v.interval={from:a.at,to:t,prior:v.noise,fromMark:a.mark,toMark:q};
+       v.noise=keep*v.noise+(1-keep)*Math.abs(net-a.net)/dt;
+@@ -171,7 +170,7 @@
+   // while futures are flat, unavailable or still advancing. After three
+   // seconds without a new best, the base floor needs no futures input.
+   // No order can settle on the quote that triggered it.
+-  function protect(h,s,now,q,net,keep){
++  function protect(h,s,now,q,net){
+     const v=h.path,t=s.published_s;
+     if(v.sample&&t-v.sample.at>3){v.interval=null;v.sample=null;v.noise=0;}
+     const prev= fresh(t-v.previousAt)?v.previous:null;
+@@ -190,9 +189,9 @@
+         base:retracing?v.start:null,extreme:retracing?v.bestPoint:null,
+         current:retracing?{at:t,stamp:h.stamp,received:v.received,price:v.price}:null,
+         retrace,noise:v.noise,interval:v.interval,retain,pressure,now,prev,
+-        prevAt:prev?v.previousAt:null,friction:h.friction,mark:keep(q),peakMark:h.peakMark};
+-    }
+-    sampleNoise(v,t,net,out?out.mark:q,keep);
++        prevAt:prev?v.previousAt:null,friction:h.friction,mark:q,peakMark:h.peakMark};
++    }
++    sampleNoise(v,t,net,q);
+     v.previous=now;v.previousAt=t;
+     return out;
+   }
+@@ -212,7 +211,7 @@
+       return {book,opts,stats,high:start,order:null,held:null};
+     });
+     const pairSuite=accounts.some(c=>c.opts.includePair!==false);
+-    const seen=new Set();
++    const seen=new Set(),receipts=new Set();
+     let stream=null;
+     function step(s,frame,{signals=[],terminal=false,sequenceBreak=false,heroes,decision}={}){
+       const rows=[],t=s.published_s,day=s.now?.slice(0,10),hh=s.now?.slice(11,16),last=x.at;
+@@ -234,21 +233,18 @@
+       const p=pairSuite?s.pos:null,busy=!!(p||s.pos_pending||s.conductor?.owner||s.conductor?.src);
+       const pair=p?pairId(p):null,sourceNew=pair&&!seen.has(pair);
+       if(sourceNew)seen.add(pair);
+-      let sales,tracking;
++      let sales;
+       if(pairSuite&&Array.isArray(s.trades))for(const r of s.trades){
+         if(!r?.key||!positive(r.t_in)||!positive(r.t_out)||r.t_in>r.t_out||r.t_out>t)continue;
+         const id=pairId(r);
+-        // All receipts count toward coverage, including a new unseen sale
+-        // while flat. Only a live pair or a new offer can consume the index.
+-        tracking??=!!sourceNew||accounts.some(c=>!c.stats.invalid&&
+-          (c.order?.origin==='pair'||c.held?.a.origin==='pair'));
+-        if(tracking){
+-          sales??=new Map();
+-          if(sales.has(id))sales.set(id,null);else sales.set(id,r);
+-        }
+-        if(!seen.has(id)){
+-          x.missingSource++;seen.add(id);
+-          x.unseenSales.push({key:r.key,sourceAt:r.t_in,sale:r.t_out,previous:last,at:t});
++        sales??=new Map();
++        if(sales.has(id))sales.set(id,null);else sales.set(id,r);
++        if(!receipts.has(id)){
++          receipts.add(id);
++          if(!seen.has(id)){
++            x.missingSource++;seen.add(id);
++            x.unseenSales.push({key:r.key,sourceAt:r.t_in,sale:r.t_out,previous:last,at:t});
++          }
+         }
+       }
+       const signal=(u,origin)=>({id:origin==='pair'?pair:'extra:'+u.id,origin,
+@@ -268,18 +264,12 @@
+       function price(a,after,cash,qty){
+         if(prior&&prior.key===a.key&&prior.instrument===a.instrument&&prior.after===after&&
+             prior.qty===qty&&(qty!==undefined||prior.cash===cash)){
+-          prior.shared=true;
+-          return prior.q;
++          const q=prior.q;
++          return q&&{...q,levels:q.levels.map(copyLevel)};
+         }
+         const q=quote(api,s,a,after,cash,lookup(),qty);
+-        prior={key:a.key,instrument:a.instrument,after,cash,qty,q,shared:false};
++        prior={key:a.key,instrument:a.instrument,after,cash,qty,q};
+         return q;
+-      }
+-      // Read duplicate quotes in place. Only a retained mark or a journal
+-      // row needs its own ladder. Within that account preserve the identity
+-      // of a mark used simultaneously as peak, trigger or noise sample.
+-      function keep(q){
+-        return prior.shared&&prior.q===q?{...q,levels:q.levels.map(copyLevel)}:q;
+       }
+       let pairOffer,validated;
+       const sold=a=>a.origin==='pair'&&(a.id===pair&&p.pending||sales?.get(a.id));
+@@ -351,7 +341,7 @@
+           const by=lookup();
+           if(by.has(a.strike+a.rr)&&by.get(a.strike+a.rr)?.id!==a.instrument)
+             return fault('Contract identity changed');
+-          let q=healthy&&price(a,h.trigger||h.fill,b.cash,h.qty);
++          const q=healthy&&price(a,h.trigger||h.fill,b.cash,h.qty);
+           if(!q||q.depthAt<h.depth-.0001||q.quoteAt<h.receipt-.0001){
+             b.missingBids++;
+             if(due)return trigger(due,source);
+@@ -365,11 +355,11 @@
+           }
+           h.depth=Math.max(q.depthAt,h.depth);h.receipt=Math.max(q.quoteAt,h.receipt);
+           const net=money(q.qty*q.price-q.fee-h.debit);
+-          if(h.peak===null||net>h.peak){h.peak=net;h.peakAt=t;h.peakMark=q=keep(q);}
++          if(h.peak===null||net>h.peak){h.peak=net;h.peakAt=t;h.peakMark=q;}
+           if(due)return trigger(due,source);
+           if(h.trigger){
+             const runner=h.peak>=.2*h.debit,cashAfter=money(b.cash+net);
+-            emit('account_sell',a,{...keep(q),trigger:h.trigger,reason:h.reason,net,cashAfter,runner,
++            emit('account_sell',a,{...q,trigger:h.trigger,reason:h.reason,net,cashAfter,runner,
+               interruptedAt:h.interruptedAt,interruptions:h.interruptions,delayed:!!delayed,
+               peakNet:h.peak,peakAt:h.peakAt,peakMark:h.peakMark,entry:h.price,fill:h.fill,entryFee:h.fee});
+             if(delayed)b.delayedSales++;
+@@ -381,13 +371,13 @@
+           }
+           b.status='Holding · full bid observed';
+           if(a.origin==='extra'){
+-            if(net<=-h.debit*stop/100)return trigger('Stop',{net,mark:keep(q)});
+-            if(net>=h.debit*target/100)return trigger('Target',{net,mark:keep(q)});
++            if(net<=-h.debit*stop/100)return trigger('Stop',{net,mark:q});
++            if(net>=h.debit*target/100)return trigger('Target',{net,mark:q});
+           }
+           if(opts.adaptive){
+             const now=evidence(frame,a,t);
+             if(!now)b.missingScores++;
+-            const proof=protect(h,s,now,q,net,keep);
++            const proof=protect(h,s,now,q,net);
+             if(proof)trigger('Protect profit',proof);
+           }
+           return;
+@@ -405,19 +395,14 @@
+             const debit=money(q.qty*q.price+q.fee);
+             if(!positive(debit)||debit>b.cash)return miss('Unfunded purchase');
+             const bid=lookup().get(a.strike+a.rr).bid;
+-            // Equal funded orders have the same hypothetical exit charge.
+-            if(prior.fees!==api.fees||prior.slice!==a.slice){
+-              prior.exitCharge=api.fees(q.qty,q.qty*q.price,false,a.slice);
+-              prior.fees=api.fees;prior.slice=a.slice;
+-            }
+-            const friction=money(q.fee+prior.exitCharge+q.qty*Math.max(0,q.price-bid));
++            const friction=money(q.fee+api.fees(q.qty,q.qty*q.price,false,a.slice)+q.qty*Math.max(0,q.price-bid));
+             const h=c.held={a,fill:t,qty:q.qty,price:q.price,fee:q.fee,debit,friction,stamp:0,
+               path:null,pause:0,peak:null,receipt:q.quoteAt,depth:q.depthAt,interruptedAt:null,interruptions:0};
+             if(opts.adaptive){
+               h.path={start:null,best:0,noise:0,interval:null,sample:null,previous:null,previousAt:0};
+               if(!future(h,s,healthy))b.futuresPauses++;
+             }
+-            emit('account_buy',a,{...keep(q),debit,bid,friction});c.order=null;
++            emit('account_buy',a,{...q,debit,bid,friction});c.order=null;
+             b.fees=money(b.fees+q.fee);b.holding=true;b.pending=false;b.status='Holding · awaiting later bids';
+             return;
+           }
+--- a/apex/static/exit253.js
++++ b/apex/static/exit253.js
+@@ -22,9 +22,9 @@
+     !p.unpriced&&!p.adjustment&&!p.unresolved;
+ 
+   function future(s,last){
+-    const t=s.published_s,p=s.fut_trade_stamp_s,a=s.fut_trade_age_s,b=s.fut_age;
++    const t=s.published_s,p=s.fut_trade_stamp_s,a=s.fut_trade_age_s;
+     return positive(s.fut_ltp)&&positive(p)&&p>=last&&p<=t&&t-p<=3&&
+-      num(a)&&a>=0&&a<=3&&num(b)&&b>=0&&b<=3&&Math.abs(t-p-a)<=.00051?s.fut_ltp:null;
++      [a,s.fut_age].every(x=>num(x)&&x>=0&&x<=3)&&Math.abs(t-p-a)<=.00051?s.fut_ltp:null;
+   }
+   function pressure(frame,c,t){
+     const f=frame?.current;
+@@ -69,18 +69,9 @@
+         reason:reason||(!start?'Missing opening futures price':null)});
+     }
+     function receipt(s,c){
+-      if(!Array.isArray(s.trades))return null;
+-      // Exactly one receipt is required. A second match invalidates both
+-      // even when only one would have passed the cost checks below.
+-      let r;
+-      for(let i=0;i<s.trades.length;i++){
+-        if(!(i in s.trades))continue;
+-        const trade=s.trades[i];
+-        if(trade?.key!==c.key||trade.t_in!==c.t_in)continue;
+-        if(r)return null;
+-        r=trade;
+-      }
+-      if(!r||!sameBuy(r,c)||!priced(r.fill_out)||!positive(r.fill_exit)||
++      const trades=Array.isArray(s.trades)?s.trades.filter(r=>r?.key===c.key&&r.t_in===c.t_in):[];
++      const r=trades[0];
++      if(trades.length!==1||!sameBuy(r,c)||!priced(r.fill_out)||!positive(r.fill_exit)||
+         !positive(r.t_out)||r.t_out<=h.lastHeld||r.t_out>s.published_s||
+         r.exit_trigger_t!=null&&(!positive(r.exit_trigger_t)||r.exit_trigger_t<c.t_in||r.exit_trigger_t>r.t_out))
+         return null;
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -1173,33 +1173,6 @@
+         evidence:'Explains the spread by the share of informed traders. Needs trade-by-trade signed prints and a later true value to estimate that share. The feed gives cumulative volume and five levels only.'}
+     ];
+   }
+-  // Only the immutable observer frame can certify both sides of a book.
+-  // Historical comparisons read volume and clocks. A delayed exit can
+-  // still need every bid, but never an order count or a validated ask.
+-  // Leave unverified books intact, including malformed first observations.
+-  const savedBids=Symbol('historical bid pairs');
+-  function historyDepth(s,depth){
+-    const frame=window.observerInputs;
+-    if(!depth||!window.evidenceObserver||frame?.state!==s||!frame.verifiedDepth?.size)return depth;
+-    const saved=Object.create(null);
+-    for(const k of Object.keys(depth)){
+-      const d=depth[k];
+-      if(!frame.verifiedDepth.has(d)){saved[k]=d;continue;}
+-      const pairs=new Array(2*d.bids.length);
+-      for(let i=0;i<d.bids.length;i++){
+-        pairs[2*i]=d.bids[i][0];pairs[2*i+1]=d.bids[i][1];
+-      }
+-      saved[k]={stamp:d.stamp,received:d.received,volume:d.volume,[savedBids]:pairs};
+-    }
+-    return saved;
+-  }
+-  function exitBids(d){
+-    const pairs=d[savedBids];
+-    if(!pairs)return d.bids;
+-    const bids=[];
+-    for(let i=0;i<pairs.length;i+=2)bids.push([pairs[i],pairs[i+1]]);
+-    return bids;
+-  }
+   function exits(s,hist,ledger){
+     // Supplemental analysis only. Use the FIRST observed complete book
+     // snapshot at or after the decision, even if its quantity is insufficient.
+@@ -1227,10 +1200,9 @@
+         item.stamp=d.stamp;
+         item.quoteAt=d.received;
+         item.observedAt=option.t;
+-        const bids=exitBids(d);
+-        const valid=ladderOK(bids,false)&&(d.asks===undefined||
+-          ladderOK(d.asks,true)&&d.asks[0][0]>=bids[0][0]);
+-        const px=valid?sweep(bids,x.qty,false):null;
++        const valid=ladderOK(d.bids,false)&&(d.asks===undefined||
++          ladderOK(d.asks,true)&&d.asks[0][0]>=d.bids[0][0]);
++        const px=valid?sweep(d.bids,x.qty,false):null;
+         if(px){
+           item.price=price(px);
+           item.net=price((px-x.depth_buy)*x.qty-fees(x.qty,px*x.qty,false,s.slice_limit)-
+@@ -1471,7 +1443,7 @@
+       }
+       const point={t,made:source?.made,atm:s.atm,signal,priceKey,net:a.net,px:positive(s.fut_ltp)&&ok(s.fut_trade_age_s)&&s.fut_trade_age_s>=0&&s.fut_trade_age_s<=3?s.fut_ltp:null,
+         vol:s.fut_book?.ttq,bid:s.fut_bid,ask:s.fut_ask,quoteAt:ok(s.fut_age)?t-s.fut_age:null,
+-        oi:c?.oi,terms:c?.terms,depth:historyDepth(s,c?.depth)};
++        oi:c?.oi,terms:c?.terms,depth:c?.depth};
+       hist.push(point);
+       while(hist.length && hist[0].t<t-100)hist.shift();
+       exits(s,hist,ledger);

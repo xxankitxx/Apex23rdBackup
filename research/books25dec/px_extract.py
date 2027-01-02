@@ -2,9 +2,10 @@
 import csv,ctypes,glob,gzip,json,os,re,sys,time,zlib
 from multiprocessing import Pool
 import numpy as np
-R='D:/ApexOptions/';H=R+'research/books25dec/';SPOT='NIFTY|SPOT';N=24600        # 09:00:00 to 15:50:00
+R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
+H=R+'research/books25dec/';SPOT='NIFTY|SPOT';N=24600        # 09:00:00 to 15:50:00
 def parts(day):
-    g=glob.glob(R+f'data/ticks/{day}*.jsonl.gz')
+    g=glob.glob(os.path.join(os.environ.get('APEX_DATA') or R+'data', 'ticks', f'{day}*.jsonl.gz'))
     def o(p):
         m=re.search(r'\.p(\d+)\.jsonl',p); return int(m.group(1)) if m else 1
     return sorted(g,key=o)
@@ -40,11 +41,16 @@ def day_(a):
                         if l>0: w[0]=l
                         w[1:]=(f(v[6]),f(v[7]),f(v[8]),f(v[9]))
         except (EOFError,OSError,zlib.error,gzip.BadGzipFile) as e: notes.append(os.path.basename(p)+' ends early')
+    # Record each field before carrying it. A new last trade does not refresh
+    # an absent bid, and a new ask does not refresh the last trade.
+    observed = np.isfinite(A)
     # carry the last quote forward; age = seconds since the last real packet
     seen=~np.isnan(A[:,:,1])|~np.isnan(A[:,:,0]); idx=np.where(seen,np.arange(N),-1); idx=np.maximum.accumulate(idx,1); age=np.where(idx<0,np.nan,np.arange(N)-idx).astype(np.float32)
     for c in range(5):
         ok=~np.isnan(A[:,:,c]); j=np.maximum.accumulate(np.where(ok,np.arange(N),-1),1); B=np.take_along_axis(A[:,:,c],np.maximum(j,0),1); B[j<0]=np.nan; A[:,:,c]=B
-    np.savez_compressed(out,keys=np.array(want),a=A,age=age,base=base)
+    tmp = out + f'.{os.getpid()}.tmp.npz'
+    np.savez_compressed(tmp,keys=np.array(want),a=A,age=age,base=base,observed=observed)
+    os.replace(tmp, out)
     return f"{day} keys {len(want)} missing {sorted(miss or [])[:4]} n_missing {len(miss or [])} covered {seen.any(1).sum()} {time.time()-t0:.0f}s {notes}"
 if __name__=='__main__':
     W={}

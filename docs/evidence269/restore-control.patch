@@ -1,0 +1,778 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -1699,52 +1699,11 @@
+   // the leading, side-specific table. Visit each table on both sides.
+   const stockParts={...rowParts,facts:analysisFacts};
+   const stockFields=x=>object(x,stockParts);
+-  // A compact, unscored queue row often repeats until depth arrives.
+-  // Match the full ordered schema and every scalar, including every line
+-  // of the explanation. A position in the list is only a lookup hint.
+-  // Keep at most sixteen private copies, each from <= 2048 JSON characters.
+-  const flowKeys='id,label,budget,value,quality,points,overlap,breakdown,levels,reactions,observer,facts,detail,scope,face,matrix,reason,items'.split(',');
+-  const flowSlots=[];
+-  let flowIndex=0;
+-  function compactFlow(r){
+-    const i=flowIndex++,a=r.items;
+-    if(i>=16||!Array.isArray(a)||a.length>8||r.toJSON||a.toJSON)return plain(r);
+-    const prior=flowSlots[i],old=prior?.row;
+-    let same=Array.isArray(old?.items)&&old.items.length===a.length,j=0;
+-    for(const k in r){
+-      if(!Object.hasOwn(r,k))continue;
+-      if(k!==flowKeys[j++])return plain(r);
+-      if(k==='items')continue;
+-      const v=r[k];
+-      if(v!==null&&typeof v==='object')return plain(r);
+-      if(same&&old[k]!==v)same=false;
+-    }
+-    if(j!==flowKeys.length)return plain(r);
+-    for(let n=0;n<a.length;n++){
+-      if(typeof a[n]!=='string')return plain(r);
+-      if(same&&old.items[n]!==a[n])same=false;
+-    }
+-    if(same){flush();put(prior.bytes);return;}
+-    const json=JSON.stringify(r);
+-    // Do not retain the input or pin a whole shared Buffer slab for one
+-    // short row. A JS accessor can change between validation and printing.
+-    if(json.length<=2048){
+-      const row=JSON.parse(json);
+-      if(Array.isArray(row?.items)){
+-        const bytes=Buffer.alloc(Buffer.byteLength(json));
+-        bytes.write(json);
+-        flowSlots[i]={row,bytes};
+-      }
+-    }
+-    text+=json;
+-  }
+   // Flow is contract-specific. Compact rows, including anchors, can
+   // share references across strikes within this pack. Keep the original
+   // sub-table handling for the larger, detailed rows.
+   const row=r=>{
+-    if(r.id==='flow'){
+-      if(r.value===null&&!r.facts)compactFlow(r);else plain(r);
+-    }
++    if(r.id==='flow')plain(r);
+     else if(r.id==='stocks'&&r.facts)once(r,stockFields);
+     else once(r,r.facts&&r.id!=='anchor'?fields:plain);
+   };
+@@ -1965,7 +1924,7 @@
+     candidates:a=>list(a,candidate)};
+   const flat={...top,analysis:a=>object(a,bothSides)};
+   return pack=>{
+-    n=0;text='';used=0;flowIndex=0;
++    n=0;text='';used=0;
+     try{object(pack,pack.candidates?.length>1?flat:top);flush();}finally{seen.clear();tails.clear();}
+     return out.subarray(0,n);
+   };
+--- a/apex/static/accounts254.js
++++ b/apex/static/accounts254.js
+@@ -8,7 +8,6 @@
+   const fresh=n=>num(n)&&n>=0&&n<=3;
+   const clock=n=>typeof n==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(n);
+   const keyOf=p=>['NIFTY','OPT',p.expiry,p.strike,p.rr].join('|');
+-  const noSignals=[];
+   const suite={A0:{},B:{adaptive:true},C:{entries:true},D:{entries:true,adaptive:true}};
+ 
+   // A signal is a private copy. Once admitted, its scalar contract
+@@ -66,14 +65,14 @@
+   // The same venue proxy and cost schedule as the existing prospective books.
+   // Require a reproducible full ladder for the journal. A standalone bid, even
+   // when usable as a mark elsewhere, never substitutes for missing depth here.
+-  function quote(api,s,a,after,cash,heroes,held){
+-    const qty=held?.qty,buy=qty===undefined,k=held?.code??a.strike+a.rr,h=heroes.get(k);
++  function quote(api,s,a,after,cash,heroes,qty){
++    const buy=qty===undefined,k=a.strike+a.rr,h=heroes.get(k);
+     if((buy||heroes.has(k))&&h?.id!==a.instrument)return null;
+     const leg={key:a.key,strike:a.strike,rr:a.rr,expiry:a.expiry,id:a.instrument,qty};
+     const request=venue(api,s,leg,after,cash,heroes),q=request.q;
+     if(!positive(q?.price)||q.why||!units(q.qty)||q.qty%a.lot||(!buy&&qty!==q.qty)||
+       ![q.depthAt,q.quoteAt].every(v=>v>after+.00005&&fresh(s.published_s-v)))return null;
+-    const d=root.ApexLevels.source(s)?.a?.context?.depth?.[held?.depthKey??a.strike+'|'+a.rr];
++    const d=root.ApexLevels.source(s)?.a?.context?.depth?.[a.strike+'|'+a.rr];
+     if(!d||d.stamp!==q.depthAt||d.received<q.quoteAt-.00005)return null;
+     const ladder=buy?d.asks:d.bids;
+     if(!Array.isArray(ladder)||!ladder.length)return null;
+@@ -230,7 +229,7 @@
+       return lastId;
+     }
+     let stream=null;
+-    function step(s,frame,{signals=noSignals,terminal=false,sequenceBreak=false,heroes,decision}={}){
++    function step(s,frame,{signals=[],terminal=false,sequenceBreak=false,heroes,decision}={}){
+       const rows=[],t=s.published_s,day=s.now?.slice(0,10),hh=s.now?.slice(11,16),last=x.at;
+       if(x.ended||!positive(t)||!day||!clock(hh)||!terminal&&t===last)return {rows,x};
+       if(!x.day){x.day=day;x.partial=pairSuite&&hh>=entry;}
+@@ -277,24 +276,23 @@
+         sourceAt:origin==='pair'?u.t_in:u.signal,signal:t,key:u.key,rr:u.rr,strike:u.strike,expiry:u.expiry,
+         instrument:origin==='pair'?u.id:u.instrument,family:origin==='pair'?u.src:u.family,
+         lot:s.lot_size,slice:s.slice_limit});
+-      let extras;
++      const extras=[];
+       for(const u of signals){
+         if(!u?.eligible||u.signal!==t||u.id==null||seen.has('extra:'+u.id))continue;
+-        const a=signal(u,'extra');seen.add(a.id);(extras??=[]).push([a,u]);
++        const a=signal(u,'extra');seen.add(a.id);extras.push([a,u]);
+       }
+       const lookup=()=>heroes??=root.ApexFlows.heroRows(s);
+       // Reuse the last identical price inquiry only within this one
+       // publication. Account state and decisions remain independent. Size,
+       // clock and instrument all participate; buys also require equal cash.
+       let prior;
+-      function price(a,after,cash,held){
+-        const qty=held?.qty;
++      function price(a,after,cash,qty){
+         if(prior&&prior.key===a.key&&prior.instrument===a.instrument&&prior.after===after&&
+             prior.qty===qty&&(qty!==undefined||prior.cash===cash)){
+           prior.shared=true;
+           return prior.q;
+         }
+-        const q=quote(api,s,a,after,cash,lookup(),held);
++        const q=quote(api,s,a,after,cash,lookup(),qty);
+         prior={key:a.key,instrument:a.instrument,after,cash,qty,q,shared:false};
+         return q;
+       }
+@@ -328,33 +326,22 @@
+           h.pause=Math.max(h.pause,last);
+         }
+       }
+-      // Build one private journal row in wire order. Large fills in particular
+-      // can append their fields directly without a second detail object.
+-      function record(kind,c,a){
+-        return {kind,book:c.book,id:a.id,origin:a.origin,sourceAt:a.sourceAt,
++      function observe(c){
++        const {book,opts,stats:b}=c;
++        // Every journal event starts with the same private signal fields.
++        // Construct that prefix in journal order without enumerating and
++        // spreading the full signal once per participating account.
++        const emit=(kind,a,detail)=>rows.push({kind,book,id:a.id,origin:a.origin,sourceAt:a.sourceAt,
+           signal:a.signal,key:a.key,rr:a.rr,strike:a.strike,expiry:a.expiry,instrument:a.instrument,
+-          family:a.family,lot:a.lot,slice:a.slice,at:x.at,cash:c.stats.cash};
+-      }
+-      function note(kind,c,a,reason){
+-        const row=record(kind,c,a);
+-        row.reason=reason;rows.push(row);
+-      }
+-      function fill(kind,c,a,q){
+-        const row=record(kind,c,a);
+-        row.qty=q.qty;row.price=q.price;row.fee=q.fee;
+-        row.depthAt=q.depthAt;row.quoteAt=q.quoteAt;row.levels=fillLevels(q);
+-        return row;
+-      }
+-      function observe(c){
+-        const {opts,stats:b}=c;
++          family:a.family,lot:a.lot,slice:a.slice,at:x.at,cash:b.cash,...detail});
+         const fault=reason=>{
+-          b.invalid=true;b.status=reason;note('account_fault',c,c.held?.a||c.order,reason);
++          b.invalid=true;b.status=reason;emit('account_fault',c.held?.a||c.order,{reason});
+         };
+         const miss=reason=>{
+-          note('account_miss',c,c.order,reason);c.order=null;b.pending=false;b.missed++;b.status=reason;
++          emit('account_miss',c.order,{reason});c.order=null;b.pending=false;b.missed++;b.status=reason;
+         };
+         const displace=(a,reason)=>{
+-          note('account_displaced',c,a,reason);b.displaced++;
++          emit('account_displaced',a,{reason});b.displaced++;
+           if(!c.held&&!c.order)b.status=reason;
+         };
+         if(terminal){
+@@ -364,7 +351,7 @@
+           return;
+         }
+         const pairBook=opts.includePair!==false;
+-        const extra=extras&&opts.entries&&(!pairBook||!busy)?extras.find(([,u])=>!opts.accept||opts.accept(u)):null;
++        const extra=opts.entries&&(!pairBook||!busy)?extras.find(([,u])=>!opts.accept||opts.accept(u)):null;
+         const offer=pairBook&&sourceNew?(pairOffer??=signal(p,'pair')):extra?.[0];
+         // Settle only a previously posted order. A source purchase made
+         // while this account still owns a position is displaced, even if
+@@ -379,8 +366,7 @@
+             return fault('Source vanished without a sale receipt');
+           const trigger=(reason,evidence=null)=>{
+             h.trigger=t;h.reason=reason;b.pending=true;b.status=reason+' · awaiting full bid';
+-            const row=record('account_trigger',c,a);
+-            row.trigger=t;row.reason=reason;row.evidence=evidence;rows.push(row);
++            emit('account_trigger',a,{trigger:t,reason,evidence});
+           };
+           // An unexecutable order still occupies this account. Once the
+           // three-second window is exceeded, value the first real later
+@@ -400,9 +386,9 @@
+             if(opts.adaptive&&!due&&!future(h,s,healthy))b.futuresPauses++;
+           }
+           const by=lookup();
+-          if(by.has(h.code)&&by.get(h.code)?.id!==a.instrument)
++          if(by.has(a.strike+a.rr)&&by.get(a.strike+a.rr)?.id!==a.instrument)
+             return fault('Contract identity changed');
+-          let q=healthy&&price(a,h.trigger||h.fill,b.cash,h);
++          let q=healthy&&price(a,h.trigger||h.fill,b.cash,h.qty);
+           if(!q||q.depthAt<h.depth-.0001||q.quoteAt<h.receipt-.0001){
+             b.missingBids++;
+             if(due)return trigger(due,source);
+@@ -420,11 +406,10 @@
+           if(due)return trigger(due,source);
+           if(h.trigger){
+             const runner=h.peak>=.2*h.debit,cashAfter=money(b.cash+net);
+-            const row=fill('account_sell',c,a,q);
+-            row.trigger=h.trigger;row.reason=h.reason;row.net=net;row.cashAfter=cashAfter;row.runner=runner;
+-            row.interruptedAt=h.interruptedAt;row.interruptions=h.interruptions;row.delayed=!!delayed;
+-            row.peakNet=h.peak;row.peakAt=h.peakAt;row.peakMark=h.peakMark;
+-            row.entry=h.price;row.fill=h.fill;row.entryFee=h.fee;rows.push(row);
++            emit('account_sell',a,{qty:q.qty,price:q.price,fee:q.fee,depthAt:q.depthAt,quoteAt:q.quoteAt,
++              levels:fillLevels(q),trigger:h.trigger,reason:h.reason,net,cashAfter,runner,
++              interruptedAt:h.interruptedAt,interruptions:h.interruptions,delayed:!!delayed,
++              peakNet:h.peak,peakAt:h.peakAt,peakMark:h.peakMark,entry:h.price,fill:h.fill,entryFee:h.fee});
+             if(delayed)b.delayedSales++;
+             b.fees=money(b.fees+q.fee);b.cash=cashAfter;b.net=money(b.cash-start);
+             c.high=Math.max(b.cash,c.high);b.drawdown=Math.max(b.drawdown,money(c.high-b.cash));
+@@ -457,23 +442,21 @@
+             if(!q){if(t-a.signal>=5)miss('No full ask');return;}
+             const debit=money(q.qty*q.price+q.fee);
+             if(!positive(debit)||debit>b.cash)return miss('Unfunded purchase');
+-            // Only the validated strike and side are fixed. Always read the
+-            // current hero, token, venue quote and ladder on new publications.
+-            const code=a.strike+a.rr,bid=lookup().get(code).bid;
++            const bid=lookup().get(a.strike+a.rr).bid;
+             // Equal funded orders have the same hypothetical exit charge.
+             if(prior.fees!==api.fees||prior.slice!==a.slice){
+               prior.exitCharge=api.fees(q.qty,q.qty*q.price,false,a.slice);
+               prior.fees=api.fees;prior.slice=a.slice;
+             }
+             const friction=money(q.fee+prior.exitCharge+q.qty*Math.max(0,q.price-bid));
+-            const h=c.held={a,code,depthKey:a.strike+'|'+a.rr,fill:t,qty:q.qty,price:q.price,fee:q.fee,debit,friction,stamp:0,
++            const h=c.held={a,fill:t,qty:q.qty,price:q.price,fee:q.fee,debit,friction,stamp:0,
+               path:null,pause:0,peak:null,receipt:q.quoteAt,depth:q.depthAt,interruptedAt:null,interruptions:0};
+             if(opts.adaptive){
+               h.path={start:null,best:0,noise:0,interval:null,sample:null,previous:null,previousAt:0};
+               if(!future(h,s,healthy))b.futuresPauses++;
+             }
+-            const row=fill('account_buy',c,a,q);
+-            row.debit=debit;row.bid=bid;row.friction=friction;rows.push(row);c.order=null;
++            emit('account_buy',a,{qty:q.qty,price:q.price,fee:q.fee,depthAt:q.depthAt,quoteAt:q.quoteAt,
++              levels:fillLevels(q),debit,bid,friction});c.order=null;
+             b.fees=money(b.fees+q.fee);b.holding=true;b.pending=false;b.status='Holding · awaiting later bids';
+             return;
+           }
+@@ -483,7 +466,7 @@
+            (decision.key==null||decision.key===offer.key)&&(decision.sourceAt==null||decision.sourceAt===offer.sourceAt))
+           return displace(offer,decision.reason||'Entry declined');
+         c.order=offer;b.pending=true;b.status='Awaiting full ask';
+-        note('account_signal',c,offer,offer.origin==='pair'?'Source purchase':'Ranked opportunity');
++        emit('account_signal',offer,{reason:offer.origin==='pair'?'Source purchase':'Ranked opportunity'});
+         if(!(offer===validated?unchanged(offer,s):shape(offer,s))||!healthy||!inHours()||t-offer.sourceAt>5)
+           return miss('Source unavailable or delayed');
+         validated=offer;
+@@ -492,7 +475,7 @@
+       // Clocks, gaps and source receipts above apply even to an empty
+       // account. Its first transition needs an offer or a session close.
+       for(const c of accounts)try{
+-        if(!c.stats.invalid&&(terminal||sourceNew||extras||c.held||c.order))observe(c);
++        if(!c.stats.invalid&&(terminal||sourceNew||extras.length||c.held||c.order))observe(c);
+       }
+       catch{
+         // No invented cash or synthetic exit. An exceptional publication
+--- a/apex/static/insight-flows.js
++++ b/apex/static/insight-flows.js
+@@ -401,10 +401,9 @@
+   // each ten-second change and the tracked price levels. Built only from
+   // values already computed for this publication. Nothing here feeds value,
+   // quality or the size test for the grade.
+-  // Every candidate needs its own sale estimate, including non-displayed
+-  // strikes. Keep their path independent of the full queue tables.
+-  function queueExit(name, qty, now, s, r, fill, bidQty) {
+-    const R=window.ApexResearch;
++  // `slim` is for a strike whose tables nobody displays: the sale estimate only.
++  function queueFacts(side, k, qty, now, s, r, full, fill, bidQty, bySweep, valid, slim, own, omitFacts) {
++    const leg=k+side, name=k+'|'+side, R=window.ApexResearch;
+     let exit=null;
+     try { if(R?.exitView && s) exit=R.exitView(s,r,qty,now.book?.depth?.[name],now.book?.made,fill??undefined); }
+     catch { exit=null; }
+@@ -415,9 +414,7 @@
+         top:{units:n,avg:r.bid,price:r.bid,gross:n*r.bid,fees:null,net:null,shown:bidQty,left:qty-n},
+         why:'Five-level ladder not visible for this contract',source:'Engine top bid'};
+     }
+-    return exit;
+-  }
+-  function queueFacts(leg, name, qty, now, s, r, full, bySweep, valid, own, credit, exit) {
++    if(slim) return {facts:omitFacts?undefined:{badges:[],tables:[],record:{}},exit};
+     const track=now.tracks.get(name)||null;
+     const top=exit?.top||null, sw=exit?.sweep||null, badges=[], tables=[];
+     if(!units(qty)) badges.push({text:'Full exit: no quantity to compare',tone:'quiet'});
+@@ -443,6 +440,7 @@
+       (strong.rel!=null?` ${strong.rel.toFixed(1)}× depth`:'')+` · ${Math.round(strong.age)}s ago · ${strong.confidence}`).slice(0,72),tone:'quiet'});
+     else badges.push(track ? {text:'No large price-level change in 15s',tone:'quiet'} :
+       {text:'Price levels: five-level ladder not visible',tone:'need'});
++    const credit=now.changes.get(leg)??null;
+     if(own){
+       const tail={quiet:' · no trades · a valid zero',unverified:' · signed prints not published',
+         aggression:own.x>0?' · buy prints lead':' · sell prints lead',absorption:' · price held at the '+own.against,
+@@ -498,7 +496,7 @@
+       strong_side:strong?sideWord[strong.side]:null,strong_price:strong?strong.mark:null,
+       strong_rel:strong?strong.rel:null,strong_age_s:strong?strong.age:null,
+       strong_conf:strong?strong.confidence:null,strong_state:strong?strong.state:null};
+-    return {badges:badges.slice(0,10),tables,record};
++    return {facts:{badges:badges.slice(0,10),tables,record},exit};
+   }
+ 
+   const sweepDay=s=>typeof s?.now==='string' && typeof evaluate.SWEEP_FROM==='string' &&
+@@ -526,10 +524,9 @@
+     const own = now.changes.get(leg)??null;
+     const kind=old && r===null ? rejectedKind : now.kinds.get(leg);
+     const future = now.futureChange;
+-    const freshBook=quote(r) && fresh(r.depth_age_s);
+-    const preFill=fill!=null && freshBook &&
++    const preFill=fill!=null && quote(r) && fresh(r.depth_age_s) &&
+       now.t-Math.max(r.age_s,r.depth_age_s)<fill;
+-    const valid = !preFill && freshBook && units(r.bqty) &&
++    const valid = !preFill && quote(r) && fresh(r.depth_age_s) && units(r.bqty) &&
+       positive(r.depth_bid) && Math.abs(r.depth_bid-r.bid)<=.011 && units(r.depth_bqty);
+     const bidQty = valid ? Math.min(r.bqty,r.depth_bqty) : null;
+     const full = valid && units(qty) && bidQty >= qty;
+@@ -539,9 +536,7 @@
+     // and a full quantity, not for a top bid that takes everything alone.
+     // Earlier session dates keep the top-bid test, so their records replay unchanged.
+     const bySweep = sweepDay(s);
+-    const name=k+'|'+side, exit=queueExit(name,qty,now,s,r,fill,bidQty);
+-    const facts=slim ? (omitFacts?undefined:{badges:[],tables:[],record:{}}) :
+-      queueFacts(leg,name,qty,now,s,r,full,bySweep,valid,kind,own,exit);
++    const drill=queueFacts(side,k,qty,now,s,r,full,fill,bidQty,bySweep,valid,slim,kind,omitFacts), exit=drill.exit;
+     const verified = bySweep && !!(valid && units(qty) && exit?.top);
+     const strict = strictEvidence(s);
+     const sized = bySweep ? verified && (!strict || completeExit(exit)) : full;
+@@ -568,7 +563,7 @@
+         '. The top-bid test excludes deeper prices.');
+     const items = meta.items=[size];
+     // Reported beside the size test. Never a substitute for it.
+-    meta.facts=facts;meta.exitVerdict=exit?exit.verdict:null;
++    meta.facts=drill.facts;meta.exitVerdict=exit?exit.verdict:null;
+     meta.sweepAvg=exit?.sweep && !exit.sweep.left ? exit.sweep.avg : null;
+     if(exit?.sweep && exit.verdict==='sweep') items.push('Five-level sweep · the visible bids take all '+qty+' units at ₹'+exit.sweep.avg.toFixed(2)+' average.'+(bySweep?' The size test uses this sweep.':' Shown for comparison. The size test uses the top bid.'));
+     else if(exit?.sweep && exit.verdict==='short') items.push('Five-level sweep · '+exit.sweep.shown+' visible levels take '+exit.sweep.units+' of '+qty+' units. Deeper prices are not visible.');
+@@ -660,7 +655,8 @@
+     const futureText=common.future??=adjustedFuture===null?'missing':sign(adjustedFuture,0);
+     items.push(`Direction-adjusted queue response · ${leg} ${heldOnly?'quote only':own===null?'missing':sign(own,0)} · futures ${futureText}.`,
+       labels,'Target 40%, other premiums 35%, futures 25%. Measures change, so sustained imbalances can read zero. Volume cannot identify a particular fill or buyer.');
+-    const face=heldOnly?'Held quote only · peer and futures flow':own===null ? 'Waiting for queue history' : {aggression:own>0?'Buyers lifting the ask':own<0?'Sellers hitting the bid':'Call and put moved together',
++    const x=now.changes.get(leg);
++    const face=heldOnly?'Held quote only · peer and futures flow':own===null ? 'Waiting for queue history' : {aggression:x>0?'Buyers lifting the ask':x<0?'Sellers hitting the bid':'Call and put moved together',
+       unverified:'Price followed, trades unproven',withdrawal:'Orders cancelled, not traded',build:'New orders, nothing traded',
+       quiet:'No trades in ten seconds',absorption:kind?.against==='ask'?'Buying absorbed at the ask':'Selling absorbed at the bid'}[kind?.kind]||'No clear buyer or seller';
+     const why = Math.round(v) > 0 ? 'Supportive queues' : Math.round(v) < 0 ? 'Opposing queues' : 'No net confirmation';
+@@ -1077,63 +1073,54 @@
+       const timing=oi===null?null:onset!==null&&prior.stamp>=(onset===3?now:path[onset]).t?'after':'ambiguous';
+       const iv=ivs?.get(leg)??null;
+       const lifted=a.bid>b.ask;
+-      const row={leg,strike,rr,ask,bid:a.bid-b.bid,noise,stressed,lifted,iv,onset,held,oi,timing,here:0,
++      // The four checks one contract must carry itself. null is not known.
++      const own=[lifted,iv?iv.sign>0:null,oi===null?null:oi<0?(timing==='after'?true:null):false,held];
++      const here=(lifted?1:0)+(own[1]===true?1:0)+(own[2]===true?1:0)+(held===true?1:0);
++      const row={leg,strike,rr,ask,bid:a.bid-b.bid,noise,stressed,lifted,iv,onset,held,oi,timing,own,here,
+         volume:units(a.ttq)&&units(b.ttq)&&a.ttq>=b.ttq?a.ttq-b.ttq:null,delta:b.delta};
+       slots[legSlot(n,j)]=row;
+     }
+     // The order a futures move reaches short legs: calls from the lowest
+     // strike up on a rise, puts from the highest strike down on a fall.
+-    // Visit stressed legs in that order once. Keep the original first-best
+-    // tie break, names and conflict order. Later gaps cannot revoke the
+-    // order established at the last stressed leg.
+-    let order=null, hot=0, best=null, down=false, sameLeg=false;
+-    let ivOpposed=false, oiOpposed=false;
+-    const opposed=[], names=[], lifted=[], rising=[], dated=[], persistent=[];
++    let order=null, hot=[];
+     if(hit){
+-      let gap=false, skipped=false, unknown=false, reversed=false, previous=null;
+-      for(let n=-2;n<=2;n++){
+-        const x=slots[hit==='CE'?legSlot(n,0):legSlot(-n,1)];
+-        if(!x){gap=true;continue;}
+-        if(!x.stressed){skipped=true;continue;}
+-        hot++;
+-        if(x.onset===null)unknown=true;
+-        else if(previous!==null && x.onset<previous)reversed=true;
+-        previous=x.onset;
+-        if(hot>=2)order=gap?null:skipped?false:unknown?null:!reversed;
+-        names.push(x.leg);
+-        if(x.lifted){lifted.push(x.leg);x.here++;}
+-        if(x.iv?.sign>0){rising.push(x.leg);x.here++;}
+-        if(x.oi<0){
+-          down=true;
+-          if(x.timing==='after'){dated.push(x.leg);x.here++;}
+-          if(x.lifted && x.iv?.sign>0 && x.held===true)sameLeg=true;
+-        }
+-        if(x.held===true){persistent.push(x.leg);x.here++;}
+-        if(x.oi>0){oiOpposed=true;opposed.push(x.leg+' OI up');}
+-        if(x.iv?.sign<0){ivOpposed=true;opposed.push(x.leg+' IV residual down');}
+-        if(!best||x.here>best.here)best=x;
+-      }
+-    }
++      const seq=[-2,-1,0,1,2].map(n=>slots[hit==='CE'?legSlot(n,0):legSlot(-n,1)]);
++      hot=seq.filter(x=>x&&x.stressed);
++      const last=seq.findLastIndex(x=>x&&x.stressed);
++      if(hot.length>=2 && !seq.slice(0,last).some(x=>!x)){
++        if(seq.slice(0,last).some(x=>!x.stressed)) order=false;
++        else if(hot.every(x=>x.onset!==null)) order=hot.every((x,i)=>!i||x.onset>=hot[i-1].onset);
++      }
++    }
++    const some=(test,has)=>!hot.length||!hot.some(has)?null:test;
+     // The earlier rule, kept for the record only: each check could be met by
+-    // a different strike. Unknown checks never count as passes.
+-    const anyPassed=Number(!!hit)+Number(hot>0)+Number(order===true)+Number(lifted.length>0)+
+-      Number(rising.length>0&&!ivOpposed)+Number(down&&!oiOpposed)+Number(persistent.length>0);
+-    const moveText=move===null?null:sign(move);
+-    const list=legs=>legs.join(', ')||'None';
+-    const datedDrop=!best||best.oi===null?null:best.oi<0?(best.timing==='after'?true:null):false;
++    // a different strike, and any poll that arrived in the window counted.
++    const loose=[hit===null?null:!!hit,hit?hot.length>0:null,order,
++      hot.length?hot.some(x=>x.lifted):null,
++      some(hot.some(x=>x.iv&&x.iv.sign>0)&&!hot.some(x=>x.iv&&x.iv.sign<0),x=>x.iv),
++      some(hot.some(x=>x.oi<0)&&!hot.some(x=>x.oi>0),x=>x.oi!==null),
++      some(hot.some(x=>x.held===true),x=>x.held!==null)];
++    const anyPassed=loose.filter(v=>v===true).length;
++    // The one contract that carries most of the pattern itself. Ties go to
++    // the strike the futures move reaches first.
++    let best=null;
++    for(const x of hot) if(!best||x.here>best.here) best=x;
++    // Evidence on any stressed leg of the same side that points the other way.
++    const opposed=hot.flatMap(x=>[x.oi>0?x.leg+' OI up':null,x.iv&&x.iv.sign<0?x.leg+' IV residual down':null]).filter(Boolean);
++    const names=f=>hot.filter(f).map(x=>x.leg).join(', ')||'None';
+     const checks=[
+-      ['a futures midpoint move of 5+ points',hit===null?null:!!hit,move===null?'No futures midpoint':'Futures mid '+moveText],
+-      ['a dearer short leg on that side',hit?hot>0:null,hit?list(names):'Not tested'],
++      ['a futures midpoint move of 5+ points',hit===null?null:!!hit,move===null?'No futures midpoint':'Futures mid '+sign(move)],
++      ['a dearer short leg on that side',hit?hot.length>0:null,hit?names(()=>true):'Not tested'],
+       ['stress in strike order',order,order===null?'Not known':order?'In order':'Out of order'],
+-      ['quote through the earlier ask',best?.lifted??null,list(lifted)],
+-      ['residual IV up',best?.iv?best.iv.sign>0:null,list(rising)],
+-      ['OI down after its stress was seen',datedDrop,list(dated)],
+-      ['stress at the last two 15s checkpoints',best?.held??null,list(persistent)]];
++      ['quote through the earlier ask',best?best.own[0]:null,names(x=>x.lifted)],
++      ['residual IV up',best?best.own[1]:null,names(x=>x.iv&&x.iv.sign>0)],
++      ['OI down after its stress was seen',best?best.own[2]:null,names(x=>x.oi<0&&x.timing==='after')],
++      ['stress at the last two 15s checkpoints',best?best.own[3]:null,names(x=>x.held===true)]];
+     const passed=checks.filter(c=>c[1]===true).length;
+     const words=passed===checks.length&&!opposed.length;
+     // Split: the earlier rule passes, yet no one stressed contract shows the
+     // quote move, the IV rise, an OI fall and the persistence together.
+-    const split=anyPassed===checks.length&&!sameLeg;
++    const split=anyPassed===loose.length&&!hot.some(x=>x.lifted&&x.iv&&x.iv.sign>0&&x.oi<0&&x.held===true);
+     let stressed=0, marked=0;
+     const rows=templates.map(([name,list])=>{
+       for(const [i] of list)if(!slots[i])return [name,null,'Missing leg',null,null];
+@@ -1176,11 +1163,11 @@
+       x.volume,x.stressed&&x.rr===hit?x.here+'/4':null]);
+     const who=hit==='CE'?'call':'put', tone='side';   // story() turns it into plus or minus
+     const badges=[move===null?{text:'No futures midpoint · seller templates cannot be placed',tone:'need'}:
+-      hit?{text:'Futures mid '+moveText+' pts in '+span+'s · short '+who+' templates in the path',tone}:
+-      {text:'Futures mid '+moveText+' pts in '+span+'s · under 5, no squeeze test',tone:'quiet'},
++      hit?{text:'Futures mid '+sign(move)+' pts in '+span+'s · short '+who+' templates in the path',tone}:
++      {text:'Futures mid '+sign(move)+' pts in '+span+'s · under 5, no squeeze test',tone:'quiet'},
+       {text:stressed+' of '+marked+' seller templates stressed · templates, not positions',tone:'quiet'}];
+     if(hit){
+-      if(hot) badges.push({text:'Chain stress across strikes: '+hot+' '+who+(hot>1?'s':'')+' dearer · '+
++      if(hot.length) badges.push({text:'Chain stress across strikes: '+hot.length+' '+who+(hot.length>1?'s':'')+' dearer · '+
+         (order===null?'order not known':order?'in order':'out of order'),tone:order?'quiet':'need'});
+       badges.push(words?{text:'Covering consistent with the evidence at '+best.leg+' · 7 of 7',tone}:
+         passed===checks.length?{text:'Covering not shown · opposing evidence at another strike',tone:'need'}:
+@@ -1196,7 +1183,7 @@
+     }
+     const record={sell_fut_move:move,sell_span_s:span,sell_side:hit===null?null:hit||'none',
+       sell_templates_stressed:stressed,sell_templates_marked:marked,sell_checks:passed,sell_checks_of:checks.length,
+-      sell_order:order===null?null:Number(order),sell_possible_covering:Number(words),sell_stressed_legs:hot,
++      sell_order:order===null?null:Number(order),sell_possible_covering:Number(words),sell_stressed_legs:hot.length,
+       sell_poll_in_window:Number(polled),
+       sell_cover_leg:best?best.leg:null,sell_checks_any:anyPassed,sell_split:Number(split),sell_opposed:opposed.length,
+       sell_oi_from:polled?prior.stamp:null,sell_oi_to:polled?current.stamp:null,
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -473,24 +473,8 @@
+     return fresh(s.fut_age) && fresh(s.fut_trade_age_s) &&
+       (t===undefined || (valid(t) && t>=opened && fresh(s.published_s-t)));
+   }
+-  // Each ladder can print the same timestamp many times per publication.
+-  // Retain only the fixed digits, never a quote or its formatted time.
+-  const digits=Array.from({length:60},(_,i)=>String(i).padStart(2,'0'));
+-  const pairDigits=n=>n>=0&&n<60?digits[n]:String(n).padStart(2,'0');
+-  const stamp=t=>Number.isFinite(t)?pairDigits(Math.floor(t/3600))+':'+
+-    pairDigits(Math.floor(t%3600/60))+':'+pairDigits(Math.floor(t%60)):null;
+-  // observe() appends in time order and resets the series on rewind, gap
+-  // or a change of pair. Use the first observation at or after the cutoff,
+-  // including the left endpoint if an exact timestamp is present.
+-  function firstBalance(history,cutoff){
+-    let lo=0,hi=history.length;
+-    while(lo<hi){
+-      const mid=(lo+hi)>>>1;
+-      if(history[mid][0]>=cutoff)hi=mid;
+-      else lo=mid+1;
+-    }
+-    return history[lo];
+-  }
++  const stamp=t=>Number.isFinite(t)?[Math.floor(t/3600),Math.floor(t%3600/60),Math.floor(t%60)]
++    .map(n=>String(n).padStart(2,'0')).join(':'):null;
+   const whole=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g,',');
+   const clip=t=>t.length>72?t.slice(0,71)+'…':t;
+   const origin=z=>{
+@@ -550,19 +534,17 @@
+     let record;
+     // Coverage is evidence, never a count of levels. Each side of each chart
+     // owns half that chart's share and uses the tested fraction of it.
+-    const include=(zone,multiplier,half)=>{
+-      const budget=half*zone.depth;
+-      const effect=budget*zone.strength;
+-      if(multiplier>0){pos+=effect;coveredFor+=budget;}
+-      else {neg+=effect;coveredAgainst+=budget;}
+-      demonstrated+=half;
+-      quality+=budget;
+-      resolved+=zone.count+zone.failed+zone.stalled;
+-    };
+     const account=(d,sign,weight)=>{
+-      const half=.5*weight;
+-      if(d.sup)include(d.sup,sign,half);
+-      if(d.res)include(d.res,-sign,half);
++      for(const [zone,multiplier] of [[d.sup,sign],[d.res,-sign]]){
++        if(!zone)continue;
++        const half=.5*weight, budget=half*zone.depth;
++        const effect=budget*zone.strength;
++        if(multiplier>0){pos+=effect;coveredFor+=budget;}
++        else {neg+=effect;coveredAgainst+=budget;}
++        demonstrated+=half;
++        quality+=budget;
++        resolved+=zone.count+zone.failed+zone.stalled;
++      }
+     };
+     let room=null,obstacle=null,d=null,candidates=0;
+     // No trade for a few seconds while quotes keep arriving hides no price: only silence is a gap.
+@@ -584,7 +566,7 @@
+     if(d) {
+       active.add('FUT');
+       account(d,direction,.6);
+-      for(const v of d.ladder)if(!v.count)candidates++;
++      candidates=d.ladder.filter(v=>!v.count).length;
+       items.push('Nifty futures '+price(d.px)+' · sampled at most once per second in this observation stream.');
+       for(const [name,z,next,helps] of [['Support',d.sup,d.down,direction>0],['Resistance',d.res,d.up,direction<0]]) {
+         items.push(z ? name+' '+price(z.z.p)+' · '+origin(z.z)+' · '+z.count+' reactions · '+z.failed+' broken · '+z.stalled+' stalled · '+
+@@ -633,7 +615,7 @@
+       if(d.sup&&d.res){
+         const changes=[],delta=d.sup.strength-d.res.strength;
+         for(const span of [30,180,300,900]) {
+-          const old=firstBalance(d.diff,now-span);
++          const old=d.diff.find(r=>r[0]>=now-span);
+           if(old && old[0]<=now-span+2) {
+             changes.push((span===30?'30s':span/60+'m')+' '+(delta>old[1]?'+':'')+(delta-old[1]));
+             if(span===30)record.balance_30s=delta-old[1];
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -194,9 +194,10 @@
+   }).map(([name,list])=>{
+     const protectedSpread=/credit spread|condor|butterfly/.test(name);
+     const parts=list.map(([step,rr,n])=>{
+-      let slot=scenarioLegs.findIndex(v=>v.step===step&&v.rr===rr);
+-      if(slot<0)slot=scenarioLegs.push({step,rr})-1;
+-      const hedge=protectedSpread&&n<0?list.findIndex(v=>v[1]===rr&&v[2]>0):-1;
++      const buy=n>0;
++      let slot=scenarioLegs.findIndex(v=>v.step===step&&v.rr===rr&&v.buy===buy);
++      if(slot<0)slot=scenarioLegs.push({step,rr,buy})-1;
++      const hedge=protectedSpread&&!buy?list.findIndex(v=>v[1]===rr&&v[2]>0):-1;
+       return {slot,n,hedge};
+     });
+     return {name,parts,protectedSpread};
+@@ -214,19 +215,13 @@
+     const column=moved==null||Math.abs(moved)<5?null:shifts.indexOf(moved>0?50:-50);
+     const exposed=[];
+     let complete=0;
+-    // The Greek projection belongs to the contract, not the template.
+-    // A long closes on the bid, a short on the ask. Clamp each separately
+-    // even when they use the same unrounded move in this publication.
+-    const projected=scenarioLegs.map(({step,rr})=>{
++    // A leg recurs in several templates. Share only within this sample,
++    // keeping long and short marks separate even for the same option.
++    const projected=scenarioLegs.map(({step,rr,buy})=>{
+       const k=id(at+50*step,rr),h=byKey.get(k);
+       if(!horizon||!greek(s,h))return {k};
+-      const bid=[],ask=[];
+-      for(const x of shifts){
+-        const change=move(h,x,5,1);
+-        bid.push(Math.max(-h.bid,change));
+-        ask.push(Math.max(-h.ask,change));
+-      }
+-      return {k,h,bid,ask};
++      const start=buy?h.bid:h.ask;
++      return {k,h,start,deltas:shifts.map(x=>Math.max(-start,move(h,x,5,1)))};
+     });
+     for(const {name,parts,protectedSpread} of scenarioTemplates){
+       let covered=horizon,net=0;
+@@ -242,7 +237,7 @@
+         if(!covered)return null;
+         let change=0;
+         for(const {slot,n} of parts){
+-          const leg=projected[slot],delta=n>0?leg.bid[i]:leg.ask[i];
++          const delta=projected[slot].deltas[i];
+           if(!ok(delta))return null;
+           change+=n*delta;
+         }
+@@ -250,7 +245,7 @@
+         // Allow the observed spread uncertainty, never extrapolate beyond it.
+         if(protectedSpread)for(const {slot,hedge} of parts)if(hedge>=0){
+           const first=projected[slot],second=projected[parts[hedge].slot];
+-          const h=first.h,long=second.h,px=h.ask+first.ask[i],lx=long.bid+second.bid[i];
++          const h=first.h,long=second.h,px=first.start+first.deltas[i],lx=second.start+second.deltas[i];
+           const uncertainty=h.ask-h.bid+long.ask-long.bid;
+           if(px-lx < -uncertainty || px-lx>Math.abs(long.strike-h.strike)+uncertainty)return null;
+         }
+@@ -1006,23 +1001,19 @@
+   const pairOI=(a,b,t,made)=>validOI(a,t,made)&&validOI(b,t,made)&&Math.abs(a[1]-b[1])<=5;
+   function termView(ctx,t,atm,last){
+     const result=[];
+-    if(!ok(atm))return result;
+     for(const [expiry,quotes] of Object.entries(ctx?.oi||{})){
+-      if(quotes==null)continue;
+       let dc=0,dp=0,pairs=0,matched=0,ce=0,pe=0,max=null,matchedCE=0,matchedPE=0;
+       const base=last?.oi?.[expiry],migration=[];
+-      // A malformed, very large ATM can round k + 50 back to k.
+-      for(let k=atm-500;k<=atm+500&&k+50>k;k+=50){
+-        const callKey=id(k,'CE'),putKey=id(k,'PE');
+-        const call=quotes[callKey],put=quotes[putKey];
++      for(let k=atm-500;k<=atm+500;k+=50){
++        const call=quotes[id(k,'CE')],put=quotes[id(k,'PE')];
++        const a=base?.[id(k,'CE')],b=base?.[id(k,'PE')];
+         if(!pairOI(call,put,t,ctx.made))continue;
+         pairs++;ce+=call[0];pe+=put[0];
+-        const a=base?.[callKey],b=base?.[putKey];
+         if(!a||!b||!pairOI(a,b,last.t,last.made)||call[1]<=a[1]||put[1]<=b[1])continue;
+         matched++;matchedCE+=call[0];matchedPE+=put[0];
+-        for(let j=0;j<2;j++){
+-          const rr=rights[j],d=j?put[0]-b[0]:call[0]-a[0];
+-          if(j)dp+=d;else dc+=d;
++        for(const [rr,row,prev] of [['CE',call,a],['PE',put,b]]){
++          const d=row[0]-prev[0];
++          if(rr==='CE')dc+=d;else dp+=d;
+           if(d&&(!max||Math.abs(d)>Math.abs(max.d)))max={k,rr,d};
+           if(d)migration.push({k,rr,d,steps:sign(rr)*(atm-k)/50,
+             oldSteps:positive(last.atm)?sign(rr)*(last.atm-k)/50:null});
+@@ -1042,7 +1033,6 @@
+     // cannot identify a transfer, a participant, or the two legs of a trade.
+     for(const far of new Set([s.w1,ctx.monthly])){
+       if(!far || far<=near)continue;
+-      const frontNow=ctx.oi?.[near],backNow=ctx.oi?.[far],frontThen=old.oi?.[near],backThen=old.oi?.[far];
+       for(const rr of ['CE','PE']){
+         const k=id(s.atm,rr);
+         const quotes=[ctx.terms?.[near]?.[k],ctx.terms?.[far]?.[k],
+@@ -1053,14 +1043,12 @@
+           const [short,long,oldShort,oldLong]=quotes;
+           calendars.push({far,k,change:price((long[0]-short[1])-(oldLong[0]-oldShort[1]))});
+         }
+-        // A calendar needs only quotes. A migration also needs both
+-        // expiries at both ends, before looking up individual strikes.
+-        if(!frontNow||!backNow||!frontThen||!backThen)continue;
+         for(let n=-10;n<=10;n++){
+           const key=id(s.atm+50*n,rr);
+-          const a=frontNow[key],b=backNow[key],c=frontThen[key],d=backThen[key];
+-          if(!pairOI(a,b,t,ctx.made)||!pairOI(c,d,old.t,old.made)||a[1]<=c[1]||b[1]<=d[1])continue;
+-          const front=a[0]-c[0],back=b[0]-d[0];
++          const rows=[ctx.oi?.[near]?.[key],ctx.oi?.[far]?.[key],old.oi?.[near]?.[key],old.oi?.[far]?.[key]];
++          if(!pairOI(rows[0],rows[1],t,ctx.made)||!pairOI(rows[2],rows[3],old.t,old.made)||
++             rows[0][1]<=rows[2][1]||rows[1][1]<=rows[3][1])continue;
++          const front=rows[0][0]-rows[2][0],back=rows[1][0]-rows[3][0];
+           if(front<0&&back>0)shifts.push({far,k:key,front,back,overlap:Math.min(-front,back)});
+         }
+       }
+--- a/apex/static/insight-stocks.js
++++ b/apex/static/insight-stocks.js
+@@ -24,11 +24,8 @@
+   };
+   const pct = n => near(n,2) + '%';
+   const sign = n => (n > 0 ? '+' : '') + near(n,2);
+-  const label = g => {
+-    const name=typeof g==='string' ? g.trim() : '';
+-    if(!name)return 'Unclassified';
+-    return name.length<=4 && /^(it|fmcg|psu|nbfc)$/i.test(name) ? name.toUpperCase() : name[0].toUpperCase()+name.slice(1);
+-  };
++  const label = g => typeof g!=='string' || !g.trim() ? 'Unclassified' :
++    g.trim().length<=4 && /^(it|fmcg|psu|nbfc)$/i.test(g.trim()) ? g.trim().toUpperCase() : g.trim()[0].toUpperCase()+g.trim().slice(1);
+   const missing = (reason, items=[]) => ({value:null, quality:0, detail:reason, reason, items});
+ 
+   // Keep at most two publications per second. A later publication in the
+@@ -128,8 +125,14 @@
+     return {r:100*(b/a-1),dt};
+   }
+   // The stock's own usual one-minute move, in percent: root mean square of up
+-  // to PAST one-minute returns that had ended by mark `top`. Null before LEAST.
+-  function usual(a,top,q) {
++  // to PAST one-minute returns that had ended by `until`. Null before LEAST.
++  function usual(sym,until,q) {
++    const a=marks.get(sym);
++    if(!a)return null;
++    // Marks are written once and in time order, so the answer belongs to the newest mark
++    // that had ended by `until`, the weight in use and the oldest mark still kept.
++    let top=a.length-1;
++    while(top>0 && a[top].pub>until)top--;
+     if(top<1)return null;
+     const kept=a[top].own;
+     if(kept && kept.first===a[0] && kept.asked===!!q && kept.w===q?.w && kept.v===q?.vintage)return kept.value;
+@@ -146,21 +149,6 @@
+     return value;
+   }
+   const scale = own => own==null ? PLAIN : Math.max(FLOOR,FULL*own);
+-  // Both directions use the same earlier minutes. Search the ordered marks
+-  // once, continuing backwards for each older cutoff. Only this publication's
+-  // private comparisons retain the scales. A new mark invalidates the batch.
+-  function setScales(q,t) {
+-    const a=marks.get(q.sym);
+-    let top=a ? a.length-1 : -1;
+-    for(let i=0;i<q.prices.length-1;i++){
+-      const until=t-spans[i];
+-      while(top>0 && a[top].pub>until)top--;
+-      const own=usual(a,top,q), cap=scale(own)*Math.sqrt(minutes[i]);
+-      if(!i){q.own=own;q.cap1=cap;}
+-      else if(i===1)q.cap5=cap;
+-      else q.cap15=cap;
+-    }
+-  }
+   // Past one-minute returns of a weighted basket and of the future, each from
+   // samples taken at the same two publications. Newest first, ended by `until`.
+   const pasts = new WeakMap();
+@@ -382,7 +370,7 @@
+     if(!prices)return null;
+     return {sym:q.sym,w:q.w,group:q.group,vintage:q.vintage,
+       source:primary?'primary':q.source,kind:primary?'primary':q.kind,
+-      prices,ats,bridged,kept,bp:0,own:null,cap1:null,cap5:null,cap15:null,index:0};
++      prices,ats,bridged,kept,bp:0,own:null};
+   }
+ 
+   function series(q,bases) {
+@@ -526,7 +514,7 @@
+       const bases=spans.map(d=>before(t-d));
+       const one=compare(frame,bases,true);
+       const scored=new Map();
+-      for(const q of one.moves){q.index=scored.size;scored.set(q.sym,q);}
++      for(const q of one.moves)scored.set(q.sym,q);
+       // Only the private observer owns these two answers until encoding.
+       // Browser callers keep independently mutable tables on each side.
+       const job=window.observerInputs;
+@@ -570,12 +558,11 @@
+       if(bp>0){forSide++;leader??=q;}
+       if(bp<0){against++;drag??=q;}
+       let pro=0,con=0;
+-      if(q.cap1==null)setScales(q,t);
+       for(let i=0;i<q.prices.length-1;i++){
+         const allocation=fractions[i]*q.w;
+-        const cap=!i ? q.cap1 : i===1 ? q.cap5 : q.cap15;
++        const own=usual(q.sym,t-spans[i],q), cap=scale(own)*Math.sqrt(minutes[i]);
+         const move=Math.max(-1,Math.min(1,dir*100*(q.prices[i]/q.prices[i+1]-1)/cap));
+-        if(!i)tilt+=q.w*move;
++        if(!i){q.own=own;tilt+=q.w*move;}
+         pro+=.20*allocation*Math.max(0,move);
+         con+=.20*allocation*Math.max(0,-move);
+         support+=allocation*Math.max(0,move);
+@@ -788,6 +775,8 @@
+     }
+     const listed=ranked.all;
+     const moves=scored || new Map();
++    const points=new Map();
++    if(score)for(const x of score.byWeight)points.set(x.sym,x);
+     const kinds={candle:0,primary:0};
+     let weight1=0,full=0,oldest=0,own=0;
+     // Seconds between the two prices of each scored interval, by their own
+@@ -822,8 +811,7 @@
+     const canFlip=score ? Math.abs(score.support-score.opposition)<unseen : null;
+     const gap=sectorRows.find(r=>r[3]>0);
+     const heavy=listed.slice(0,12).map((n,i)=>{
+-      // byWeight preserves the original move order before attribution ranking.
+-      const q=moves.get(n.sym), x=q ? score.byWeight[q.index] : null;
++      const q=moves.get(n.sym), x=points.get(n.sym);
+       const move=q ? 100*(q.prices[0]/q.prices[1]-1) : null;
+       return [n.sym,r2(n.w),r3(move),q && q.own!=null ? r3(q.own) : null,
+         q && q.own!=null ? r2(move/Math.max(q.own,FLOOR/FULL)) : null,

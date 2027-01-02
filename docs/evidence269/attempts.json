@@ -1,0 +1,11 @@
+{
+ "notMeasured": [
+  {
+   "id": "valt2Control",
+   "status": "failed",
+   "started": 1798896687.2046568,
+   "ended": 1798896687.3903267,
+   "explanation": "Rejection of the supplementary A/A driver name by the host measurement guard before launching Node. No observation. Only tests/twins269.cjs on the two designated controls was then added. The successful replacement uses retryalt2Control."
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "agents": {
+  "fifo": {
+   "name": "08 \u00b7 Windows handoff",
+   "progress": "108/108 framing cases matched. Startup and coalescing boundaries checked.",
+   "status": "done"
+  },
+  "history": {
+   "name": "05 \u00b7 Held and sale costs",
+   "progress": "680 ordered frames + 624 lookups matched",
+   "status": "done"
+  },
+  "ledger": {
+   "name": "09 \u00b7 Encoder independent QA",
+   "progress": "341/341 exact. 48 errors recovered. 15 compactions. 130 suite checks.",
+   "status": "done"
+  },
+  "samples": {
+   "name": "07 \u00b7 Clock and history audit",
+   "progress": "3,000 seller paths, 56,000 history lookups, paired marker and pivot checks passed",
+   "status": "done"
+  },
+  "serializer": {
+   "name": "04 \u00b7 Snapshot and journal",
+   "progress": "130 new snapshots matched, 1573 to 13 offset pairs, four regression suites passed",
+   "status": "done"
+  },
+  "stage": {
+   "name": "03 \u00b7 Startup alternatives",
+   "progress": "Peak pairs, cache compatibility and startup profile checked",
+   "status": "done"
+  },
+  "tick": {
+   "name": "02 \u00b7 Account processing",
+   "progress": "604 account and 2,784 learning comparisons passed",
+   "status": "done"
+  },
+  "verify": {
+   "name": "06 \u00b7 Independent account audit",
+   "progress": "18 adversarial cases, 604 account and 448 terms checks passed.",
+   "status": "done"
+  },
+  "vet": {
+   "name": "10 \u00b7 Final verification and risk",
+   "progress": "Running 55 generated cases, including partial pipe faults",
+   "status": "running"
+  },
+  "worker": {
+   "name": "01 \u00b7 First-use scoring",
+   "progress": "250/250 complete outputs matched. Two regression suites passed",
+   "status": "done"
+  }
+ },
+ "observed": {
+  "finalconcurrent263": {
+   "started": 1798868466.3071914,
+   "ended": 1798868490.748681,
+   "status": "done"
+  },
+  "finalsustained263": {
+   "started": 1798868523.0512028,
+   "ended": 1798868574.448122,
+   "status": "done"
+  },
+  "finalswap263": {
+   "started": 1798868492.303085,
+   "ended": 1798868521.7269912,
+   "status": "done"
+  },
+  "js263": {
+   "started": 1798868589.4506798,
+   "ended": null,
+   "status": "running"
+  },
+  "logprobe": {
+   "started": 1798868325.8330798,
+   "ended": 1798868333.6863296,
+   "status": "done"
+  },
+  "profile": {
+   "started": 1798868176.2053854,
+   "ended": 1798868183.146335,
+   "status": "done"
+  },
+  "py263": {
+   "started": 1798868461.2313106,
+   "ended": null,
+   "status": "running"
+  },
+  "sinkonly": {
+   "started": 1798868378.686834,
+   "ended": 1798868395.8810158,
+   "status": "done"
+  },
+  "stages263": {
+   "started": 1798868605.0292237,
+   "ended": null,
+   "status": "running"
+  }
+ },
+ "note": "State at shutdown. The tenth reviewer reported 55 checks passing before shutdown. All interrupted suites were restarted."
+}

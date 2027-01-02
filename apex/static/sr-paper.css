@@ -106,12 +106,13 @@
 #srPaper .pl-card [data-tone=up] { color:var(--up); }
 #srPaper .pl-card [data-tone=down] { color:var(--down); }
 #srPaper .pl-market:empty { display:none; }
-#srPaper .pl-review { display:grid; grid-template-columns:1fr 1.4fr 1fr; border-top:1px solid var(--hair-2); }
+#srPaper .pl-review, #srPaper .pl-studies { display:grid; grid-template-columns:1fr 1.4fr 1fr; border-top:1px solid var(--hair-2); }
+#srPaper .pl-studies .pl-value { font-variant-numeric:tabular-nums; }
 #srPaper .pl-test { min-width:0; padding:12px 14px; overflow-wrap:anywhere; }
 #srPaper .pl-heading { font-size:13px; letter-spacing:.02em; }
 #srPaper .pl-value { display:block; font-size:16px; color:var(--ink); margin:4px 0; }
 #srPaper .pl-note { font-size:13px; line-height:1.5; }
-@media (max-width:1050px) { #srPaper .pl-review { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:1050px) { #srPaper .pl-review, #srPaper .pl-studies { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:1150px) {
   #srPaper .lb-row { grid-template-columns:minmax(0,1fr); }
   #srPaper .lb-card { border-left:0; border-top:1px solid var(--hair-2); }

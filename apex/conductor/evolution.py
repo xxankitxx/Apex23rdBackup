@@ -19,13 +19,22 @@ MAX_VIEW = 192 * 1024
 LIVE = cycle.rounds.ROUNDS[0]["live"]
 
 
+def _review_sources():
+    here = Path(__file__).parent
+    return sorted([*here.glob("evolution*.py"), here/"ideas.py", here/"rounds.py", here/"scorecard.py",
+                   here/"premium_review.py", here/"calibration234.py", here/"opportunity234.py",
+                   here/"challenge254.py"])
+
+
+def _review_witness():
+    """After-close only. Catch edits or modules added during the calculation before sealing it."""
+    return {p.name: hashlib.sha256(p.read_bytes()).digest() for p in _review_sources()}
+
+
 def _review_version():
     """Identify the after-close calculations separately from market logic and UI wording."""
-    here = Path(__file__).parent
-    files = [*here.glob("evolution*.py"), here/"ideas.py", here/"rounds.py", here/"scorecard.py",
-             here/"premium_review.py", here/"calibration234.py", here/"opportunity234.py"]
     return cycle._digest({p.name: hashlib.sha256(ast.dump(ast.parse(p.read_bytes())).encode()).hexdigest()
-                          for p in sorted(files)})
+                          for p in _review_sources()})
 
 
 def _clean_day(day):
@@ -348,8 +357,19 @@ def _shadow_history(recent):
 
 def _history(base, day):
     archive = []
+    # An interrupted comparison has no normal closing verdict. Keep the
+    # original dated summaries in place and show the interruption even
+    # when the owner starts on a different laptop with no local journals.
+    cutoff = cycle.rounds.ROUNDS[0].get("interrupted_after")
+    if cutoff and day > cutoff:
+        prior, dates = cycle.window(cutoff)
+        if 0 < len(dates) < prior["sessions"]:
+            saved = sum(bool(_summary(base, d)) for d in dates)
+            archive.append({"name": prior["name"], "from": prior["from"], "to": dates[-1],
+                            "decision": f"Interrupted · {len(dates)}/{prior['sessions']} dates · "
+                                        f"{saved} local seals · Doc 252 coverage and version faults · no verdict"})
     for path in sorted((base / "closed").glob("????-??-??.json"))[-24:]:
-        if path.stem >= day:
+        if path.stem >= day or cutoff and path.stem <= cutoff:
             continue
         r = cycle.read(path)
         if (r.get("over") is True and r.get("last_day") == path.stem
@@ -391,7 +411,7 @@ def _decision_rows(report):
 
 def _previous_passed(base, spec, policy_id=None, review_id=None):
     """Recompute the last window from its checked day records. Never trust an archived candidate list alone."""
-    if spec["from"] <= cycle.rounds.ROUNDS[0]["from"]:
+    if spec["from"] <= cycle.rounds.ROUNDS[0]["from"] or spec.get("fresh_after"):
         return []
     prior, dates = cycle.window((date.fromisoformat(spec["from"]) - timedelta(days=1)).isoformat())
     earlier = cycle.read(base / "closed" / (dates[-1] + ".json")) if dates else {}
@@ -489,6 +509,8 @@ def _daily(data, card, spec, dates, late=False):
     if late:
         snapshot["late"] = True
     paths = accounts.pop("_calibration_paths", {})
+    if day >= "2027-01-04":
+        accounts["_lead253"] = paths.get(LIVE, [])
     if trade.get("opportunity_study"):
         snapshot["opportunity234"] = trade["opportunity_study"]
     try:
@@ -527,8 +549,19 @@ def _project(base, card, r, recent, accounts, evidence, watches=None):
     if r.get("incomplete"):
         issues.insert(0, f"Too few fully recorded sessions · {r['eligible_days']} of the {r['clean_days_needed']} needed. No challenger can be named.")
     elif r.get("dropped_days"):
-        issues.insert(0, f"{r['dropped_days']} session(s) left out of the count for incomplete records · "
+        issues.insert(0, f"{r['dropped_days']} session(s) excluded by the record or version checks · "
                          f"{r['eligible_days']} counted, {r['clean_days_needed']} needed by the end.")
+    if r.get("rules_changed"):
+        issues.insert(0, f"Trading version changed on {', '.join(r['rules_changed'])}. "
+                         "These dates cannot count against the original version. No automatic reset.")
+    if not r["over"]:
+        remaining = r["sessions"] - r["done"]
+        needed = r["clean_days_needed"]
+        short = [row["name"] for row in r["rows"] if row["days"] + remaining < needed]
+        if r["eligible_days"] + remaining < needed:
+            issues.insert(0, "Too few sessions remain to qualify. Keep recording through the scheduled end.")
+        elif short:
+            issues.insert(0, "Too few remaining sessions to reach matched coverage for " + ", ".join(short) + ".")
     for moved in r.get("rebaselined", []):
         issues.append("Trading rules changed on purpose · " + moved)
     trade = evidence.get("detail", {})
@@ -544,6 +577,9 @@ def _project(base, card, r, recent, accounts, evidence, watches=None):
         highlights.insert(0, "No new comparison registered. Unless one is prepared before the boundary, the same policies will run again on fresh dates.")
     if r["continuation"]:
         highlights.insert(0, "Fresh confirmation window using the same registered alternatives. No strategy was promoted.")
+    if r.get("fresh_after"):
+        highlights.insert(0, f"New comparison from {r['from']}. Round 1 ended incomplete after {r['fresh_after']}. "
+                          "No earlier results carried over. Two complete matching comparisons are required.")
     if r["done"] == 0:
         highlights.append("Pre-round observations only. These trades do not count toward Round 1.")
     metrics = accounts.get("metrics", []) + evidence.get("metrics", [])
@@ -625,9 +661,16 @@ def _dashboard(view):
     r = view["round"]
     if r["over"]:
         return view
+    if automation := view.get("automation"):
+        participants = {row.get("account") for row in r.get("rows", [])}
+        variants = [dict(book=item["book"],status="Sealed", reason="Part of the ongoing comparison.")
+                    if item.get("book") in participants else {k:v for k,v in item.items() if k!="profile"}
+                    for item in automation.get("variants", [])]
+        view = dict(view, automation=dict(automation, variants=variants))
     public = {k: r[k] for k in ("name", "from", "done", "sessions", "over", "history", "issues",
                                "scheduled_days", "eligible_dates", "eligible_days", "clean_days_needed",
-                               "dropped_days", "incomplete", "next_registered", "review_pending") if k in r}
+                               "dropped_days", "incomplete", "next_registered", "review_pending",
+                               "fresh_after", "rules_changed") if k in r}
     public.update(passed=[], confirmed=[], rows=[
         {k: row[k] for k in ("account", "name", "days", "missing_days", "issues") if k in row}
         for row in r["rows"]])
@@ -684,6 +727,7 @@ def publish(data, card, *, late=False, defer_close=False):
         cycle.write(daily_path, seal)
         return old["round"], old["dashboard"]
     previous = _summary(base, day)
+    witness = _review_witness()
     version = _review_version()
     if daily_path.exists() and not previous:
         raise ValueError("Damaged session record requires independent review")
@@ -710,6 +754,28 @@ def publish(data, card, *, late=False, defer_close=False):
     prior = [p.stem for p in (base / "days").glob("????-??-??.json") if p.stem < day]
     history = [record for d in sorted(prior)[-99:] if (record := _summary(base, d))]
     history.append(snapshot)
+    automation = None
+    if day >= "2027-01-04":
+        # Reuse the already reconciled account path without reading market
+        # files or storing the private path in the public dashboard.
+        lead = accounts.pop("_lead253", [])
+        try:
+            from . import evolution_studies
+            evolution_studies.close_studies(data, snapshot, lead,
+                                            history[-2] if len(history)>1 else {}, evidence)
+        except Exception as exc:
+            evidence.setdefault("issues", []).append(f"Entry and exit review unavailable ({type(exc).__name__}).")
+        try:
+            from . import evolution_learning
+            automation = evolution_learning.close(data, snapshot, lead, history)
+        except Exception as exc:
+            reason = f"Evolution journal or review failed verification ({type(exc).__name__})."
+            evidence.setdefault("issues", []).append(reason)
+            automation = dict(day=day, status="Evidence withheld", blockers=[reason],
+                              next="Inspect the dated journal. No account change is authorized.")
+        if (previous.get("automation254") or {}).get("clean") is False and (
+                snapshot.get("automation254") or {}).get("clean"):
+            raise ValueError("A previously excluded Evolution day cannot be made clean by rerunning it.")
     if snapshot.get("opportunity234"):
         try:
             from . import opportunity234
@@ -742,8 +808,22 @@ def publish(data, card, *, late=False, defer_close=False):
         watches = [(d["day"], d.get("leaks") or {}) for d in
                    [*(_summary(base, key) for key in sorted(prior)[:-99]), *history] if d.get("live", {}).get("valid")]
     view = _project(base, card, r, history[-20:], accounts, evidence, watches)
-    if len(json.dumps(view, ensure_ascii=False, allow_nan=False).encode()) + 2 > MAX_VIEW:
+    if automation:
+        view["automation"] = automation
+    if study := snapshot.get("study253"):
+        view["studyGate"] = {k:study[k] for k in ("policy", "proof", "cash", "method")}
+        view["studyGate"]["enrolled"] = len(study["first30"])
+    if automation and len(json.dumps(view, ensure_ascii=False, allow_nan=False).encode()) + 96 > MAX_VIEW:
+        # Keep the existing review available even on unusually large days.
+        overview = automation.get("accounts",{})
+        view["automation"] = dict(day=day, status="Full report in dated review",
+                                  accounts={k:overview[k] for k in ("day","status","days","required","clean",
+                                          "released","canPass","counted","comparable") if k in overview},
+                                  next="The detailed Evolution tables exceeded the dashboard size limit.")
+    if len(json.dumps(view, ensure_ascii=False, allow_nan=False).encode()) + (96 if automation else 2) > MAX_VIEW:
         raise ValueError("Progress projection too large")
+    if _review_witness() != witness:
+        raise ValueError("Review sources changed during calculation. Retry after edits finish.")
     seal = dict(snapshot, digest=cycle._digest(snapshot))
     cycle.write(daily_path, seal)
     cycle.write(review_path, dict(dashboard=view, details=accounts.get("details", {}),
@@ -754,9 +834,15 @@ def publish(data, card, *, late=False, defer_close=False):
         pending = dict(view, round=dict(r, over=False, review_pending=True),
                        issues=["Recovering prior sessions. The comparison remains provisional.", *view["issues"]],
                        highlights=["Today’s ledger is available. Earlier sessions are being checked."])
+        pending.pop("automation",None)
         cycle.write(latest, _dashboard(pending))
     elif day >= newest and not late:
-        cycle.write(latest, _dashboard(view))
+        public = _dashboard(view)
+        if (plan := snapshot.get("automation254",{}).get("plan")) is not None:
+            projection = base / "plans" / (day+".json")
+            cycle.write(projection, dict(day=day,automation254=dict(plan=plan)))
+            public = dict(public, planDigest=hashlib.sha256(projection.read_bytes()).hexdigest())
+        cycle.write(latest, public)
     return r, view
 
 

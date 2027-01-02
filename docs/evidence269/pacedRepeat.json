@@ -1,0 +1,21 @@
+[
+ {
+  "name": "clockBASecond",
+  "command": [
+   "node",
+   "tests/clock269.cjs",
+   "$env:APEX_ORIG",
+   "--clock",
+   "--reverse"
+  ]
+ },
+ {
+  "name": "clockABSecond",
+  "command": [
+   "node",
+   "tests/clock269.cjs",
+   "$env:APEX_ORIG",
+   "--clock"
+  ]
+ }
+]

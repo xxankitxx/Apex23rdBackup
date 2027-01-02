@@ -239,6 +239,8 @@ body.stale .quote-strip b { color:var(--beacon); }
 .lc-money .lc-mc, .lc-money .lc-md { display:block; white-space:normal; font:550 13px/17px var(--txt); }
 .lc[data-status=held] .lc-mlabel { color:var(--ink); }
 .lc[data-status=held] .lc-mtag { font:600 12px/17px var(--txt); letter-spacing:0; }
+.lc[data-status=held] .lc-money .lc-mc { color:var(--ink); font-size:clamp(14px,1.05vw,17px); line-height:1.3; font-weight:650; font-variant-numeric:tabular-nums; }
+.lc[data-status=held] .lc-money .lc-rs, .lc[data-status=held] .lc-mtag { font-variant-numeric:tabular-nums; }
 .lc[data-status=held] .lc-focus { grid-template-columns:1fr 1.6fr; padding:7px 10px; margin-bottom:3px; }
 .lc-peers { display:none; }
 .lc[data-status=held] .lc-peers { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; padding:5px 0; border-top:1px solid var(--hair-2); }

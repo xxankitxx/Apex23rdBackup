@@ -1,0 +1,638 @@
+{
+  "baseline": "19acc0ff",
+  "generated_only": true,
+  "cases": {
+    "flat": {
+      "runs": [
+        {
+          "variant": "before",
+          "sourceHash": "57937754d74386ef7799fdc6468e383e77d34ee0a31801c4133731293ecda147",
+          "proof": {
+            "inputs": "3a1d03091b0f0ed5367de1c6b4100e1301bb7c791caf089517b48c5a0cfa9922",
+            "accounts": "c13e2fb8dc268e924f04d1fbe89cc64fa2179c91e5c340ed80ceed55b93bc5ac",
+            "snapshots": "b3e7b80c545b3fd547ef41f9c6bc8609e526d4570ce2cd1590b708156d30aeda",
+            "files": "21c05fc08a0e79b6eea62ff497b2434969f2bc3bee301cc517e5552eff3f0a14",
+            "checkpoints": 301,
+            "publications": 1201,
+            "gaps": 0,
+            "scoreBuild": "959f19b9d28b4fef4382b3cf",
+            "normalizedFiles": "1100575f4ccf4f0b2ce091d60b9b953174f7961541ae13c34cb74d029254650a"
+          },
+          "tradeCheck": null,
+          "timed": {
+            "n": 721,
+            "p50": 3.41,
+            "p95": 21.222,
+            "p99": 28.413,
+            "max": 54.181,
+            "handler_per_s": 183.5
+          },
+          "peakRSSMiB": 114.793,
+          "cycles": 13735666931,
+          "cpuMs": 6843.75
+        },
+        {
+          "variant": "after",
+          "sourceHash": "2cc6bec6da5e38e9eb3da9d79413ee06c477730372c3489fa8ff61e5b95cb42b",
+          "proof": {
+            "inputs": "3a1d03091b0f0ed5367de1c6b4100e1301bb7c791caf089517b48c5a0cfa9922",
+            "accounts": "c13e2fb8dc268e924f04d1fbe89cc64fa2179c91e5c340ed80ceed55b93bc5ac",
+            "snapshots": "b3e7b80c545b3fd547ef41f9c6bc8609e526d4570ce2cd1590b708156d30aeda",
+            "files": "92b802d399752185ac4ddd97053ace6820e8ca9405fd3f4b284419ae8591759e",
+            "checkpoints": 301,
+            "publications": 1201,
+            "gaps": 0,
+            "scoreBuild": "959f19b9d28b4fef4382b3cf",
+            "normalizedFiles": "bd8b96d124cfb92f10a7c47baac09758f08c2f058211bb16a9cd18538394df6b"
+          },
+          "tradeCheck": null,
+          "timed": {
+            "n": 721,
+            "p50": 3.386,
+            "p95": 20.395,
+            "p99": 28.617,
+            "max": 52.574,
+            "handler_per_s": 186.2
+          },
+          "peakRSSMiB": 114.793,
+          "cycles": 13559100281,
+          "cpuMs": 6828.125
+        },
+        {
+          "variant": "after",
+          "sourceHash": "2cc6bec6da5e38e9eb3da9d79413ee06c477730372c3489fa8ff61e5b95cb42b",
+          "proof": {
+            "inputs": "3a1d03091b0f0ed5367de1c6b4100e1301bb7c791caf089517b48c5a0cfa9922",
+            "accounts": "c13e2fb8dc268e924f04d1fbe89cc64fa2179c91e5c340ed80ceed55b93bc5ac",
+            "snapshots": "b3e7b80c545b3fd547ef41f9c6bc8609e526d4570ce2cd1590b708156d30aeda",
+            "files": "92b802d399752185ac4ddd97053ace6820e8ca9405fd3f4b284419ae8591759e",
+            "checkpoints": 301,
+            "publications": 1201,
+            "gaps": 0,
+            "scoreBuild": "959f19b9d28b4fef4382b3cf",
+            "normalizedFiles": "bd8b96d124cfb92f10a7c47baac09758f08c2f058211bb16a9cd18538394df6b"
+          },
+          "tradeCheck": null,
+          "timed": {
+            "n": 721,
+            "p50": 2.412,
+            "p95": 17.453,
+            "p99": 28.499,
+            "max": 66.063,
+            "handler_per_s": 206.1
+          },
+          "peakRSSMiB": 117.77,
+          "cycles": 11843857284,
+          "cpuMs": 5593.75
+        },
+        {
+          "variant": "before",
+          "sourceHash": "57937754d74386ef7799fdc6468e383e77d34ee0a31801c4133731293ecda147",
+          "proof": {
+            "inputs": "3a1d03091b0f0ed5367de1c6b4100e1301bb7c791caf089517b48c5a0cfa9922",
+            "accounts": "c13e2fb8dc268e924f04d1fbe89cc64fa2179c91e5c340ed80ceed55b93bc5ac",
+            "snapshots": "b3e7b80c545b3fd547ef41f9c6bc8609e526d4570ce2cd1590b708156d30aeda",
+            "files": "21c05fc08a0e79b6eea62ff497b2434969f2bc3bee301cc517e5552eff3f0a14",
+            "checkpoints": 301,
+            "publications": 1201,
+            "gaps": 0,
+            "scoreBuild": "959f19b9d28b4fef4382b3cf",
+            "normalizedFiles": "1100575f4ccf4f0b2ce091d60b9b953174f7961541ae13c34cb74d029254650a"
+          },
+          "tradeCheck": null,
+          "timed": {
+            "n": 721,
+            "p50": 2.486,
+            "p95": 16.761,
+            "p99": 25.215,
+            "max": 55.372,
+            "handler_per_s": 210.3
+          },
+          "peakRSSMiB": 115.641,
+          "cycles": 12485649778,
+          "cpuMs": 5968.75
+        }
+      ],
+      "before": {
+        "n": 1442,
+        "p50": 2.798,
+        "p95": 19.974,
+        "p99": 26.873,
+        "peak": 55.372,
+        "over_200_ms": 0
+      },
+      "after": {
+        "n": 1442,
+        "p50": 2.706,
+        "p95": 18.855,
+        "p99": 28.617,
+        "peak": 66.063,
+        "over_200_ms": 0
+      }
+    },
+    "held": {
+      "runs": [
+        {
+          "variant": "before",
+          "sourceHash": "57937754d74386ef7799fdc6468e383e77d34ee0a31801c4133731293ecda147",
+          "proof": {
+            "inputs": "33e6cd3b624d8d1ab83cba3c3d29e7fc8c98103bc532ebd020ff308e5f554f00",
+            "accounts": "e91d32e98c6862e0c3ef8cf0e70f5c6495cf04708cb27a76af6bf6d8eeb1b81b",
+            "snapshots": "9c0631c5bc007136151ca4983fd787f54c86df921ce61093d34c3b09bac5189d",
+            "files": "a6fc0933d08505b00c41d1fd2acde3fa5cb16b2b36fed6525ad594c1ec5d5dba",
+            "checkpoints": 301,
+            "publications": 1201,
+            "gaps": 0,
+            "scoreBuild": "959f19b9d28b4fef4382b3cf",
+            "normalizedFiles": "4495f713232ac74d030f4994cf62b4497345bb1db4281c9cfda75f0eaac6fa9b"
+          },
+          "tradeCheck": {
+            "stages": [
+              "before",
+              "signal",
+              "fill",
+              "sale"
+            ],
+            "fill": 802,
+            "decision": 2350,
+            "sale": 2352
+          },
+          "timed": {
+            "n": 721,
+            "p50": 2.297,
+            "p95": 15.039,
+            "p99": 27.284,
+            "max": 56.137,
+            "handler_per_s": 232.3
+          },
+          "peakRSSMiB": 115.043,
+          "cycles": 11541967585,
+          "cpuMs": 5265.625
+        },
+        {
+          "variant": "after",
+          "sourceHash": "2cc6bec6da5e38e9eb3da9d79413ee06c477730372c3489fa8ff61e5b95cb42b",
+          "proof": {
+            "inputs": "33e6cd3b624d8d1ab83cba3c3d29e7fc8c98103bc532ebd020ff308e5f554f00",
+            "accounts": "e91d32e98c6862e0c3ef8cf0e70f5c6495cf04708cb27a76af6bf6d8eeb1b81b",
+            "snapshots": "9c0631c5bc007136151ca4983fd787f54c86df921ce61093d34c3b09bac5189d",
+            "files": "22b644e0f9c9a0183af344f5824cb3cd8a5fcde33f1fb8c045ec115a570fcaa6",
+            "checkpoints": 301,
+            "publications": 1201,
+            "gaps": 0,
+            "scoreBuild": "959f19b9d28b4fef4382b3cf",
+            "normalizedFiles": "713877d2ee8553a5746c7b72f776f98211bba02e555abbaae67dd6e3b0490aae"
+          },
+          "tradeCheck": {
+            "stages": [
+              "before",
+              "signal",
+              "fill",
+              "sale"
+            ],
+            "fill": 802,
+            "decision": 2350,
+            "sale": 2352
+          },
+          "timed": {
+            "n": 721,
+            "p50": 2.364,
+            "p95": 15.614,
+            "p99": 25.913,
+            "max": 59.606,
+            "handler_per_s": 230
+          },
+          "peakRSSMiB": 117.016,
+          "cycles": 11834320773,
+          "cpuMs": 5328.125
+        },
+        {
+          "variant": "after",
+          "sourceHash": "2cc6bec6da5e38e9eb3da9d79413ee06c477730372c3489fa8ff61e5b95cb42b",
+          "proof": {
+            "inputs": "33e6cd3b624d8d1ab83cba3c3d29e7fc8c98103bc532ebd020ff308e5f554f00",
+            "accounts": "e91d32e98c6862e0c3ef8cf0e70f5c6495cf04708cb27a76af6bf6d8eeb1b81b",
+            "snapshots": "9c0631c5bc007136151ca4983fd787f54c86df921ce61093d34c3b09bac5189d",
+            "files": "22b644e0f9c9a0183af344f5824cb3cd8a5fcde33f1fb8c045ec115a570fcaa6",
+            "checkpoints": 301,
+            "publications": 1201,
+            "gaps": 0,
+            "scoreBuild": "959f19b9d28b4fef4382b3cf",
+            "normalizedFiles": "713877d2ee8553a5746c7b72f776f98211bba02e555abbaae67dd6e3b0490aae"
+          },
+          "tradeCheck": {
+            "stages": [
+              "before",
+              "signal",
+              "fill",
+              "sale"
+            ],
+            "fill": 802,
+            "decision": 2350,
+            "sale": 2352
+          },
+          "timed": {
+            "n": 721,
+            "p50": 2.865,
+            "p95": 16.898,
+            "p99": 24.689,
+            "max": 47.792,
+            "handler_per_s": 215.4
+          },
+          "peakRSSMiB": 116.676,
+          "cycles": 11774273291,
+          "cpuMs": 5812.5
+        },
+        {
+          "variant": "before",
+          "sourceHash": "57937754d74386ef7799fdc6468e383e77d34ee0a31801c4133731293ecda147",
+          "proof": {
+            "inputs": "33e6cd3b624d8d1ab83cba3c3d29e7fc8c98103bc532ebd020ff308e5f554f00",
+            "accounts": "e91d32e98c6862e0c3ef8cf0e70f5c6495cf04708cb27a76af6bf6d8eeb1b81b",
+            "snapshots": "9c0631c5bc007136151ca4983fd787f54c86df921ce61093d34c3b09bac5189d",
+            "files": "a6fc0933d08505b00c41d1fd2acde3fa5cb16b2b36fed6525ad594c1ec5d5dba",
+            "checkpoints": 301,
+            "publications": 1201,
+            "gaps": 0,
+            "scoreBuild": "959f19b9d28b4fef4382b3cf",
+            "normalizedFiles": "4495f713232ac74d030f4994cf62b4497345bb1db4281c9cfda75f0eaac6fa9b"
+          },
+          "tradeCheck": {
+            "stages": [
+              "before",
+              "signal",
+              "fill",
+              "sale"
+            ],
+            "fill": 802,
+            "decision": 2350,
+            "sale": 2352
+          },
+          "timed": {
+            "n": 721,
+            "p50": 2.846,
+            "p95": 16.674,
+            "p99": 26.358,
+            "max": 57.753,
+            "handler_per_s": 215.5
+          },
+          "peakRSSMiB": 113.621,
+          "cycles": 11830282665,
+          "cpuMs": 5328.125
+        }
+      ],
+      "before": {
+        "n": 1442,
+        "p50": 2.576,
+        "p95": 16.346,
+        "p99": 26.433,
+        "peak": 57.753,
+        "over_200_ms": 0
+      },
+      "after": {
+        "n": 1442,
+        "p50": 2.605,
+        "p95": 16.026,
+        "p99": 25.67,
+        "peak": 59.606,
+        "over_200_ms": 0
+      }
+    },
+    "ten": {
+      "runs": [
+        {
+          "variant": "before",
+          "sourceHash": "57937754d74386ef7799fdc6468e383e77d34ee0a31801c4133731293ecda147",
+          "proof": {
+            "inputs": "ae88ece7144fe65213b783911eea7ad0f3ff855dade3f85be8a9e086dfe4b1b9",
+            "accounts": "e91d32e98c6862e0c3ef8cf0e70f5c6495cf04708cb27a76af6bf6d8eeb1b81b",
+            "snapshots": "fad02bbfb5f0526b42a54a90a4065337e1a116e896c2757bb3197bd474aaa214",
+            "files": "2213b51ded28484a067a4822cd1e44c64223e3dbac69cfc26f7cb8af150f7fd3",
+            "checkpoints": 301,
+            "publications": 1201,
+            "gaps": 0,
+            "scoreBuild": "959f19b9d28b4fef4382b3cf",
+            "normalizedFiles": "88b6a8c2ac226f0392c9021d72a48a97ad73da004b961850d47475caed912618"
+          },
+          "tradeCheck": {
+            "stages": [
+              "before",
+              "signal",
+              "fill",
+              "sale"
+            ],
+            "fill": 802,
+            "decision": 2350,
+            "sale": 2352
+          },
+          "timed": {
+            "n": 721,
+            "p50": 3.108,
+            "p95": 17.389,
+            "p99": 33.816,
+            "max": 52.571,
+            "handler_per_s": 204.6
+          },
+          "peakRSSMiB": 118.645,
+          "cycles": 12083577149,
+          "cpuMs": 5734.375
+        },
+        {
+          "variant": "after",
+          "sourceHash": "2cc6bec6da5e38e9eb3da9d79413ee06c477730372c3489fa8ff61e5b95cb42b",
+          "proof": {
+            "inputs": "ae88ece7144fe65213b783911eea7ad0f3ff855dade3f85be8a9e086dfe4b1b9",
+            "accounts": "e91d32e98c6862e0c3ef8cf0e70f5c6495cf04708cb27a76af6bf6d8eeb1b81b",
+            "snapshots": "fad02bbfb5f0526b42a54a90a4065337e1a116e896c2757bb3197bd474aaa214",
+            "files": "09cbd667e48787d66699972c99d0fbd5a79eced7854dc22cb41b81fe8966ef6f",
+            "checkpoints": 301,
+            "publications": 1201,
+            "gaps": 0,
+            "scoreBuild": "959f19b9d28b4fef4382b3cf",
+            "normalizedFiles": "28174f460286979dd9aaa5a1599793cde9bb100421e075153de97c50212247f5"
+          },
+          "tradeCheck": {
+            "stages": [
+              "before",
+              "signal",
+              "fill",
+              "sale"
+            ],
+            "fill": 802,
+            "decision": 2350,
+            "sale": 2352
+          },
+          "timed": {
+            "n": 721,
+            "p50": 3.148,
+            "p95": 17.396,
+            "p99": 26.227,
+            "max": 63.081,
+            "handler_per_s": 201.8
+          },
+          "peakRSSMiB": 117.938,
+          "cycles": 12482481132,
+          "cpuMs": 5484.375
+        },
+        {
+          "variant": "after",
+          "sourceHash": "2cc6bec6da5e38e9eb3da9d79413ee06c477730372c3489fa8ff61e5b95cb42b",
+          "proof": {
+            "inputs": "ae88ece7144fe65213b783911eea7ad0f3ff855dade3f85be8a9e086dfe4b1b9",
+            "accounts": "e91d32e98c6862e0c3ef8cf0e70f5c6495cf04708cb27a76af6bf6d8eeb1b81b",
+            "snapshots": "fad02bbfb5f0526b42a54a90a4065337e1a116e896c2757bb3197bd474aaa214",
+            "files": "09cbd667e48787d66699972c99d0fbd5a79eced7854dc22cb41b81fe8966ef6f",
+            "checkpoints": 301,
+            "publications": 1201,
+            "gaps": 0,
+            "scoreBuild": "959f19b9d28b4fef4382b3cf",
+            "normalizedFiles": "28174f460286979dd9aaa5a1599793cde9bb100421e075153de97c50212247f5"
+          },
+          "tradeCheck": {
+            "stages": [
+              "before",
+              "signal",
+              "fill",
+              "sale"
+            ],
+            "fill": 802,
+            "decision": 2350,
+            "sale": 2352
+          },
+          "timed": {
+            "n": 721,
+            "p50": 3.792,
+            "p95": 20.732,
+            "p99": 50.748,
+            "max": 121.737,
+            "handler_per_s": 159.1
+          },
+          "peakRSSMiB": 113.02,
+          "cycles": 15014037533,
+          "cpuMs": 7281.25
+        },
+        {
+          "variant": "before",
+          "sourceHash": "57937754d74386ef7799fdc6468e383e77d34ee0a31801c4133731293ecda147",
+          "proof": {
+            "inputs": "ae88ece7144fe65213b783911eea7ad0f3ff855dade3f85be8a9e086dfe4b1b9",
+            "accounts": "e91d32e98c6862e0c3ef8cf0e70f5c6495cf04708cb27a76af6bf6d8eeb1b81b",
+            "snapshots": "fad02bbfb5f0526b42a54a90a4065337e1a116e896c2757bb3197bd474aaa214",
+            "files": "2213b51ded28484a067a4822cd1e44c64223e3dbac69cfc26f7cb8af150f7fd3",
+            "checkpoints": 301,
+            "publications": 1201,
+            "gaps": 0,
+            "scoreBuild": "959f19b9d28b4fef4382b3cf",
+            "normalizedFiles": "88b6a8c2ac226f0392c9021d72a48a97ad73da004b961850d47475caed912618"
+          },
+          "tradeCheck": {
+            "stages": [
+              "before",
+              "signal",
+              "fill",
+              "sale"
+            ],
+            "fill": 802,
+            "decision": 2350,
+            "sale": 2352
+          },
+          "timed": {
+            "n": 721,
+            "p50": 3.875,
+            "p95": 20.733,
+            "p99": 38.877,
+            "max": 66.494,
+            "handler_per_s": 163.2
+          },
+          "peakRSSMiB": 117.895,
+          "cycles": 14970789918,
+          "cpuMs": 6953.125
+        }
+      ],
+      "before": {
+        "n": 1442,
+        "p50": 3.5,
+        "p95": 18.574,
+        "p99": 37.004,
+        "peak": 66.494,
+        "over_200_ms": 0
+      },
+      "after": {
+        "n": 1442,
+        "p50": 3.497,
+        "p95": 19.061,
+        "p99": 35.022,
+        "peak": 121.737,
+        "over_200_ms": 0
+      }
+    },
+    "wide": {
+      "runs": [
+        {
+          "variant": "before",
+          "sourceHash": "57937754d74386ef7799fdc6468e383e77d34ee0a31801c4133731293ecda147",
+          "proof": {
+            "inputs": "37f53c87332dceac0ee6529d13ebee55077b3a4743055e8cb5796ddbf36a18e4",
+            "accounts": "e91d32e98c6862e0c3ef8cf0e70f5c6495cf04708cb27a76af6bf6d8eeb1b81b",
+            "snapshots": "1d210ed787817e51216140cbfcdb73966eb0ceb6a6f9aa66a3364590a75736de",
+            "files": "db7e188e3a5627cda914ca664344edb75b92b8a86968f7d57cb9fef96567b1b7",
+            "checkpoints": 301,
+            "publications": 1201,
+            "gaps": 0,
+            "scoreBuild": "959f19b9d28b4fef4382b3cf",
+            "normalizedFiles": "1b3265aaf216f763a9606da14774aafdf91c16cf8fb7060bd3f653fb37401578"
+          },
+          "tradeCheck": {
+            "stages": [
+              "before",
+              "signal",
+              "fill",
+              "sale"
+            ],
+            "fill": 802,
+            "decision": 2350,
+            "sale": 2352
+          },
+          "timed": {
+            "n": 721,
+            "p50": 6.514,
+            "p95": 30.157,
+            "p99": 71.391,
+            "max": 948.103,
+            "handler_per_s": 82.6
+          },
+          "peakRSSMiB": 118.047,
+          "cycles": 35023074252,
+          "cpuMs": 17000.0
+        },
+        {
+          "variant": "after",
+          "sourceHash": "2cc6bec6da5e38e9eb3da9d79413ee06c477730372c3489fa8ff61e5b95cb42b",
+          "proof": {
+            "inputs": "37f53c87332dceac0ee6529d13ebee55077b3a4743055e8cb5796ddbf36a18e4",
+            "accounts": "e91d32e98c6862e0c3ef8cf0e70f5c6495cf04708cb27a76af6bf6d8eeb1b81b",
+            "snapshots": "1d210ed787817e51216140cbfcdb73966eb0ceb6a6f9aa66a3364590a75736de",
+            "files": "86f8975ee24e5675d5965b5741b0d700bad5edfdf5955c8671efe631a114cd06",
+            "checkpoints": 301,
+            "publications": 1201,
+            "gaps": 0,
+            "scoreBuild": "959f19b9d28b4fef4382b3cf",
+            "normalizedFiles": "36df8c9775083315f21b70a25ea028518f6e29bdf21b992ada54183916c9b6b2"
+          },
+          "tradeCheck": {
+            "stages": [
+              "before",
+              "signal",
+              "fill",
+              "sale"
+            ],
+            "fill": 802,
+            "decision": 2350,
+            "sale": 2352
+          },
+          "timed": {
+            "n": 721,
+            "p50": 6.436,
+            "p95": 33.827,
+            "p99": 58.212,
+            "max": 113.051,
+            "handler_per_s": 97.2
+          },
+          "peakRSSMiB": 118.523,
+          "cycles": 35760720301,
+          "cpuMs": 17125.0
+        },
+        {
+          "variant": "after",
+          "sourceHash": "2cc6bec6da5e38e9eb3da9d79413ee06c477730372c3489fa8ff61e5b95cb42b",
+          "proof": {
+            "inputs": "37f53c87332dceac0ee6529d13ebee55077b3a4743055e8cb5796ddbf36a18e4",
+            "accounts": "e91d32e98c6862e0c3ef8cf0e70f5c6495cf04708cb27a76af6bf6d8eeb1b81b",
+            "snapshots": "1d210ed787817e51216140cbfcdb73966eb0ceb6a6f9aa66a3364590a75736de",
+            "files": "86f8975ee24e5675d5965b5741b0d700bad5edfdf5955c8671efe631a114cd06",
+            "checkpoints": 301,
+            "publications": 1201,
+            "gaps": 0,
+            "scoreBuild": "959f19b9d28b4fef4382b3cf",
+            "normalizedFiles": "36df8c9775083315f21b70a25ea028518f6e29bdf21b992ada54183916c9b6b2"
+          },
+          "tradeCheck": {
+            "stages": [
+              "before",
+              "signal",
+              "fill",
+              "sale"
+            ],
+            "fill": 802,
+            "decision": 2350,
+            "sale": 2352
+          },
+          "timed": {
+            "n": 721,
+            "p50": 4.847,
+            "p95": 21.584,
+            "p99": 46.329,
+            "max": 68.796,
+            "handler_per_s": 136.8
+          },
+          "peakRSSMiB": 119.277,
+          "cycles": 26290419255,
+          "cpuMs": 12187.5
+        },
+        {
+          "variant": "before",
+          "sourceHash": "57937754d74386ef7799fdc6468e383e77d34ee0a31801c4133731293ecda147",
+          "proof": {
+            "inputs": "37f53c87332dceac0ee6529d13ebee55077b3a4743055e8cb5796ddbf36a18e4",
+            "accounts": "e91d32e98c6862e0c3ef8cf0e70f5c6495cf04708cb27a76af6bf6d8eeb1b81b",
+            "snapshots": "1d210ed787817e51216140cbfcdb73966eb0ceb6a6f9aa66a3364590a75736de",
+            "files": "db7e188e3a5627cda914ca664344edb75b92b8a86968f7d57cb9fef96567b1b7",
+            "checkpoints": 301,
+            "publications": 1201,
+            "gaps": 0,
+            "scoreBuild": "959f19b9d28b4fef4382b3cf",
+            "normalizedFiles": "1b3265aaf216f763a9606da14774aafdf91c16cf8fb7060bd3f653fb37401578"
+          },
+          "tradeCheck": {
+            "stages": [
+              "before",
+              "signal",
+              "fill",
+              "sale"
+            ],
+            "fill": 802,
+            "decision": 2350,
+            "sale": 2352
+          },
+          "timed": {
+            "n": 721,
+            "p50": 4.896,
+            "p95": 21.248,
+            "p99": 49.941,
+            "max": 94.61,
+            "handler_per_s": 136.9
+          },
+          "peakRSSMiB": 119.617,
+          "cycles": 26429676180,
+          "cpuMs": 12562.5
+        }
+      ],
+      "before": {
+        "n": 1442,
+        "p50": 5.522,
+        "p95": 27.002,
+        "p99": 63.861,
+        "peak": 948.103,
+        "over_200_ms": 3
+      },
+      "after": {
+        "n": 1442,
+        "p50": 5.59,
+        "p95": 29.653,
+        "p99": 53.55,
+        "peak": 113.051,
+        "over_200_ms": 0
+      }
+    }
+  }
+}

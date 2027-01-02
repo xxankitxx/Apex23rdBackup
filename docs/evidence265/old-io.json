@@ -1,0 +1,689 @@
+{
+  "scope": "Doc 264 generated pressure and isolated callbacks. Before is Doc 263. After is Doc 264.",
+  "units": "Milliseconds except pre/post in microseconds. at is monotonic. Generated dates are unpaced.",
+  "sampling": "Stage statistics omit nulls. Warm starts at 10 logical seconds. p99 uses nearest rank.",
+  "stages": "write covers a no-op cancelSwap and writeFileSync. swap includes placement and commit. Timers were absent. Neither the open/data/close split nor immediate rename attempts were logged.",
+  "host": "Zero-based host-swap indices inclusive. Arrays are min, median, max of full bins. disk_ms is system mean time per transfer. queue is processor queue length. Panel CPU is process time. touchingCallback uses at + pre/1000 and elapsed, including entire edge bins. insideWrite uses only bins within conservative write bounds from the prior stages and next stamp. Host and thread counters cannot identify individual file operations or establish causality.",
+  "swapWithinPythonWindow": true,
+  "stampSeparationMs": 3035.904,
+  "swapTrial1": [
+    {
+      "i": 196,
+      "side": "before",
+      "generated": "2027-01-05T09:27:56+05:30",
+      "sequence": 394,
+      "secondsSinceSale": 66,
+      "raw": {
+        "at": 2606791.919,
+        "elapsed": 2137.0956,
+        "pre": 140.1,
+        "post": 94.3,
+        "cpu": 31,
+        "parse": 1.804,
+        "files": 0.4951,
+        "calc": 18.2017,
+        "sample": 4.2361,
+        "row": 1.6655,
+        "snapshot": 2108.3202,
+        "scores": 15.8473,
+        "books": 2.0867,
+        "learn": 0.9159,
+        "record": 0.0681,
+        "pack": 0.0635,
+        "serialize": 14.0776,
+        "write": 1917.9543,
+        "swap": 176.1842,
+        "gc": 0
+      },
+      "neighbors": [
+        {
+          "i": 195,
+          "side": "before",
+          "at": 2606688.212,
+          "elapsed": 31.9621,
+          "write": 3.6325,
+          "swap": 2.5804,
+          "cpu": 32,
+          "gc": 0
+        },
+        {
+          "i": 195,
+          "side": "after",
+          "at": 2606720.522,
+          "elapsed": 25.1859,
+          "write": 2.3726,
+          "swap": 2.0812,
+          "cpu": 16,
+          "gc": 0
+        },
+        {
+          "i": 196,
+          "side": "after",
+          "at": 2606754.901,
+          "elapsed": 36.6056,
+          "write": 3.0571,
+          "swap": 2.6763,
+          "cpu": 32,
+          "gc": 7.5981
+        },
+        {
+          "i": 196,
+          "side": "before",
+          "at": 2606791.919,
+          "elapsed": 2137.0956,
+          "write": 1917.9543,
+          "swap": 176.1842,
+          "cpu": 31,
+          "gc": 0
+        },
+        {
+          "i": 197,
+          "side": "before",
+          "at": 2608943.125,
+          "elapsed": 32.5245,
+          "write": 2.8371,
+          "swap": 2.2714,
+          "cpu": 31,
+          "gc": 0
+        },
+        {
+          "i": 197,
+          "side": "after",
+          "at": 2608976.013,
+          "elapsed": 31.5877,
+          "write": 3.9704,
+          "swap": 3.4501,
+          "cpu": 31,
+          "gc": 0
+        }
+      ],
+      "writeStartRangeMs": [
+        2606832.5976,
+        2606848.8972
+      ],
+      "writeEndRangeMs": [
+        2608750.5519,
+        2608766.8515
+      ],
+      "touchingCallback": {
+        "first": 140,
+        "last": 158,
+        "count": 19,
+        "spanMs": 2268.097,
+        "panelCpuMs": 421.875,
+        "zeroTransferBins": 0,
+        "actual_mhz": [
+          256.61,
+          576.011,
+          836.403
+        ],
+        "busy_pct": [
+          15.641,
+          30.912,
+          80.199
+        ],
+        "queue": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "disk_ms": [
+          0.042,
+          0.07,
+          0.479
+        ],
+        "disk_transfers_s": [
+          16.95,
+          2258.499,
+          5836.963
+        ],
+        "pages_input_s": [
+          0.0,
+          0.0,
+          5031.008
+        ]
+      },
+      "insideWrite": {
+        "first": 141,
+        "last": 155,
+        "count": 15,
+        "spanMs": 1785.302,
+        "panelCpuMs": 250.0,
+        "zeroTransferBins": 0,
+        "actual_mhz": [
+          256.61,
+          541.183,
+          826.35
+        ],
+        "busy_pct": [
+          15.641,
+          30.912,
+          80.199
+        ],
+        "queue": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "disk_ms": [
+          0.042,
+          0.07,
+          0.479
+        ],
+        "disk_transfers_s": [
+          16.95,
+          2838.894,
+          5836.963
+        ],
+        "pages_input_s": [
+          0.0,
+          0.0,
+          123.753
+        ]
+      }
+    },
+    {
+      "i": 205,
+      "side": "after",
+      "generated": "2027-01-05T09:28:05+05:30",
+      "sequence": 412,
+      "secondsSinceSale": 75,
+      "raw": {
+        "at": 2609827.823,
+        "elapsed": 1414.0808,
+        "pre": 109.2,
+        "post": 107.5,
+        "cpu": 1391,
+        "parse": 2.6325,
+        "files": 1.5504,
+        "calc": 8.3162,
+        "sample": 2.7887,
+        "row": 1.3023,
+        "snapshot": 1394.929,
+        "scores": 6.487,
+        "books": 1.3769,
+        "learn": 0.5148,
+        "record": 0.1465,
+        "pack": 0.0477,
+        "serialize": 5.7038,
+        "write": 1386.1985,
+        "swap": 2.9511,
+        "gc": 0
+      },
+      "neighbors": [
+        {
+          "i": 204,
+          "side": "after",
+          "at": 2609719.702,
+          "elapsed": 29.326,
+          "write": 3.3232,
+          "swap": 3.9629,
+          "cpu": 32,
+          "gc": 0
+        },
+        {
+          "i": 204,
+          "side": "before",
+          "at": 2609749.462,
+          "elapsed": 33.8028,
+          "write": 3.2614,
+          "swap": 4.4809,
+          "cpu": 46,
+          "gc": 0
+        },
+        {
+          "i": 205,
+          "side": "before",
+          "at": 2609795.605,
+          "elapsed": 31.3852,
+          "write": 2.8956,
+          "swap": 2.1869,
+          "cpu": 31,
+          "gc": 0
+        },
+        {
+          "i": 205,
+          "side": "after",
+          "at": 2609827.823,
+          "elapsed": 1414.0808,
+          "write": 1386.1985,
+          "swap": 2.9511,
+          "cpu": 1391,
+          "gc": 0
+        },
+        {
+          "i": 206,
+          "side": "after",
+          "at": 2611254.931,
+          "elapsed": 45.443,
+          "write": 3.6478,
+          "swap": 5.45,
+          "cpu": 46,
+          "gc": 10.4873
+        },
+        {
+          "i": 206,
+          "side": "before",
+          "at": 2611301.171,
+          "elapsed": 57.8779,
+          "write": 3.3386,
+          "swap": 2.63,
+          "cpu": 47,
+          "gc": 0
+        }
+      ],
+      "writeStartRangeMs": [
+        2609850.2688,
+        2609865.6789
+      ],
+      "writeEndRangeMs": [
+        2611236.4673,
+        2611251.8774
+      ],
+      "touchingCallback": {
+        "first": 165,
+        "last": 177,
+        "count": 13,
+        "spanMs": 1610.07,
+        "panelCpuMs": 796.875,
+        "zeroTransferBins": 6,
+        "actual_mhz": [
+          235.415,
+          628.058,
+          825.966
+        ],
+        "busy_pct": [
+          22.145,
+          39.096,
+          59.315
+        ],
+        "queue": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "disk_ms": [
+          0.0,
+          0.089,
+          0.384
+        ],
+        "disk_transfers_s": [
+          0.0,
+          70.23,
+          1924.037
+        ],
+        "pages_input_s": [
+          0.0,
+          25.66,
+          295.805
+        ]
+      },
+      "insideWrite": {
+        "first": 166,
+        "last": 175,
+        "count": 10,
+        "spanMs": 1246.368,
+        "panelCpuMs": 687.5,
+        "zeroTransferBins": 5,
+        "actual_mhz": [
+          235.415,
+          570.623,
+          825.966
+        ],
+        "busy_pct": [
+          25.474,
+          38.7445,
+          59.315
+        ],
+        "queue": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "disk_ms": [
+          0.0,
+          0.0445,
+          0.384
+        ],
+        "disk_transfers_s": [
+          0.0,
+          35.115,
+          558.311
+        ],
+        "pages_input_s": [
+          0.0,
+          12.83,
+          295.805
+        ]
+      }
+    }
+  ],
+  "pressure": {
+    "before": {
+      "all": {
+        "callbacks": 15312,
+        "write": {
+          "n": 8826,
+          "median": 1.5204,
+          "p99": 6.6319,
+          "max": 1917.9543,
+          "over50": 2,
+          "over100": 2,
+          "over1000": 1
+        },
+        "swap": {
+          "n": 8826,
+          "median": 1.3771,
+          "p99": 8.389,
+          "max": 176.1842,
+          "over50": 2,
+          "over100": 2,
+          "over1000": 0
+        }
+      },
+      "warm": {
+        "callbacks": 14652,
+        "write": {
+          "n": 8446,
+          "median": 1.5329,
+          "p99": 6.6775,
+          "max": 1917.9543,
+          "over50": 2,
+          "over100": 2,
+          "over1000": 1
+        },
+        "swap": {
+          "n": 8446,
+          "median": 1.39165,
+          "p99": 8.3949,
+          "max": 176.1842,
+          "over50": 2,
+          "over100": 2,
+          "over1000": 0
+        }
+      }
+    },
+    "after": {
+      "all": {
+        "callbacks": 15312,
+        "write": {
+          "n": 8826,
+          "median": 1.51355,
+          "p99": 6.65,
+          "max": 1386.1985,
+          "over50": 3,
+          "over100": 1,
+          "over1000": 1
+        },
+        "swap": {
+          "n": 8826,
+          "median": 1.3821,
+          "p99": 8.4258,
+          "max": 50.51,
+          "over50": 1,
+          "over100": 0,
+          "over1000": 0
+        }
+      },
+      "warm": {
+        "callbacks": 14652,
+        "write": {
+          "n": 8446,
+          "median": 1.52475,
+          "p99": 6.65,
+          "max": 1386.1985,
+          "over50": 2,
+          "over100": 1,
+          "over1000": 1
+        },
+        "swap": {
+          "n": 8446,
+          "median": 1.39195,
+          "p99": 8.4948,
+          "max": 50.51,
+          "over50": 1,
+          "over100": 0,
+          "over1000": 0
+        }
+      }
+    },
+    "eitherStageOver50": [
+      {
+        "name": "swap",
+        "trial": 1,
+        "spec": "150@1@1r",
+        "i": 196,
+        "side": "before",
+        "first": "after",
+        "warm": true,
+        "at": 2606791.919,
+        "write": 1917.9543,
+        "swap": 176.1842,
+        "elapsed": 2137.0956,
+        "cpu": 31,
+        "gc": 0,
+        "peerMs": 36.6056,
+        "peerWrite": 3.0571,
+        "peerSwap": 2.6763
+      },
+      {
+        "name": "swap",
+        "trial": 1,
+        "spec": "150@1@1r",
+        "i": 205,
+        "side": "after",
+        "first": "before",
+        "warm": true,
+        "at": 2609827.823,
+        "write": 1386.1985,
+        "swap": 2.9511,
+        "elapsed": 1414.0808,
+        "cpu": 1391,
+        "gc": 0,
+        "peerMs": 31.3852,
+        "peerWrite": 2.8956,
+        "peerSwap": 2.1869
+      },
+      {
+        "name": "loadB",
+        "trial": 2,
+        "spec": "150@1r",
+        "i": 142,
+        "side": "before",
+        "first": "before",
+        "warm": true,
+        "at": 3354475.523,
+        "write": 164.3949,
+        "swap": 4.6636,
+        "elapsed": 299.9655,
+        "cpu": 125,
+        "gc": 16.3455,
+        "peerMs": 31.1735,
+        "peerWrite": 2.6631,
+        "peerSwap": 3.3881
+      },
+      {
+        "name": "exit8",
+        "trial": 1,
+        "spec": "8@1",
+        "i": 84,
+        "side": "before",
+        "first": "before",
+        "warm": true,
+        "at": 3259987.189,
+        "write": 3.7901,
+        "swap": 129.867,
+        "elapsed": 150.0129,
+        "cpu": 15,
+        "gc": 0,
+        "peerMs": 14.1291,
+        "peerWrite": 2.2136,
+        "peerSwap": 1.6994
+      },
+      {
+        "name": "exit8",
+        "trial": 3,
+        "spec": "8@1@1",
+        "i": 96,
+        "side": "after",
+        "first": "after",
+        "warm": true,
+        "at": 3271235.78,
+        "write": 59.1476,
+        "swap": 4.9529,
+        "elapsed": 112.974,
+        "cpu": 48,
+        "gc": 0,
+        "peerMs": 32.5399,
+        "peerWrite": 3.2989,
+        "peerSwap": 3.8612
+      },
+      {
+        "name": "sustained",
+        "trial": 1,
+        "spec": "150@1r",
+        "i": 2,
+        "side": "after",
+        "first": "before",
+        "warm": false,
+        "at": 2637686.349,
+        "write": 51.922,
+        "swap": 6.3017,
+        "elapsed": 132.6684,
+        "cpu": 95,
+        "gc": 0,
+        "peerMs": 54.8635,
+        "peerWrite": 3.1888,
+        "peerSwap": 4.9916
+      },
+      {
+        "name": "sustained",
+        "trial": 1,
+        "spec": "150@1r",
+        "i": 140,
+        "side": "after",
+        "first": "before",
+        "warm": true,
+        "at": 2648315.234,
+        "write": 4.991,
+        "swap": 50.51,
+        "elapsed": 125.2267,
+        "cpu": 78,
+        "gc": 0,
+        "peerMs": 82.9383,
+        "peerWrite": 4.9343,
+        "peerSwap": 8.916
+      }
+    ]
+  },
+  "isolated": {
+    "before": {
+      "all": {
+        "callbacks": 5104,
+        "write": {
+          "n": 2326,
+          "median": 1.53185,
+          "p99": 7.2793,
+          "max": 66.4336,
+          "over50": 1,
+          "over100": 0,
+          "over1000": 0
+        },
+        "swap": {
+          "n": 2326,
+          "median": 1.3967,
+          "p99": 8.0049,
+          "max": 16.2434,
+          "over50": 0,
+          "over100": 0,
+          "over1000": 0
+        }
+      },
+      "warm": {
+        "callbacks": 4884,
+        "write": {
+          "n": 2226,
+          "median": 1.53515,
+          "p99": 7.2793,
+          "max": 66.4336,
+          "over50": 1,
+          "over100": 0,
+          "over1000": 0
+        },
+        "swap": {
+          "n": 2226,
+          "median": 1.39785,
+          "p99": 8.0049,
+          "max": 16.2434,
+          "over50": 0,
+          "over100": 0,
+          "over1000": 0
+        }
+      }
+    },
+    "after": {
+      "all": {
+        "callbacks": 5104,
+        "write": {
+          "n": 2326,
+          "median": 1.41165,
+          "p99": 7.427,
+          "max": 31.0382,
+          "over50": 0,
+          "over100": 0,
+          "over1000": 0
+        },
+        "swap": {
+          "n": 2326,
+          "median": 1.21915,
+          "p99": 7.8171,
+          "max": 22.4849,
+          "over50": 0,
+          "over100": 0,
+          "over1000": 0
+        }
+      },
+      "warm": {
+        "callbacks": 4884,
+        "write": {
+          "n": 2226,
+          "median": 1.4177,
+          "p99": 7.4988,
+          "max": 31.0382,
+          "over50": 0,
+          "over100": 0,
+          "over1000": 0
+        },
+        "swap": {
+          "n": 2226,
+          "median": 1.2222,
+          "p99": 7.7531,
+          "max": 22.4849,
+          "over50": 0,
+          "over100": 0,
+          "over1000": 0
+        }
+      }
+    },
+    "eitherStageOver50": [
+      {
+        "name": "isoQuiet",
+        "trial": 4,
+        "spec": "150@2r",
+        "i": 206,
+        "side": "before",
+        "first": null,
+        "warm": true,
+        "at": 3556748.203,
+        "write": 66.4336,
+        "swap": 2.6365,
+        "elapsed": 91.2804,
+        "cpu": 31,
+        "gc": 0,
+        "peerMs": 6.3695,
+        "peerWrite": 0.8549,
+        "peerSwap": 0.6172
+      }
+    ]
+  }
+}

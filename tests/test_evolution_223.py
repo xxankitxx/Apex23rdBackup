@@ -27,10 +27,16 @@ def fixture():
     return r, dates, rows
 
 
+@pytest.fixture
+def original_calendar(monkeypatch):
+    """These archive tests model 20 uninterrupted slots beginning 29 December."""
+    monkeypatch.delitem(rounds.ROUNDS[0], "interrupted_after")
+
+
 def test_calendar_includes_absent_sessions_and_holiday_never_counts():
     r, dates, records = fixture()
     assert dates[0] == "2026-12-29"
-    assert er.window("2027-01-26")[1] == dates
+    assert er.window("2027-01-26", [r])[1] == dates
     del records[dates[4]]
     result = er.assess(r, dates, records)
     assert result["over"] and result["done"] == 20 and result["eligible_days"] == 19
@@ -209,7 +215,7 @@ def test_research_is_after_close_and_never_touches_orders(tmp_path, monkeypatch)
     assert list(tmp_path.iterdir()) == []
 
 
-def test_archive_consistency_and_no_credit_for_missing_snapshot(tmp_path, monkeypatch):
+def test_archive_consistency_and_no_credit_for_missing_snapshot(tmp_path, monkeypatch, original_calendar):
     r, dates, records = fixture()
     def fake(data, card, spec, ds, late=False):
         d = card["day"]
@@ -273,7 +279,7 @@ def test_gateway_uses_only_bounded_report(tmp_path, monkeypatch):
     assert gateway.evolution().status_code == 503
 
 
-def test_missed_close_archived_and_corrupt_archive_does_not_stop_next_session(tmp_path):
+def test_missed_close_archived_and_corrupt_archive_does_not_stop_next_session(tmp_path, original_calendar):
     base = er.folder(tmp_path)
     r, dates, records = fixture()
     for d in dates[:-1]:
@@ -333,7 +339,7 @@ def test_no_false_zero_on_strip_or_credit_for_missing_accounts(tmp_path):
         assert gateway.record_summary(str(tmp_path))["last"]["net_rs"] is None
 
 
-def test_rolling_change_requires_ten_consecutive_verified_reviews():
+def test_rolling_change_requires_ten_consecutive_verified_reviews(original_calendar):
     _, dates, rows = fixture()
     for i, d in enumerate(dates):
         a = rows[d]["accounts"]["conductor"]

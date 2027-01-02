@@ -1,0 +1,45 @@
+[
+  {
+    "monitor": "arrivalRecheck",
+    "receipt": "arrivalRecheck",
+    "command": [
+      "py",
+      "-3.13",
+      "-B",
+      "research/audits/arrival268.py",
+      "$env:APEX_ORIG",
+      "arrivalRecheck",
+      "24"
+    ]
+  },
+  {
+    "monitor": "loaderControl",
+    "receipt": "loader",
+    "command": [
+      "node",
+      "tests/loader268.cjs",
+      ".",
+      "24",
+      "--reverse"
+    ]
+  },
+  {
+    "monitor": "clockAB",
+    "receipt": "clock",
+    "command": [
+      "node",
+      "tests/clock268.cjs",
+      "$env:APEX_ORIG"
+    ]
+  },
+  {
+    "monitor": "clockBA",
+    "receipt": "clock-reverse",
+    "command": [
+      "node",
+      "tests/clock268.cjs",
+      "$env:APEX_ORIG",
+      "--reverse"
+    ]
+  }
+]

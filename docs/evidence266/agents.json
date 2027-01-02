@@ -1,0 +1,62 @@
+{
+ "account": {
+  "started": 1798878250.6064732,
+  "ended": 1798878544.2951488,
+  "status": "done",
+  "progress": "3 suites passed \u2022 90 scenarios and 1,674 publications matched"
+ },
+ "books": {
+  "started": 1798877750.0741014,
+  "ended": 1798878109.556512,
+  "status": "done",
+  "progress": "8 checks passed, 1,945 paired publications"
+ },
+ "depth": {
+  "started": 1798877967.9515326,
+  "ended": 1798878304.3241248,
+  "status": "done",
+  "progress": "401 frames and 10 receipts matched"
+ },
+ "ladder": {
+  "started": 1798878250.0803764,
+  "ended": 1798878483.6822147,
+  "status": "done",
+  "progress": "3,720 exits, 18,847 pulses, 2,586 budgets matched"
+ },
+ "quote": {
+  "started": 1798878249.575616,
+  "ended": 1798878463.2681851,
+  "status": "done",
+  "progress": "296 publication comparisons, 1,224 cache checks passed"
+ },
+ "rank": {
+  "started": 1798877968.297782,
+  "ended": 1798878314.2745485,
+  "status": "done",
+  "progress": "Verified 14,652 pairs and 17 summaries per build"
+ },
+ "score": {
+  "started": 1798877749.8473725,
+  "ended": 1798877964.9746861,
+  "status": "done",
+  "progress": "368 generated scores matched. Raw loops 12,665 to 2,315 visits in 80 frames."
+ },
+ "serial": {
+  "started": 1798877749.9628901,
+  "ended": 1798878138.7755573,
+  "status": "done",
+  "progress": "200/200 generated snapshots matched"
+ },
+ "start": {
+  "started": 1798877968.136867,
+  "ended": 1798878319.4453535,
+  "status": "done",
+  "progress": "192 pairs reviewed, 6 generated launches, 34 saves verified"
+ },
+ "verify": {
+  "started": 1798878251.2205644,
+  "ended": 1798878751.4202657,
+  "status": "done",
+  "progress": "4/4 isoRich trials checked, 1,392 pairs"
+ }
+}

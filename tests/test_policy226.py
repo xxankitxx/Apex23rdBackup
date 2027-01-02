@@ -24,7 +24,7 @@ def sandbox_scorecards(tmp_path, monkeypatch):
 
 
 def series(alternative, estimated=()):
-    spec, days = er.window("2027-01-25")
+    spec, days = er.window("2027-02-01")  # first full 20-session comparison after Doc 252
     rows = {}
     for i, d in enumerate(days):
         def ledger(net):
@@ -108,7 +108,7 @@ def test_corrupt_late_stamp_cannot_enter_a_round_and_fast_restart_does_not_resca
 
 
 def test_multiple_proposals_disclose_effective_winner_even_after_the_requested_date():
-    first = rounds.ROUNDS[0]
+    first = {k: v for k, v in rounds.ROUNDS[0].items() if k != "interrupted_after"}
     one = dict(first,name="A", **{"from":"2027-01-02"})
     two = dict(first,name="B", **{"from":"2027-01-03"})
     notes = er.register_notes("2027-01-06",[first,one,two])

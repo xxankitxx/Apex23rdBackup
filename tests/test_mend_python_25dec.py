@@ -186,6 +186,7 @@ def test_the_first_write_waits_for_node_to_start_and_later_writes_keep_eight_sec
     late, proc2 = Recorder(Mock()), Mock()                     # one that has taken publications: eight seconds, as before
     proc2.poll.return_value = None
     late.worker, late.sent, late._pending = proc2, 3, (proc2, 100.)
+    late.accepted_bytes = 450_000                              # 2 Jan: more than the pipe holds
     late._check_pipe(107.9)
     proc2.terminate.assert_not_called()
     late._check_pipe(108.)

@@ -1,0 +1,170 @@
+{
+  "apex/evidence_recorder.py": {
+    "before": "b6a1f09b9b05252c951e4787ab54a1a8d11f7414714882df2b7a3d66712bd93b",
+    "after": "b6a1f09b9b05252c951e4787ab54a1a8d11f7414714882df2b7a3d66712bd93b"
+  },
+  "apex/observer_prepare.py": {
+    "before": "d4c71faa12a2609fce50c99f91e59af63c527de46bfb9c8164501d22e84367cb",
+    "after": "d4c71faa12a2609fce50c99f91e59af63c527de46bfb9c8164501d22e84367cb"
+  },
+  "apex/session_evidence.cjs": {
+    "before": "9efc0d11ef0c18359260c28bb99c5f9c39a027653e3b3eac44716d1108fb71f2",
+    "after": "16b18e5e8646359c0ef3ebaba6facd3967165de655bf25a681838b75732fd798"
+  },
+  "apex/static/accounts254.js": {
+    "before": "b2dd4b500b9ee5cab8c15203c4fb9dbe9a80c1d1e73c8654c51820b39f2cbebf",
+    "after": "a6de0c35ac7d082d6f274d6ef21d002bbd9b9dcd8dbfe6e06b0faf379c1cd867"
+  },
+  "apex/static/app.js": {
+    "before": "694b68c425f2d265c86db73b794bdbd968a43190e6ca223950f25afb3144c0e7",
+    "after": "694b68c425f2d265c86db73b794bdbd968a43190e6ca223950f25afb3144c0e7"
+  },
+  "apex/static/book-names.js": {
+    "before": "7a5716922818bc65a91a2bfd788b8969c12704f41996723945da9ffe4baa3910",
+    "after": "7a5716922818bc65a91a2bfd788b8969c12704f41996723945da9ffe4baa3910"
+  },
+  "apex/static/commentary.js": {
+    "before": "b1255299796a61c4e5029ccd0eea7289c3c9e9f4150ca797b5ef327d5c7fc64b",
+    "after": "b1255299796a61c4e5029ccd0eea7289c3c9e9f4150ca797b5ef327d5c7fc64b"
+  },
+  "apex/static/dashboard-health.js": {
+    "before": "85e8f2385bde69b69f5d935a3df2d99650c1eb0992c46006adebfd99af7d9870",
+    "after": "85e8f2385bde69b69f5d935a3df2d99650c1eb0992c46006adebfd99af7d9870"
+  },
+  "apex/static/discovery234.js": {
+    "before": "d46dee8e597fd80b0811b6ccf8eb53001b024a57b90abe7d833224f65076f04e",
+    "after": "d46dee8e597fd80b0811b6ccf8eb53001b024a57b90abe7d833224f65076f04e"
+  },
+  "apex/static/entry253.js": {
+    "before": "c610bc3ffac9c57a48a8c0db941dac5e1ef23c598ade4b592ad999e8b03a6c3c",
+    "after": "c610bc3ffac9c57a48a8c0db941dac5e1ef23c598ade4b592ad999e8b03a6c3c"
+  },
+  "apex/static/evolution.js": {
+    "before": "031b21958f8d239999b5405444873417a852ed5e1a5bc766fd4581c644a55d27",
+    "after": "031b21958f8d239999b5405444873417a852ed5e1a5bc766fd4581c644a55d27"
+  },
+  "apex/static/execution234.js": {
+    "before": "5bfdf0f75dae56fdf7ba7cdbda12233e4b137dea17894f62ea37948f133161d6",
+    "after": "5bfdf0f75dae56fdf7ba7cdbda12233e4b137dea17894f62ea37948f133161d6"
+  },
+  "apex/static/exit253.js": {
+    "before": "8ea2913f4ae129dc5328287b9bdeeb94e0c5f55d21db404f81a82c2d9730f9e5",
+    "after": "8ea2913f4ae129dc5328287b9bdeeb94e0c5f55d21db404f81a82c2d9730f9e5"
+  },
+  "apex/static/folds.js": {
+    "before": "fa44d4ab777b8982b57dde56c568a2695b09e0bb515d6a9ce8bf049028f564cb",
+    "after": "fa44d4ab777b8982b57dde56c568a2695b09e0bb515d6a9ce8bf049028f564cb"
+  },
+  "apex/static/forward234.js": {
+    "before": "0128eaa75db1cc304eefc95e23b276628294549c18b7fe109944c224f9200951",
+    "after": "0128eaa75db1cc304eefc95e23b276628294549c18b7fe109944c224f9200951"
+  },
+  "apex/static/held.js": {
+    "before": "8fa9c7fea8f205a86c914daf51f1fdfb7a43b8d81b78f31f02890106473210bc",
+    "after": "8fa9c7fea8f205a86c914daf51f1fdfb7a43b8d81b78f31f02890106473210bc"
+  },
+  "apex/static/insight-extremes.js": {
+    "before": "604e90332f1a46e3cf2ab092f69ef060dd96186f61b924ebf71894ae92f93a55",
+    "after": "604e90332f1a46e3cf2ab092f69ef060dd96186f61b924ebf71894ae92f93a55"
+  },
+  "apex/static/insight-flows.js": {
+    "before": "7bf2abfea9ae768f0ac591656a34b56e825384863b549f2a040dd88752af449f",
+    "after": "efc2f4752f96432998a579603059a1e2a1d6033bf97871b875212f99a0a762be"
+  },
+  "apex/static/insight-levels.js": {
+    "before": "3c4f1476b89b670ac1f0dc56f810815b6ed30e00cd07544b4abd9f586c480b16",
+    "after": "9835450ee841c08092cbad4ce5633f8a3f4dfb5f383381b13858f2bf785cda1b"
+  },
+  "apex/static/insight-model.js": {
+    "before": "5ce75c9a77baa6d14993f691fa64afe07025562b142145f8c09a7dce5e19c11b",
+    "after": "5ce75c9a77baa6d14993f691fa64afe07025562b142145f8c09a7dce5e19c11b"
+  },
+  "apex/static/insight-research.js": {
+    "before": "d461d8043f5a3f80026fa7a5262d162133f316c92637263fb5c0963fb6ec36e4",
+    "after": "d55870942ff330d7b4b261cbb34fb7e61f88066c6cebbf1f2be7125b5025ed32"
+  },
+  "apex/static/insight-stocks.js": {
+    "before": "db8a31c14359e92131d0dbee5efdc98e3419acb3992d4b07b3f2a172846eafc4",
+    "after": "3f3bdb63273f1be5c1d2e4847a997a7515ef75978f0a4b536f8ae57d1dcf1e00"
+  },
+  "apex/static/insights.js": {
+    "before": "faa43e742b51e6a9af5231f8cd653b562c5f8333afb930fc66617d580af308e0",
+    "after": "faa43e742b51e6a9af5231f8cd653b562c5f8333afb930fc66617d580af308e0"
+  },
+  "apex/static/learning254.js": {
+    "before": "1763dd8ca5dc59939830dc20b2b72285821b2707c32cbda637691ff61bfaba0a",
+    "after": "1763dd8ca5dc59939830dc20b2b72285821b2707c32cbda637691ff61bfaba0a"
+  },
+  "apex/static/live-card.js": {
+    "before": "80e73c8f318c694fe5085a7a94c46c5cbb01dcc0eba7742844833de6370ddc9a",
+    "after": "80e73c8f318c694fe5085a7a94c46c5cbb01dcc0eba7742844833de6370ddc9a"
+  },
+  "apex/static/memory-break.js": {
+    "before": "850b1a8d5d83b58befe95a410b107273eb9946d7798086791a9b0ca623fb62b4",
+    "after": "850b1a8d5d83b58befe95a410b107273eb9946d7798086791a9b0ca623fb62b4"
+  },
+  "apex/static/panel-state.js": {
+    "before": "d5c72517a30858f7bef0bbffdacfdeca6288c1b06fcc725b1f4af7c063497641",
+    "after": "d5c72517a30858f7bef0bbffdacfdeca6288c1b06fcc725b1f4af7c063497641"
+  },
+  "apex/static/panels.js": {
+    "before": "844a1f1c4f446cf53874a65ea51c4e7749c95c8a4e39e58741f71a55dfeafcb0",
+    "after": "844a1f1c4f446cf53874a65ea51c4e7749c95c8a4e39e58741f71a55dfeafcb0"
+  },
+  "apex/static/premium-lab.js": {
+    "before": "8ef7fb4c02e3136543aa9c87e82a9042ed7435d4cd083d18f87f8f43b315af3d",
+    "after": "8ef7fb4c02e3136543aa9c87e82a9042ed7435d4cd083d18f87f8f43b315af3d"
+  },
+  "apex/static/record-strip.js": {
+    "before": "3fa1b06e5882a00165d4561a50509f64187689f052b44c4b6984d88cc075f113",
+    "after": "3fa1b06e5882a00165d4561a50509f64187689f052b44c4b6984d88cc075f113"
+  },
+  "apex/static/score-trail.js": {
+    "before": "942ec8f38c1d67b85a36043b6ef1ca96732df2169e3af414336536be23f268b4",
+    "after": "942ec8f38c1d67b85a36043b6ef1ca96732df2169e3af414336536be23f268b4"
+  },
+  "apex/static/session-panel.js": {
+    "before": "d3f609b4ba8def51d97a341e503dd305b0a86645b227f5582a86e6a9ac3c80b8",
+    "after": "d3f609b4ba8def51d97a341e503dd305b0a86645b227f5582a86e6a9ac3c80b8"
+  },
+  "apex/static/shadow24.js": {
+    "before": "741f76b4ba4f3a218a5a21f71ae8c3ad52af913c5243fdaebbac762f981dc0ed",
+    "after": "741f76b4ba4f3a218a5a21f71ae8c3ad52af913c5243fdaebbac762f981dc0ed"
+  },
+  "apex/static/side-view.js": {
+    "before": "619cdc3ed0b7902cee2255844e00329b83d0e3e6c08b379968d691fbdee13974",
+    "after": "619cdc3ed0b7902cee2255844e00329b83d0e3e6c08b379968d691fbdee13974"
+  },
+  "apex/static/sr-history.js": {
+    "before": "94adf8ea44491d091a99ed07fb15e971c843b181050327e3008f8967c519a6a5",
+    "after": "94adf8ea44491d091a99ed07fb15e971c843b181050327e3008f8967c519a6a5"
+  },
+  "apex/static/sr-level-books.js": {
+    "before": "e6c72a2aa5214fe4d7473ea77ba9c74a5b56abebbfc6aec81f4810a3a81d823d",
+    "after": "e6c72a2aa5214fe4d7473ea77ba9c74a5b56abebbfc6aec81f4810a3a81d823d"
+  },
+  "apex/static/sr-paper-view.js": {
+    "before": "e1c2eaaa64367d9f69374ef3f8dba02bacea8055088f97cd98bfae76b5e96a4f",
+    "after": "e1c2eaaa64367d9f69374ef3f8dba02bacea8055088f97cd98bfae76b5e96a4f"
+  },
+  "apex/static/sr-paper.js": {
+    "before": "f6e67b56e0d170b3d6d0cd596a03b94ee52b29c03b02dbfbeb9369b9f6b1867b",
+    "after": "f6e67b56e0d170b3d6d0cd596a03b94ee52b29c03b02dbfbeb9369b9f6b1867b"
+  },
+  "apex/static/sr-view.js": {
+    "before": "30b8db71e055f9a623888945b25dcf2f917804b684f76efba499e57bad5f6782",
+    "after": "30b8db71e055f9a623888945b25dcf2f917804b684f76efba499e57bad5f6782"
+  },
+  "apex/static/studies253.js": {
+    "before": "a557f889582f7bf2a22377ccdf2c0e233892c84814b4fb014e7da338a6966e41",
+    "after": "a557f889582f7bf2a22377ccdf2c0e233892c84814b4fb014e7da338a6966e41"
+  },
+  "apex/static/trade-support.js": {
+    "before": "3e04f83c137db9580a06d6c83f07378ebb48d398c9a2b8650a6ca130694bb487",
+    "after": "3e04f83c137db9580a06d6c83f07378ebb48d398c9a2b8650a6ca130694bb487"
+  },
+  "apex/static/voice.js": {
+    "before": "3755f61b935757f2d17193cf2a9f200d881895233b3c657792171dee10aa7340",
+    "after": "3755f61b935757f2d17193cf2a9f200d881895233b3c657792171dee10aa7340"
+  }
+}

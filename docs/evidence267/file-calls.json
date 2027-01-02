@@ -1,0 +1,1075 @@
+{
+ "shared": {
+  "before": {
+   "writes": 8446,
+   "ready": 0,
+   "backgroundOpen": null,
+   "clocks": {
+    "open": {
+     "n": 8446,
+     "p50": 0.4189,
+     "p95": 1.399,
+     "p99": 2.0831,
+     "max": 10.6384,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "data": {
+     "n": 8446,
+     "p50": 0.2119,
+     "p95": 0.8718,
+     "p99": 1.4024,
+     "max": 43.0916,
+     "over20": 3,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0
+    },
+    "close": {
+     "n": 8446,
+     "p50": 0.0818,
+     "p95": 0.3255,
+     "p99": 0.5356,
+     "max": 3.1622,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "callTotal": {
+     "n": 8446,
+     "p50": 0.7177,
+     "p95": 2.6113,
+     "p99": 3.8543,
+     "max": 44.3877,
+     "over20": 4,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0
+    },
+    "write": {
+     "n": 8446,
+     "p50": 0.7747,
+     "p95": 2.8135,
+     "p99": 4.1877,
+     "max": 44.5385,
+     "over20": 5,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0
+    },
+    "swap": {
+     "n": 8446,
+     "p50": 0.7054,
+     "p95": 2.6558,
+     "p99": 4.349,
+     "max": 8.7897,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "handler": {
+     "n": 8446,
+     "p50": 6.491,
+     "p95": 29.4012,
+     "p99": 39.572,
+     "max": 80.0001,
+     "over20": 1248,
+     "over40": 81,
+     "over100": 0,
+     "over200": 0
+    }
+   },
+   "peaks": {
+    "open": {
+     "job": "exit8-7",
+     "index": 126,
+     "handler": 14.306,
+     "swap": 0.6231,
+     "callTotal": 10.8433,
+     "write": 10.9053,
+     "open": 10.6384,
+     "data": 0.1307,
+     "bytes": 49447,
+     "close": 0.0742
+    },
+    "data": {
+     "job": "swap-2",
+     "index": 164,
+     "handler": 61.9853,
+     "swap": 1.7457,
+     "callTotal": 44.3877,
+     "write": 44.5385,
+     "open": 1.0138,
+     "data": 43.0916,
+     "bytes": 266707,
+     "close": 0.2823
+    },
+    "close": {
+     "job": "sustained-2",
+     "index": 65,
+     "handler": 24.4259,
+     "swap": 3.4969,
+     "callTotal": 4.983,
+     "write": 5.2296,
+     "open": 1.2153,
+     "data": 0.6055,
+     "bytes": 108591,
+     "close": 3.1622
+    },
+    "callTotal": {
+     "job": "swap-2",
+     "index": 164,
+     "handler": 61.9853,
+     "swap": 1.7457,
+     "callTotal": 44.3877,
+     "write": 44.5385,
+     "open": 1.0138,
+     "data": 43.0916,
+     "bytes": 266707,
+     "close": 0.2823
+    },
+    "write": {
+     "job": "swap-2",
+     "index": 164,
+     "handler": 61.9853,
+     "swap": 1.7457,
+     "callTotal": 44.3877,
+     "write": 44.5385,
+     "open": 1.0138,
+     "data": 43.0916,
+     "bytes": 266707,
+     "close": 0.2823
+    },
+    "swap": {
+     "job": "swap-1",
+     "index": 63,
+     "handler": 45.3518,
+     "swap": 8.7897,
+     "callTotal": 5.2181,
+     "write": 5.6107,
+     "open": 2.556,
+     "data": 2.1219,
+     "bytes": 103964,
+     "close": 0.5402
+    },
+    "handler": {
+     "job": "sustained-2",
+     "index": 25,
+     "handler": 80.0001,
+     "swap": 5.2387,
+     "callTotal": 5.1896,
+     "write": 5.5481,
+     "open": 2.4294,
+     "data": 2.1398,
+     "bytes": 187470,
+     "close": 0.6204
+    }
+   },
+   "slow": [
+    {
+     "job": "swap-2",
+     "index": 164,
+     "handler": 61.9853,
+     "swap": 1.7457,
+     "callTotal": 44.3877,
+     "write": 44.5385,
+     "open": 1.0138,
+     "data": 43.0916,
+     "bytes": 266707,
+     "close": 0.2823
+    }
+   ]
+  },
+  "after": {
+   "writes": 8446,
+   "ready": 0,
+   "backgroundOpen": null,
+   "clocks": {
+    "open": {
+     "n": 8446,
+     "p50": 0.4204,
+     "p95": 1.3986,
+     "p99": 2.0529,
+     "max": 13.2305,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "data": {
+     "n": 8446,
+     "p50": 0.2126,
+     "p95": 0.8803,
+     "p99": 1.3369,
+     "max": 19.9497,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "close": {
+     "n": 8446,
+     "p50": 0.0817,
+     "p95": 0.3044,
+     "p99": 0.5383,
+     "max": 1.5171,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "callTotal": {
+     "n": 8446,
+     "p50": 0.7151,
+     "p95": 2.5802,
+     "p99": 3.7699,
+     "max": 22.3247,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "write": {
+     "n": 8446,
+     "p50": 0.7718,
+     "p95": 2.7837,
+     "p99": 4.0601,
+     "max": 22.5883,
+     "over20": 2,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "swap": {
+     "n": 8446,
+     "p50": 0.7019,
+     "p95": 2.5904,
+     "p99": 4.3547,
+     "max": 27.0992,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "handler": {
+     "n": 8446,
+     "p50": 6.47,
+     "p95": 28.9263,
+     "p99": 41.0107,
+     "max": 77.9786,
+     "over20": 1234,
+     "over40": 97,
+     "over100": 0,
+     "over200": 0
+    }
+   },
+   "peaks": {
+    "open": {
+     "job": "exit8-5",
+     "index": 41,
+     "handler": 17.6382,
+     "swap": 0.6517,
+     "callTotal": 13.6269,
+     "write": 13.6895,
+     "open": 13.2305,
+     "data": 0.2831,
+     "bytes": 38068,
+     "close": 0.1133
+    },
+    "data": {
+     "job": "concurrent-2",
+     "index": 187,
+     "handler": 71.0378,
+     "swap": 10.6077,
+     "callTotal": 22.3247,
+     "write": 22.5883,
+     "open": 1.8199,
+     "data": 19.9497,
+     "bytes": 264395,
+     "close": 0.5551
+    },
+    "close": {
+     "job": "swap-2",
+     "index": 101,
+     "handler": 33.8857,
+     "swap": 5.5577,
+     "callTotal": 4.9128,
+     "write": 5.2568,
+     "open": 1.8508,
+     "data": 1.5449,
+     "bytes": 119987,
+     "close": 1.5171
+    },
+    "callTotal": {
+     "job": "concurrent-2",
+     "index": 187,
+     "handler": 71.0378,
+     "swap": 10.6077,
+     "callTotal": 22.3247,
+     "write": 22.5883,
+     "open": 1.8199,
+     "data": 19.9497,
+     "bytes": 264395,
+     "close": 0.5551
+    },
+    "write": {
+     "job": "concurrent-2",
+     "index": 187,
+     "handler": 71.0378,
+     "swap": 10.6077,
+     "callTotal": 22.3247,
+     "write": 22.5883,
+     "open": 1.8199,
+     "data": 19.9497,
+     "bytes": 264395,
+     "close": 0.5551
+    },
+    "swap": {
+     "job": "sustained-1",
+     "index": 24,
+     "handler": 53.833,
+     "swap": 27.0992,
+     "callTotal": 1.8875,
+     "write": 2.0639,
+     "open": 1.128,
+     "data": 0.5375,
+     "bytes": 182726,
+     "close": 0.222
+    },
+    "handler": {
+     "job": "concurrent-2",
+     "index": 160,
+     "handler": 77.9786,
+     "swap": 3.2489,
+     "callTotal": 2.7673,
+     "write": 3.1904,
+     "open": 1.5186,
+     "data": 0.912,
+     "bytes": 274603,
+     "close": 0.3367
+    }
+   },
+   "slow": []
+  }
+ },
+ "isolated": {
+  "before": {
+   "writes": 2226,
+   "ready": 0,
+   "backgroundOpen": null,
+   "clocks": {
+    "open": {
+     "n": 2226,
+     "p50": 0.3959,
+     "p95": 0.5762,
+     "p99": 0.762,
+     "max": 1.6348,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "data": {
+     "n": 2226,
+     "p50": 0.21,
+     "p95": 0.3875,
+     "p99": 0.5159,
+     "max": 8.464,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "close": {
+     "n": 2226,
+     "p50": 0.0765,
+     "p95": 0.131,
+     "p99": 0.2227,
+     "max": 0.6098,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "callTotal": {
+     "n": 2226,
+     "p50": 0.6946,
+     "p95": 1.0203,
+     "p99": 1.2982,
+     "max": 9.1621,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "write": {
+     "n": 2226,
+     "p50": 0.7497,
+     "p95": 1.1007,
+     "p99": 1.3807,
+     "max": 9.3073,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "swap": {
+     "n": 2226,
+     "p50": 0.654,
+     "p95": 0.9831,
+     "p99": 1.3271,
+     "max": 9.6136,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "handler": {
+     "n": 2226,
+     "p50": 6.7734,
+     "p95": 11.2235,
+     "p99": 14.508,
+     "max": 47.3662,
+     "over20": 5,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0
+    }
+   },
+   "peaks": {
+    "open": {
+     "job": "isoQuiet-4",
+     "index": 442,
+     "handler": 9.9076,
+     "swap": 0.7443,
+     "callTotal": 1.9793,
+     "write": 2.0381,
+     "open": 1.6348,
+     "data": 0.2647,
+     "bytes": 263345,
+     "close": 0.0798
+    },
+    "data": {
+     "job": "isoFlat-2",
+     "index": 635,
+     "handler": 15.8169,
+     "swap": 1.871,
+     "callTotal": 9.1621,
+     "write": 9.3073,
+     "open": 0.5479,
+     "data": 8.464,
+     "bytes": 49556,
+     "close": 0.1502
+    },
+    "close": {
+     "job": "isoFlat-1",
+     "index": 810,
+     "handler": 5.513,
+     "swap": 0.7155,
+     "callTotal": 1.2982,
+     "write": 1.3627,
+     "open": 0.3855,
+     "data": 0.3029,
+     "bytes": 153449,
+     "close": 0.6098
+    },
+    "callTotal": {
+     "job": "isoFlat-2",
+     "index": 635,
+     "handler": 15.8169,
+     "swap": 1.871,
+     "callTotal": 9.1621,
+     "write": 9.3073,
+     "open": 0.5479,
+     "data": 8.464,
+     "bytes": 49556,
+     "close": 0.1502
+    },
+    "write": {
+     "job": "isoFlat-2",
+     "index": 635,
+     "handler": 15.8169,
+     "swap": 1.871,
+     "callTotal": 9.1621,
+     "write": 9.3073,
+     "open": 0.5479,
+     "data": 8.464,
+     "bytes": 49556,
+     "close": 0.1502
+    },
+    "swap": {
+     "job": "isoRich-2",
+     "index": 410,
+     "handler": 21.651,
+     "swap": 9.6136,
+     "callTotal": 0.9103,
+     "write": 0.9797,
+     "open": 0.5356,
+     "data": 0.2904,
+     "bytes": 263397,
+     "close": 0.0843
+    },
+    "handler": {
+     "job": "isoRich-2",
+     "index": 420,
+     "handler": 47.3662,
+     "swap": 1.3047,
+     "callTotal": 1.7174,
+     "write": 1.8439,
+     "open": 0.9599,
+     "data": 0.5898,
+     "bytes": 265007,
+     "close": 0.1677
+    }
+   },
+   "slow": []
+  },
+  "after": {
+   "writes": 2226,
+   "ready": 0,
+   "backgroundOpen": null,
+   "clocks": {
+    "open": {
+     "n": 2226,
+     "p50": 0.3951,
+     "p95": 0.613,
+     "p99": 0.8682,
+     "max": 2.1002,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "data": {
+     "n": 2226,
+     "p50": 0.207,
+     "p95": 0.4018,
+     "p99": 0.5992,
+     "max": 12.8836,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "close": {
+     "n": 2226,
+     "p50": 0.0767,
+     "p95": 0.1308,
+     "p99": 0.203,
+     "max": 0.6761,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "callTotal": {
+     "n": 2226,
+     "p50": 0.6875,
+     "p95": 1.0633,
+     "p99": 1.5971,
+     "max": 13.4333,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "write": {
+     "n": 2226,
+     "p50": 0.7433,
+     "p95": 1.1438,
+     "p99": 1.7719,
+     "max": 13.5343,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "swap": {
+     "n": 2226,
+     "p50": 0.6555,
+     "p95": 1.0482,
+     "p99": 1.5914,
+     "max": 5.2217,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "handler": {
+     "n": 2226,
+     "p50": 6.7326,
+     "p95": 12.0736,
+     "p99": 18.5938,
+     "max": 40.1011,
+     "over20": 11,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0
+    }
+   },
+   "peaks": {
+    "open": {
+     "job": "isoQuiet-1",
+     "index": 37,
+     "handler": 28.7021,
+     "swap": 4.7014,
+     "callTotal": 4.9712,
+     "write": 5.2874,
+     "open": 2.1002,
+     "data": 2.3637,
+     "bytes": 200208,
+     "close": 0.5073
+    },
+    "data": {
+     "job": "isoRich-2",
+     "index": 90,
+     "handler": 19.9659,
+     "swap": 0.5955,
+     "callTotal": 13.4333,
+     "write": 13.5343,
+     "open": 0.4502,
+     "data": 12.8836,
+     "bytes": 95280,
+     "close": 0.0995
+    },
+    "close": {
+     "job": "isoQuiet-3",
+     "index": 92,
+     "handler": 8.737,
+     "swap": 1.5914,
+     "callTotal": 1.3413,
+     "write": 1.4079,
+     "open": 0.4125,
+     "data": 0.2527,
+     "bytes": 98434,
+     "close": 0.6761
+    },
+    "callTotal": {
+     "job": "isoRich-2",
+     "index": 90,
+     "handler": 19.9659,
+     "swap": 0.5955,
+     "callTotal": 13.4333,
+     "write": 13.5343,
+     "open": 0.4502,
+     "data": 12.8836,
+     "bytes": 95280,
+     "close": 0.0995
+    },
+    "write": {
+     "job": "isoRich-2",
+     "index": 90,
+     "handler": 19.9659,
+     "swap": 0.5955,
+     "callTotal": 13.4333,
+     "write": 13.5343,
+     "open": 0.4502,
+     "data": 12.8836,
+     "bytes": 95280,
+     "close": 0.0995
+    },
+    "swap": {
+     "job": "isoQuiet-1",
+     "index": 34,
+     "handler": 22.2922,
+     "swap": 5.2217,
+     "callTotal": 3.0644,
+     "write": 3.3495,
+     "open": 1.5462,
+     "data": 0.9572,
+     "bytes": 198164,
+     "close": 0.561
+    },
+    "handler": {
+     "job": "isoQuiet-3",
+     "index": 160,
+     "handler": 40.1011,
+     "swap": 1.7207,
+     "callTotal": 1.773,
+     "write": 2.0285,
+     "open": 1.0634,
+     "data": 0.5324,
+     "bytes": 274603,
+     "close": 0.1772
+    }
+   },
+   "slow": []
+  }
+ },
+ "pipe": {
+  "before": {
+   "writes": 90,
+   "ready": 88,
+   "backgroundOpen": {
+    "n": 88,
+    "p50": 0.2744,
+    "p95": 1.8311,
+    "p99": 2.8217,
+    "max": 2.8217,
+    "over20": 0,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "clocks": {
+    "open": {
+     "n": 90,
+     "p50": 0,
+     "p95": 0,
+     "p99": 0.2103,
+     "max": 0.2103,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "data": {
+     "n": 90,
+     "p50": 0.1509,
+     "p95": 0.3021,
+     "p99": 0.7138,
+     "max": 0.7138,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "close": {
+     "n": 90,
+     "p50": 0.0569,
+     "p95": 0.0983,
+     "p99": 0.1768,
+     "max": 0.1768,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "callTotal": {
+     "n": 90,
+     "p50": 0.2102,
+     "p95": 0.3686,
+     "p99": 0.8906,
+     "max": 0.8906,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "write": {
+     "n": 90,
+     "p50": 0.2102,
+     "p95": 0.3686,
+     "p99": 0.8906,
+     "max": 0.8906,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "swap": {
+     "n": 90,
+     "p50": 0.3298,
+     "p95": 0.6831,
+     "p99": 0.9739,
+     "max": 0.9739,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "handler": {
+     "n": 90,
+     "p50": 4.0725,
+     "p95": 7.5031,
+     "p99": 17.3395,
+     "max": 17.3395,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    }
+   },
+   "peaks": {
+    "open": {
+     "job": "pipe-reverse",
+     "index": 0,
+     "handler": 17.339500000000044,
+     "swap": 0.3043000000002394,
+     "callTotal": 0.3511,
+     "write": 0.3511,
+     "open": 0.2103,
+     "data": 0.097,
+     "bytes": 129350,
+     "close": 0.0438
+    },
+    "data": {
+     "job": "pipe-reverse",
+     "index": 10,
+     "handler": 4.995899999999892,
+     "swap": 0.4675999999999476,
+     "callTotal": 0.8906,
+     "write": 0.8906000000000001,
+     "open": 0,
+     "prior": 0.3287,
+     "data": 0.7138,
+     "bytes": 134894,
+     "close": 0.1768
+    },
+    "close": {
+     "job": "pipe-reverse",
+     "index": 10,
+     "handler": 4.995899999999892,
+     "swap": 0.4675999999999476,
+     "callTotal": 0.8906,
+     "write": 0.8906000000000001,
+     "open": 0,
+     "prior": 0.3287,
+     "data": 0.7138,
+     "bytes": 134894,
+     "close": 0.1768
+    },
+    "callTotal": {
+     "job": "pipe-reverse",
+     "index": 10,
+     "handler": 4.995899999999892,
+     "swap": 0.4675999999999476,
+     "callTotal": 0.8906,
+     "write": 0.8906000000000001,
+     "open": 0,
+     "prior": 0.3287,
+     "data": 0.7138,
+     "bytes": 134894,
+     "close": 0.1768
+    },
+    "write": {
+     "job": "pipe-reverse",
+     "index": 10,
+     "handler": 4.995899999999892,
+     "swap": 0.4675999999999476,
+     "callTotal": 0.8906,
+     "write": 0.8906000000000001,
+     "open": 0,
+     "prior": 0.3287,
+     "data": 0.7138,
+     "bytes": 134894,
+     "close": 0.1768
+    },
+    "swap": {
+     "job": "pipe-reverse",
+     "index": 205,
+     "handler": 4.714700000004086,
+     "swap": 0.9738999999972293,
+     "callTotal": 0.4172,
+     "write": 0.4172,
+     "open": 0,
+     "prior": 0.2092,
+     "data": 0.3411,
+     "bytes": 222561,
+     "close": 0.0761
+    },
+    "handler": {
+     "job": "pipe-reverse",
+     "index": 0,
+     "handler": 17.339500000000044,
+     "swap": 0.3043000000002394,
+     "callTotal": 0.3511,
+     "write": 0.3511,
+     "open": 0.2103,
+     "data": 0.097,
+     "bytes": 129350,
+     "close": 0.0438
+    }
+   },
+   "slow": []
+  },
+  "after": {
+   "writes": 90,
+   "ready": 88,
+   "backgroundOpen": {
+    "n": 88,
+    "p50": 0.2855,
+    "p95": 1.7365,
+    "p99": 2.6597,
+    "max": 2.6597,
+    "over20": 0,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "clocks": {
+    "open": {
+     "n": 90,
+     "p50": 0,
+     "p95": 0,
+     "p99": 0.4448,
+     "max": 0.4448,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "data": {
+     "n": 90,
+     "p50": 0.1506,
+     "p95": 0.2813,
+     "p99": 0.3606,
+     "max": 0.3606,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "close": {
+     "n": 90,
+     "p50": 0.0575,
+     "p95": 0.0919,
+     "p99": 0.2842,
+     "max": 0.2842,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "callTotal": {
+     "n": 90,
+     "p50": 0.2132,
+     "p95": 0.3913,
+     "p99": 0.6412,
+     "max": 0.6412,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "write": {
+     "n": 90,
+     "p50": 0.2132,
+     "p95": 0.3913,
+     "p99": 0.6412,
+     "max": 0.6412,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "swap": {
+     "n": 90,
+     "p50": 0.3169,
+     "p95": 0.4705,
+     "p99": 0.6477,
+     "max": 0.6477,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "handler": {
+     "n": 90,
+     "p50": 4.3418,
+     "p95": 8.957,
+     "p99": 18.6144,
+     "max": 18.6144,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    }
+   },
+   "peaks": {
+    "open": {
+     "job": "pipe",
+     "index": 0,
+     "handler": 18.614399999999932,
+     "swap": 0.3423999999999978,
+     "callTotal": 0.6412,
+     "write": 0.6411999999999999,
+     "open": 0.4448,
+     "data": 0.1446,
+     "bytes": 129350,
+     "close": 0.0518
+    },
+    "data": {
+     "job": "pipe-reverse",
+     "index": 185,
+     "handler": 5.1195000000006985,
+     "swap": 0.441899999997986,
+     "callTotal": 0.4495,
+     "write": 0.4495,
+     "open": 0,
+     "prior": 1.5048,
+     "data": 0.3606,
+     "bytes": 238533,
+     "close": 0.0889
+    },
+    "close": {
+     "job": "pipe-reverse",
+     "index": 30,
+     "handler": 6.907100000000355,
+     "swap": 0.3019000000003871,
+     "callTotal": 0.4602,
+     "write": 0.4602,
+     "open": 0,
+     "prior": 1.5455,
+     "data": 0.176,
+     "bytes": 151279,
+     "close": 0.2842
+    },
+    "callTotal": {
+     "job": "pipe",
+     "index": 0,
+     "handler": 18.614399999999932,
+     "swap": 0.3423999999999978,
+     "callTotal": 0.6412,
+     "write": 0.6411999999999999,
+     "open": 0.4448,
+     "data": 0.1446,
+     "bytes": 129350,
+     "close": 0.0518
+    },
+    "write": {
+     "job": "pipe",
+     "index": 0,
+     "handler": 18.614399999999932,
+     "swap": 0.3423999999999978,
+     "callTotal": 0.6412,
+     "write": 0.6411999999999999,
+     "open": 0.4448,
+     "data": 0.1446,
+     "bytes": 129350,
+     "close": 0.0518
+    },
+    "swap": {
+     "job": "pipe-reverse",
+     "index": 115,
+     "handler": 10.216800000001967,
+     "swap": 0.6477000000013504,
+     "callTotal": 0.3408,
+     "write": 0.3408,
+     "open": 0,
+     "prior": 0.258,
+     "data": 0.2391,
+     "bytes": 108324,
+     "close": 0.1017
+    },
+    "handler": {
+     "job": "pipe",
+     "index": 0,
+     "handler": 18.614399999999932,
+     "swap": 0.3423999999999978,
+     "callTotal": 0.6412,
+     "write": 0.6411999999999999,
+     "open": 0.4448,
+     "data": 0.1446,
+     "bytes": 129350,
+     "close": 0.0518
+    }
+   },
+   "slow": []
+  }
+ }
+}

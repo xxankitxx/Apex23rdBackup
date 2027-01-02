@@ -1,0 +1,192 @@
+[
+ {
+  "name": "image2",
+  "info": "Image \u00b7 Independent workers \u00b7 alternating 2 Hz",
+  "monitor": "image2",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host268.py",
+   "image2",
+   "node",
+   "tests/alternate268.cjs",
+   "<control>",
+   "image2",
+   "150@2r",
+   "150@2@1r"
+  ]
+ },
+ {
+  "name": "image4",
+  "info": "Image \u00b7 Independent workers \u00b7 alternating 4 Hz",
+  "monitor": "image4",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host268.py",
+   "image4",
+   "node",
+   "tests/alternate268.cjs",
+   "<control>",
+   "image4",
+   "150@4@1r",
+   "150@4r"
+  ]
+ },
+ {
+  "name": "image5",
+  "info": "Image \u00b7 Independent workers \u00b7 alternating 5 Hz",
+  "monitor": "image5",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host268.py",
+   "image5",
+   "node",
+   "tests/alternate268.cjs",
+   "<control>",
+   "image5",
+   "150@5",
+   "150@5@1"
+  ]
+ },
+ {
+  "name": "imageSeq2",
+  "info": "Separate launch with image \u00b7 2 Hz",
+  "monitor": "imageSeq2",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host268.py",
+   "imageSeq2",
+   "node",
+   "tests/isolate268.cjs",
+   "<control>",
+   "imageSeq2",
+   "150@2r",
+   "150@2@1r"
+  ]
+ },
+ {
+  "name": "imageSeq4",
+  "info": "Separate launch with image \u00b7 4 Hz",
+  "monitor": "imageSeq4",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host268.py",
+   "imageSeq4",
+   "node",
+   "tests/isolate268.cjs",
+   "<control>",
+   "imageSeq4",
+   "150@4@1r",
+   "150@4r"
+  ]
+ },
+ {
+  "name": "imageSeq5",
+  "info": "Separate launch with image \u00b7 5 Hz",
+  "monitor": "imageSeq5",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host268.py",
+   "imageSeq5",
+   "node",
+   "tests/isolate268.cjs",
+   "<control>",
+   "imageSeq5",
+   "150@5",
+   "150@5@1"
+  ]
+ },
+ {
+  "name": "imageOnly2",
+  "info": "Runtime control \u00b7 2 Hz",
+  "monitor": "imageOnly2",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host268.py",
+   "imageOnly2",
+   "node",
+   "tests/alternate268.cjs",
+   "<control>",
+   "imageOnly2",
+   "150@2r",
+   "150@2@1r"
+  ]
+ },
+ {
+  "name": "imageOnly4",
+  "info": "Runtime control \u00b7 4 Hz",
+  "monitor": "imageOnly4",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host268.py",
+   "imageOnly4",
+   "node",
+   "tests/alternate268.cjs",
+   "<control>",
+   "imageOnly4",
+   "150@4@1r",
+   "150@4r"
+  ]
+ },
+ {
+  "name": "imageOnly5",
+  "info": "Runtime control \u00b7 5 Hz",
+  "monitor": "imageOnly5",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host268.py",
+   "imageOnly5",
+   "node",
+   "tests/alternate268.cjs",
+   "<control>",
+   "imageOnly5",
+   "150@5",
+   "150@5@1"
+  ]
+ },
+ {
+  "name": "arrivalBusy",
+  "info": "Full launch to first snapshot \u00b7 arrivalBusy",
+  "monitor": "arrivalBusy",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/arrival268.py",
+   "<control>",
+   "arrivalBusy",
+   "24"
+  ]
+ },
+ {
+  "name": "arrivalQuiet",
+  "info": "Full launch to first snapshot \u00b7 arrivalQuiet",
+  "monitor": "arrivalQuiet",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/arrival268.py",
+   "<control>",
+   "arrivalQuiet",
+   "24"
+  ]
+ }
+]

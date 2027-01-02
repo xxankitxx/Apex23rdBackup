@@ -1,0 +1,606 @@
+{
+  "units": "ms",
+  "timingColumns": [
+    "median",
+    "p95",
+    "max"
+  ],
+  "comparison": [
+    {
+      "options": 8,
+      "source": "19acc0ff",
+      "timing": {
+        "count": 40,
+        "nowCorrect": 40,
+        "sync": 0,
+        "firstFrame": 1,
+        "rollback": 0,
+        "headlineDomMs": [],
+        "frameMs": [
+          11,
+          17.2,
+          25.3
+        ],
+        "slow": [],
+        "traces": [
+          {
+            "start": 701.3999999910593,
+            "duration": 1007.4000000059605,
+            "render": 135,
+            "scripts": [
+              [
+                "http://127.0.0.1:43826/static/insights.js",
+                "",
+                "insights.js",
+                0,
+                7,
+                0
+              ],
+              [
+                "http://127.0.0.1:43826/static/live-card.js",
+                "",
+                "live-card.js",
+                0,
+                21,
+                0
+              ],
+              [
+                "http://127.0.0.1:43826/static/folds.js",
+                "",
+                "folds.js",
+                0,
+                5,
+                0
+              ],
+              [
+                "#document.onDOMContentLoaded",
+                "start",
+                "panels.js",
+                89155,
+                16,
+                0
+              ],
+              [
+                "TimerHandler:setInterval",
+                "checkStale",
+                "app.js",
+                28573,
+                7,
+                0
+              ],
+              [
+                "#document.onapex:trade",
+                "",
+                "live-card.js",
+                99345,
+                14,
+                0
+              ],
+              [
+                "#document.onapex:view",
+                "",
+                "live-card.js",
+                98961,
+                6,
+                0
+              ],
+              [
+                "FrameRequestCallback",
+                "",
+                "dashboard-health.js",
+                1027,
+                131,
+                128
+              ]
+            ]
+          },
+          {
+            "start": 1748.199999988079,
+            "duration": 496.30000001192093,
+            "render": 4,
+            "scripts": []
+          }
+        ]
+      }
+    },
+    {
+      "options": 8,
+      "source": "workspace",
+      "timing": {
+        "count": 40,
+        "nowCorrect": 40,
+        "sync": 40,
+        "firstFrame": 40,
+        "rollback": 0,
+        "headlineDomMs": [
+          0.5,
+          1.1,
+          4.9
+        ],
+        "frameMs": [
+          11.2,
+          16.7,
+          32.9
+        ],
+        "slow": [],
+        "traces": [
+          {
+            "start": 944,
+            "duration": 431.1000000089407,
+            "render": 218,
+            "scripts": [
+              [
+                "#document.onapex:trade",
+                "",
+                "live-card.js",
+                101996,
+                12,
+                0
+              ],
+              [
+                "#document.onapex:view",
+                "",
+                "live-card.js",
+                101605,
+                6,
+                0
+              ]
+            ]
+          },
+          {
+            "start": 1380.5,
+            "duration": 56.1000000089407,
+            "render": 1,
+            "scripts": []
+          },
+          {
+            "start": 2475.9000000059605,
+            "duration": 51.400000005960464,
+            "render": 6,
+            "scripts": []
+          }
+        ]
+      },
+      "initial": {
+        "money": "+₹2,424",
+        "tile": "+₹2,424",
+        "basis": "IF SOLD · AFTER FEES",
+        "now": "₹105.00",
+        "mark": "Last price P&L +₹2,552 (+4.9%) before exit fee",
+        "tag": "566 ms ago",
+        "detail": "Top bid ₹105.00 · 520 units · 10:10:00"
+      },
+      "depthOnly": [
+        "+₹3,072",
+        "+₹2,683"
+      ],
+      "mark": "Last price P&L +₹7,232 (+13.9%) before exit fee",
+      "hints": [
+        "held:12:3",
+        "held:12:-1",
+        "held:12:3"
+      ],
+      "health": "LIVE price updates in this tab · 50 · full bids 45 · dated bids 4 · price only 1 · maximum gateway sample to page update 5 ms · oldest live bid input 10 ms. Includes browser delivery and writing the number. Excludes screen refresh."
+    },
+    {
+      "options": 150,
+      "source": "19acc0ff",
+      "timing": {
+        "count": 40,
+        "nowCorrect": 40,
+        "sync": 0,
+        "firstFrame": 1,
+        "rollback": 0,
+        "headlineDomMs": [],
+        "frameMs": [
+          12.3,
+          30.2,
+          43.8
+        ],
+        "slow": [],
+        "traces": [
+          {
+            "start": 1630.0999999940395,
+            "duration": 875.0999999940395,
+            "render": 558,
+            "scripts": [
+              [
+                "#document.onapex:trade",
+                "",
+                "live-card.js",
+                99345,
+                16,
+                0
+              ],
+              [
+                "#document.onapex:view",
+                "",
+                "live-card.js",
+                98961,
+                11,
+                0
+              ],
+              [
+                "FrameRequestCallback",
+                "",
+                "dashboard-health.js",
+                1027,
+                550,
+                543
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "options": 150,
+      "source": "workspace",
+      "timing": {
+        "count": 40,
+        "nowCorrect": 40,
+        "sync": 40,
+        "firstFrame": 40,
+        "rollback": 0,
+        "headlineDomMs": [
+          0.7,
+          1.2,
+          4.9
+        ],
+        "frameMs": [
+          10.6,
+          18.7,
+          22.4
+        ],
+        "slow": [],
+        "traces": [
+          {
+            "start": 1175.7999999970198,
+            "duration": 446.5,
+            "render": 173,
+            "scripts": [
+              [
+                "#document.onapex:trade",
+                "",
+                "live-card.js",
+                101996,
+                10,
+                0
+              ],
+              [
+                "#document.onapex:view",
+                "",
+                "live-card.js",
+                101605,
+                6,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "initial": {
+        "money": "+₹2,424",
+        "tile": "+₹2,424",
+        "basis": "IF SOLD · AFTER FEES",
+        "now": "₹105.00",
+        "mark": "Last price P&L +₹2,552 (+4.9%) before exit fee",
+        "tag": "615 ms ago",
+        "detail": "Top bid ₹105.00 · 520 units · 10:10:00"
+      },
+      "depthOnly": [
+        "+₹3,072",
+        "+₹2,683"
+      ],
+      "mark": "Last price P&L +₹7,232 (+13.9%) before exit fee",
+      "hints": [
+        "held:12:3",
+        "held:12:-1",
+        "held:12:3"
+      ],
+      "health": "LIVE price updates in this tab · 50 · full bids 45 · dated bids 4 · price only 1 · maximum gateway sample to page update 5 ms · oldest live bid input 10 ms. Includes browser delivery and writing the number. Excludes screen refresh."
+    }
+  ],
+  "earlierComparison": [
+    {
+      "options": 8,
+      "source": "19acc0ff",
+      "timing": {
+        "count": 40,
+        "nowCorrect": 40,
+        "sync": 0,
+        "firstFrame": 1,
+        "rollback": 0,
+        "headlineDomMs": [],
+        "frameMs": [
+          12.5,
+          36.3,
+          66.2
+        ],
+        "slow": [
+          [
+            35,
+            2321.7999999970198,
+            66.20000000298023
+          ],
+          [
+            38,
+            2510.0999999940395,
+            62.900000005960464
+          ]
+        ],
+        "traces": [
+          {
+            "start": 672.8999999910593,
+            "duration": 630.7999999970198,
+            "render": 176,
+            "scripts": [
+              [
+                "http://127.0.0.1:43826/static/insights.js",
+                "",
+                "insights.js",
+                0,
+                7,
+                0
+              ],
+              [
+                "http://127.0.0.1:43826/static/live-card.js",
+                "",
+                "live-card.js",
+                0,
+                17,
+                0
+              ],
+              [
+                "#document.onDOMContentLoaded",
+                "start",
+                "panels.js",
+                89155,
+                10,
+                0
+              ],
+              [
+                "TimerHandler:setInterval",
+                "checkStale",
+                "app.js",
+                28573,
+                7,
+                0
+              ],
+              [
+                "#document.onapex:trade",
+                "",
+                "live-card.js",
+                99345,
+                10,
+                0
+              ],
+              [
+                "FrameRequestCallback",
+                "",
+                "dashboard-health.js",
+                1027,
+                170,
+                165
+              ]
+            ]
+          },
+          {
+            "start": 1334.7999999970198,
+            "duration": 278.59999999403954,
+            "render": 4,
+            "scripts": []
+          }
+        ]
+      }
+    },
+    {
+      "options": 8,
+      "source": "workspace",
+      "timing": {
+        "count": 40,
+        "nowCorrect": 40,
+        "sync": 40,
+        "firstFrame": 40,
+        "rollback": 0,
+        "headlineDomMs": [
+          0.7,
+          1.7,
+          8.5
+        ],
+        "frameMs": [
+          11,
+          38,
+          51.9
+        ],
+        "slow": [
+          [
+            39,
+            1763.5999999940395,
+            51.900000005960464
+          ]
+        ],
+        "traces": [
+          {
+            "start": 878.0999999940395,
+            "duration": 77.5,
+            "render": 2,
+            "scripts": []
+          },
+          {
+            "start": 559.9000000059605,
+            "duration": 269.59999999403954,
+            "render": 167,
+            "scripts": []
+          },
+          {
+            "start": 1763.5,
+            "duration": 58.20000000298023,
+            "render": 8,
+            "scripts": []
+          }
+        ]
+      },
+      "initial": {
+        "money": "+₹2,424",
+        "tile": "+₹2,424",
+        "basis": "IF SOLD · AFTER FEES",
+        "now": "₹105.00",
+        "mark": "Last price P&L +₹2,552 (+4.9%) before exit fee",
+        "tag": "476 ms ago",
+        "detail": "Top bid ₹105.00 · 520 units · 10:10:00"
+      },
+      "depthOnly": [
+        "+₹3,072",
+        "+₹2,683"
+      ],
+      "mark": "Last price P&L +₹7,232 (+13.9%) before exit fee",
+      "hints": [
+        "held:12:3",
+        "held:12:-1",
+        "held:12:3"
+      ],
+      "health": "LIVE price updates in this tab · 50 · full bids 45 · dated bids 4 · price only 1 · maximum gateway sample to page update 9 ms · oldest live bid input 11 ms. Includes browser delivery and writing the number. Excludes screen refresh."
+    },
+    {
+      "options": 150,
+      "source": "19acc0ff",
+      "timing": {
+        "count": 40,
+        "nowCorrect": 40,
+        "sync": 0,
+        "firstFrame": 1,
+        "rollback": 0,
+        "headlineDomMs": [],
+        "frameMs": [
+          10,
+          13.3,
+          20.7
+        ],
+        "slow": [],
+        "traces": [
+          {
+            "start": 550.5999999940395,
+            "duration": 266.79999999701977,
+            "render": 125,
+            "scripts": [
+              [
+                "#document.onapex:trade",
+                "",
+                "live-card.js",
+                99345,
+                6,
+                0
+              ],
+              [
+                "FrameRequestCallback",
+                "",
+                "dashboard-health.js",
+                1027,
+                122,
+                118
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "options": 150,
+      "source": "workspace",
+      "timing": {
+        "count": 40,
+        "nowCorrect": 40,
+        "sync": 40,
+        "firstFrame": 40,
+        "rollback": 0,
+        "headlineDomMs": [
+          0.7,
+          1.9,
+          7.9
+        ],
+        "frameMs": [
+          10.2,
+          23.8,
+          30.1
+        ],
+        "slow": [],
+        "traces": [
+          {
+            "start": 743.5,
+            "duration": 373.6000000089407,
+            "render": 212,
+            "scripts": [
+              [
+                "#document.onapex:trade",
+                "",
+                "live-card.js",
+                101700,
+                7,
+                0
+              ]
+            ]
+          },
+          {
+            "start": 1150.2000000029802,
+            "duration": 111.79999999701977,
+            "render": 1,
+            "scripts": []
+          }
+        ]
+      },
+      "initial": {
+        "money": "+₹2,424",
+        "tile": "+₹2,424",
+        "basis": "IF SOLD · AFTER FEES",
+        "now": "₹105.00",
+        "mark": "Last price P&L +₹2,552 (+4.9%) before exit fee",
+        "tag": "514 ms ago",
+        "detail": "Top bid ₹105.00 · 520 units · 10:10:00"
+      },
+      "depthOnly": [
+        "+₹3,072",
+        "+₹2,683"
+      ],
+      "mark": "Last price P&L +₹7,232 (+13.9%) before exit fee",
+      "hints": [
+        "held:12:3",
+        "held:12:-1",
+        "held:12:3"
+      ],
+      "health": "LIVE price updates in this tab · 50 · full bids 45 · dated bids 4 · price only 1 · maximum gateway sample to page update 7 ms · oldest live bid input 9 ms. Includes browser delivery and writing the number. Excludes screen refresh."
+    }
+  ],
+  "gatewayPrivateTable": [
+    {
+      "rows": 8,
+      "rounds": 400,
+      "additionalBytes": 208,
+      "withoutDepthMs": [
+        0.1191,
+        0.1894,
+        0.575
+      ],
+      "withDepthMs": [
+        0.1706,
+        0.2615,
+        0.6759
+      ]
+    },
+    {
+      "rows": 150,
+      "rounds": 400,
+      "additionalBytes": 210,
+      "withoutDepthMs": [
+        0.9183,
+        1.2756,
+        1.8181
+      ],
+      "withDepthMs": [
+        0.9848,
+        1.4251,
+        2.0516
+      ]
+    }
+  ]
+}

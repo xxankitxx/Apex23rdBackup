@@ -1,0 +1,22 @@
+{
+  "py262": {
+    "cmd": "py -3.13 -B -m pytest -p no:cacheprovider -q -rs --tb=short tests/test_evolution257.py tests/test_learning254.py tests/test_round253.py tests/test_challenge254.py tests/test_review229.py tests/test_evolution_223.py tests/test_studies253.py tests/test_rounds_28dec.py tests/test_policy226.py tests/test_policy229.py tests/test_integration226.py tests/test_eight_observer233.py tests/test_calibration234.py tests/test_opportunity234.py tests/test_gateway252.py tests/test172_feed.py tests/test172_continuity.py tests/test_publication241.py tests/test_observer_wake240.py tests/test_protect257.py tests/test_recorder260.py tests/test171_ipc.py tests/test_pipe259.py tests/test_ops169.py tests/test_recorder_24dec.py tests/test_mend_python_25dec.py tests/test_slow_clock_25dec.py tests/test_sr_pair230.py tests/test174_host.py",
+    "exit": 0,
+    "output": "........................................................................ [ 14%]\n........................................................................ [ 29%]\n........................................................................ [ 44%]\n........................................................................ [ 59%]\n........................................................................ [ 74%]\n........................................................................ [ 89%]\n.....................................................                    [100%]\n485 passed in 232.25s (0:03:52)\n"
+  },
+  "finalPy": {
+    "cmd": "py -3.13 -B -m pytest -p no:cacheprovider -q --tb=short tests/test_recorder260.py",
+    "exit": 0,
+    "output": "...                                                                      [100%]\n3 passed in 4.13s\n"
+  },
+  "post262": {
+    "cmd": "py -3.13 -B -m pytest -q -rs -p no:cacheprovider --tb=short tests/test_recorder260.py tests/test171_ipc.py tests/test_observer_wake240.py tests/test_pipe259.py tests/test_eight_observer233.py tests/test_publication241.py tests/test_recorder_24dec.py tests/test172_continuity.py tests/test172_feed.py tests/test_mend_python_25dec.py tests/test_ops169.py",
+    "exit": 0,
+    "output": "........................................................................ [ 88%]\n.........                                                                [100%]\n81 passed in 16.50s\n"
+  },
+  "localcache": {
+    "cmd": "py -3.13 -B -m apex.observer_prepare",
+    "exit": 0,
+    "output": "{\"build\": \"4271feb8\", \"files\": 19, \"ms\": 283.02}\n"
+  }
+}

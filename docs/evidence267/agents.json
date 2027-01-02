@@ -1,0 +1,62 @@
+{
+ "audit": {
+  "started": 1798884996.243835,
+  "ended": 1798885658.5173137,
+  "status": "done",
+  "progress": "3 modules, 4 generated suites and 58 additional scenarios passed"
+ },
+ "books": {
+  "started": 1798884995.4969053,
+  "ended": 1798885416.489306,
+  "status": "done",
+  "progress": "534 comparisons passed"
+ },
+ "boot": {
+  "started": 1798884995.7402198,
+  "ended": 1798885524.6942122,
+  "status": "done",
+  "progress": "192 launch pairs, 16 external runs, 1535 stock answers checked"
+ },
+ "depth": {
+  "started": 1798884995.6276712,
+  "ended": 1798885454.8525102,
+  "status": "done",
+  "progress": "770/770 reference samples matched \u00b7 759 held"
+ },
+ "guard": {
+  "started": 1798884996.376051,
+  "ended": 1798885782.7069705,
+  "status": "done",
+  "progress": "304 frames matched, 48 cutoff checks and 8 recovery cases passed"
+ },
+ "phase": {
+  "started": 1798884968.820934,
+  "ended": 1798885199.5010056,
+  "status": "done",
+  "progress": "17 groups and 34 arms verified, 16,550 pairs"
+ },
+ "proof": {
+  "started": 1798884996.062337,
+  "ended": 1798885654.5510895,
+  "status": "done",
+  "progress": "168 integrated, 240 stock, 540 flow and 100 encoder checks passed"
+ },
+ "score": {
+  "started": 1798884968.7171037,
+  "ended": 1798885291.433687,
+  "status": "done",
+  "progress": "240/240 exact, 132 held, 1092 candidates"
+ },
+ "verify": {
+  "started": 1798884995.8829823,
+  "ended": 1798885566.6920404,
+  "status": "done",
+  "progress": "928 A/A pairs \u2022 33 prior commands \u2022 42 hashes"
+ },
+ "wire": {
+  "started": 1798884968.623986,
+  "ended": 1798885225.8547585,
+  "status": "done",
+  "progress": "271 wire cases and 9 prior suites passed"
+ }
+}

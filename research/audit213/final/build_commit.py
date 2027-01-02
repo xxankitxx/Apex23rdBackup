@@ -29,7 +29,12 @@ SNAP_PRE = ("data/evidence/", "data/ticks/", "data/paper/", "data/forecast_lab/c
             "data/sim/", "data/recovered/", "graphify-out/", "output/", "tmp/")
 ALWAYS = ("research/ui30/build/B6_work/mk.py", "research/ui30/build/B6_work/css.py",
           "research/conductor/overnight_credit.py", "research/spreads31dec/night.py", "research/spreads31dec/price.py",
-          "research/box1jan/count_leads.py")   # 31 Dec: a nightly step and its pricing
+          "research/box1jan/count_leads.py", "research/box1jan/load.py", "research/box1jan/when.py",
+          "research/box1jan/noise.py", "research/box1jan/leads.py", "research/box1jan/test.py",
+          "research/box1jan/expiry.py", "research/box1jan/greek.py",
+          "research/fewest30dec/opening.py", "research/fewest30dec/count.py",
+          "research/fewest30dec/conditions.py", "research/loss30/count_checks.py",
+          "research/books25dec/px_extract.py")  # Offline checks and their test imports. No datasets.
 README = R / "research/audit213/final/README_snapshot.md"
 
 

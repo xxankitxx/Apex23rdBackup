@@ -1,0 +1,48 @@
+{
+  "samples": 2955,
+  "full": 1657,
+  "missingDepthReason": 1289,
+  "olderInputAgeSeconds": [
+    1.124,
+    1.623,
+    2.886
+  ],
+  "trades": [
+    {
+      "start": "09:33:10",
+      "contract": "NIFTY|OPT|2027-01-05|25150|CE",
+      "units": 650,
+      "samples": 941,
+      "full": 525,
+      "longestGapS": 9.039,
+      "highestSavedNet": 19378.21,
+      "entry": "touch",
+      "exit": "touch",
+      "bookedNet": 20773.02
+    },
+    {
+      "start": "10:08:21",
+      "contract": "NIFTY|OPT|2027-01-05|25250|CE",
+      "units": 845,
+      "samples": 199,
+      "full": 117,
+      "longestGapS": 7.214,
+      "highestSavedNet": 21131.13,
+      "entry": "sweep",
+      "exit": "sweep",
+      "bookedNet": 7491.12
+    },
+    {
+      "start": "14:18:24",
+      "contract": "NIFTY|OPT|2027-01-05|25300|PE",
+      "units": 1105,
+      "samples": 1815,
+      "full": 1015,
+      "longestGapS": 8.943,
+      "highestSavedNet": 7040.02,
+      "entry": "touch",
+      "exit": "sweep",
+      "bookedNet": -7589.33
+    }
+  ]
+}

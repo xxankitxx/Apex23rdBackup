@@ -1,0 +1,11 @@
+{
+  "ladder258": {
+    "exit": 0,
+    "cmd": [
+      "node",
+      "tests/ladder258.cjs",
+      "<control>"
+    ],
+    "result": "{\"steps\":400,\"checks\":3440,\"crosses\":20000,\"levels\":3970,\"pulses\":12739,\"resting\":6933,\"absorbed\":1900}\n"
+  }
+}

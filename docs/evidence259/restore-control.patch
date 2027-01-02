@@ -1,0 +1,1115 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -1485,18 +1485,7 @@
+       return;
+     }
+     text+='[';
+-    // The anchor and equity rows often repeat together. Reuse both,
+-    // including their comma, only if these exact objects were consecutive.
+-    // Flow is still serialized afresh for every contract.
+-    const left=seen.get(a[0]),right=seen.get(a[1]);
+-    let i=0;
+-    if(left&&right&&left[1]+1===right[0]){
+-      flush();
+-      const len=right[1]-left[0];
+-      room(len);out.copyWithin(n,left[0],right[1]);n+=len;
+-      text+=',';i=2;
+-    }
+-    for(;i<3;i++){
++    for(let i=0;i<3;i++){
+       const r=a[i];
+       if(r!==null&&typeof r==='object')row(r);else plain(r===undefined?null:r);
+       text+=',';
+@@ -1518,14 +1507,7 @@
+     if(!e){plain(x);return;}
+     keep(e,v=>JSON.stringify(v).slice(0,-1));
+     const {response,age,state,now}=x;
+-    // Use the ordinary decimal and escaped-string paths for complete
+-    // pulses. Omitted fields and non-finite values retain JSON semantics.
+-    if(Number.isFinite(response)&&Number.isFinite(age)&&typeof state==='string'&&
+-        (now===null||Number.isFinite(now))){
+-      text+=',"response":'+response+',"age":'+age+',"state":';
+-      plain(state);
+-      text+=',"now":'+now+'}';
+-    }else text+=','+JSON.stringify({response,age,state,now}).slice(1);
++    text+=','+JSON.stringify({response,age,state,now}).slice(1);
+   };
+   const pulse=p=>once(p,printPulse);
+   const pulses=a=>list(a,pulse);
+--- a/apex/static/insight-model.js
++++ b/apex/static/insight-model.js
+@@ -98,7 +98,23 @@
+       coverage += r.quality*r.budget;
+     }
+     const counter=rows[0].quality>0 && raw.anchor?.confirmation*(p-n)<0;
+-    return verdict(p,n,coverage,essential,rows[2].quality>0,pending,counter,rows);
++    const a=verdict(p,n,coverage,essential,rows[2].quality>0,pending,counter);
++    // Keep the original worst-case grade for comparison and the research selector.
++    a.strictGrade=a.grade;
++    a.gradeVersion=2;
++    const support=gradeSupport(rows[0].points,rows[1].points,rows[2].points,rows[3].points,
++      rows[4].points,rows[5].points,15*rows[4].quality,a.coverage,a.score!==null);
++    a.grade=support.grade;
++    a.support=support;
++    // Direction is a separate statement about current evidence. Never feed it back
++    // as an extra vote or use the sequence or exit depth as directional evidence.
++    const r=rows[4], gap=r.budget*(1-r.quality);
++    const other=Math.max(0,100-a.coverage-gap);
++    const lower=a.net-(other+(r.remainingAgainst??gap)), upper=a.net+(other+(r.remainingFor??gap));
++    a.directionLo=lower; a.directionHi=upper;
++    a.direction=classify(a.coverage,lower,upper);
++    a.rows=rows;
++    return a;
+   }
+ 
+   // Evidence grade v2. Six signed net votes, each counted once. No future prices,
+@@ -143,29 +159,17 @@
+       ', with missing evidence against it '+pct(v.adverse)+'. Each needs 35%.';
+   }
+   // Resolve a restored entry by the same unrounded arithmetic as the live display.
+-  function verdict(p,n,coverage,essential,queue,pending,counter,rows) {
++  function verdict(p,n,coverage,essential,queue,pending,counter) {
+     coverage=Math.min(100,coverage);
+     if (Math.abs(coverage-75)<1e-12) coverage=75;
+     const gross=p+n, net=p-n, missing=100-coverage, lo=net-missing, hi=net+missing;
+     const conflict=gross ? 2*Math.min(p,n)/gross : null, contested=gross>=30 && conflict>=.5;
+     const robust=Math.min(p,n)+missing < Math.max(p,n)/3;
+     const available=coverage>=75 && essential === true && queue;
+-    const strictGrade=!available ? 'Insufficient evidence' : pending && SWITCH.ANCHOR_BLOCKS_GRADE || contested || counter || !robust ? 'Mixed' :
++    const grade=!available ? 'Insufficient evidence' : pending && SWITCH.ANCHOR_BLOCKS_GRADE || contested || counter || !robust ? 'Mixed' :
+       lo>=35 ? 'Well supported' : hi<=-35 ? 'Poorly supported' : 'Mixed';
+-    const score=available ? net : null;
+-    // Restored entries check their saved factor vector separately in consistent().
+-    if(!rows)return {grade:strictGrade,score,coverage};
+-    const support=gradeSupport(rows[0].points,rows[1].points,rows[2].points,rows[3].points,
+-      rows[4].points,rows[5].points,15*rows[4].quality,coverage,score!==null);
+-    // Direction is a separate statement about current evidence. Never feed it back
+-    // as an extra vote or use the sequence or exit depth as directional evidence.
+-    const r=rows[4], gap=r.budget*(1-r.quality);
+-    const other=Math.max(0,100-coverage-gap);
+-    const directionLo=net-(other+(r.remainingAgainst??gap)), directionHi=net+(other+(r.remainingFor??gap));
+-    // Build each candidate in its final field order, keeping the strict grade for comparison.
+     return {p, n, net,coverage, lo, hi, conflict, contested, pending, essential,counter,robust,
+-      score,grade:support.grade,strictGrade,gradeVersion:2,support,directionLo,directionHi,
+-      direction:classify(coverage,directionLo,directionHi),rows};
++      score:available ? net : null, grade};
+   }
+ 
+   // ---- Idea 7 (docs/181 section 7): one reading, three adjacent explanations ----
+@@ -413,13 +417,8 @@
+     const short=l=>String(l).split(' · ')[0];
+     const completeness={tone:cov>=75?'plus':'need',text:two(cov)+' of 100 covered'+
+       (gaps.length?' · missing '+gaps.slice(0,2).map(x=>short(x[0])+' '+two(x[1])).join(', '):'')};
+-    return [{k:'Direction',...direction},{k:'Evidence',...completeness},{k:'Exit',...exitDial(a)},{k:'AVWAP',tone:a.pending?'need':'quiet',text:setupWord(a)}];
+-  }
+-  // The holding paragraph needs only the exit sentence. Avoid sorting gaps and
+-  // formatting the other three dials every time a paragraph is written.
+-  function exitDial(a) {
+     const q=a.qty, b=a.bidQty;
+-    return !Number.isSafeInteger(q)||q<1 ? {tone:'need',text:'Exit · full quantity unknown'} :
++    const exit=!Number.isSafeInteger(q)||q<1 ? {tone:'need',text:'Exit · full quantity unknown'} :
+       !Number.isSafeInteger(b)||b<1 ? {tone:'need',text:'Exit · top-bid size unavailable for '+whole(q)+' units'} :
+       b>=q ? {tone:'plus',text:'Exit · top bid shows '+whole(b)+' for '+whole(q)+' units'} :
+       a.sizeBasis==='sweep' && a.exitVerdict==='sweep' && a.sweepAvg ? {tone:'plus',text:'Exit · visible bids take all '+whole(q)+' near ₹'+two(a.sweepAvg)+' · top bid '+whole(b)} :
+@@ -427,6 +426,7 @@
+       a.sizeBasis==='sweep' ? {tone:'need',text:'Exit · depth short · top bid covers '+whole(b)+' of '+whole(q)+' units'} :
+       a.exitVerdict==='sweep' && a.sweepAvg ? {tone:'need',text:'Exit · top bid '+whole(b)+' of '+whole(q)+' · visible bids take all near ₹'+two(a.sweepAvg)} :
+       {tone:'minus',text:'Exit · top bid covers '+whole(b)+' of '+whole(q)+' units'+(a.exitVerdict==='short'?' · visible bids fall short':'')};
++    return [{k:'Direction',...direction},{k:'Evidence',...completeness},{k:'Exit',...exit},{k:'AVWAP',tone:a.pending?'need':'quiet',text:setupWord(a)}];
+   }
+ 
+   // One factual paragraph from this observation alone: who entered, who
+@@ -474,7 +474,7 @@
+       out.push('The OI polls span more than the stress window. They cannot establish that writers covered after the move.');
+     if(a.direction && cov>=THIN && a.rows[4]?.remainingFor!=null)
+       out.push(directionWord(a)+'. Allowing for the two sides of each level, the range is '+sig(a.directionLo)+' to '+sig(a.directionHi)+'. '+sentence(setupWord(a)));
+-    const exit=exitDial(a);
++    const [, , exit]=dials(a);
+     out.push(exit.text.replace(/^Exit · /,'').replace(/^./,x=>x.toUpperCase())+' at this instant.');
+     out.push(a.score==null ? 'The panel cannot establish a directional grade.' :
+       a.gradeVersion===2?'Evidence grade · '+a.grade+'. '+supportText(a):'Strict grade · '+a.grade+'.');
+@@ -951,7 +951,7 @@
+   }
+   function shared(s, side, stockFrame) {
+     const l=read(window.ApexLevels,s,side,{sideWatch:window.apexSideWatch,brief:stockFrame.brief,levelFrame:stockFrame.levelFrame});
+-    return {clock:s.now.slice(11),anchor:l.anchor || {reason:l.reason}, structure:l.structure || {reason:l.reason},
++    return {anchor:l.anchor || {reason:l.reason}, structure:l.structure || {reason:l.reason},
+       stocks:read(window.ApexStocks,s,side,stockFrame)};
+   }
+   // 24 Dec: a reading below zero only means the laptop clock runs slow; down to -5 s the prices are still current.
+@@ -991,7 +991,7 @@
+     }
+     return {CE,PE,ids};
+   }
+-  function evaluate(s, side, strike, base,display,flows,kept,brief,index,key) {
++  function evaluate(s, side, strike, base,display,flows,kept,brief,index) {
+     // The presentation total is rounded to rupees. Use the same paise and
+     // full lots as config.all_in_lots. Older publishers omit capital_exact.
+     const pos=s.pos, lot=s.lot_size, book=s.book;
+@@ -1004,12 +1004,11 @@
+     // A token mismatch still takes the original independent validation.
+     const token=pos?.id;
+     let tokenRow,conflict=false;
+-    // A null entry is an ambiguous contract. Only undefined needs the fallback scan.
+-    const entry=index && (side==='CE'||side==='PE') && Number.isFinite(strike) ? index[side].get(strike) : undefined;
+-    const indexed=entry!==undefined;
++    const indexed=index && (side==='CE'||side==='PE') && Number.isFinite(strike) && index[side].has(strike);
+     if(indexed){
+-      matched=true;
+-      h=entry;
++      const row=index[side].get(strike);
++      matched=row!==undefined;
++      h=row??null;
+     }else if(Array.isArray(s.heroes)){
+       for(const row of s.heroes){
+         if(token!==undefined && row?.id===token){
+@@ -1026,8 +1025,7 @@
+       matched=!!rows?.length;
+       h=rows?.length===1?rows[0]:null;
+     }
+-    if(h?.key!==undefined && key===undefined)key=contract(s,side,strike);
+-    const quote=h && (h.key===undefined || h.key===key) &&
++    const quote=h && (h.key===undefined || h.key===contract(s,side,strike)) &&
+       (h.expiry===undefined || h.expiry===s.w0) && (h.id===undefined ||
+         Number.isSafeInteger(h.id) && h.id>=0 &&
+         (indexed?index.ids.get(h.id)===h:tokenRow===h && token===h.id ? !conflict :
+@@ -1039,15 +1037,13 @@
+     const f=read(flows,s,side,{strike, qty, slim, brief:!!brief});
+     const same=!pos || pos.rr===side && ['CE','PE'].includes(side) && !!s.w0 &&
+       Number.isSafeInteger(pos.strike) && pos.strike>0 && pos.strike===strike &&
+-      pos.key===(key??contract(s,side,strike)) && (!pos.expiry||pos.expiry===s.w0);
+-    const matchedFlow=same && f.flow?.strike===strike;
+-    const unavailable=matchedFlow && f.position && f.sellers ? null :
+-      {reason:f.reason || 'The selected contract has no matching current quote.'};
++      pos.key===contract(s,side,strike) && (!pos.expiry||pos.expiry===s.w0);
++    const unavailable={reason:f.reason || 'The selected contract has no matching current quote.'};
+     const carried=same&&pos&&!matched&&f.flow?.strike===strike&&f.flow.heldQuote;
+     const heldQuote=carried&&carried.id===pos.id&&carried.key===pos.key?carried:null;
+     const offBand=pos && !quote && !heldQuote && Math.abs(s.atm-strike)>100;
+     const flow=offBand ? {reason:'Held strike outside ATM ±100. A separate depth estimate cannot qualify the live queue.'}
+-      : matchedFlow ? f.flow : unavailable;
++      : same && f.flow?.strike===strike ? f.flow : unavailable;
+     const holdReason=!pos ? '' :
+       !same || !validOwner(s,pos) || !valid(pos.t_in) || pos.t_in<=0 || pos.t_in>s.published_s ||
+       pos.trigger_t!=null && (!valid(pos.trigger_t) || pos.trigger_t<=0 || pos.trigger_t>pos.t_in) ||
+@@ -1072,7 +1068,7 @@
+     // docs/187 item 8: which size test graded this reading ('top' before SWEEP_FROM).
+     result.sizeBasis=flow.sizeBasis==='sweep'?'sweep':'top';
+     result.depthShort=flow.depthShort===true;result.depthUnknown=flow.depthUnknown===true;
+-    result.at=s.published_s;result.clock=base.clock;result.text=null;
++    result.at=s.published_s;result.clock=s.now.slice(11);result.text=null;
+     // Only a displayed reading carries the drill-down tables.
+     if(!slim)result.context=context(s);
+     if(holdReason)result.holdReason=holdReason;
+@@ -1444,10 +1440,8 @@
+             if (!['CE','PE'].includes(h?.rr) || !valid(h.strike)) continue;
+             const view=h.rr===focus ? current : other;
+             // Only visible readings need a copy of the two anchor tables.
+-            // Derive the expected key once for validation and storage. Never trust a supplied key.
+-            const key=contract(s,h.rr,h.strike);
+-            const r=h.strike===view.strike ? view : evaluate(s,h.rr,h.strike,h.rr===focus ? base : otherBase,false,flows,kept,undefined,index,key);
+-            data.set(key,r);
++            const r=h.strike===view.strike ? view : evaluate(s,h.rr,h.strike,h.rr===focus ? base : otherBase,false,flows,kept,undefined,index);
++            data.set(contract(s,h.rr,h.strike),r);
+           }
+           frames.push({at:now,data});
+         }
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -198,13 +198,10 @@
+     const crossChart=id.startsWith("cross:");
+     const w = crossChart ? Math.max(.05,px*.00035) : future ? (valid(s.domino?.sigma15) ? Math.max(1.5, Math.min(6, s.domino.sigma15 / 2)) : 3) :
+       Math.max(.15,Math.min(3,px*.004));
+-    // Only the futures ladder displays approach speed and uses this
+-    // ten-second window for volume. Retest strength uses travel and delay.
+-    if (future) {
+-      d.hist.push([now,px]);
+-      while (d.hist.length > 1 && now - d.hist[0][0] > 10) d.hist.shift();
+-      d.speed = now - d.hist[0][0] >= 2 ? (px - d.hist[0][1]) / (now - d.hist[0][0]) : null;
+-    }
++    // Approach speed: the causal move over the last ten seconds at most.
++    d.hist.push([now,px]);
++    while (d.hist.length > 1 && now - d.hist[0][0] > 10) d.hist.shift();
++    d.speed = now - d.hist[0][0] >= 2 ? (px - d.hist[0][1]) / (now - d.hist[0][0]) : null;
+     function add(level, kind, until=Infinity) {
+       if (!valid(level)) return null;
+       for(const match of d.zones) {
+@@ -425,16 +422,15 @@
+     }
+     d.sup = nearest(1);
+     d.res = nearest(-1);
++    const pair = d.sup && d.res ? d.sup.z.id + "/" + d.res.z.id : null;
++    if (pair !== d.pair) { d.pair = pair; d.diff = []; }
++    if (pair) {
++      d.diff.push([now,d.sup.strength - d.res.strength]);
++      while (d.diff.length && now - d.diff[0][0] > 900) d.diff.shift();
++    }
+     d.px = px;
+     d.w = w;
+     if (future) {
+-      // Only futures report changes in the balance of a defended pair.
+-      const pair = d.sup && d.res ? d.sup.z.id + "/" + d.res.z.id : null;
+-      if (pair !== d.pair) { d.pair = pair; d.diff = []; }
+-      if (pair) {
+-        d.diff.push([now,d.sup.strength - d.res.strength]);
+-        while (d.diff.length && now - d.diff[0][0] > 900) d.diff.shift();
+-      }
+       // Every level on the chart, tested or not, nearest first. The next
+       // obstacle in a direction is the nearest level strictly beyond price.
+       // At equality the ladder shows support even if this zone has
+--- a/apex/static/insight-stocks.js
++++ b/apex/static/insight-stocks.js
+@@ -314,7 +314,7 @@
+   // exchange-stamped candle of the same name and weight vintage: both ends are
+   // real prices from that one source. A primary quote never crosses a change of
+   // the main connection, and a candle and a primary quote never form a return.
+-  function endpoint(q,base,primary,gen) {
++  function endpoint(q,base,primary) {
+     for(const frame of base.frames){
+       const left=frame.quotes.get(q.sym);
+       if(!left)continue;
+@@ -323,7 +323,7 @@
+         if(left.cashId!=null && q.cashId!==left.cashId)return null;
+         if(left.feed!==q.feed)return null;
+         if(q.cashId!=null && q.cashId===left.cashId && positive(left.cash) && within(base.target-left.cashAt))
+-          return left;
++          return {p:left.cash,at:left.cashAt,gen:null,feed:left.feed};
+       }else{
+         // A missing mark may use an earlier valid observation. A changed
+         // identity invalidates the comparison. So does a stream generation
+@@ -331,96 +331,71 @@
+         if(q.id!==left.id)return null;
+         if(q.kind!=='candle' && q.feed!==left.feed)return null;
+         if(q.stream!==left.stream && !(q.kind==='candle' && left.kind==='candle' && left.gen<q.gen))return null;
+-        // Generations may only fall while walking back in time.
+-        if(q.kind===left.kind && within(base.target-left.at))
+-          return left.gen!=null && gen!=null && left.gen>gen ? null : left;
++        if(q.kind===left.kind && within(base.target-left.at))return {p:left.price,at:left.at,gen:left.gen,feed:left.feed};
+       }
+     }
+     return null;
+-  }
+-
+-  function path(q,bases,primary) {
+-    let prices,ats,gen=primary?null:q.gen,bridged=0,kept=0;
+-    for(let i=0;i<bases.length;i++){
+-      const e=endpoint(q,bases[i],primary,gen);
+-      if(!e)break;
+-      if(!i){
+-        prices=[primary?q.cash:q.price];
+-        ats=[primary?q.cashAt:q.at];
+-      }
+-      if(!primary && e.gen!=null && gen!=null && e.gen<gen)bridged++;
+-      // A candle stored before an interruption or reconnect of the main feed.
+-      // endpoint() never returns a primary quote from another connection.
+-      if(e.feed!==q.feed)kept++;
+-      gen=primary?null:e.gen;
+-      prices.push(primary?e.cash:e.price);ats.push(primary?e.cashAt:e.at);
+-    }
+-    if(!prices)return null;
+-    return {sym:q.sym,w:q.w,group:q.group,vintage:q.vintage,
+-      source:primary?'primary':q.source,kind:primary?'primary':q.kind,
+-      prices,ats,bridged,kept,bp:0,own:null};
+   }
+ 
+   function series(q,bases) {
+     // Prefer the most complete coherent history, then the independent series
+     // on ties. Choice is independent of direction, price change or outcome.
+-    const independent=q.source==='primary' ? null : path(q,bases,false);
+-    if(q.tag!=='dated' || !positive(q.cash) || independent?.prices.length>bases.length)return independent;
+-    const cash=path(q,bases,true);
+-    return cash && (!independent || cash.prices.length>independent.prices.length) ? cash : independent;
+-  }
+-
+-  // The standalone 5m and 15m figures each need only one pair. A matched
+-  // independent pair wins every tie, even if the scored path picked cash.
+-  function changeSince(q,base) {
+-    const left=q.source==='primary' ? null : endpoint(q,base,false,q.gen);
+-    if(left)return (q.price/left.price-1)*100;
+-    const primary=q.tag==='dated' && positive(q.cash) && endpoint(q,base,true);
+-    return primary ? (q.cash/primary.cash-1)*100 : null;
+-  }
+-
+-  function compare(frame, bases, collect) {
+-    const moves=collect ? [] : null, base=bases?.[0];
+-    const estimates=collect ? [] : null;
+-    let weight=0, net=0, untagged=0;
+-    for (const q of frame.quotes.values()) {
+-      let move,change;
+-      if(!bases) change=q.day;
+-      else if(!collect) change=changeSince(q,base);
+-      else {
+-        move=series(q,bases);
+-        if(!move)continue;
+-        change=(move.prices[0]/move.prices[1]-1)*100;
++    const path=(primary)=>{
++      const prices=[primary?q.cash:q.price], ats=[primary?q.cashAt:q.at];
++      let gen=primary?null:q.gen, bridged=0, kept=0;
++      for(const b of bases){
++        const e=endpoint(q,b,primary);
++        // Generations may only fall while walking back in time.
++        if(e==null || (e.gen!=null && gen!=null && e.gen>gen))break;
++        if(e.gen!=null && gen!=null && e.gen<gen)bridged++;
++        // A candle stored before an interruption or reconnect of the main feed.
++        // endpoint() never returns a primary quote from another connection.
++        if(e.feed!==q.feed)kept++;
++        gen=e.gen;
++        prices.push(e.p);ats.push(e.at);
+       }
++      return {prices,ats,bridged,kept};
++    };
++    const none={prices:[],ats:[],bridged:0,kept:0};
++    const independent=q.source==='primary' ? none : path(false);
++    const cash=q.tag==='dated' && positive(q.cash) && independent.prices.length<=bases.length ? path(true) : none;
++    const usePrimary=cash.prices.length>independent.prices.length, pick=usePrimary?cash:independent;
++    if(pick.prices.length<2)return null;
++    return {...q,source:usePrimary?'primary':q.source,kind:usePrimary?'primary':q.kind,
++      price:pick.prices[0],prices:pick.prices,ats:pick.ats,bridged:pick.bridged,kept:pick.kept};
++  }
++
++  function compare(frame, bases, dir, close=false) {
++    const moves = [], base=bases?.[0];
++    let weight=0, net=0, tilt=0;
++    for (const current of frame.quotes.values()) {
++      const q=close ? current : series(current,bases);
++      if (!q) continue;
++      const change = close ? q.day : (q.price / q.prices[1] - 1) * 100;
+       if (!finite(change) || change <= -100 || !finite(change*q.w)) continue;
+-      // Both sides have the same absolute bp and stable tie order. Apply
+-      // the sign when reading them, leaving the shared history untouched.
+-      const bp=change*q.w;
+-      if(moves){
+-        if(move)move.bp=bp;
+-        moves.push(move || {sym:q.sym,group:q.group,bp});
+-        // The precision note uses subscription order, before ranking by bp.
+-        if(q.tag==='estimate')estimates.push(q.sym);
+-        else if(q.tag!=='exact' && q.tag!=='dated')untagged++;
+-      }
+-      net+=bp;
+-      weight+=q.w;
+-    }
+-    if(moves)moves.sort((a,b)=>Math.abs(b.bp)-Math.abs(a.bp));
++      // Percentage weight times percentage return equals contribution in index bp.
++      const bp = dir * change * q.w;
++      moves.push({...q, bp});
++      net += bp;
++      weight += q.w;
++      tilt += q.w * Math.max(-1,Math.min(1,dir * change / 0.10));
++    }
+     const pts = base?.spot ? net * base.spot / 10000 : null;
+-    return {moves, weight, net, pts, estimates, untagged};
+-  }
+-  function summary(label, m, dir) {
++    return {moves, weight, net, tilt, pts};
++  }
++  function summary(label, m) {
+     if (!m?.weight) return label + ' unavailable';
+-    const pts = finite(m.pts) ? ` (≈ ${sign(dir*m.pts)} pts)` : '';
+-    return `${label} ${sign(dir*m.net)} bp${pts} on ${pct(m.weight)} weight`;
+-  }
+-
+-  function explain(m,dir) {
++    const pts = finite(m.pts) ? ` (≈ ${sign(m.pts)} pts)` : '';
++    return `${label} ${sign(m.net)} bp${pts} on ${pct(m.weight)} weight`;
++  }
++
++  // The scoring loop below adds the names up in this order, so it is set even when no text is.
++  const rank = m => m.moves.sort((a,b) => Math.abs(b.bp)-Math.abs(a.bp));
++  function explain(m) {
+     if (!m?.weight) return [];
+-    const sorted=m.moves;
+-    const withSide = sorted.filter(x=>dir*x.bp>0), against = sorted.filter(x=>dir*x.bp<0);
+-    const names = a => a.map(x => `${x.sym} ${sign(dir*x.bp)}`).join(' · ') || 'none';
++    const sorted = rank(m);
++    const withSide = sorted.filter(x=>x.bp>0), against = sorted.filter(x=>x.bp<0);
++    const names = a => a.map(x => `${x.sym} ${sign(x.bp)}`).join(' · ') || 'none';
+     const items = [
+       `Support (bp) · ${names(withSide)}`,
+       `Against (bp) · ${names(against)}`
+@@ -432,7 +407,7 @@
+     sorted.forEach((x,i) => {
+       gross += Math.abs(x.bp);
+       if (i<3) top += Math.abs(x.bp);
+-      if (x.group) sectors.set(x.group,(sectors.get(x.group)||0)+dir*x.bp);
++      if (x.group) sectors.set(x.group,(sectors.get(x.group)||0)+x.bp);
+     });
+     if (sectors.size) {
+       const ranked = Array.from(sectors).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+@@ -441,15 +416,11 @@
+     if (gross && sorted.length>=3) {
+       const rest=sorted.slice(3);
+       items.push(`Top three account for ${pct(100*top/gross)} of absolute movement.` +
+-        (rest.length ? ` Outside them, ${rest.filter(x=>dir*x.bp>0).length} support and ${rest.filter(x=>dir*x.bp<0).length} oppose.` : ''));
++        (rest.length ? ` Outside them, ${rest.filter(x=>x.bp>0).length} support and ${rest.filter(x=>x.bp<0).length} oppose.` : ''));
+     }
+     return items;
+   }
+ 
+-  // A batch lives for one publication. Keep histories off the frame itself:
+-  // the frame stays in the lookback ring long after both sides are read.
+-  const comparisons=new WeakMap();
+-  const spans=[60,300,900], minutes=[1,4,10];
+   function stocks(s,side,batch) {
+     if (side !== 'CE' && side !== 'PE') return missing('Choose a call or put.');
+     const t = s?.published_s;
+@@ -488,48 +459,39 @@
+     const dir = side==='CE' ? 1 : -1;
+     if (!frame.quotes.size) return {...missing('No positive-weight Nifty stocks with fresh cash quotes.',status),scope,observer,
+       facts:facts(frame,dir,t,null,null)};
+-    let pair=comparisons.get(batch);
+-    if(!pair || pair.frame!==frame || pair.t!==t || pair.marked!==marked){
+-      const bases=spans.map(d=>before(t-d));
+-      const one=compare(frame,bases,true);
+-      const scored=new Map();
+-      for(const q of one.moves)scored.set(q.sym,q);
+-      pair={frame,t,marked,bases,one,scored};
+-      if(batch && Object.isExtensible(batch))comparisons.set(batch,pair);
+-    }
+-    const {bases,one,scored}=pair;
++    const spans=[60,300,900], minutes=[1,4,10];
++    const bases=spans.map(d=>before(t-d));
++    const one=compare(frame,bases,dir);
+     const items=brief ? [] : overview();
++    if(brief && one.weight) rank(one);
+     function overview() {
+-      pair.five??=compare(frame,[bases[1]],false);
+-      pair.fifteen??=compare(frame,[bases[2]],false);
+-      pair.close??=compare(frame,null,!one.weight);
+-      const basis=one.weight ? one : pair.close;
+-      const {estimates,untagged}=basis;
+-      const items=[
+-        ...status,
+-        `${frame.quotes.size}/50 fresh cash names · ${frame.omitted} stale, missing or ambiguous in the configured basket. A price may be up to ${LIMIT}s old by its own stamp.`,
+-        summary('1m',one,dir)+' · '+summary('5m',pair.five,dir)+' · '+summary('15m',pair.fifteen,dir),
+-        summary('Since close',pair.close,dir)+'. Contributions are signed for the '+(dir>0?'call':'put')+'.',
+-        ...explain(basis,dir)
+-      ];
+-      if (estimates.length) items.push('Estimated weights · '+estimates.join(', '));
+-      if (untagged) items.push(`${untagged} weights lack a precision tag.`);
+-      return items;
++    const five=compare(frame,[bases[1]],dir), fifteen=compare(frame,[bases[2]],dir);
++    const close=compare(frame,null,dir,true);
++    const basis=one.weight ? one : close;
++    const estimates=basis.moves.filter(x=>x.tag==='estimate').map(x=>x.sym);
++    const untagged=basis.moves.filter(x=>!['exact','estimate','dated'].includes(x.tag)).length;
++    const items=[
++      ...status,
++      `${frame.quotes.size}/50 fresh cash names · ${frame.omitted} stale, missing or ambiguous in the configured basket. A price may be up to ${LIMIT}s old by its own stamp.`,
++      summary('1m',one)+' · '+summary('5m',five)+' · '+summary('15m',fifteen),
++      summary('Since close',close)+'. Contributions are signed for the '+(dir>0?'call':'put')+'.',
++      ...explain(basis)
++    ];
++    if (estimates.length) items.push('Estimated weights · '+estimates.join(', '));
++    if (untagged) items.push(`${untagged} weights lack a precision tag.`);
++    return items;
+     }
+     if (!one.weight) return {...missing('Waiting for matched 1m quotes. Any contributors shown use the previous close.',items),scope,observer,
+       facts:brief ? undefined : facts(frame,dir,t,null,null)};
++    const forSide=one.moves.filter(x=>x.bp>0).length, against=one.moves.filter(x=>x.bp<0).length;
+     // Partition the past 15 minutes. A single move cannot reappear in three
+     // overlapping returns. Require continuity of symbol, source and weight.
+     // Each move is measured against the stock's own usual move, estimated
+     // only from minutes that had ended before that interval began.
+     let support=0,opposition=0,covered=0,tilt=0,bridged=0,kept=0;
+-    let forSide=0,against=0,leader,drag;
+     const attribution=[];
+     const horizons=[0,0,0], fractions=[.60,.25,.15];
+     for(const q of one.moves) {
+-      const bp=dir*q.bp;
+-      if(bp>0){forSide++;leader??=q;}
+-      if(bp<0){against++;drag??=q;}
+       let pro=0,con=0;
+       for(let i=0;i<q.prices.length-1;i++){
+         const allocation=fractions[i]*q.w;
+@@ -545,7 +507,7 @@
+       }
+       bridged+=q.bridged||0;
+       kept+=q.kept||0;
+-      attribution.push({sym:q.sym,group:q.group,pro,con,net:pro-con,bp,windows:q.prices.length-1});
++      attribution.push({sym:q.sym,group:q.group,pro,con,net:pro-con,bp:q.bp,windows:q.prices.length-1});
+     }
+     const value=Math.max(-100,Math.min(100,100*(support-opposition)/covered));
+     // Quality is the share of the whole index allocation that was matched,
+@@ -556,6 +518,7 @@
+     items.push(`Matched weight · last 1m ${pct(horizons[0])} · preceding 4m ${pct(horizons[1])} · preceding 10m ${pct(horizons[2])}.`);
+     if(bridged) items.push(bridged+' matched intervals span a new connection of the candle stream. Both ends are candles of the same name and weight date.');
+     if(kept) items.push(kept+' matched intervals start at a candle stored before an interruption or reconnect of the main feed. Both ends are exchange-stamped candles of the same name and weight date. No main-feed quote crosses it.');
++    const scored=new Set(one.moves.map(q=>q.sym));
+     const unmatched=[...frame.quotes.keys()].filter(k=>!scored.has(k));
+     if(unmatched.length)items.push('Fresh but no matching 1m endpoint · '+unmatched.join(', '));
+     const byWeight=attribution.slice();
+@@ -581,9 +544,12 @@
+     const direction='Weighted vote · '+withSide.length+' for, '+againstSide.length+' against, '+neutral.length+' neutral.'+
+       (leaders?' Largest for and against · '+leaders+' points.':'')+
+       (flip?' '+flip.sym+' reverses its 1m direction over the scored history.':'')+concentrated+sectorWarning;
++    // explain() has ranked these by absolute contribution. Use direction-specific
++    // labels even for puts, where a falling heavyweight is supportive.
++    const leader = one.moves.find(x=>x.bp>0), drag = one.moves.find(x=>x.bp<0);
+     const detail = `${forSide} support and ${against} oppose over 1m across ${one.moves.length}/50 stocks (${pct(one.weight)} of Nifty weight).` +
+-      (leader ? ` ${leader.sym} is the largest support (${sign(dir*leader.bp)} bp).` : '') +
+-      (drag ? ` ${drag.sym} is the largest drag (${sign(dir*drag.bp)} bp).` : '');
++      (leader ? ` ${leader.sym} is the largest support (${sign(leader.bp)} bp).` : '') +
++      (drag ? ` ${drag.sym} is the largest drag (${sign(drag.bp)} bp).` : '');
+     const reason = 'The latest minute, preceding four and preceding ten receive 60%, 25% and 15% of each stock’s weight. A full vote is twice the stock’s own usual one-minute move, measured on earlier minutes only (never under 0.05%; 0.10% until five earlier minutes exist), times the square root of the interval’s minutes. Sector and cumulative returns add no votes.';
+     const split=tilt*value<0?' The earlier intervals outweigh the last minute in the other direction.':'';
+     const score={support,opposition,covered,horizons,bridged,kept,value,quality,byWeight};
+@@ -591,13 +557,13 @@
+     // from the same stocks and the same net votes that make the points. The rest is neutral or was not seen: the share
+     // seen is said under 80 %, a missing top-ten name always. Who drives the points is told in the detail.
+     const gone=frame.listed.slice().sort((a,b)=>b.w-a.w).slice(0,10).filter(n=>!scored.has(n.sym)).map(n=>n.sym);
+-    const share=total?100*top/total:0;
+-    const weigh=rows=>rows.reduce((n,x)=>n+scored.get(x.sym).w,0), seen=Math.round(horizons[0]), ours=Math.round(weigh(withSide));
++    const share=total?100*top/total:0, weights=new Map(one.moves.map(q=>[q.sym,q.w]));
++    const weigh=rows=>rows.reduce((n,x)=>n+weights.get(x.sym),0), seen=Math.round(horizons[0]), ours=Math.round(weigh(withSide));
+     const theirs=Math.max(0,Math.min(Math.round(weigh(againstSide)),seen-ours));   // rounding never adds up to more than was seen
+     const face=ours+'% of Nifty for it · '+theirs+'% against'+(seen<80?' · '+seen+'% seen':'')+
+       (gone.length?' · '+gone.slice(0,2).join(', ')+(gone.length>2?' +'+(gone.length-2):'')+' missing':'');
+     return {value,quality,face,top3:share,gone,detail:detail+split+' '+direction.trim(),reason,items,observer,attribution,scope:one.moves.length+'/50 scored',
+-      overlap:Math.min(support,opposition)*.20,facts:brief ? undefined : facts(frame,dir,t,scored,score,bases[0],!!s.pos)};
++      overlap:Math.min(support,opposition)*.20,facts:brief ? undefined : facts(frame,dir,t,one,score,bases[0],!!s.pos)};
+   }
+ 
+   // Relative performance over the SAME last minute: the weighted basket's
+@@ -607,7 +573,8 @@
+   // A larger return inside one minute does not show which moved first, so
+   // nothing here is a lead. `read` keeps its old words for stored records;
+   // `rel` is what the owner sees.
+-  function leadership(frame,t,set,names,base) {
++  function leadership(frame,t,moves,names,base) {
++    const set=new Map(moves.map(q=>[q.sym,q]));
+     let total=0,w=0,sum=0;
+     for(const n of names) {
+       total+=n.w;
+@@ -657,7 +624,7 @@
+ 
+   // Badges, tables and the journal record. Built only from values already
+   // computed for this reading. Nothing here feeds back into the score.
+-  function facts(frame,dir,t,scored,score,base,held=false) {
++  function facts(frame,dir,t,one,score,base,held=false) {
+     const r2=n=>n==null || !finite(n) ? null : near(n,2);
+     const r3=n=>n==null || !finite(n) ? null : near(n,3);
+     const signed=n=>(n>0?'+':n<0?'−':'')+Math.abs(near(n,2));
+@@ -667,9 +634,8 @@
+       ranked={from:frame.listed,all,top10:all.slice(0,10)};
+     }
+     const listed=ranked.all;
+-    const moves=scored || new Map();
+-    const points=new Map();
+-    if(score)for(const x of score.byWeight)points.set(x.sym,x);
++    const moves=new Map((one?.moves||[]).map(q=>[q.sym,q]));
++    const points=new Map((score?.byWeight||[]).map(x=>[x.sym,x]));
+     const kinds={candle:0,primary:0};
+     let weight1=0,full=0,oldest=0,own=0;
+     // Seconds between the two prices of each scored interval, by their own
+@@ -756,8 +722,8 @@
+         x ? r3(x.pro) : null, x ? r3(-x.con) : null, q ? (q.prices.length-1)+'/3' : state(n),kind(n),age(n)];
+     });
+     const top10=ranked.top10;
+-    const lead=scored ? leadership(frame,t,moves,top10,base) : null;
+-    const all=scored ? leadership(frame,t,moves,listed,base) : null;
++    const lead=one ? leadership(frame,t,one.moves,top10,base) : null;
++    const all=one ? leadership(frame,t,one.moves,listed,base) : null;
+     const bp=n=>n==null ? null : r2(100*n);
+     const leadRow=(label,x)=>[label,r2(x.weight),bp(x.basket),bp(x.future),bp(x.gap),bp(x.usual),r2(x.ratio),x.seen,x.rel];
+     const seq=order(listed,t);
+--- a/apex/static/insight-flows.js
++++ b/apex/static/insight-flows.js
+@@ -917,6 +917,16 @@
+     }
+     return null;
+   }
++  function legCost(now, old, strike, rr) {
++    const key=strike+rr;
++    const a = now.rows.get(key), b = old.rows.get(key);
++    if (!quote(a) || !quote(b) || !sameInstrument(a,b) || !positive(a.iv) || !positive(b.iv) ||
++        !positive(b.vega) || !positive(a.vega)) return null;
++    const noise = .5 * ((a.ask-a.bid)/a.vega + (b.ask-b.bid)/b.vega) + .01;
++    const shift=drift(old,strike,rr,now.forward-old.forward);
++    // `move` lets the smile travel with the futures. `fixed` keeps it on the strike.
++    return shift===null ? null : {move:a.iv-b.iv-shift, fixed:a.iv-b.iv, vega:b.vega, noise};
++  }
+ 
+   // Idea 6 context. Hypothetical short structures marked on the observed
+   // quotes of the last minute. Display only, no points. No seller, position
+@@ -952,11 +962,11 @@
+   // Only the tone of a badge or two depends on the side, so the story is told once per
+   // publication. Each side gets its own badge list and record: pressure() adds to both.
+   function story(now, old, path, polls, side, told) {
+-    told.facts??=tell(now,old,path,polls,told.wings?.ivs);
+-    const {facts,hit}=told.facts, tone=hit===side?'plus':'minus';
++    if(told && !told.facts) told.facts=tell(now,old,path,polls);
++    const {facts,hit}=told?told.facts:tell(now,old,path,polls), tone=hit===side?'plus':'minus';
+     return {badges:facts.badges.map(b=>b.tone==='side'?{text:b.text,tone}:b),record:{...facts.record},tables:facts.tables};
+   }
+-  function tell(now, old, path, polls, ivs) {
++  function tell(now, old, path, polls) {
+     const k=now.atm, span=Math.round(now.t-old.t);
+     const move=positive(now.forward)&&positive(old.forward)?now.forward-old.forward:null;
+     // Empty string: a known move too small to test. null: no futures midpoint.
+@@ -965,6 +975,7 @@
+     const [current,prior]=Array.isArray(polls)?polls:[];
+     // A poll change belongs to this minute only if the newer poll arrived in it.
+     const polled=!!(current&&prior&&current.stamp>old.t&&current.stamp<=now.t);
++    const greeks=[old,now].every(f=>fresh(f.greekAge,2));
+     const legs=new Map();
+     for(const n of [-2,-1,0,1,2]) for(const [j,rr] of [[0,'CE'],[1,'PE']]){
+       const strike=k+n*step, leg=strike+rr, a=now.rows.get(leg), b=old.rows.get(leg);
+@@ -987,7 +998,7 @@
+       // the checkpoint where the stress was first seen. An unseen start, or an
+       // older receipt before it, leaves the timing ambiguous.
+       const timing=oi===null?null:onset!==null&&prior.stamp>=points[onset].t?'after':'ambiguous';
+-      const iv=ivs?.get(leg)??null;
++      const iv=greeks?ivResponse(a,b,old,strike,rr,move):null;
+       const held=seen[2]===null?null:seen[2]&&seen[3]===true;
+       const lifted=a.bid>b.ask;
+       // The four checks one contract must carry itself. null is not known.
+@@ -1115,49 +1126,59 @@
+         rows:checks.map((c,i)=>[c[0],c[2],i<3?state(c[1]):state(c[1])+(i===5&&best&&best.oi<0&&best.timing!=='after'?' · timing ambiguous':'')])}]}};
+   }
+ 
+-  // One 60-second IV observation per contract for both directions and the
+-  // seller table. The moving and fixed smiles share the same quote precision.
+-  // Keep individual responses even when the ATM pair cannot be scored.
+-  function measureWings(now, old) {
+-    const k=now.atm, shift=now.forward-old.forward, ivs=new Map();
+-    const pair=strike=>{
+-      let count=0, precision=0, move=0, fixed=0, vega=0, noise=0;
+-      for(const rr of ['CE','PE']){
+-        const leg=strike+rr, a=now.rows.get(leg), b=old.rows.get(leg);
+-        if(!quote(a)||!quote(b)||!sameInstrument(a,b))continue;
+-        const x=ivResponse(a,b,old,strike,rr,shift);
+-        if(!x)continue;
+-        ivs.set(leg,x);
+-        const w=1/(x.noise*x.noise);
+-        move+=w*x.residual;fixed+=w*x.fixed;vega+=w*b.vega;noise+=w*x.noise;precision+=w;count++;
+-      }
+-      return precision>0?{move:move/precision,fixed:fixed/precision,vega:vega/precision,noise:noise/precision,q:count/2}:null;
+-    };
+-    const center=pair(k);
+-    const pairs=[step,2*step].map(distance=>({distance,upper:pair(k+distance),lower:pair(k-distance)}));
+-    if(!center)return {ivs};
+-    const run=(field,lines)=>{
+-      let scored=0;
+-      const cost=x=>x && ({v:x.vega*(x[field]-center[field]),risk:x.vega*(x.noise+center.noise),q:x.q});
++  function pressure(now, side, old, path, polls, told, slim) {
++    const k=now.atm;
++    if(!old || !positive(k))
++      return {...missing('Need matched wings','Waiting for one minute of matched volatility observations.'),
++        facts:{badges:[{text:'Need 60s of matched quotes',tone:'need'}],tables:[],record:{}}};
++    const facts=slim ? {badges:[],tables:[],record:{}} : story(now,old,path,polls,side,told);
++    if(![old,now].every(f=>positive(f.forward)) || Math.abs(now.forward-old.forward)>step)
++      return {...missing('IV reference unavailable','Need two fresh futures midpoints within one strike of each other.'),facts};
++    if(![old,now].every(f=>fresh(f.greekAge,2)))
++      return {...missing('Stale option model','Both observations need Greeks updated within two seconds.'),facts};
++    // A call and a put at one strike estimate the same local IV movement.
++    // Combine them by quote precision before forming a single wing comparison.
++    const legs=new Map();
++    for(const n of [-2,-1,0,1,2]) for(const rr of ['CE','PE']){
++      const x=legCost(now,old,k+n*step,rr);
++      if(x) legs.set((k+n*step)+rr,x);
++    }
++    const run=field=>{
++      let contracts=0, scored=0;
++      const pair=strike=>{
++        const found=['CE','PE'].map(rr=>legs.get(strike+rr)).filter(Boolean);
++        if(!found.length) return null;
++        contracts+=found.length;
++        let precision=0, change=0, vega=0, noise=0;
++        for(const x of found){
++          const w=1/(x.noise*x.noise);
++          change+=w*x[field];vega+=w*x.vega;noise+=w*x.noise;precision+=w;
++        }
++        return precision>0?{move:change/precision,vega:vega/precision,noise:noise/precision,q:found.length/2}:null;
++      };
++      const center=pair(k);
++      if(!center) return null;
++      const cost=x=>x && ({v:x.vega*(x.move-center.move),risk:x.vega*(x.noise+center.noise),q:x.q});
+       const excess=(x,wing)=>{
+         const v=x.v-(wing?.v??0);
+         return Math.sign(v)*Math.max(0,Math.abs(v)-x.risk-(wing?.risk??0));
+       };
++      const lines=[];
+       let pos=0,neg=0,q=0;
+       const bands=[];
+-      for(const {distance,upper,lower} of pairs){
+-        const high=cost(upper), low=cost(lower);
+-        if(!high || !low){lines?.push(`±${distance} · unmatched wing. No points allocated.`);continue;}
++      for(const distance of [step,2*step]){
++        const high=cost(pair(k+distance)), low=cost(pair(k-distance));
++        if(!high || !low){lines.push(`±${distance} · unmatched wing. No points allocated.`);continue;}
+         // A one-sided wing is observable but earns no credit. Count the ATM pair once.
+         if(!scored) scored=2*center.q;
+         scored+=2*(high.q+low.q);
+         const weight=.5*center.q*Math.min(high.q,low.q);
+         const h=excess(high),l=excess(low);
+         const total=Math.abs(h)+Math.abs(l);
++        const direction=side==='CE'?1:-1;
+         const unit=total?weight*Math.tanh(total/Math.max(.10,high.risk+low.risk))/total:0;
+-        pos+=unit*(Math.max(0,h)+Math.max(0,-l));
+-        neg+=unit*(Math.max(0,-h)+Math.max(0,l));q+=weight;
+-        if(!lines)continue;
++        pos+=unit*(Math.max(0,direction*h)+Math.max(0,-direction*l));
++        neg+=unit*(Math.max(0,-direction*h)+Math.max(0,direction*l));q+=weight;
+         bands.push({high,low});
+         lines.push(`±${distance} short strangle · higher / lower strike residual ₹${h.toFixed(2)} / ₹${l.toFixed(2)} beyond spread uncertainty.`);
+       }
+@@ -1166,44 +1187,24 @@
+         const hedge=excess(inner.high,outer.high)-excess(inner.low,outer.low);
+         lines.push(`Iron condor · difference between the two hypothetical credit spreads ₹${sign(hedge,2)}. Same legs, no additional points.`);
+       }
+-      return {scored,pos,neg,q};
++      return {center,contracts,scored,pos,neg,q,lines,value:q?100*(pos-neg)/q:0};
+     };
+-    const lines=[],moving=run('move',lines);
+-    return {ivs,center,moving,lines,fixed:moving.q?run('fixed'):null};
+-  }
+-
+-  function pressure(now, side, old, path, polls, told, slim) {
+-    const k=now.atm;
+-    if(!old || !positive(k))
+-      return {...missing('Need matched wings','Waiting for one minute of matched volatility observations.'),
+-        facts:{badges:[{text:'Need 60s of matched quotes',tone:'need'}],tables:[],record:{}}};
+-    const reference=positive(old.forward)&&positive(now.forward)&&Math.abs(now.forward-old.forward)<=step;
+-    const greeks=fresh(old.greekAge,2)&&fresh(now.greekAge,2);
+-    if(reference&&greeks)told.wings??=measureWings(now,old);
+-    const facts=slim ? {badges:[],tables:[],record:{}} : story(now,old,path,polls,side,told);
+-    if(!reference)
+-      return {...missing('IV reference unavailable','Need two fresh futures midpoints within one strike of each other.'),facts};
+-    if(!greeks)
+-      return {...missing('Stale option model','Both observations need Greeks updated within two seconds.'),facts};
+-    const {center,ivs,moving,fixed,lines}=told.wings;
+-    if(!center) return {...missing('ATM IV unavailable','Waiting for valid quotes, IV and vega at the current ATM strike at both observations.'),facts};
+-    const {scored,q}=moving,contracts=ivs.size;
++    const moving=run('move');
++    if(!moving) return {...missing('ATM IV unavailable','Waiting for valid quotes, IV and vega at the current ATM strike at both observations.'),facts};
++    const {center,contracts,scored,q}=moving;
+     const items=[`ATM ${k} · local smile adjusted for a ${sign(now.forward-old.forward)} point futures move. Common IV change removed ${sign(center.move,2)} points.`,
+-      ...lines];
++      ...moving.lines];
+     if(!q) return {...missing('No matched strike pair','Need at least one symmetric pair of strikes with fresh prices, IV and vega.',items),facts};
+     // The smile may travel with the futures or stay on the strike. One
+     // snapshot cannot tell which. Credit only what both readings agree on.
+-    // A put swaps the positive and negative totals. Subtract in that order
+-    // before rounding, preserving exact ties and each side's half-point rule.
+-    const directed=x=>100*(side==='CE'?x.pos-x.neg:x.neg-x.pos)/x.q;
+-    const movingValue=directed(moving),fixedValue=directed(fixed);
+-    const agreed=movingValue*fixedValue>0;
+-    const useMoving=!agreed||Math.abs(movingValue)<=Math.abs(fixedValue);
+-    const value=agreed?(useMoving?movingValue:fixedValue):0;
+-    const {pos,neg}=useMoving?moving:fixed;
+-    const either=Math.round(movingValue)||Math.round(fixedValue);
+-    if(movingValue!==fixedValue)
+-      items.push(`Smile moving with the futures reads ${sign(movingValue,1)}. Smile fixed on the strike reads ${sign(fixedValue,1)}. `+
++    const fixed=run('fixed');
++    const agreed=moving.value*fixed.value>0;
++    const used=!agreed||Math.abs(moving.value)<=Math.abs(fixed.value)?moving:fixed;
++    const value=agreed?used.value:0;
++    const {pos,neg}=used;
++    const either=Math.round(moving.value)||Math.round(fixed.value);
++    if(moving.value!==fixed.value)
++      items.push(`Smile moving with the futures reads ${sign(moving.value,1)}. Smile fixed on the strike reads ${sign(fixed.value,1)}. `+
+         (agreed?'The smaller is used.':either?'They disagree, so no direction is credited.':'Neither shows a wing difference.'));
+     const scope=scored+'/10 IV legs';
+     if(contracts>scored)items.push(contracts+'/10 IV legs observed. '+(contracts-scored)+' excluded without a matching opposite wing.');
+@@ -1215,8 +1216,8 @@
+     // A small tilt mark for the page. `split`: the two ways of reading the wings disagree, so no side is credited.
+     const way=!agreed&&either?'split':Math.abs(value)<.5?'level':value>0?'for':'against';
+     facts.tilt={way,line:{split:'Wings unclear · two methods disagree',level:'Wings level · no side',for:'Wings lean your way',against:'Wings lean against'}[way]};
+-    Object.assign(facts.record,{sell_value:+value.toFixed(2),sell_value_moving:+movingValue.toFixed(2),
+-      sell_value_fixed:+fixedValue.toFixed(2),sell_iv_legs:scored});
++    Object.assign(facts.record,{sell_value:+value.toFixed(2),sell_value_moving:+moving.value.toFixed(2),
++      sell_value_fixed:+fixed.value.toFixed(2),sell_iv_legs:scored});
+     return {...reading(value,q,'Relative volatility pressure',
+       `Across ${scope}, relative IV pressure over ${Math.round(now.t-old.t)}s is ${readingSide}. This estimates relative wing repricing. Seller positions are unknown.`,items),
+       scope,overlap:8*Math.min(pos,neg),facts};
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -720,9 +720,6 @@
+   const betterPx=(side,x,y)=>side?x<y:x>y;
+   const insideBook=(book,p,side)=>book.length<5||!betterPx(side,book.at(-1)[0],p);
+   function bookEvents(ctx,previous,events,t,made=t,signed){
+-    return trackBooks(ctx,previous,events,t,made,signed);
+-  }
+-  function trackBooks(ctx,previous,events,t,made=t,signed,byKey){
+     const now=new Map(),rows=[],group=new Map();
+     const frame=window.observerInputs;
+     const verified=frame?.state && frame.state.published_s===t ? (frame.verifiedDepth??=new Map()) : null;
+@@ -741,20 +738,15 @@
+       const entry={marks,mid,orders,top:[b[2],a[2]],qty:[b[1],a[1]],stamp:d.stamp,received:d.received,
+         volume:d.volume,books};
+       now.set(k,entry);
+-      // Quiet ladders need no per-contract index until an event is born.
+-      let own=group.get(k);
+-      const drop=key=>{own?.delete(key);events.delete(key);};
++      const own=group.get(k)||new Map();
++      const drop=key=>{own.delete(key);events.delete(key);};
+       // A reordered, late or missing update breaks every tracked price here.
+       if(!old||!Array.isArray(old.books)||d.stamp<old.stamp||d.received<old.received||d.stamp-old.stamp>4||
+           !ok(old.volume)||!ok(d.volume)||d.volume<old.volume){
+-        if(own)for(const key of own.keys())drop(key);
++        for(const key of own.keys())drop(key);
+       }else if(d.stamp>old.stamp){
+-        const dv=d.volume-old.volume,gap=d.stamp-old.stamp;
+-        // Research already has a validated quote index. Read its rates only
+-        // for advancing books. Flow supplies its own independent signed map.
+-        const sg=byKey?byKey.get(k):signed?.get?.(k);
+-        const buy=byKey?sg?.agg_b:sg?.buy,sell=byKey?sg?.agg_s:sg?.sell;
+-        const rates=ok(buy)&&ok(sell)&&buy>=0&&sell>=0;
++        const dv=d.volume-old.volume,gap=d.stamp-old.stamp,sg=signed?.get?.(k);
++        const rates=sg&&ok(sg.buy)&&ok(sg.sell)&&sg.buy>=0&&sg.sell>=0?sg:null;
+         const born=[];
+         let groups=[];
+         for(let side=0;side<2;side++){
+@@ -768,8 +760,8 @@
+           // average even when all prices matched.
+           const avg=total(was,1)/was.length;
+           // Bids are consumed by seller-initiated prints, asks by buyer-initiated.
+-          const lead=rates?Math.sign((side?buy:sell)-(side?sell:buy)):null;
+-          let found;
++          const lead=rates?Math.sign((side?rates.buy:rates.sell)-(side?rates.sell:rates.buy)):null;
++          const found=[];
+           // Both snapshots entered through ladderOK, so each side has
+           // at most five distinct prices. Visit old prices first and
+           // unmatched new ones in book order, as in the original union.
+@@ -793,11 +785,10 @@
+             // A price that only scrolled into or out of the five visible levels is no event.
+             if(!x&&!insideBook(was,p,side)||!y&&!insideBook(cur,p,side))continue;
+             const size=(y?y[1]:0)-(x?x[1]:0),base=x?x[1]:avg;
+-            if(size&&Math.abs(size)>=.5*base&&Math.abs(size)>=.1*q)(found??=[]).push({p,size,x,y});
++            if(size&&Math.abs(size)>=.5*base&&Math.abs(size)>=.1*q)found.push({p,size,x,y});
+             else if(x&&y&&p===was[0][0]&&p===cur[0][0]&&lead===1&&dv>=.5*x[1]&&dv>=.1*q)
+-              (found??=[]).push({p,size,x,y,absorbed:true});
++              found.push({p,size,x,y,absorbed:true});
+           }
+-          if(!found)continue;
+           // One re-posted wall is one event at its new price.
+           for(const g of found){
+             if(g.absorbed||g.size>=0||dv>=.25*-g.size)continue;
+@@ -807,7 +798,7 @@
+             if(moved){moved.from=g.p;g.merged=true;}
+           }
+           for(const f of found){
+-            const token=k+'#'+side+'#'+f.p,prior=own?.get(token);
++            const token=k+'#'+side+'#'+f.p,prior=own.get(token);
+             if(f.merged){drop(token);continue;}
+             const amount=Math.abs(f.size),explained=f.size<0?dv/amount:null;
+             const through=!f.y&&(side?opposite>=f.p:opposite<=f.p);
+@@ -881,15 +872,15 @@
+             e.cls==='repriced'?'size moved from '+e.from+' · little or no volume':
+             e.cls==='replenishment'?'size returned after '+e.after:
+             e.cls==='build'?'new resting size':'volume could explain '+pct+'% · side not shown';
+-          (own??=new Map()).set(token,e);events.set(token,e);
++          own.set(token,e);events.set(token,e);
+         }
+         entry.budget={at:t,volume:dv,attributed:spent,shared:pooled,unattributed:dv-spent-pooled,gap:price(gap)};
+         entry.groups=groups.length?[...groups,...(old.groups||[])]:old.groups||[];
+-        if(own?.size>8)for(const [key] of [...own].sort((x,y)=>(y[1].rel??0)-(x[1].rel??0)||y[1].at-x[1].at).slice(8))drop(key);
++        if(own.size>8)for(const [key] of [...own].sort((x,y)=>(y[1].rel??0)-(x[1].rel??0)||y[1].at-x[1].at).slice(8))drop(key);
+       }
+       const pulses=[];
+       // Dropping the current key is safe. This pass inserts no keys.
+-      if(own)for(const [key,p] of own){
++      for(const [key,p] of own){
+         if(t-p.at>15){drop(key);continue;}
+         const book=books[p.side],row=book.find(r=>r[0]===p.mark);
+         const crossed=p.side?b[0]>=p.mark:a[0]<=p.mark;
+@@ -1213,6 +1204,12 @@
+     return out;
+   }
+   const pauseReason=(s,a)=>pauseCauses(s,a)[0]??null;
++  // Engine buyer and seller initiated volume rates, where the hero rows carry them.
++  function signedPrints(byKey){
++    const out=new Map();
++    for(const [k,h] of byKey)if(h&&ok(h.agg_b)&&ok(h.agg_s)&&h.agg_b>=0&&h.agg_s>=0)out.set(k,{buy:h.agg_b,sell:h.agg_s});
++    return out;
++  }
+   // Idea 3 summary for the selected or held contract. Display and journal only.
+   function queueView(s,a,c,made,byKey,books,m,pricing){
+     const p=s.pos,side=p?p.rr:a?.side,strike=p?p.strike:a?.strike;
+@@ -1312,7 +1309,7 @@
+       // Older files stamped OI with last-trade time. Never trust such rows.
+       const c=raw&&{...raw,made:source.made,oi:raw.oiClock==='field'?raw.oi:null};
+       const byKey=heroMap(s);
+-      const q=trackBooks(c,prev,events,t,source?.made,null,byKey);prev=q.now;
++      const q=bookEvents(c,prev,events,t,source?.made,signedPrints(byKey));prev=q.now;
+       const wall=a.rows[4].reactions?.FUT;
+       const present=!!raw;
+       const old=hist.findLast(h=>h.t<=t-60&&t-h.t<=63);
+--- a/apex/static/accounts254.js
++++ b/apex/static/accounts254.js
+@@ -29,14 +29,6 @@
+     return q;
+   }
+ 
+-  // Give every account its own price and size pairs. Index the published
+-  // arrays directly, keeping the original iterator checks for malformed rows.
+-  function copyLevel(row){
+-    if(Array.isArray(row))return [row[0],row[1]];
+-    const [px,n]=row;
+-    return [px,n];
+-  }
+-
+   // The same venue proxy and cost schedule as the existing prospective books.
+   // Require a reproducible full ladder for the journal. A standalone bid, even
+   // when usable as a mark elsewhere, never substitutes for missing depth here.
+@@ -53,8 +45,7 @@
+     if(!Array.isArray(ladder)||!ladder.length)return null;
+     const limit=buy?h.aqty:!h?Infinity:Math.min(h.bqty,
+       fresh(h.depth_age_s)&&Math.abs(h.depth_bid-h.bid)<=.011&&units(h.depth_bqty)?h.depth_bqty:Infinity);
+-    const levels=ladder.slice(0,5).map(copyLevel);
+-    if(levels[0])levels[0][1]=Math.min(levels[0][1],limit);
++    const levels=ladder.slice(0,5).map(([px,n],i)=>[px,i?n:Math.min(n,limit)]);
+     if(api.sweep(levels,q.qty,buy)!==q.price)return null;
+     if(buy){
+       if(api.affordable(cash,a.lot,a.slice,levels)!==q.qty)return null;
+@@ -217,7 +208,7 @@
+         if(prior&&prior.key===a.key&&prior.instrument===a.instrument&&prior.after===after&&
+             prior.qty===qty&&(qty!==undefined||prior.cash===cash)){
+           const q=prior.q;
+-          return q&&{...q,levels:q.levels.map(copyLevel)};
++          return q&&{...q,levels:q.levels.map(([p,n])=>[p,n])};
+         }
+         const q=quote(api,s,a,after,cash,lookup(),qty);
+         prior={key:a.key,instrument:a.instrument,after,cash,qty,q};
+--- a/apex/static/learning254.js
++++ b/apex/static/learning254.js
+@@ -20,10 +20,10 @@
+     return pos(r?.quality)&&r.quality<=1&&num(r.value)&&Math.abs(r.value)<=100?round(r.quality*r.value):null;
+   }
+   function evidence(s,f,h){
+-    if(!h)return null;
++    if(!h)return {};
+     const a=(typeof f?.candidates?.get==='function'?f.candidates.get(contract(s.w0,h.strike,h.rr)):null)??
+       [f?.current,f?.other].find(x=>x?.strike===h.strike&&x.side===h.rr);
+-    if(!a||a.holdReason||a.at!==s.published_s||a.quoteId!==h.id||a.side!==h.rr||a.strike!==h.strike)return null;
++    if(!a||a.holdReason||a.at!==s.published_s||a.quoteId!==h.id||a.side!==h.rr||a.strike!==h.strike)return {};
+     const anchor=a.rows?.[0],z=anchor?.setup,dir=direction(h.rr);
+     const reactions=a.rows?.[4]?.reactions?.FUT;
+     const zone=reactions?.[dir===1?'support':'resistance'];
+@@ -195,31 +195,26 @@
+           if(!lastTouch&&z.touch)lastTouch=z.touch;
+           if(refValid(z,t)){b=z;break;}
+         }
+-        const src=snapshot(),depth=depthQty(s,src,h),bank=src?.context?.markets?.['BANKNIFTY|FUT'];
++        const src=snapshot(),depth=depthQty(s,src,h),peer=src?.context?.markets?.['BANKNIFTY|FUT'];
+         const liveGreeks=fresh(s.greek_age_s,2),sign=direction(h.rr);
+-        const e=evidence(s,f,h),{bid,ask,aqty,ttq}=h;
+-        const aggression=num(h.agg_b)&&num(h.agg_s)&&h.agg_b>=0&&h.agg_s>=0?h.agg_b-h.agg_s:null;
+-        const instrument=h.id,future=updated?s.fut_ltp:null,spot=validSpot?s.spot:null,strike=h.strike;
+-        const peer=Array.isArray(bank)&&pos(bank[0])&&bank[1]<=src.made&&fresh(t-bank[1],5)?bank[0]:null;
+-        const regime=market(),reference=b?.t??null,fChange=updated&&b?s.fut_ltp-b.f:null;
+-        const delta=liveGreeks&&num(h.delta)&&sign*h.delta>0&&Math.abs(h.delta)<=1?h.delta:null;
+-        const iv=liveGreeks&&pos(h.iv)?h.iv:null;
+-        const gamma=liveGreeks&&num(h.gamma)&&h.gamma>=0?h.gamma:null;
+-        const vega=liveGreeks&&pos(h.vega)?h.vega:null;
+-        const theta=liveGreeks&&num(h.theta)&&h.theta<=0?h.theta:null;
+-        const ivChange=iv!==null&&pos(b?.iv)?iv-b.iv:null;
+-        const qty=depth?.qty??null,depthLevels=depth?.n??null;
+-        const priorDepth=prior&&prior.depthLevels>=2?{t:prior.t,ask:prior.ask,levels:prior.depthLevels,qty:prior.depthQty}:null;
+-        const askConfirmed=!!(prior&&b&&prior.depthLevels>=2&&prior.depthLevels===b.depthLevels&&
++        // evidence() returns a new object, never the candidate itself. Build
++        // this publication's record once, in the original receipt order.
++        const x=evidence(s,f,h);
++        x.t=t;x.bid=h.bid;x.ask=h.ask;x.aqty=h.aqty;x.ttq=h.ttq;
++        x.aggression=num(h.agg_b)&&num(h.agg_s)&&h.agg_b>=0&&h.agg_s>=0?h.agg_b-h.agg_s:null;
++        x.instrument=h.id;x.f=updated?s.fut_ltp:null;x.spot=validSpot?s.spot:null;x.strike=h.strike;
++        x.peer=Array.isArray(peer)&&pos(peer[0])&&peer[1]<=src.made&&fresh(t-peer[1],5)?peer[0]:null;
++        x.regime=market();x.reference=b?.t??null;x.fChange=updated&&b?s.fut_ltp-b.f:null;
++        x.delta=liveGreeks&&num(h.delta)&&sign*h.delta>0&&Math.abs(h.delta)<=1?h.delta:null;
++        x.iv=liveGreeks&&pos(h.iv)?h.iv:null;
++        x.gamma=liveGreeks&&num(h.gamma)&&h.gamma>=0?h.gamma:null;
++        x.vega=liveGreeks&&pos(h.vega)?h.vega:null;
++        x.theta=liveGreeks&&num(h.theta)&&h.theta<=0?h.theta:null;
++        x.ivChange=x.iv!==null&&pos(b?.iv)?x.iv-b.iv:null;
++        x.depthQty=depth?.qty??null;x.depthLevels=depth?.n??null;x.lastTouch=lastTouch;
++        x.priorDepth=prior&&prior.depthLevels>=2?{t:prior.t,ask:prior.ask,levels:prior.depthLevels,qty:prior.depthQty}:null;
++        x.askConfirmed=!!(prior&&b&&prior.depthLevels>=2&&prior.depthLevels===b.depthLevels&&
+           pos(prior.depthQty)&&prior.depthQty*2<=b.depthQty&&prior.ask>b.ask&&h.ask>=prior.ask);
+-        // Build each sampled leg at its full width. Unscored legs omit the
+-        // evidence fields entirely. Both layouts preserve journal key order.
+-        const x=e?{flow:e.flow,stocks:e.stocks,structure:e.structure,touch:e.touch,room:e.room,
+-          score:e.score,confirmed:e.confirmed,t,bid,ask,aqty,ttq,aggression,instrument,f:future,spot,strike,
+-          peer,regime,reference,fChange,delta,iv,gamma,vega,theta,ivChange,depthQty:qty,depthLevels,
+-          lastTouch,priorDepth,askConfirmed}:
+-          {t,bid,ask,aqty,ttq,aggression,instrument,f:future,spot,strike,peer,regime,reference,fChange,
+-            delta,iv,gamma,vega,theta,ivChange,depthQty:qty,depthLevels,lastTouch,priorDepth,askConfirmed};
+         // Decompose the *already observed* midpoint change. IV is derived
+         // from price too, so this residual is diagnostic, never a new vote.
+         if(b&&num(x.fChange)&&num(x.ivChange)&&num(b.delta)&&num(b.gamma)&&num(b.theta)&&num(b.vega)){
+--- a/apex/evidence_recorder.py
++++ b/apex/evidence_recorder.py
+@@ -141,62 +141,6 @@
+             options.append("--single-threaded")
+         return [node, *options, str(cls.SCRIPT), str(cls.directory()),
+                 str(cls.public_dir()), cls.suffix()]
+-
+-    @staticmethod
+-    def _windows_pipe():
+-        """One private bounded byte stream. Neither end is inheritable by default."""
+-        import _winapi
+-        import msvcrt
+-        from contextlib import ExitStack
+-
+-        # Popen's Windows anonymous pipe uses the system default capacity.
+-        # A wide second publication can otherwise wait for Node's cold first
+-        # calculation. StateBlob only retains the latest commit during a wait.
+-        # Never change the reader clock, FIFO order or the age gate in Node.
+-        def take(handle, flags, mode):
+-            try:
+-                fd = msvcrt.open_osfhandle(handle, flags | os.O_BINARY | os.O_NOINHERIT)
+-            except BaseException:
+-                _winapi.CloseHandle(handle)
+-                raise
+-            try:
+-                return os.fdopen(fd, mode)
+-            except BaseException:
+-                os.close(fd)
+-                raise
+-
+-        read, write = _winapi.CreatePipe(None, 256 * 1024)
+-        with ExitStack() as stack:
+-            try:
+-                reader = stack.enter_context(take(read, os.O_RDONLY, "rb"))
+-            except BaseException:
+-                _winapi.CloseHandle(write)
+-                raise
+-            writer = stack.enter_context(take(write, os.O_WRONLY, "wb"))
+-            stack.pop_all()
+-            return reader, writer
+-
+-    @classmethod
+-    def _launch(cls, command, **kwargs):
+-        pair = None
+-        if os.name == "nt":
+-            try:
+-                pair = cls._windows_pipe()
+-            except (ImportError, AttributeError, OSError, ValueError):
+-                pass  # Still start with the standard pipe if unavailable.
+-        if pair is None:
+-            return subprocess.Popen(command, stdin=subprocess.PIPE, **kwargs)
+-        reader, writer = pair
+-        try:
+-            with reader:
+-                # Popen duplicates only the read end into the child. Closing
+-                # our copy lets a child exit interrupt a blocked writer.
+-                proc = subprocess.Popen(command, stdin=reader, **kwargs)
+-            proc.stdin = writer
+-            return proc
+-        except BaseException:
+-            writer.close()
+-            raise
+ 
+     @staticmethod
+     def child_env():
+@@ -482,9 +426,9 @@
+                 with (directory / "worker.log").open("ab") as log:
+                     self.started_ns = time.time_ns()
+                     self.worker_tag = str(self.started_ns)
+-                    proc = self._launch(
++                    proc = subprocess.Popen(
+                         self.command(node),
+-                        stdout=subprocess.DEVNULL, stderr=log, creationflags=flags,
++                        stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=log, creationflags=flags,
+                         env=self.observer_env(self.worker_tag))
+                     self.worker = proc
+                     self.sent = self.sent_bytes = 0

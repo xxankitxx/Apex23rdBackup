@@ -1,0 +1,721 @@
+{
+  "scope": "Generated events only. No market observation, recommendation or performance claim.",
+  "method": "581aed1bbab317e2457cc38a321b2204a73b9e7e6ec9106bc5c752dc3357512d",
+  "accountTests": {
+    "suites": 16,
+    "steps": 96,
+    "events": 24
+  },
+  "learnerTests": {
+    "cases": 61,
+    "steps": 22439,
+    "idle": 30,
+    "lead": 32,
+    "detectors": 10
+  },
+  "accountExample": {
+    "values": {
+      "A": {
+        "net": -12199.75,
+        "trades": 1,
+        "won": 0,
+        "lost": 1,
+        "runners": 0,
+        "runnerNet": 0.0,
+        "lossMoney": 12199.75,
+        "fees": 256.0,
+        "drawdown": 12199.75,
+        "high": 0.0,
+        "low": -12199.75,
+        "turnover": 183543.75,
+        "estimated": 0
+      },
+      "A0": {
+        "net": -12318.55,
+        "trades": 1,
+        "won": 0,
+        "lost": 1,
+        "runners": 0,
+        "runnerNet": 0.0,
+        "lossMoney": 12318.55,
+        "fees": 256.05,
+        "drawdown": 12318.55,
+        "high": 0.0,
+        "low": -12318.55,
+        "turnover": 183662.5,
+        "missed": 0,
+        "displaced": 0,
+        "exclusions": {},
+        "interruptions": 0,
+        "delayedSales": 0,
+        "malformed": 0,
+        "measuredTrades": 1,
+        "excludedTrades": 0,
+        "measuredNet": -12318.55,
+        "peakRunners": 1,
+        "missing": 0,
+        "drift": -118.8,
+        "buyDrift": 118.75,
+        "sellDrift": 0
+      },
+      "B": {
+        "net": 6002.44,
+        "trades": 1,
+        "won": 1,
+        "lost": 0,
+        "runners": 0,
+        "runnerNet": 0.0,
+        "lossMoney": 0.0,
+        "fees": 291.31,
+        "drawdown": 0.0,
+        "high": 6002.44,
+        "low": 0.0,
+        "turnover": 202018.75,
+        "missed": 0,
+        "displaced": 0,
+        "exclusions": {},
+        "interruptions": 0,
+        "delayedSales": 0,
+        "malformed": 0,
+        "measuredTrades": 1,
+        "excludedTrades": 0,
+        "measuredNet": 6002.44,
+        "peakRunners": 1,
+        "harm": {
+          "A": {
+            "cut": 0,
+            "newLoss": 0,
+            "runnerBaseline": 0.0,
+            "runnerRetained": 0.0
+          },
+          "A0": {
+            "cut": 0,
+            "newLoss": 0,
+            "runnerBaseline": 0.0,
+            "runnerRetained": 0.0
+          }
+        },
+        "changes": {
+          "A": {
+            "extra": 0.0,
+            "omitted": 0.0,
+            "protected": 18202.19,
+            "other": 0.0,
+            "protectedSales": 1,
+            "reversed": 0
+          },
+          "A0": {
+            "extra": 0.0,
+            "omitted": 0.0,
+            "protected": 18320.99,
+            "other": 0.0,
+            "protectedSales": 1,
+            "reversed": 0
+          }
+        },
+        "evidence": {
+          "A": {
+            "depthDelta": 18202.19,
+            "touchDelta": 0.0,
+            "excludedDelta": 0.0,
+            "depthTrades": 1,
+            "estimatedTrades": 0,
+            "excludedTrades": 0,
+            "displacedCost": 0.0,
+            "displacedWinners": 0,
+            "displacedProfit": 0.0,
+            "displacedLoss": 0.0,
+            "displacedSources": 0,
+            "exclusionReasons": {}
+          },
+          "A0": {
+            "depthDelta": 18320.99,
+            "touchDelta": 0.0,
+            "excludedDelta": 0.0,
+            "depthTrades": 1,
+            "estimatedTrades": 0,
+            "excludedTrades": 0,
+            "displacedCost": 0.0,
+            "displacedWinners": 0,
+            "displacedProfit": 0.0,
+            "displacedLoss": 0.0,
+            "displacedSources": 0,
+            "exclusionReasons": {}
+          }
+        }
+      },
+      "C": {
+        "net": 13369.26,
+        "trades": 2,
+        "won": 1,
+        "lost": 1,
+        "runners": 1,
+        "runnerNet": 25687.81,
+        "lossMoney": 12318.55,
+        "fees": 551.99,
+        "drawdown": 12318.55,
+        "high": 13369.26,
+        "low": -12318.55,
+        "turnover": 377378.75,
+        "missed": 0,
+        "displaced": 0,
+        "exclusions": {},
+        "interruptions": 0,
+        "delayedSales": 0,
+        "malformed": 0,
+        "measuredTrades": 2,
+        "excludedTrades": 0,
+        "measuredNet": 13369.26,
+        "peakRunners": 2,
+        "harm": {
+          "A": {
+            "cut": 0,
+            "newLoss": 0,
+            "runnerBaseline": 0.0,
+            "runnerRetained": 0.0
+          },
+          "A0": {
+            "cut": 0,
+            "newLoss": 0,
+            "runnerBaseline": 0.0,
+            "runnerRetained": 0.0
+          }
+        },
+        "changes": {
+          "A": {
+            "extra": 25687.81,
+            "omitted": 0.0,
+            "protected": 0.0,
+            "other": -118.8,
+            "protectedSales": 0,
+            "reversed": 1
+          },
+          "A0": {
+            "extra": 25687.81,
+            "omitted": 0.0,
+            "protected": 0.0,
+            "other": 0.0,
+            "protectedSales": 0,
+            "reversed": 1
+          }
+        },
+        "evidence": {
+          "A": {
+            "depthDelta": 25569.01,
+            "touchDelta": 0.0,
+            "excludedDelta": 0.0,
+            "depthTrades": 2,
+            "estimatedTrades": 0,
+            "excludedTrades": 0,
+            "displacedCost": 0.0,
+            "displacedWinners": 0,
+            "displacedProfit": 0.0,
+            "displacedLoss": 0.0,
+            "displacedSources": 0,
+            "exclusionReasons": {}
+          },
+          "A0": {
+            "depthDelta": 25687.81,
+            "touchDelta": 0.0,
+            "excludedDelta": 0.0,
+            "depthTrades": 2,
+            "estimatedTrades": 0,
+            "excludedTrades": 0,
+            "displacedCost": 0.0,
+            "displacedWinners": 0,
+            "displacedProfit": 0.0,
+            "displacedLoss": 0.0,
+            "displacedSources": 0,
+            "exclusionReasons": {}
+          }
+        }
+      },
+      "D": {
+        "net": 37629.11,
+        "trades": 2,
+        "won": 2,
+        "lost": 0,
+        "runners": 1,
+        "runnerNet": 31626.67,
+        "lossMoney": 0.0,
+        "fees": 644.64,
+        "drawdown": 0.0,
+        "high": 37629.11,
+        "low": 0.0,
+        "turnover": 440438.75,
+        "missed": 0,
+        "displaced": 0,
+        "exclusions": {},
+        "interruptions": 0,
+        "delayedSales": 0,
+        "malformed": 0,
+        "measuredTrades": 2,
+        "excludedTrades": 0,
+        "measuredNet": 37629.11,
+        "peakRunners": 2,
+        "harm": {
+          "A": {
+            "cut": 0,
+            "newLoss": 0,
+            "runnerBaseline": 0.0,
+            "runnerRetained": 0.0
+          },
+          "A0": {
+            "cut": 0,
+            "newLoss": 0,
+            "runnerBaseline": 0.0,
+            "runnerRetained": 0.0
+          }
+        },
+        "changes": {
+          "A": {
+            "extra": 31626.67,
+            "omitted": 0.0,
+            "protected": 18202.19,
+            "other": 0.0,
+            "protectedSales": 1,
+            "reversed": 0
+          },
+          "A0": {
+            "extra": 31626.67,
+            "omitted": 0.0,
+            "protected": 18320.99,
+            "other": 0.0,
+            "protectedSales": 1,
+            "reversed": 0
+          }
+        },
+        "evidence": {
+          "A": {
+            "depthDelta": 49828.86,
+            "touchDelta": 0.0,
+            "excludedDelta": 0.0,
+            "depthTrades": 2,
+            "estimatedTrades": 0,
+            "excludedTrades": 0,
+            "displacedCost": 0.0,
+            "displacedWinners": 0,
+            "displacedProfit": 0.0,
+            "displacedLoss": 0.0,
+            "displacedSources": 0,
+            "exclusionReasons": {}
+          },
+          "A0": {
+            "depthDelta": 49947.66,
+            "touchDelta": 0.0,
+            "excludedDelta": 0.0,
+            "depthTrades": 2,
+            "estimatedTrades": 0,
+            "excludedTrades": 0,
+            "displacedCost": 0.0,
+            "displacedWinners": 0,
+            "displacedProfit": 0.0,
+            "displacedLoss": 0.0,
+            "displacedSources": 0,
+            "exclusionReasons": {}
+          }
+        }
+      }
+    },
+    "faults": {},
+    "interruptions": 0,
+    "excludedSources": 0,
+    "exclusions": {}
+  },
+  "probes": [
+    {
+      "rows": 30,
+      "coverage": {
+        "samples": 6060,
+        "quiet": 4965,
+        "unavailable": 42420,
+        "conflicts": 0,
+        "capacity": 0,
+        "missingBook": 0,
+        "extendedCapacity": 0,
+        "failures": 0,
+        "bars": 6060,
+        "regimes": {
+          "up": 145,
+          "down": 0,
+          "quiet": 5903,
+          "range": 0,
+          "unknown": 12
+        },
+        "refusals": {
+          "optionQuote": 42420,
+          "trendUnconfirmed": 26,
+          "noSetup": 4955,
+          "cooldown": 9,
+          "expansionUnconfirmed": 10
+        },
+        "external": {
+          "seen": 0,
+          "accepted": 0,
+          "refused": {}
+        },
+        "bySlot": {
+          "CE/0": {
+            "samples": 6060,
+            "misses": 0
+          },
+          "CE/1": {
+            "samples": 0,
+            "misses": 6060
+          },
+          "CE/2": {
+            "samples": 0,
+            "misses": 6060
+          },
+          "CE/-1": {
+            "samples": 0,
+            "misses": 6060
+          },
+          "PE/0": {
+            "samples": 0,
+            "misses": 6060
+          },
+          "PE/1": {
+            "samples": 0,
+            "misses": 6060
+          },
+          "PE/2": {
+            "samples": 0,
+            "misses": 6060
+          },
+          "PE/-1": {
+            "samples": 0,
+            "misses": 6060
+          }
+        },
+        "tags": {
+          "avwap": 0,
+          "reversal": 0,
+          "heavy": 0,
+          "divergence": 0,
+          "vacuum": 0,
+          "premium": 10,
+          "trend": 10,
+          "failedLow": 0,
+          "failedHigh": 0,
+          "cover": 0
+        },
+        "breaks": 0
+      },
+      "publications": 6061,
+      "officialCount": 0,
+      "cases": [
+        {
+          "f": "srPaper",
+          "r": "up",
+          "day": "2027-01-04",
+          "funded": true,
+          "uid": "1799034905/NIFTY|OPT|2027-01-05|25000|CE",
+          "key": "NIFTY|OPT|2027-01-05|25000|CE",
+          "origin": "srPaper",
+          "later": {
+            "300": 28671.6,
+            "600": 28671.6,
+            "1800": 28671.6
+          },
+          "stratum": "CE/regular",
+          "x": [
+            0.249688,
+            1,
+            0.55,
+            0,
+            20,
+            10,
+            15,
+            null
+          ],
+          "net": 28671.6,
+          "ret": 29.313154,
+          "marks": 36,
+          "cheaper": false,
+          "complete": true,
+          "paired": null,
+          "minute": 28671.6,
+          "high": 29.31315354102968,
+          "low": 2.450798669848028,
+          "still": false,
+          "move": 25,
+          "laterRunner": true
+        },
+        {
+          "f": "premium",
+          "r": "up",
+          "day": "2027-01-04",
+          "funded": true,
+          "uid": "1799034910/NIFTY|OPT|2027-01-05|25000|CE",
+          "key": "NIFTY|OPT|2027-01-05|25000|CE",
+          "origin": "idle",
+          "later": {
+            "300": 24025.79,
+            "600": 24025.79,
+            "1800": 24025.79
+          },
+          "stratum": "CE/regular",
+          "x": [
+            0.242424,
+            1,
+            0.55,
+            0,
+            20,
+            10,
+            15,
+            null
+          ],
+          "net": 24025.79,
+          "ret": 25.552985,
+          "marks": 36,
+          "cheaper": false,
+          "complete": true,
+          "paired": null,
+          "minute": 24025.79,
+          "high": 25.552984564909465,
+          "low": -0.5286129774900764,
+          "still": false,
+          "move": 20,
+          "laterRunner": true
+        }
+      ],
+      "branches": {
+        "srPaper": {
+          "mode": "protect",
+          "base": {
+            "net": 28671.6,
+            "trades": 1,
+            "won": 1,
+            "lost": 0,
+            "runners": 1,
+            "runnerNet": 28671.6,
+            "lossMoney": 0.0,
+            "fees": 334.65,
+            "drawdown": 0.0,
+            "high": 28671.6,
+            "low": 0.0,
+            "turnover": 224493.75,
+            "missed": 0,
+            "displaced": 0,
+            "exclusions": {},
+            "interruptions": 0,
+            "delayedSales": 0,
+            "malformed": 0,
+            "measuredTrades": 1,
+            "excludedTrades": 0,
+            "measuredNet": 28671.6,
+            "peakRunners": 1,
+            "valid": true,
+            "issues": []
+          },
+          "test": {
+            "net": 28671.6,
+            "trades": 1,
+            "won": 1,
+            "lost": 0,
+            "runners": 1,
+            "runnerNet": 28671.6,
+            "lossMoney": 0.0,
+            "fees": 334.65,
+            "drawdown": 0.0,
+            "high": 28671.6,
+            "low": 0.0,
+            "turnover": 224493.75,
+            "missed": 0,
+            "displaced": 0,
+            "exclusions": {},
+            "interruptions": 0,
+            "delayedSales": 0,
+            "malformed": 0,
+            "measuredTrades": 1,
+            "excludedTrades": 0,
+            "measuredNet": 28671.6,
+            "peakRunners": 1,
+            "valid": true,
+            "issues": []
+          }
+        }
+      }
+    },
+    {
+      "rows": 32,
+      "coverage": {
+        "samples": 6060,
+        "quiet": 4937,
+        "unavailable": 42420,
+        "conflicts": 0,
+        "capacity": 0,
+        "missingBook": 0,
+        "extendedCapacity": 0,
+        "failures": 0,
+        "bars": 6060,
+        "regimes": {
+          "up": 145,
+          "down": 0,
+          "quiet": 5903,
+          "range": 0,
+          "unknown": 12
+        },
+        "refusals": {
+          "optionQuote": 42420,
+          "trendUnconfirmed": 8,
+          "noSetup": 4937,
+          "expansionUnconfirmed": 7
+        },
+        "external": {
+          "seen": 0,
+          "accepted": 0,
+          "refused": {}
+        },
+        "bySlot": {
+          "CE/0": {
+            "samples": 6060,
+            "misses": 0
+          },
+          "CE/1": {
+            "samples": 0,
+            "misses": 6060
+          },
+          "CE/2": {
+            "samples": 0,
+            "misses": 6060
+          },
+          "CE/-1": {
+            "samples": 0,
+            "misses": 6060
+          },
+          "PE/0": {
+            "samples": 0,
+            "misses": 6060
+          },
+          "PE/1": {
+            "samples": 0,
+            "misses": 6060
+          },
+          "PE/2": {
+            "samples": 0,
+            "misses": 6060
+          },
+          "PE/-1": {
+            "samples": 0,
+            "misses": 6060
+          }
+        },
+        "tags": {
+          "avwap": 0,
+          "reversal": 0,
+          "heavy": 0,
+          "divergence": 0,
+          "vacuum": 0,
+          "premium": 0,
+          "trend": 0,
+          "failedLow": 0,
+          "failedHigh": 0,
+          "cover": 0
+        },
+        "breaks": 0
+      },
+      "publications": 6061,
+      "officialCount": 1,
+      "cases": [
+        {
+          "f": "apex_edge",
+          "r": "up",
+          "day": "2027-01-04",
+          "funded": true,
+          "uid": "1799034905/NIFTY|OPT|2027-01-05|25000|CE",
+          "key": "NIFTY|OPT|2027-01-05|25000|CE",
+          "origin": "lead",
+          "later": {
+            "300": 28671.6,
+            "600": 28671.6,
+            "1800": 28671.6
+          },
+          "stratum": "CE/regular",
+          "x": [
+            0.249688,
+            1,
+            0.55,
+            0,
+            20,
+            10,
+            15,
+            null
+          ],
+          "net": 28671.6,
+          "ret": 29.313154,
+          "marks": 36,
+          "cheaper": false,
+          "complete": true,
+          "paired": 1799034905,
+          "minute": 28671.6,
+          "high": 29.31315354102968,
+          "low": 2.450798669848028,
+          "still": false,
+          "move": 25,
+          "laterRunner": true,
+          "official": 28671.6,
+          "officialRunner": true
+        }
+      ],
+      "branches": {
+        "apex_edge": {
+          "mode": "protect",
+          "base": {
+            "net": 28671.6,
+            "trades": 1,
+            "won": 1,
+            "lost": 0,
+            "runners": 1,
+            "runnerNet": 28671.6,
+            "lossMoney": 0.0,
+            "fees": 334.65,
+            "drawdown": 0.0,
+            "high": 28671.6,
+            "low": 0.0,
+            "turnover": 224493.75,
+            "missed": 0,
+            "displaced": 0,
+            "exclusions": {},
+            "interruptions": 0,
+            "delayedSales": 0,
+            "malformed": 0,
+            "measuredTrades": 1,
+            "excludedTrades": 0,
+            "measuredNet": 28671.6,
+            "peakRunners": 1,
+            "valid": true,
+            "issues": []
+          },
+          "test": {
+            "net": 28671.6,
+            "trades": 1,
+            "won": 1,
+            "lost": 0,
+            "runners": 1,
+            "runnerNet": 28671.6,
+            "lossMoney": 0.0,
+            "fees": 334.65,
+            "drawdown": 0.0,
+            "high": 28671.6,
+            "low": 0.0,
+            "turnover": 224493.75,
+            "missed": 0,
+            "displaced": 0,
+            "exclusions": {},
+            "interruptions": 0,
+            "delayedSales": 0,
+            "malformed": 0,
+            "measuredTrades": 1,
+            "excludedTrades": 0,
+            "measuredNet": 28671.6,
+            "peakRunners": 1,
+            "valid": true,
+            "issues": []
+          }
+        }
+      }
+    }
+  ]
+}

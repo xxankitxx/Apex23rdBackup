@@ -30,6 +30,10 @@ ROUNDS = [
     {
         "name": "Round 1",
         "from": "2026-12-29",
+        # Doc 252. A dated interruption of Round 1 only. Preserve the
+        # original 20-session target and every old seal. The first session
+        # after this date opens a new comparison with the very same books.
+        "interrupted_after": "2027-01-01",
         "sessions": SESSIONS,
         "live": "conductor",                # the pair: Pullback first, Opening range second (live since 24 Dec)
         "challengers": [
@@ -60,9 +64,11 @@ TESTS = (
 
 
 def current(day):
-    """The round that DAY belongs to: the last one that has begun. None before the first."""
-    live = [r for r in ROUNDS if r["from"] <= day]
-    return live[-1] if live else None
+    """Use the same effective calendar as the launcher and nightly review."""
+    if not ROUNDS or day < ROUNDS[0]["from"]:
+        return None
+    from .evolution_round import window
+    return window(day)[0]
 
 
 def shown(day):
@@ -161,7 +167,7 @@ def standing(rnd, slim, day, stamped=None):
             "live_losing_days": live_losing, "live_trades": tot(rnd["live"], "trades"), "rows": rows,
             "live_runners": runners(rnd["live"], days), "live_estimated": guessed(rnd["live"], days),
             "rules_changed": [c["day"] for c in (stamped or {}).get("changes", [])],
-            "next_registered": any(r["from"] > rnd["from"] for r in ROUNDS),
+            "next_registered": any(r["from"] > rnd.get("registration_from", rnd["from"]) for r in ROUNDS),
             "leader": lead["account"] if lead and lead["ahead_rs"] > 0 else None,
             "leader_ahead_rs": lead["ahead_rs"] if lead and lead["ahead_rs"] > 0 else None,
             "passed": [r["account"] for r in rows if r["passed"]] if over else [],

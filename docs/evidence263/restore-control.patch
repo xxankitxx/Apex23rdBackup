@@ -1,0 +1,446 @@
+--- a/apex/evidence_recorder.py
++++ b/apex/evidence_recorder.py
+@@ -396,11 +396,9 @@
+         self.sent_bytes = len(data) + (len(extra) if extra else 0)
+         self._pending = (proc, time.monotonic())
+         try:
+-            # Assemble each exact line once, without an intermediate copy of
+-            # the entire payload. Keep the anchor before its state and flush both.
+             if extra:
+-                proc.stdin.write(b"".join((b"anchors\t", extra, b"\n")))
+-            proc.stdin.write(b"".join((str(sequence).encode("ascii"), b"\t", data, b"\n")))
++                proc.stdin.write(b"anchors\t" + extra + b"\n")
++            proc.stdin.write(str(sequence).encode("ascii") + b"\t" + data + b"\n")
+             proc.stdin.flush()
+             self.sent += 1
+             self.last_sent = time.monotonic()
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -1423,10 +1423,6 @@
+ function encoder(origin){
+   let out=Buffer.allocUnsafe(1<<20),n=0,text='';
+   const seen=new Map();
+-  // Keep only numeric offset pairs across publications. Neither the objects
+-  // nor their old byte ranges may be reused to look up a new snapshot.
+-  const offsets=[];
+-  let used=0;
+   // What cannot change once made: ladder events, journal records, all chart points but the last.
+   const lasting=new WeakMap();
+   const room=k=>{
+@@ -1463,13 +1459,7 @@
+     if(at){const size=at[1]-at[0];room(size);out.copyWithin(n,at[0],at[1]);n+=size;return;}
+     const from=n;
+     print(o);flush();
+-    let pair=offsets[used];
+-    if(!pair){
+-      pair=[from,n];
+-      if(used<128)offsets.push(pair);
+-    }else{pair[0]=from;pair[1]=n;}
+-    used++;
+-    seen.set(o,pair);
++    seen.set(o,[from,n]);
+   }
+   function keep(o,make){
+     let b=lasting.get(o);
+@@ -1678,12 +1668,11 @@
+     record(a);
+   };
+   const history={support:ranks,resistance:ranks,supportPoints:ranks,resistancePoints:ranks};
+-  const candidate=pair(reading);
+   const top={journal:j=>object(j,journal),analysis:a=>object(a,analysis),held:r=>object(r,heldParts),
+     srHistory:h=>object(h,history),
+-    candidates:a=>list(a,candidate)};
++    candidates:a=>list(a,pair(reading))};
+   return pack=>{
+-    n=0;text='';used=0;
++    n=0;text='';
+     try{object(pack,top);flush();}finally{seen.clear();tails.clear();}
+     return out.subarray(0,n);
+   };
+--- a/apex/static/accounts254.js
++++ b/apex/static/accounts254.js
+@@ -23,21 +23,20 @@
+ 
+   // The detached observer creates a new, snapshot-local input context for
+   // each publication. Simultaneously funded suites can ask for the very
+-  // same sweep. Retain only its scalar venue response and validation,
+-  // never a fill, ladder or decision. Recheck every changed term.
++  // same sweep. Retain only its scalar venue response, never a fill, ladder
++  // or decision. Outside that context, or on any changed term, ask again.
+   const venueByFrame=new WeakMap();
+   function venue(api,s,leg,after,cash,heroes){
+     const frame=root.observerInputs;
+-    if(frame?.state!==s||frame.heroes!==heroes)return {q:api.shadowQuote(s,leg,after,cash)};
++    if(frame?.state!==s||frame.heroes!==heroes)return api.shadowQuote(s,leg,after,cash);
+     const prior=venueByFrame.get(frame);
+     if(prior&&prior.api===api&&prior.s===s&&prior.t===s.published_s&&prior.heroes===heroes&&
+         prior.key===leg.key&&prior.id===leg.id&&prior.qty===leg.qty&&prior.after===after&&
+-        prior.cash===cash&&prior.lot===s.lot_size&&prior.slice===s.slice_limit)return prior;
++        prior.cash===cash&&prior.lot===s.lot_size&&prior.slice===s.slice_limit)return prior.q;
+     const q=api.shadowQuote(s,leg,after,cash);
+-    const request={api,s,t:s.published_s,heroes,key:leg.key,id:leg.id,qty:leg.qty,after,cash,
+-      lot:s.lot_size,slice:s.slice_limit,q,limit:null,fee:null,inputs:null};
+-    if(positive(q?.price)&&!q.why)venueByFrame.set(frame,request);
+-    return request;
++    if(positive(q?.price)&&!q.why)venueByFrame.set(frame,{api,s,t:s.published_s,heroes,
++      key:leg.key,id:leg.id,qty:leg.qty,after,cash,lot:s.lot_size,slice:s.slice_limit,q});
++    return q;
+   }
+ 
+   // Give every account its own price and size pairs. Index the published
+@@ -46,20 +45,6 @@
+     if(Array.isArray(row))return [row[0],row[1]];
+     const [px,n]=row;
+     return [px,n];
+-  }
+-
+-  // The public account API can be called with the same frame twice.
+-  // Retain primitive inputs only. Neither the source ladder nor a previous
+-  // account's mutable journal rows are a safe comparison reference.
+-  function sameInputs(request,levels,q,api){
+-    const values=request.inputs;
+-    if(!values||values.length!==2*levels.length||request.price!==q.price||request.units!==q.qty||
+-       request.sweep!==api.sweep||request.affordable!==api.affordable||request.fees!==api.fees)return false;
+-    for(let i=0;i<levels.length;i++){
+-      const row=levels[i];
+-      if(!row||row[0]!==values[2*i]||row[1]!==values[2*i+1])return false;
+-    }
+-    return true;
+   }
+ 
+   // The same venue proxy and cost schedule as the existing prospective books.
+@@ -69,7 +54,7 @@
+     const buy=qty===undefined,k=a.strike+a.rr,h=heroes.get(k);
+     if((buy||heroes.has(k))&&h?.id!==a.instrument)return null;
+     const leg={key:a.key,strike:a.strike,rr:a.rr,expiry:a.expiry,id:a.instrument,qty};
+-    const request=venue(api,s,leg,after,cash,heroes),q=request.q;
++    const q=venue(api,s,leg,after,cash,heroes);
+     if(!positive(q?.price)||q.why||!units(q.qty)||q.qty%a.lot||(!buy&&qty!==q.qty)||
+       ![q.depthAt,q.quoteAt].every(v=>v>after+.00005&&fresh(s.published_s-v)))return null;
+     const d=root.ApexLevels.source(s)?.a?.context?.depth?.[a.strike+'|'+a.rr];
+@@ -78,11 +63,8 @@
+     if(!Array.isArray(ladder)||!ladder.length)return null;
+     const limit=buy?h.aqty:!h?Infinity:Math.min(h.bqty,
+       fresh(h.depth_age_s)&&Math.abs(h.depth_bid-h.bid)<=.011&&units(h.depth_bqty)?h.depth_bqty:Infinity);
+-    const levels=new Array(Math.min(5,ladder.length));
+-    for(let i=0;i<levels.length;i++)if(i in ladder)levels[i]=copyLevel(ladder[i]);
++    const levels=ladder.slice(0,5).map(copyLevel);
+     if(levels[0])levels[0][1]=Math.min(levels[0][1],limit);
+-    if(request.fee!=null&&request.limit===limit&&sameInputs(request,levels,q,api))
+-      return {qty:q.qty,price:q.price,fee:request.fee,depthAt:q.depthAt,quoteAt:q.quoteAt,levels};
+     if(api.sweep(levels,q.qty,buy)!==q.price)return null;
+     if(buy){
+       if(api.affordable(cash,a.lot,a.slice,levels)!==q.qty)return null;
+@@ -90,15 +72,6 @@
+       if(positive(avg)&&money(more*avg+money(api.fees(more,more*avg,true,a.slice)))<=cash)return null;
+     }
+     const fee=money(api.fees(q.qty,q.qty*q.price,buy,a.slice));
+-    if(request.api){
+-      const values=new Array(2*levels.length);
+-      for(let i=0;i<levels.length;i++){
+-        values[2*i]=levels[i]?.[0];values[2*i+1]=levels[i]?.[1];
+-      }
+-      request.limit=limit;request.fee=fee;request.inputs=values;
+-      request.price=q.price;request.units=q.qty;
+-      request.sweep=api.sweep;request.affordable=api.affordable;request.fees=api.fees;
+-    }
+     return {qty:q.qty,price:q.price,fee,depthAt:q.depthAt,quoteAt:q.quoteAt,levels};
+   }
+ 
+@@ -127,28 +100,18 @@
+     v.received=received;v.fresh=true;
+     return true;
+   }
+-  function factor(r){
+-    return num(r.value)&&Math.abs(r.value)<=100&&positive(r.quality)&&r.quality<=1?
+-      money(r.value*r.quality):null;
+-  }
+   function evidence(frame,a,t){
+     const f=[frame?.current,frame?.other,frame?.candidates?.get?.(a.key)].find(r=>
+       r?.at===t&&r.strike===a.strike&&r.side===a.rr&&r.quoteId===a.instrument&&
+       !r.holdReason&&(r.key==null||a.key===r.key)&&(r.expiry==null||a.expiry===r.expiry));
+     if(!f)return null;
+-    // A missing factor and an invalid first match both score null. Keep
+-    // them distinct until the scan ends so a duplicate cannot replace it.
+-    let anchor,structure,stocks,flow;
+-    if(Array.isArray(f.rows))for(const r of f.rows){
+-      const id=r?.id;
+-      if(id==='anchor'&&anchor===undefined)anchor=factor(r);
+-      if(id==='structure'&&structure===undefined)structure=factor(r);
+-      if(id==='stocks'&&stocks===undefined)stocks=factor(r);
+-      if(id==='flow'&&flow===undefined)flow=factor(r);
+-      if(anchor!==undefined&&structure!==undefined&&stocks!==undefined&&flow!==undefined)break;
+-    }
+-    return {score:num(f.score)&&Math.abs(f.score)<=100?f.score:null,
+-      anchor:anchor??null,structure:structure??null,stocks:stocks??null,flow:flow??null};
++    const out={score:num(f.score)&&Math.abs(f.score)<=100?f.score:null};
++    for(const id of ['anchor','structure','stocks','flow']){
++      const r=Array.isArray(f.rows)&&f.rows.find(row=>row?.id===id);
++      out[id]=r&&num(r.value)&&Math.abs(r.value)<=100&&positive(r.quality)&&r.quality<=1?
++        money(r.value*r.quality):null;
++    }
++    return out;
+   }
+   // Measure absolute rupee change per second on verified marks at least
+   // one second apart. A split publication cannot count as another second.
+@@ -233,11 +196,10 @@
+       const p=pairSuite?s.pos:null,busy=!!(p||s.pos_pending||s.conductor?.owner||s.conductor?.src);
+       const pair=p?pairId(p):null,sourceNew=pair&&!seen.has(pair);
+       if(sourceNew)seen.add(pair);
+-      let sales;
++      const sales=new Map();
+       if(pairSuite&&Array.isArray(s.trades))for(const r of s.trades){
+         if(!r?.key||!positive(r.t_in)||!positive(r.t_out)||r.t_in>r.t_out||r.t_out>t)continue;
+         const id=pairId(r);
+-        sales??=new Map();
+         if(sales.has(id))sales.set(id,null);else sales.set(id,r);
+         if(!receipts.has(id)){
+           receipts.add(id);
+@@ -272,7 +234,7 @@
+         return q;
+       }
+       let pairOffer,validated;
+-      const sold=a=>a.origin==='pair'&&(a.id===pair&&p.pending||sales?.get(a.id));
++      const sold=a=>a.origin==='pair'&&(a.id===pair&&p.pending||sales.get(a.id));
+       function interrupt(h,b){
+         if(h.interruptedAt===t)return;
+         h.interruptedAt=t;h.interruptions++;b.interruptions++;
+@@ -315,7 +277,7 @@
+           if(offer)displace(offer,'Already occupied');
+           if(gap||!healthy)interrupt(h,b);
+           if(!unchanged(a,s))return fault('Contract or execution terms changed');
+-          if(a.origin==='pair'&&!h.trigger&&a.id!==pair&&!sales?.get(a.id))
++          if(a.origin==='pair'&&!h.trigger&&a.id!==pair&&!sales.get(a.id))
+             return fault('Source vanished without a sale receipt');
+           const trigger=(reason,evidence=null)=>{
+             h.trigger=t;h.reason=reason;b.pending=true;b.status=reason+' · awaiting full bid';
+@@ -329,8 +291,8 @@
+           if(!h.trigger){
+             if(sold(a)){
+               due='Source exit';
+-              source={sourceExit:sales?.get(a.id)?.exit_trigger_t??p?.pending?.since??null,
+-                receipt:sales?.get(a.id)?.t_out??null};
++              source={sourceExit:sales.get(a.id)?.exit_trigger_t??p?.pending?.since??null,
++                receipt:sales.get(a.id)?.t_out??null};
+             }
+             if(a.origin==='extra'){
+               if(hh>=(a.expiry===day?zeroFlat:flat))due='Session close';
+--- a/apex/static/insight-flows.js
++++ b/apex/static/insight-flows.js
+@@ -948,9 +948,6 @@
+   // Idea 6 context. Hypothetical short structures marked on the observed
+   // quotes of the last minute. Display only, no points. No seller, position
+   // or motive is observed, and none is claimed.
+-  // Ten fixed positions, from ATM - 2 strikes to ATM + 2, call then put.
+-  // Compile only the offsets and quantities. Quotes belong to one reading.
+-  const legSlot=(n,j)=>2*(n+2)+j;
+   const templates=[
+     ['Short call',[[0,'CE',-1]]],['Short put',[[0,'PE',-1]]],
+     ['Straddle',[[0,'CE',-1],[0,'PE',-1]]],
+@@ -962,8 +959,8 @@
+     ['Call ratio 1×2',[[0,'CE',1],[1,'CE',-2]]],
+     ['Put ratio 1×2',[[0,'PE',1],[-1,'PE',-2]]],
+     ['Asymmetric short strangle',[[0,'PE',-1],[2,'CE',-1]]],
+-    ['Delta-hedged straddle',[[0,'CE',-1],[0,'PE',-1]]]
+-  ].map(([name,list])=>[name,list.map(([n,rr,q])=>[legSlot(n,rr==='CE'?0:1),q])]);
++    ['Delta-hedged straddle',[[0,'CE',-1],[0,'PE',-1]]]];
++  const lags=[45,30,15];
+   // Exchange wall clock (IST) of a publication second, for dated intervals.
+   const clock=t=>new Date((t+19800)*1000).toISOString().slice(11,19);
+   // docs/183 H-05. Two statements, never merged.
+@@ -991,49 +988,46 @@
+     const move=positive(now.forward)&&positive(old.forward)?now.forward-old.forward:null;
+     // Empty string: a known move too small to test. null: no futures midpoint.
+     const hit=move===null?null:move>=step/10?'CE':move<=-step/10?'PE':'';
++    const points=[...(Array.isArray(path)?path:lags.map(()=>null)),now];
+     const [current,prior]=Array.isArray(polls)?polls:[];
+     // A poll change belongs to this minute only if the newer poll arrived in it.
+     const polled=!!(current&&prior&&current.stamp>old.t&&current.stamp<=now.t);
+-    const legs=new Map(), slots=new Array(10);
+-    for(let n=-2;n<=2;n++) for(let j=0;j<2;j++){
+-      const rr=j===0?'CE':'PE';
++    const legs=new Map();
++    for(const n of [-2,-1,0,1,2]) for(const [j,rr] of [[0,'CE'],[1,'PE']]){
+       const strike=k+n*step, leg=strike+rr, a=now.rows.get(leg), b=old.rows.get(leg);
+       if(!quote(a)||!quote(b)||!sameInstrument(a,b)) continue;
+-      const noise=(a.ask-a.bid+b.ask-b.bid)/2+.05, ask=a.ask-b.ask, stressed=ask>noise;
++      const seen=points.map(f=>{
++        const r=f&&f.t>=old.t&&f.t<=now.t?f.rows.get(leg):null;
++        return quote(r)&&sameInstrument(r,b)?r.ask-b.ask>(r.ask-r.bid+b.ask-b.bid)/2+.05:null;
++      });
+       // The first stressed checkpoint counts only if every earlier one was seen.
+-      // The last checkpoint is the matched quote above. Even after an
+-      // earlier onset or a gap, the 15s checkpoint still determines held.
+-      let onset=null, known=true, held=null;
+-      for(let i=0;i<3;i++){
+-        const f=path[i],r=f&&f.t>=old.t&&f.t<=now.t?f.rows.get(leg):null;
+-        if(!quote(r)||!sameInstrument(r,b)){known=false;continue;}
+-        const stress=r.ask-b.ask>(r.ask-r.bid+b.ask-b.bid)/2+.05;
+-        if(known && onset===null && stress)onset=i;
+-        if(i===2)held=stress&&stressed;
+-      }
+-      if(known && onset===null && stressed)onset=3;
++      let onset=null, known=true;
++      for(let i=0;i<seen.length;i++){
++        if(seen[i]===null){known=false;continue;}
++        if(seen[i]){onset=known?i:null;break;}
++      }
++      const noise=(a.ask-a.bid+b.ask-b.bid)/2+.05;
+       const x=polled?current.pairs.get(strike):null, y=polled?prior.pairs.get(strike):null;
+       const oi=x&&y?x[j]-y[j]:null;
+       // The OI change happened somewhere between the two receipts. It is dated
+       // after this leg's stress only when the older receipt is no earlier than
+       // the checkpoint where the stress was first seen. An unseen start, or an
+       // older receipt before it, leaves the timing ambiguous.
+-      const timing=oi===null?null:onset!==null&&prior.stamp>=(onset===3?now:path[onset]).t?'after':'ambiguous';
++      const timing=oi===null?null:onset!==null&&prior.stamp>=points[onset].t?'after':'ambiguous';
+       const iv=ivs?.get(leg)??null;
++      const held=seen[2]===null?null:seen[2]&&seen[3]===true;
+       const lifted=a.bid>b.ask;
+       // The four checks one contract must carry itself. null is not known.
+       const own=[lifted,iv?iv.sign>0:null,oi===null?null:oi<0?(timing==='after'?true:null):false,held];
+-      const here=(lifted?1:0)+(own[1]===true?1:0)+(own[2]===true?1:0)+(held===true?1:0);
+-      const row={leg,strike,rr,ask,bid:a.bid-b.bid,noise,stressed,lifted,iv,onset,held,oi,timing,own,here,
+-        volume:units(a.ttq)&&units(b.ttq)&&a.ttq>=b.ttq?a.ttq-b.ttq:null,delta:b.delta};
+-      slots[legSlot(n,j)]=row;
+-      legs.set(leg,row);
++      legs.set(leg,{leg,strike,rr,ask:a.ask-b.ask,bid:a.bid-b.bid,noise,stressed:a.ask-b.ask>noise,
++        lifted,iv,onset,held,oi,timing,own,here:own.filter(v=>v===true).length,
++        volume:units(a.ttq)&&units(b.ttq)&&a.ttq>=b.ttq?a.ttq-b.ttq:null,delta:b.delta});
+     }
+     // The order a futures move reaches short legs: calls from the lowest
+     // strike up on a rise, puts from the highest strike down on a fall.
+     let order=null, hot=[];
+     if(hit){
+-      const seq=[-2,-1,0,1,2].map(n=>slots[hit==='CE'?legSlot(n,0):legSlot(-n,1)]);
++      const seq=[-2,-1,0,1,2].map(n=>legs.get((k+(hit==='CE'?n:-n)*step)+hit));
+       hot=seq.filter(x=>x&&x.stressed);
+       const last=seq.findLastIndex(x=>x&&x.stressed);
+       if(hot.length>=2 && !seq.slice(0,last).some(x=>!x)){
+@@ -1072,12 +1066,10 @@
+     const split=anyPassed===loose.length&&!hot.some(x=>x.lifted&&x.iv&&x.iv.sign>0&&x.oi<0&&x.held===true);
+     let stressed=0, marked=0;
+     const rows=templates.map(([name,list])=>{
+-      for(const [i] of list)if(!slots[i])return [name,null,'Missing leg',null,null];
++      const parts=list.map(([n,rr,q])=>[legs.get((k+n*step)+rr),q]);
++      if(parts.some(p=>!p[0])) return [name,null,'Missing leg',null,null];
+       let pnl=0, risk=0, net=0;
+-      for(const [i,q] of list){
+-        const x=slots[i];
+-        pnl+=q*(q<0?x.ask:x.bid);risk+=Math.abs(q)*x.noise;net+=q*x.delta;
+-      }
++      for(const [x,q] of parts){pnl+=q*(q<0?x.ask:x.bid);risk+=Math.abs(q)*x.noise;net+=q*x.delta;}
+       if(name==='Delta-hedged straddle'){
+         if(!finite(net)||move===null) return [name,null,'Needs delta and futures',null,null];
+         pnl-=move*net;
+@@ -1087,9 +1079,8 @@
+       stressed++;
+       const against=[];
+       let onPath=false;
+-      for(const [i,q] of list){
++      for(const [x,q] of parts){
+         if(q>0) continue;
+-        const x=slots[i];
+         if(x.stressed){
+           onPath=onPath||x.rr===hit;
+           if(hit!==null&&x.rr!==hit) against.push(x.leg+(hit?' dearer against the futures move':' dearer without a futures move'));
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -211,10 +211,6 @@
+     const last=positive(s.fut_ltp)&&ok(s.fut_trade_age_s)&&s.fut_trade_age_s>=0&&s.fut_trade_age_s<=3?s.fut_ltp:null;
+     const moved=last!=null&&positive(old?.px)&&old.t<=s.published_s?price(last-old.px):null;
+     const shifts=[-100,-50,50,100], result=[],losses=[0,0,0,0],observed=[0,0,0,0];
+-    // Match the observed move to the nearest 50-point column once.
+-    const column=moved==null||Math.abs(moved)<5?null:shifts.indexOf(moved>0?50:-50);
+-    const exposed=[];
+-    let complete=0;
+     // A leg recurs in several templates. Share only within this sample,
+     // keeping long and short marks separate even for the same option.
+     const projected=scenarioLegs.map(({step,rr,buy})=>{
+@@ -253,8 +249,6 @@
+         if(ok(value)){observed[i]++;if(value<0)losses[i]++;}
+         return value;
+       });
+-      if(pnl.every(ok))complete++;
+-      if(column!=null&&ok(pnl[column])&&pnl[column]<0)exposed.push(name);
+       result.push({name,pnl,legs,
+         initialDelta:price(net),why:!horizon?'Five minutes exceed session or expiry':!covered?'Missing fresh leg':
+           pnl.some(x=>x==null)?'Projection outside spread bounds':null});
+@@ -263,7 +257,9 @@
+     // short-leg mark with the *observed* matched farther leg over 60s.
+     // Which templates lose if the move already seen extends to the nearest
+     // 50-point column. A projection from templates, never an observed position.
+-    return {at,shifts,result,losses,observed,n:complete,horizon,
++    const column=moved==null||Math.abs(moved)<5?null:shifts.indexOf(moved>0?50:-50);
++    const exposed=column==null?[]:result.filter(r=>ok(r.pnl[column])&&r.pnl[column]<0).map(r=>r.name);
++    return {at,shifts,result,losses,observed,n:result.filter(r=>r.pnl.every(ok)).length,horizon,
+       moved,column,exposed,basis:'Hypothetical templates · no seller position is observed'};
+   }
+   // docs/183 C-02. What the held quantity cost, and on whose price.
+@@ -1292,22 +1288,6 @@
+       tracked:!!book,models:models(m,cost),gate:a?.sizeBasis==='sweep'?
+         (s.now?.slice(0,10)>='2026-12-29'?'Full visible quantity':'Verified bid'):'Top bid only'};
+   }
+-  // Private sample history clears on a backwards whole second. Quotes
+-  // can be out of order within a second. Skip only whole seconds that
+-  // cannot possibly qualify, then search in original reverse arrival order.
+-  function minuteAgo(hist,t){
+-    const limit=t-60,after=Math.floor(limit)+1;
+-    if(!hist.length||Math.floor(hist[0].t)>limit)return;
+-    let lo=0,hi=hist.length;
+-    while(lo<hi){
+-      const m=lo+Math.floor((hi-lo)/2);
+-      if(hist[m].t<after)lo=m+1;else hi=m;
+-    }
+-    for(let i=lo-1;i>=0;i--){
+-      const p=hist[i];
+-      if(p.t<=limit&&t-p.t<=63)return p;
+-    }
+-  }
+   function create(){
+     let token=null,prev=new Map(),events=new Map(),hist=[],lastSec=0,series=[],peak=null,counts=null,ledger=[];
+     // Private numeric work space for ordinary windows. Larger histories
+@@ -1386,7 +1366,10 @@
+       const q=trackBooks(c,prev,events,t,source?.made,null,byKey);prev=q.now;
+       const wall=a.rows[4].reactions?.FUT;
+       const present=!!raw;
+-      const old=minuteAgo(hist,t);
++      // A backwards second resets hist above. Within the same second
++      // arrivals may be reordered, so only use the whole-second bound.
++      const old=hist.length&&Math.floor(hist[0].t)<=t-60?
++        hist.findLast(h=>h.t<=t-60&&t-h.t<=63):undefined;
+       const terms=termView(c,t,s.atm,old),matched=termChanges(c,s,old);
+       const market=stockContext(s,b?.day===s.now.slice(0,10)&&age(t,b.made,3.5)?b:null,c);
+       // This record is local to a single sample. Never carry prices,
+@@ -1468,27 +1451,16 @@
+         if(last[4]!==pointID(sup)||last[5]!==pointID(res))revision++;
+       }
+       while(series.length&&(series[0][0]<t-1800||series.length>361))series.shift();
+-      if(markerTimes.length||s.trades?.length||event!=null){
+-        const seen=new Set();
+-        for(const x of markerTimes)if(positive(x)&&x>=t-1800&&x<=t)seen.add(x);
+-        for(const p of s.trades||[]){
+-          const x=p.t_in;
+-          if(positive(x)&&x>=t-1800&&x<=t)seen.add(x);
+-        }
+-        if(event!=null&&event>=t-1800)seen.add(event);
+-        markerTimes=[...seen];
+-        if(markerTimes.length>400)markerTimes=markerTimes.slice(-400);
+-      }
++      markerTimes=[...new Set([...markerTimes,...(s.trades||[]).map(p=>p.t_in),event]
++        .filter(x=>positive(x)&&x>=t-1800&&x<=t))].slice(-400);
+       const markers=markerTimes.slice();
+       const pivots=[];
+       for(const k of desiredKeys){
+         const px=source?.marks?.[k]?.[0];
+         if(!positive(px)||!age(t,source.marks[k][1],5)||source.marks[k][1]>source.made)continue;
+         const confirmed=a.rows[0].matrix?.swings?.rows?.[k];
+-        if(!confirmed)continue;
+-        for(let i=0;i<2;i++){
+-          const p=i?confirmed.low:confirmed.high;
+-          if(!p||!ok(p.rank)||!positive(p.line)||!p.known||p.known>s.now.slice(11,16))continue;
++        for(const p of [confirmed?.high,confirmed?.low].filter(Boolean)){
++          if(!ok(p.rank)||!positive(p.line)||!p.known||p.known>s.now.slice(11,16))continue;
+           pivots.push({k,kind:p.kind,known:p.known,t:p.t,level:p.line,gap:price(px-p.line),broke:p.broke,rank:p.rank,
+             order:p.rank/(1+Math.abs(px-p.line)/Math.max(.05,px*.005))});
+         }

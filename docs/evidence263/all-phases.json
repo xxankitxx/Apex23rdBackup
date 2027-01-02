@@ -1,0 +1,6859 @@
+[
+ {
+  "kind": "Launch",
+  "group": "vflat",
+  "phase": "listener",
+  "n": 24,
+  "higher": [
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 268.9467,
+   "p95": 640.842,
+   "p99": 675.2077,
+   "max": 675.2077,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 20
+  },
+  "candidate": {
+   "p50": 239.5814,
+   "p95": 596.8793,
+   "p99": 817.8397,
+   "max": 817.8397,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 20
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vflat",
+  "phase": "placed",
+  "n": 24,
+  "higher": [
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 307.7601,
+   "p95": 682.3205,
+   "p99": 714.2146,
+   "max": 714.2146,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 268.3971,
+   "p95": 635.2955,
+   "p99": 935.7723,
+   "max": 935.7723,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 23
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vflat",
+  "phase": "first",
+  "n": 24,
+  "higher": [
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 32.24,
+   "p95": 108.4,
+   "p99": 165.17,
+   "max": 165.17,
+   "over20": 24,
+   "over40": 8,
+   "over100": 2,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 30.79,
+   "p95": 117.81,
+   "p99": 179.33,
+   "max": 179.33,
+   "over20": 24,
+   "over40": 4,
+   "over100": 2,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vflat",
+  "phase": "finished",
+  "n": 24,
+  "higher": [
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 310.2539,
+   "p95": 685.6909,
+   "p99": 717.4136,
+   "max": 717.4136,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 270.1906,
+   "p95": 637.5691,
+   "p99": 944.1139,
+   "max": 944.1139,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 23
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vflat",
+  "phase": "books",
+  "n": 24,
+  "higher": [
+   "p95",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 10.73,
+   "p95": 31.92,
+   "p99": 47.04,
+   "max": 47.04,
+   "over20": 3,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 10.61,
+   "p95": 40.18,
+   "p99": 68.87,
+   "max": 68.87,
+   "over20": 2,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vflat",
+  "phase": "scores",
+  "n": 24,
+  "higher": [],
+  "control": {
+   "p50": 7.84,
+   "p95": 29.08,
+   "p99": 64.24,
+   "max": 64.24,
+   "over20": 2,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 6.96,
+   "p95": 20.1,
+   "p99": 29.67,
+   "max": 29.67,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vflat",
+  "phase": "total",
+  "n": 24,
+  "higher": [
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 332.745,
+   "p95": 713.1488,
+   "p99": 738.9663,
+   "max": 738.9663,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 286.7943,
+   "p95": 656.3882,
+   "p99": 1043.9474,
+   "max": 1043.9474,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vwide",
+  "phase": "listener",
+  "n": 24,
+  "higher": [],
+  "control": {
+   "p50": 784.3417,
+   "p95": 968.0643,
+   "p99": 1106.0965,
+   "max": 1106.0965,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 732.2551,
+   "p95": 888.9701,
+   "p99": 923.8403,
+   "max": 923.8403,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 22
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vwide",
+  "phase": "placed",
+  "n": 24,
+  "higher": [],
+  "control": {
+   "p50": 895.2893,
+   "p95": 1175.7213,
+   "p99": 1178.0917,
+   "max": 1178.0917,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 864.4781,
+   "p95": 1061.0952,
+   "p99": 1069.2941,
+   "max": 1069.2941,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 23
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vwide",
+  "phase": "first",
+  "n": 24,
+  "higher": [
+   "p95",
+   "over100"
+  ],
+  "control": {
+   "p50": 131.04,
+   "p95": 209.01,
+   "p99": 231.26,
+   "max": 231.26,
+   "over20": 24,
+   "over40": 24,
+   "over100": 15,
+   "over200": 3
+  },
+  "candidate": {
+   "p50": 125.83,
+   "p95": 228.57,
+   "p99": 228.69,
+   "max": 228.69,
+   "over20": 24,
+   "over40": 22,
+   "over100": 17,
+   "over200": 3
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vwide",
+  "phase": "finished",
+  "n": 24,
+  "higher": [],
+  "control": {
+   "p50": 902.0942,
+   "p95": 1179.2012,
+   "p99": 1186.8207,
+   "max": 1186.8207,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 883.5175,
+   "p95": 1075.4831,
+   "p99": 1084.1918,
+   "max": 1084.1918,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 23
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vwide",
+  "phase": "books",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20",
+   "over100"
+  ],
+  "control": {
+   "p50": 28.65,
+   "p95": 64.44,
+   "p99": 80.08,
+   "max": 80.08,
+   "over20": 19,
+   "over40": 7,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 32.64,
+   "p95": 91.06,
+   "p99": 136.03,
+   "max": 136.03,
+   "over20": 21,
+   "over40": 7,
+   "over100": 1,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vwide",
+  "phase": "scores",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "over20"
+  ],
+  "control": {
+   "p50": 30.98,
+   "p95": 71.15,
+   "p99": 91.54,
+   "max": 91.54,
+   "over20": 19,
+   "over40": 9,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 32.05,
+   "p95": 83.1,
+   "p99": 89.6,
+   "max": 89.6,
+   "over20": 20,
+   "over40": 6,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vwide",
+  "phase": "total",
+  "n": 24,
+  "higher": [],
+  "control": {
+   "p50": 961.4081,
+   "p95": 1210.5145,
+   "p99": 1277.1427,
+   "max": 1277.1427,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 939.8088,
+   "p95": 1142.1016,
+   "p99": 1142.3241,
+   "max": 1142.3241,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vflatMatch",
+  "phase": "listener",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 756.6078,
+   "p95": 952.3094,
+   "p99": 981.2921,
+   "max": 981.2921,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 804.8501,
+   "p95": 965.9175,
+   "p99": 1124.4742,
+   "max": 1124.4742,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vflatMatch",
+  "phase": "placed",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 875.5036,
+   "p95": 1056.627,
+   "p99": 1077.2633,
+   "max": 1077.2633,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 926.1057,
+   "p95": 1111.2596,
+   "p99": 1264.2667,
+   "max": 1264.2667,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vflatMatch",
+  "phase": "first",
+  "n": 24,
+  "higher": [
+   "p50",
+   "over100"
+  ],
+  "control": {
+   "p50": 99.82,
+   "p95": 174.71,
+   "p99": 185.01,
+   "max": 185.01,
+   "over20": 24,
+   "over40": 24,
+   "over100": 12,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 113.04,
+   "p95": 164.02,
+   "p99": 173.6,
+   "max": 173.6,
+   "over20": 24,
+   "over40": 24,
+   "over100": 16,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vflatMatch",
+  "phase": "finished",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 890.0675,
+   "p95": 1064.4731,
+   "p99": 1083.9399,
+   "max": 1083.9399,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 938.7322,
+   "p95": 1124.4867,
+   "p99": 1276.6029,
+   "max": 1276.6029,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vflatMatch",
+  "phase": "books",
+  "n": 24,
+  "higher": [
+   "p50",
+   "over20",
+   "over40"
+  ],
+  "control": {
+   "p50": 34.72,
+   "p95": 69.58,
+   "p99": 77.95,
+   "max": 77.95,
+   "over20": 23,
+   "over40": 9,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 38.74,
+   "p95": 64.37,
+   "p99": 76.52,
+   "max": 76.52,
+   "over20": 24,
+   "over40": 11,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vflatMatch",
+  "phase": "scores",
+  "n": 24,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 22.1,
+   "p95": 56.19,
+   "p99": 62.65,
+   "max": 62.65,
+   "over20": 18,
+   "over40": 5,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 24.58,
+   "p95": 41.86,
+   "p99": 46.63,
+   "max": 46.63,
+   "over20": 18,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vflatMatch",
+  "phase": "total",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 966.6802,
+   "p95": 1131.6118,
+   "p99": 1164.1004,
+   "max": 1164.1004,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 1011.8419,
+   "p95": 1203.1583,
+   "p99": 1404.8416,
+   "max": 1404.8416,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vwideMatch",
+  "phase": "listener",
+  "n": 24,
+  "higher": [],
+  "control": {
+   "p50": 841.9104,
+   "p95": 1001.7602,
+   "p99": 1118.0461,
+   "max": 1118.0461,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 841.4345,
+   "p95": 987.5607,
+   "p99": 1022.6506,
+   "max": 1022.6506,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vwideMatch",
+  "phase": "placed",
+  "n": 24,
+  "higher": [],
+  "control": {
+   "p50": 990.5342,
+   "p95": 1223.1853,
+   "p99": 1317.5634,
+   "max": 1317.5634,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 987.1928,
+   "p95": 1163.8798,
+   "p99": 1202.7847,
+   "max": 1202.7847,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vwideMatch",
+  "phase": "first",
+  "n": 24,
+  "higher": [
+   "p95"
+  ],
+  "control": {
+   "p50": 164.89,
+   "p95": 237.51,
+   "p99": 248.48,
+   "max": 248.48,
+   "over20": 24,
+   "over40": 24,
+   "over100": 21,
+   "over200": 7
+  },
+  "candidate": {
+   "p50": 148.02,
+   "p95": 237.99,
+   "p99": 247.32,
+   "max": 247.32,
+   "over20": 24,
+   "over40": 24,
+   "over100": 18,
+   "over200": 4
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vwideMatch",
+  "phase": "finished",
+  "n": 24,
+  "higher": [],
+  "control": {
+   "p50": 994.414,
+   "p95": 1230.3456,
+   "p99": 1323.9629,
+   "max": 1323.9629,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 991.2457,
+   "p95": 1177.0556,
+   "p99": 1212.1935,
+   "max": 1212.1935,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vwideMatch",
+  "phase": "books",
+  "n": 24,
+  "higher": [
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 39.72,
+   "p95": 85.63,
+   "p99": 91.49,
+   "max": 91.49,
+   "over20": 22,
+   "over40": 12,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 32.83,
+   "p95": 93.35,
+   "p99": 99.31,
+   "max": 99.31,
+   "over20": 20,
+   "over40": 9,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vwideMatch",
+  "phase": "scores",
+  "n": 24,
+  "higher": [
+   "p95",
+   "p99",
+   "max",
+   "over100"
+  ],
+  "control": {
+   "p50": 47.93,
+   "p95": 87.91,
+   "p99": 92.64,
+   "max": 92.64,
+   "over20": 22,
+   "over40": 15,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 33.8,
+   "p95": 89.4,
+   "p99": 101.04,
+   "max": 101.04,
+   "over20": 22,
+   "over40": 11,
+   "over100": 1,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "vwideMatch",
+  "phase": "total",
+  "n": 24,
+  "higher": [],
+  "control": {
+   "p50": 1069.1831,
+   "p95": 1290.4324,
+   "p99": 1377.9821,
+   "max": 1377.9821,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 1046.5692,
+   "p95": 1251.1881,
+   "p99": 1282.5948,
+   "max": 1282.5948,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "logFlat",
+  "phase": "listener",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over200"
+  ],
+  "control": {
+   "p50": 208.7551,
+   "p95": 794.255,
+   "p99": 806.8985,
+   "max": 806.8985,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 14
+  },
+  "candidate": {
+   "p50": 399.4903,
+   "p95": 829.1805,
+   "p99": 854.8169,
+   "max": 854.8169,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 18
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "logFlat",
+  "phase": "placed",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over200"
+  ],
+  "control": {
+   "p50": 274.4964,
+   "p95": 858.7656,
+   "p99": 988.0832,
+   "max": 988.0832,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 19
+  },
+  "candidate": {
+   "p50": 467.4327,
+   "p95": 910.5699,
+   "p99": 997.7023,
+   "max": 997.7023,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "logFlat",
+  "phase": "first",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over40",
+   "over100"
+  ],
+  "control": {
+   "p50": 32.04,
+   "p95": 137.33,
+   "p99": 178.71,
+   "max": 178.71,
+   "over20": 24,
+   "over40": 10,
+   "over100": 3,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 38.31,
+   "p95": 179.61,
+   "p99": 187.08,
+   "max": 187.08,
+   "over20": 24,
+   "over40": 12,
+   "over100": 6,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "logFlat",
+  "phase": "finished",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over200"
+  ],
+  "control": {
+   "p50": 276.4391,
+   "p95": 864.428,
+   "p99": 994.1696,
+   "max": 994.1696,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 22
+  },
+  "candidate": {
+   "p50": 472.4401,
+   "p95": 915.41,
+   "p99": 1007.9129,
+   "max": 1007.9129,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "logFlat",
+  "phase": "books",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "over20",
+   "over40"
+  ],
+  "control": {
+   "p50": 11.19,
+   "p95": 42.26,
+   "p99": 91.1,
+   "max": 91.1,
+   "over20": 8,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 12.13,
+   "p95": 53.88,
+   "p99": 55.06,
+   "max": 55.06,
+   "over20": 10,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "logFlat",
+  "phase": "scores",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20",
+   "over40"
+  ],
+  "control": {
+   "p50": 7.67,
+   "p95": 23.1,
+   "p99": 28.78,
+   "max": 28.78,
+   "over20": 3,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 8.79,
+   "p95": 30.3,
+   "p99": 53.25,
+   "max": 53.25,
+   "over20": 6,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "logFlat",
+  "phase": "total",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 292.5853,
+   "p95": 926.8557,
+   "p99": 1044.7981,
+   "max": 1044.7981,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 497.3836,
+   "p95": 981.2529,
+   "p99": 1097.1391,
+   "max": 1097.1391,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "logWide",
+  "phase": "listener",
+  "n": 24,
+  "higher": [],
+  "control": {
+   "p50": 199.9667,
+   "p95": 711.3739,
+   "p99": 910.1396,
+   "max": 910.1396,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 12
+  },
+  "candidate": {
+   "p50": 185.106,
+   "p95": 475.2799,
+   "p99": 731.6678,
+   "max": 731.6678,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 8
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "logWide",
+  "phase": "placed",
+  "n": 24,
+  "higher": [],
+  "control": {
+   "p50": 246.4513,
+   "p95": 877.8507,
+   "p99": 1047.344,
+   "max": 1047.344,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 22
+  },
+  "candidate": {
+   "p50": 224.3335,
+   "p95": 642.8418,
+   "p99": 915.4039,
+   "max": 915.4039,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 22
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "logWide",
+  "phase": "first",
+  "n": 24,
+  "higher": [
+   "p95"
+  ],
+  "control": {
+   "p50": 39.62,
+   "p95": 166.64,
+   "p99": 188.6,
+   "max": 188.6,
+   "over20": 24,
+   "over40": 12,
+   "over100": 5,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 36.81,
+   "p95": 169.33,
+   "p99": 181.6,
+   "max": 181.6,
+   "over20": 24,
+   "over40": 10,
+   "over100": 5,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "logWide",
+  "phase": "finished",
+  "n": 24,
+  "higher": [
+   "over200"
+  ],
+  "control": {
+   "p50": 249.6667,
+   "p95": 885.5662,
+   "p99": 1051.1253,
+   "max": 1051.1253,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 22
+  },
+  "candidate": {
+   "p50": 227.9039,
+   "p95": 651.8503,
+   "p99": 926.4785,
+   "max": 926.4785,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 23
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "logWide",
+  "phase": "books",
+  "n": 24,
+  "higher": [
+   "p95",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 10.86,
+   "p95": 39.22,
+   "p99": 45.61,
+   "max": 45.61,
+   "over20": 5,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 9.9,
+   "p95": 68.17,
+   "p99": 75.99,
+   "max": 75.99,
+   "over20": 5,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "logWide",
+  "phase": "scores",
+  "n": 24,
+  "higher": [
+   "p95"
+  ],
+  "control": {
+   "p50": 10.76,
+   "p95": 36.12,
+   "p99": 42.43,
+   "max": 42.43,
+   "over20": 5,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 10.23,
+   "p95": 36.77,
+   "p99": 41.34,
+   "max": 41.34,
+   "over20": 3,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "logWide",
+  "phase": "total",
+  "n": 24,
+  "higher": [],
+  "control": {
+   "p50": 271.1148,
+   "p95": 939.0869,
+   "p99": 1079.1138,
+   "max": 1079.1138,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 245.8281,
+   "p95": 758.771,
+   "p99": 980.7106,
+   "max": 980.7106,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "singleFlat",
+  "phase": "listener",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over200"
+  ],
+  "control": {
+   "p50": 171.8809,
+   "p95": 269.2227,
+   "p99": 445.1565,
+   "max": 445.1565,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 4
+  },
+  "candidate": {
+   "p50": 182.8294,
+   "p95": 462.8244,
+   "p99": 469.3283,
+   "max": 469.3283,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 8
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "singleFlat",
+  "phase": "placed",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over200"
+  ],
+  "control": {
+   "p50": 200.343,
+   "p95": 326.9881,
+   "p99": 494.5549,
+   "max": 494.5549,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 13
+  },
+  "candidate": {
+   "p50": 212.1034,
+   "p95": 522.663,
+   "p99": 547.8267,
+   "max": 547.8267,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 18
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "singleFlat",
+  "phase": "first",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 25.34,
+   "p95": 48.07,
+   "p99": 73.76,
+   "max": 73.76,
+   "over20": 24,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 28,
+   "p95": 66.67,
+   "p99": 86.54,
+   "max": 86.54,
+   "over20": 24,
+   "over40": 9,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "singleFlat",
+  "phase": "finished",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over200"
+  ],
+  "control": {
+   "p50": 202.1871,
+   "p95": 331.7318,
+   "p99": 498.0172,
+   "max": 498.0172,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 13
+  },
+  "candidate": {
+   "p50": 214.995,
+   "p95": 526.9555,
+   "p99": 552.6278,
+   "max": 552.6278,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 20
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "singleFlat",
+  "phase": "books",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20"
+  ],
+  "control": {
+   "p50": 8.93,
+   "p95": 16.99,
+   "p99": 24.92,
+   "max": 24.92,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 10.22,
+   "p95": 22.61,
+   "p99": 30.78,
+   "max": 30.78,
+   "over20": 4,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "singleFlat",
+  "phase": "scores",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20"
+  ],
+  "control": {
+   "p50": 5.73,
+   "p95": 11.07,
+   "p99": 16.8,
+   "max": 16.8,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 6.61,
+   "p95": 16.72,
+   "p99": 23.68,
+   "max": 23.68,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "singleFlat",
+  "phase": "total",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over200"
+  ],
+  "control": {
+   "p50": 219.3445,
+   "p95": 374.8656,
+   "p99": 527.3029,
+   "max": 527.3029,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 23
+  },
+  "candidate": {
+   "p50": 236.4346,
+   "p95": 572.9548,
+   "p99": 592.4985,
+   "max": 592.4985,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "singleWide",
+  "phase": "listener",
+  "n": 24,
+  "higher": [],
+  "control": {
+   "p50": 190.0276,
+   "p95": 462.5813,
+   "p99": 502.6187,
+   "max": 502.6187,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 9
+  },
+  "candidate": {
+   "p50": 178.7869,
+   "p95": 422.1603,
+   "p99": 491.1003,
+   "max": 491.1003,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 6
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "singleWide",
+  "phase": "placed",
+  "n": 24,
+  "higher": [
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 227.4067,
+   "p95": 495.2095,
+   "p99": 533.666,
+   "max": 533.666,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 22
+  },
+  "candidate": {
+   "p50": 216.9452,
+   "p95": 464.8305,
+   "p99": 542.743,
+   "max": 542.743,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 21
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "singleWide",
+  "phase": "first",
+  "n": 24,
+  "higher": [
+   "p50",
+   "over40"
+  ],
+  "control": {
+   "p50": 34.92,
+   "p95": 63.66,
+   "p99": 89.83,
+   "max": 89.83,
+   "over20": 24,
+   "over40": 5,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 35.66,
+   "p95": 48.47,
+   "p99": 49.99,
+   "max": 49.99,
+   "over20": 24,
+   "over40": 7,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "singleWide",
+  "phase": "finished",
+  "n": 24,
+  "higher": [
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 229.7153,
+   "p95": 496.8329,
+   "p99": 535.2942,
+   "max": 535.2942,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 23
+  },
+  "candidate": {
+   "p50": 218.9053,
+   "p95": 467.0767,
+   "p99": 545.26,
+   "max": 545.26,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 22
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "singleWide",
+  "phase": "books",
+  "n": 24,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 9.87,
+   "p95": 18.6,
+   "p99": 24.03,
+   "max": 24.03,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 10.6,
+   "p95": 13.17,
+   "p99": 13.81,
+   "max": 13.81,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "singleWide",
+  "phase": "scores",
+  "n": 24,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 9.74,
+   "p95": 17.58,
+   "p99": 24.08,
+   "max": 24.08,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 10.37,
+   "p95": 13.09,
+   "p99": 16.03,
+   "max": 16.03,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "singleWide",
+  "phase": "total",
+  "n": 24,
+  "higher": [
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 247.3079,
+   "p95": 509.728,
+   "p99": 548.4814,
+   "max": 548.4814,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 235.6872,
+   "p95": 483.9233,
+   "p99": 564.7018,
+   "max": 564.7018,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "reverseFlat",
+  "phase": "listener",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 168.6986,
+   "p95": 268.0526,
+   "p99": 269.1247,
+   "max": 269.1247,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 3
+  },
+  "candidate": {
+   "p50": 177.2894,
+   "p95": 271.8001,
+   "p99": 297.2955,
+   "max": 297.2955,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 3
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "reverseFlat",
+  "phase": "placed",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over200"
+  ],
+  "control": {
+   "p50": 197.1918,
+   "p95": 290.4353,
+   "p99": 292.2859,
+   "max": 292.2859,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 9
+  },
+  "candidate": {
+   "p50": 203.41,
+   "p95": 295.3181,
+   "p99": 359.1974,
+   "max": 359.1974,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 16
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "reverseFlat",
+  "phase": "first",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 24.22,
+   "p95": 30.77,
+   "p99": 40.07,
+   "max": 40.07,
+   "over20": 24,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 25.9,
+   "p95": 36.93,
+   "p99": 60.41,
+   "max": 60.41,
+   "over20": 24,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "reverseFlat",
+  "phase": "finished",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over200"
+  ],
+  "control": {
+   "p50": 198.9882,
+   "p95": 292.2108,
+   "p99": 294.0105,
+   "max": 294.0105,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 11
+  },
+  "candidate": {
+   "p50": 205.1106,
+   "p95": 296.9171,
+   "p99": 363.1259,
+   "max": 363.1259,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 16
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "reverseFlat",
+  "phase": "books",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20"
+  ],
+  "control": {
+   "p50": 8.39,
+   "p95": 10.28,
+   "p99": 13.9,
+   "max": 13.9,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 8.96,
+   "p95": 13.45,
+   "p99": 20.97,
+   "max": 20.97,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "reverseFlat",
+  "phase": "scores",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 5.57,
+   "p95": 7.38,
+   "p99": 8.44,
+   "max": 8.44,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 5.86,
+   "p95": 8.59,
+   "p99": 14.5,
+   "max": 14.5,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "reverseFlat",
+  "phase": "total",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over200"
+  ],
+  "control": {
+   "p50": 214.7504,
+   "p95": 307.9899,
+   "p99": 308.3831,
+   "max": 308.3831,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 21
+  },
+  "candidate": {
+   "p50": 220.4367,
+   "p95": 312.0362,
+   "p99": 403.1318,
+   "max": 403.1318,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "reverseWide",
+  "phase": "listener",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 188.3908,
+   "p95": 267.1362,
+   "p99": 352.5432,
+   "max": 352.5432,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 8
+  },
+  "candidate": {
+   "p50": 192.2238,
+   "p95": 239.1046,
+   "p99": 353.849,
+   "max": 353.849,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 7
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "reverseWide",
+  "phase": "placed",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p99",
+   "max",
+   "over200"
+  ],
+  "control": {
+   "p50": 220.4047,
+   "p95": 300.204,
+   "p99": 380.0868,
+   "max": 380.0868,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 22
+  },
+  "candidate": {
+   "p50": 227.2958,
+   "p95": 276.0752,
+   "p99": 386.8952,
+   "max": 386.8952,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 23
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "reverseWide",
+  "phase": "first",
+  "n": 24,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 32.77,
+   "p95": 47.28,
+   "p99": 49.65,
+   "max": 49.65,
+   "over20": 24,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 33.82,
+   "p95": 46.85,
+   "p99": 48.29,
+   "max": 48.29,
+   "over20": 24,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "reverseWide",
+  "phase": "finished",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 222.8521,
+   "p95": 301.9664,
+   "p99": 381.7174,
+   "max": 381.7174,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 229.319,
+   "p95": 278.1608,
+   "p99": 388.6132,
+   "max": 388.6132,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 23
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "reverseWide",
+  "phase": "books",
+  "n": 24,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 9.19,
+   "p95": 14.09,
+   "p99": 14.29,
+   "max": 14.29,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 9.71,
+   "p95": 13.2,
+   "p99": 14.02,
+   "max": 14.02,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "reverseWide",
+  "phase": "scores",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 9.18,
+   "p95": 13.3,
+   "p99": 13.69,
+   "max": 13.69,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 9.8,
+   "p95": 12.95,
+   "p99": 15.86,
+   "max": 15.86,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "reverseWide",
+  "phase": "total",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 240.8987,
+   "p95": 316.2394,
+   "p99": 393.9709,
+   "max": 393.9709,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 244.4552,
+   "p95": 294.0037,
+   "p99": 403.188,
+   "max": 403.188,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "directFlat",
+  "phase": "listener",
+  "n": 24,
+  "higher": [
+   "p95"
+  ],
+  "control": {
+   "p50": 184.6791,
+   "p95": 259.0974,
+   "p99": 394.8435,
+   "max": 394.8435,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 8
+  },
+  "candidate": {
+   "p50": 183.1421,
+   "p95": 284.654,
+   "p99": 308.7972,
+   "max": 308.7972,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 6
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "directFlat",
+  "phase": "placed",
+  "n": 24,
+  "higher": [
+   "p95"
+  ],
+  "control": {
+   "p50": 215.0878,
+   "p95": 297.2094,
+   "p99": 418.3918,
+   "max": 418.3918,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 19
+  },
+  "candidate": {
+   "p50": 210.8039,
+   "p95": 317.2877,
+   "p99": 397.4007,
+   "max": 397.4007,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 18
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "directFlat",
+  "phase": "first",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 26.52,
+   "p95": 41.07,
+   "p99": 42.34,
+   "max": 42.34,
+   "over20": 24,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 27.68,
+   "p95": 64.19,
+   "p99": 82.55,
+   "max": 82.55,
+   "over20": 24,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "directFlat",
+  "phase": "finished",
+  "n": 24,
+  "higher": [
+   "p95"
+  ],
+  "control": {
+   "p50": 216.878,
+   "p95": 299.8993,
+   "p99": 419.9085,
+   "max": 419.9085,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 20
+  },
+  "candidate": {
+   "p50": 212.6166,
+   "p95": 319.8497,
+   "p99": 401.4209,
+   "max": 401.4209,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 19
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "directFlat",
+  "phase": "books",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20"
+  ],
+  "control": {
+   "p50": 8.9,
+   "p95": 11.74,
+   "p99": 15.07,
+   "max": 15.07,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 9.63,
+   "p95": 21.35,
+   "p99": 26.91,
+   "max": 26.91,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "directFlat",
+  "phase": "scores",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20"
+  ],
+  "control": {
+   "p50": 5.98,
+   "p95": 10.35,
+   "p99": 13.31,
+   "max": 13.31,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 6.25,
+   "p95": 12.98,
+   "p99": 23.82,
+   "max": 23.82,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "directFlat",
+  "phase": "total",
+  "n": 24,
+  "higher": [
+   "p95"
+  ],
+  "control": {
+   "p50": 231.8271,
+   "p95": 322.1181,
+   "p99": 433.4195,
+   "max": 433.4195,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 229.6264,
+   "p95": 336.9524,
+   "p99": 431.3144,
+   "max": 431.3144,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 23
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "directWide",
+  "phase": "listener",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over200"
+  ],
+  "control": {
+   "p50": 184.7737,
+   "p95": 405.9881,
+   "p99": 420.2705,
+   "max": 420.2705,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 7
+  },
+  "candidate": {
+   "p50": 189.6368,
+   "p95": 417.9047,
+   "p99": 509.8342,
+   "max": 509.8342,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 9
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "directWide",
+  "phase": "placed",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 219.666,
+   "p95": 457.6657,
+   "p99": 522.1474,
+   "max": 522.1474,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 23
+  },
+  "candidate": {
+   "p50": 228.4269,
+   "p95": 457.3305,
+   "p99": 661.0953,
+   "max": 661.0953,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 23
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "directWide",
+  "phase": "first",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 33.5,
+   "p95": 63.77,
+   "p99": 112.38,
+   "max": 112.38,
+   "over20": 24,
+   "over40": 3,
+   "over100": 1,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 35.5,
+   "p95": 46.42,
+   "p99": 147.16,
+   "max": 147.16,
+   "over20": 24,
+   "over40": 5,
+   "over100": 1,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "directWide",
+  "phase": "finished",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 222.3955,
+   "p95": 459.6174,
+   "p99": 527.8537,
+   "max": 527.8537,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 23
+  },
+  "candidate": {
+   "p50": 231.9819,
+   "p95": 459.5352,
+   "p99": 667.0818,
+   "max": 667.0818,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 23
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "directWide",
+  "phase": "books",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 9.58,
+   "p95": 16.51,
+   "p99": 29.44,
+   "max": 29.44,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 10.12,
+   "p95": 13.27,
+   "p99": 43.78,
+   "max": 43.78,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "directWide",
+  "phase": "scores",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 9.66,
+   "p95": 16.95,
+   "p99": 36.25,
+   "max": 36.25,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 10.38,
+   "p95": 13.72,
+   "p99": 56.68,
+   "max": 56.68,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Launch",
+  "group": "directWide",
+  "phase": "total",
+  "n": 24,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 238.5749,
+   "p95": 474.8488,
+   "p99": 567.9211,
+   "max": 567.9211,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  },
+  "candidate": {
+   "p50": 248.1044,
+   "p95": 476.5057,
+   "p99": 710.6594,
+   "max": 710.6594,
+   "over20": 24,
+   "over40": 24,
+   "over100": 24,
+   "over200": 24
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "python-150@1",
+  "phase": "all",
+  "n": 888,
+  "higher": [
+   "p99",
+   "max",
+   "over20"
+  ],
+  "control": {
+   "p50": 29.3597,
+   "p95": 56.8201,
+   "p99": 74.3654,
+   "max": 82.2431,
+   "over20": 756,
+   "over40": 181,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 28.9124,
+   "p95": 55.9543,
+   "p99": 77.2349,
+   "max": 97.2493,
+   "over20": 759,
+   "over40": 169,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "python-150@1",
+  "phase": "entry",
+  "n": 4,
+  "higher": [],
+  "control": {
+   "p50": 56.8871,
+   "p95": 66.1487,
+   "p99": 66.1487,
+   "max": 66.1487,
+   "over20": 4,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 45.5292,
+   "p95": 53.3996,
+   "p99": 53.3996,
+   "max": 53.3996,
+   "over20": 4,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "python-150@1",
+  "phase": "held",
+  "n": 360,
+  "higher": [
+   "max",
+   "over20"
+  ],
+  "control": {
+   "p50": 25.6388,
+   "p95": 55.4339,
+   "p99": 67.9515,
+   "max": 80.987,
+   "over20": 273,
+   "over40": 47,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 25.0884,
+   "p95": 50.3925,
+   "p99": 67.2468,
+   "max": 97.2493,
+   "over20": 280,
+   "over40": 40,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "python-150@1",
+  "phase": "sale",
+  "n": 4,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 36.865,
+   "p95": 46.7177,
+   "p99": 46.7177,
+   "max": 46.7177,
+   "over20": 4,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 45.7539,
+   "p95": 92.1323,
+   "p99": 92.1323,
+   "max": 92.1323,
+   "over20": 4,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "python-150@1",
+  "phase": "closing",
+  "n": 4,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 39.9468,
+   "p95": 44.4923,
+   "p99": 44.4923,
+   "max": 44.4923,
+   "over20": 4,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 43.3094,
+   "p95": 75.8773,
+   "p99": 75.8773,
+   "max": 75.8773,
+   "over20": 4,
+   "over40": 4,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "sustained-150@1",
+  "phase": "all",
+  "n": 888,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 36.1718,
+   "p95": 66.8996,
+   "p99": 82.423,
+   "max": 118.5876,
+   "over20": 876,
+   "over40": 336,
+   "over100": 3,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 36.5497,
+   "p95": 67.3623,
+   "p99": 88.2834,
+   "max": 147.5514,
+   "over20": 872,
+   "over40": 367,
+   "over100": 3,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "sustained-150@1",
+  "phase": "entry",
+  "n": 4,
+  "higher": [],
+  "control": {
+   "p50": 68.9571,
+   "p95": 118.5876,
+   "p99": 118.5876,
+   "max": 118.5876,
+   "over20": 4,
+   "over40": 4,
+   "over100": 1,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 55.7971,
+   "p95": 90.0648,
+   "p99": 90.0648,
+   "max": 90.0648,
+   "over20": 4,
+   "over40": 4,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "sustained-150@1",
+  "phase": "held",
+  "n": 360,
+  "higher": [
+   "p50",
+   "p95",
+   "max"
+  ],
+  "control": {
+   "p50": 31.9453,
+   "p95": 61.1524,
+   "p99": 90.5712,
+   "max": 118.5876,
+   "over20": 350,
+   "over40": 104,
+   "over100": 2,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 32.1137,
+   "p95": 61.1682,
+   "p99": 75.847,
+   "max": 147.5514,
+   "over20": 347,
+   "over40": 97,
+   "over100": 2,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "sustained-150@1",
+  "phase": "sale",
+  "n": 4,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 48.2124,
+   "p95": 92.9874,
+   "p99": 92.9874,
+   "max": 92.9874,
+   "over20": 4,
+   "over40": 4,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 49.433,
+   "p95": 65.3878,
+   "p99": 65.3878,
+   "max": 65.3878,
+   "over20": 4,
+   "over40": 4,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "sustained-150@1",
+  "phase": "closing",
+  "n": 4,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 43.631,
+   "p95": 51.4598,
+   "p99": 51.4598,
+   "max": 51.4598,
+   "over20": 4,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 44.3998,
+   "p95": 52.3923,
+   "p99": 52.3923,
+   "max": 52.3923,
+   "over20": 3,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "preRestart-150@1",
+  "phase": "all",
+  "n": 888,
+  "higher": [],
+  "control": {
+   "p50": 20.7933,
+   "p95": 37.3626,
+   "p99": 49.299,
+   "max": 65.1812,
+   "over20": 491,
+   "over40": 31,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 20.6342,
+   "p95": 36.811,
+   "p99": 45.2899,
+   "max": 59.5256,
+   "over20": 475,
+   "over40": 26,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "preRestart-150@1",
+  "phase": "entry",
+  "n": 4,
+  "higher": [
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 29.9964,
+   "p95": 45.6797,
+   "p99": 45.6797,
+   "max": 45.6797,
+   "over20": 4,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 28.3974,
+   "p95": 59.5256,
+   "p99": 59.5256,
+   "max": 59.5256,
+   "over20": 4,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "preRestart-150@1",
+  "phase": "held",
+  "n": 360,
+  "higher": [
+   "max"
+  ],
+  "control": {
+   "p50": 18.2485,
+   "p95": 33.1854,
+   "p99": 44.9961,
+   "max": 52.0538,
+   "over20": 150,
+   "over40": 5,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 18.1102,
+   "p95": 32.2108,
+   "p99": 37.8339,
+   "max": 59.5256,
+   "over20": 131,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "preRestart-150@1",
+  "phase": "sale",
+  "n": 4,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 25.783,
+   "p95": 43.4575,
+   "p99": 43.4575,
+   "max": 43.4575,
+   "over20": 4,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 26.143,
+   "p95": 48.0322,
+   "p99": 48.0322,
+   "max": 48.0322,
+   "over20": 4,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "preRestart-150@1",
+  "phase": "closing",
+  "n": 4,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 22.566,
+   "p95": 32.8748,
+   "p99": 32.8748,
+   "max": 32.8748,
+   "over20": 3,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 23.7739,
+   "p95": 34.7738,
+   "p99": 34.7738,
+   "max": 34.7738,
+   "over20": 3,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "preLong-150@1",
+  "phase": "all",
+  "n": 888,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20",
+   "over40"
+  ],
+  "control": {
+   "p50": 20.2181,
+   "p95": 38.0204,
+   "p99": 48.1192,
+   "max": 68.7533,
+   "over20": 452,
+   "over40": 28,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 20.2633,
+   "p95": 40.3907,
+   "p99": 51.3021,
+   "max": 69.4376,
+   "over20": 455,
+   "over40": 45,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "preLong-150@1",
+  "phase": "entry",
+  "n": 4,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 26.031,
+   "p95": 43.0482,
+   "p99": 43.0482,
+   "max": 43.0482,
+   "over20": 3,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 31.4767,
+   "p95": 40.3907,
+   "p99": 40.3907,
+   "max": 40.3907,
+   "over20": 3,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "preLong-150@1",
+  "phase": "held",
+  "n": 360,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20",
+   "over40"
+  ],
+  "control": {
+   "p50": 18.3408,
+   "p95": 33.1247,
+   "p99": 42.1396,
+   "max": 43.9834,
+   "over20": 144,
+   "over40": 5,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 18.3721,
+   "p95": 34.9953,
+   "p99": 43.3045,
+   "max": 63.8104,
+   "over20": 145,
+   "over40": 12,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "preLong-150@1",
+  "phase": "sale",
+  "n": 4,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 29.3019,
+   "p95": 36.307,
+   "p99": 36.307,
+   "max": 36.307,
+   "over20": 4,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 29.917,
+   "p95": 35.6923,
+   "p99": 35.6923,
+   "max": 35.6923,
+   "over20": 4,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "preLong-150@1",
+  "phase": "closing",
+  "n": 4,
+  "higher": [],
+  "control": {
+   "p50": 23.4091,
+   "p95": 34.7771,
+   "p99": 34.7771,
+   "max": 34.7771,
+   "over20": 3,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 19.3316,
+   "p95": 33.6181,
+   "p99": 33.6181,
+   "max": 33.6181,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-8@1",
+  "phase": "all",
+  "n": 222,
+  "higher": [
+   "p50",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 9.281,
+   "p95": 41.1227,
+   "p99": 47.8821,
+   "max": 59.9455,
+   "over20": 33,
+   "over40": 12,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 9.4439,
+   "p95": 38.7157,
+   "p99": 50.0866,
+   "max": 62.8458,
+   "over20": 26,
+   "over40": 9,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-8@1",
+  "phase": "entry",
+  "n": 1,
+  "higher": [],
+  "control": {
+   "p50": 19.8318,
+   "p95": 19.8318,
+   "p99": 19.8318,
+   "max": 19.8318,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 16.583,
+   "p95": 16.583,
+   "p99": 16.583,
+   "max": 16.583,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-8@1",
+  "phase": "held",
+  "n": 90,
+  "higher": [
+   "p95",
+   "over40"
+  ],
+  "control": {
+   "p50": 7.1936,
+   "p95": 33.8838,
+   "p99": 46.5782,
+   "max": 46.5782,
+   "over20": 9,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 6.7761,
+   "p95": 38.8833,
+   "p99": 45.4367,
+   "max": 45.4367,
+   "over20": 8,
+   "over40": 4,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-8@1",
+  "phase": "sale",
+  "n": 1,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 13.454,
+   "p95": 13.454,
+   "p99": 13.454,
+   "max": 13.454,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 14.1889,
+   "p95": 14.1889,
+   "p99": 14.1889,
+   "max": 14.1889,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-8@1",
+  "phase": "closing",
+  "n": 1,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 9.1467,
+   "p95": 9.1467,
+   "p99": 9.1467,
+   "max": 9.1467,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 11.5739,
+   "p95": 11.5739,
+   "p99": 11.5739,
+   "max": 11.5739,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-150@1",
+  "phase": "all",
+  "n": 222,
+  "higher": [
+   "p50",
+   "p99"
+  ],
+  "control": {
+   "p50": 12.4476,
+   "p95": 46.8892,
+   "p99": 60.8752,
+   "max": 85.4852,
+   "over20": 61,
+   "over40": 18,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 13.5133,
+   "p95": 39.9771,
+   "p99": 62.8099,
+   "max": 74.7566,
+   "over20": 59,
+   "over40": 11,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-150@1",
+  "phase": "entry",
+  "n": 1,
+  "higher": [],
+  "control": {
+   "p50": 17.4875,
+   "p95": 17.4875,
+   "p99": 17.4875,
+   "max": 17.4875,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 15.0507,
+   "p95": 15.0507,
+   "p99": 15.0507,
+   "max": 15.0507,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-150@1",
+  "phase": "held",
+  "n": 90,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 5.829,
+   "p95": 32.6158,
+   "p99": 57.3063,
+   "max": 57.3063,
+   "over20": 12,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 5.9963,
+   "p95": 32.684,
+   "p99": 74.7566,
+   "max": 74.7566,
+   "over20": 11,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-150@1",
+  "phase": "sale",
+  "n": 1,
+  "higher": [],
+  "control": {
+   "p50": 11.4985,
+   "p95": 11.4985,
+   "p99": 11.4985,
+   "max": 11.4985,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 11.015,
+   "p95": 11.015,
+   "p99": 11.015,
+   "max": 11.015,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-150@1",
+  "phase": "closing",
+  "n": 1,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 31.9463,
+   "p95": 31.9463,
+   "p99": 31.9463,
+   "max": 31.9463,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 33.2363,
+   "p95": 33.2363,
+   "p99": 33.2363,
+   "max": 33.2363,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-8@5",
+  "phase": "all",
+  "n": 1110,
+  "higher": [
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 2.6774,
+   "p95": 18.4891,
+   "p99": 39.7214,
+   "max": 72.0193,
+   "over20": 52,
+   "over40": 11,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 2.6631,
+   "p95": 18.1262,
+   "p99": 39.9031,
+   "max": 74.0187,
+   "over20": 44,
+   "over40": 11,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-8@5",
+  "phase": "entry",
+  "n": 1,
+  "higher": [],
+  "control": {
+   "p50": 14.7032,
+   "p95": 14.7032,
+   "p99": 14.7032,
+   "max": 14.7032,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 12.8103,
+   "p95": 12.8103,
+   "p99": 12.8103,
+   "max": 12.8103,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-8@5",
+  "phase": "held",
+  "n": 450,
+  "higher": [
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 2.056,
+   "p95": 12.6158,
+   "p99": 25.5098,
+   "max": 34.3889,
+   "over20": 7,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 2.0369,
+   "p95": 10.5679,
+   "p99": 29.1073,
+   "max": 74.0187,
+   "over20": 7,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-8@5",
+  "phase": "sale",
+  "n": 1,
+  "higher": [],
+  "control": {
+   "p50": 27.0306,
+   "p95": 27.0306,
+   "p99": 27.0306,
+   "max": 27.0306,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 22.514,
+   "p95": 22.514,
+   "p99": 22.514,
+   "max": 22.514,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-8@5",
+  "phase": "closing",
+  "n": 1,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 28.7807,
+   "p95": 28.7807,
+   "p99": 28.7807,
+   "max": 28.7807,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 35.3491,
+   "p95": 35.3491,
+   "p99": 35.3491,
+   "max": 35.3491,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-150@5",
+  "phase": "all",
+  "n": 1110,
+  "higher": [
+   "max"
+  ],
+  "control": {
+   "p50": 4.0163,
+   "p95": 20.2546,
+   "p99": 43.3764,
+   "max": 123.0097,
+   "over20": 58,
+   "over40": 17,
+   "over100": 2,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 3.9397,
+   "p95": 20.0057,
+   "p99": 42.2807,
+   "max": 161.7134,
+   "over20": 56,
+   "over40": 15,
+   "over100": 1,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-150@5",
+  "phase": "entry",
+  "n": 1,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 20.1481,
+   "p95": 20.1481,
+   "p99": 20.1481,
+   "max": 20.1481,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 21.8194,
+   "p95": 21.8194,
+   "p99": 21.8194,
+   "max": 21.8194,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-150@5",
+  "phase": "held",
+  "n": 450,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20",
+   "over40",
+   "over100"
+  ],
+  "control": {
+   "p50": 5.3888,
+   "p95": 23.0849,
+   "p99": 42.731,
+   "max": 72.586,
+   "over20": 27,
+   "over40": 7,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 5.458,
+   "p95": 23.1557,
+   "p99": 44.2419,
+   "max": 161.7134,
+   "over20": 28,
+   "over40": 8,
+   "over100": 1,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-150@5",
+  "phase": "sale",
+  "n": 1,
+  "higher": [],
+  "control": {
+   "p50": 16.4077,
+   "p95": 16.4077,
+   "p99": 16.4077,
+   "max": 16.4077,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 14.5127,
+   "p95": 14.5127,
+   "p99": 14.5127,
+   "max": 14.5127,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "normal-150@5",
+  "phase": "closing",
+  "n": 1,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 22.77,
+   "p95": 22.77,
+   "p99": 22.77,
+   "max": 22.77,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 23.0122,
+   "p95": 23.0122,
+   "p99": 23.0122,
+   "max": 23.0122,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "cpu-150@1",
+  "phase": "all",
+  "n": 888,
+  "higher": [
+   "p95",
+   "p99",
+   "max",
+   "over40",
+   "over100"
+  ],
+  "control": {
+   "p50": 23.542,
+   "p95": 58.2006,
+   "p99": 75.2387,
+   "max": 97.9129,
+   "over20": 557,
+   "over40": 148,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 23.5272,
+   "p95": 59.4691,
+   "p99": 79.001,
+   "max": 121.4694,
+   "over20": 553,
+   "over40": 152,
+   "over100": 2,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "cpu-150@1",
+  "phase": "entry",
+  "n": 4,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20",
+   "over100"
+  ],
+  "control": {
+   "p50": 19.3225,
+   "p95": 60.9618,
+   "p99": 60.9618,
+   "max": 60.9618,
+   "over20": 2,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 22.2786,
+   "p95": 121.4694,
+   "p99": 121.4694,
+   "max": 121.4694,
+   "over20": 3,
+   "over40": 1,
+   "over100": 1,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "cpu-150@1",
+  "phase": "held",
+  "n": 360,
+  "higher": [
+   "p95",
+   "p99",
+   "max",
+   "over40",
+   "over100"
+  ],
+  "control": {
+   "p50": 19.5276,
+   "p95": 51.8492,
+   "p99": 65.5307,
+   "max": 76.8945,
+   "over20": 173,
+   "over40": 32,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 19.1142,
+   "p95": 53.6788,
+   "p99": 72.156,
+   "max": 121.4694,
+   "over20": 171,
+   "over40": 48,
+   "over100": 1,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "cpu-150@1",
+  "phase": "sale",
+  "n": 4,
+  "higher": [
+   "over40"
+  ],
+  "control": {
+   "p50": 52.7484,
+   "p95": 68.6978,
+   "p99": 68.6978,
+   "max": 68.6978,
+   "over20": 4,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 45.4112,
+   "p95": 57.6198,
+   "p99": 57.6198,
+   "max": 57.6198,
+   "over20": 4,
+   "over40": 4,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "cpu-150@1",
+  "phase": "closing",
+  "n": 4,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 23.0747,
+   "p95": 54.7545,
+   "p99": 54.7545,
+   "max": 54.7545,
+   "over20": 3,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 25.0389,
+   "p95": 34.9728,
+   "p99": 34.9728,
+   "max": 34.9728,
+   "over20": 3,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "rich-150@1",
+  "phase": "all",
+  "n": 444,
+  "higher": [
+   "p50",
+   "over20",
+   "over40"
+  ],
+  "control": {
+   "p50": 16.6991,
+   "p95": 55.3672,
+   "p99": 75.2175,
+   "max": 121.0796,
+   "over20": 173,
+   "over40": 48,
+   "over100": 1,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 16.7587,
+   "p95": 53.356,
+   "p99": 68.7004,
+   "max": 102.3551,
+   "over20": 177,
+   "over40": 50,
+   "over100": 1,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "rich-150@1",
+  "phase": "entry",
+  "n": 2,
+  "higher": [
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 39.5976,
+   "p95": 41.8155,
+   "p99": 41.8155,
+   "max": 41.8155,
+   "over20": 2,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 29.2956,
+   "p95": 56.916,
+   "p99": 56.916,
+   "max": 56.916,
+   "over20": 2,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "rich-150@1",
+  "phase": "held",
+  "n": 180,
+  "higher": [
+   "p50",
+   "over20"
+  ],
+  "control": {
+   "p50": 14.4351,
+   "p95": 50.3438,
+   "p99": 66.9797,
+   "max": 121.0796,
+   "over20": 56,
+   "over40": 19,
+   "over100": 1,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 14.7688,
+   "p95": 47.1055,
+   "p99": 64.6127,
+   "max": 68.7004,
+   "over20": 60,
+   "over40": 13,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "rich-150@1",
+  "phase": "sale",
+  "n": 2,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 22.7653,
+   "p95": 34.9826,
+   "p99": 34.9826,
+   "max": 34.9826,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 24.9165,
+   "p95": 52.2954,
+   "p99": 52.2954,
+   "max": 52.2954,
+   "over20": 2,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "rich-150@1",
+  "phase": "closing",
+  "n": 2,
+  "higher": [
+   "p95",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 25.5789,
+   "p95": 31.9375,
+   "p99": 31.9375,
+   "max": 31.9375,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 22.7199,
+   "p95": 49.8761,
+   "p99": 49.8761,
+   "max": 49.8761,
+   "over20": 2,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "rich-150@2",
+  "phase": "all",
+  "n": 888,
+  "higher": [
+   "p95",
+   "p99",
+   "max",
+   "over100",
+   "over200"
+  ],
+  "control": {
+   "p50": 11.3584,
+   "p95": 52.295,
+   "p99": 93.3386,
+   "max": 141.6465,
+   "over20": 236,
+   "over40": 75,
+   "over100": 6,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 11.3558,
+   "p95": 55.5092,
+   "p99": 103.4042,
+   "max": 234.0918,
+   "over20": 235,
+   "over40": 75,
+   "over100": 9,
+   "over200": 1
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "rich-150@2",
+  "phase": "entry",
+  "n": 2,
+  "higher": [
+   "p50",
+   "over20"
+  ],
+  "control": {
+   "p50": 17.9997,
+   "p95": 76.6027,
+   "p99": 76.6027,
+   "max": 76.6027,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 28.5339,
+   "p95": 44.054,
+   "p99": 44.054,
+   "max": 44.054,
+   "over20": 2,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "rich-150@2",
+  "phase": "held",
+  "n": 360,
+  "higher": [
+   "over40"
+  ],
+  "control": {
+   "p50": 9.0394,
+   "p95": 35.0557,
+   "p99": 60.735,
+   "max": 117.9989,
+   "over20": 60,
+   "over40": 14,
+   "over100": 1,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 9.0185,
+   "p95": 33.4313,
+   "p99": 59.3807,
+   "max": 71.1852,
+   "over20": 58,
+   "over40": 15,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "rich-150@2",
+  "phase": "sale",
+  "n": 2,
+  "higher": [],
+  "control": {
+   "p50": 15.3979,
+   "p95": 55.5538,
+   "p99": 55.5538,
+   "max": 55.5538,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 14.9197,
+   "p95": 45.4408,
+   "p99": 45.4408,
+   "max": 45.4408,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "rich-150@2",
+  "phase": "closing",
+  "n": 2,
+  "higher": [
+   "p50",
+   "over20"
+  ],
+  "control": {
+   "p50": 15.3391,
+   "p95": 45.5341,
+   "p99": 45.5341,
+   "max": 45.5341,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 21.2997,
+   "p95": 25.7444,
+   "p99": 25.7444,
+   "max": 25.7444,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "packed-150@2",
+  "phase": "all",
+  "n": 888,
+  "higher": [
+   "p50",
+   "p99",
+   "max",
+   "over20",
+   "over100"
+  ],
+  "control": {
+   "p50": 10.7306,
+   "p95": 45.0815,
+   "p99": 68.8324,
+   "max": 84.5835,
+   "over20": 216,
+   "over40": 58,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 10.826,
+   "p95": 43.4624,
+   "p99": 70.8961,
+   "max": 132.4919,
+   "over20": 234,
+   "over40": 53,
+   "over100": 1,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "packed-150@2",
+  "phase": "entry",
+  "n": 2,
+  "higher": [
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 54.4443,
+   "p95": 80.0753,
+   "p99": 80.0753,
+   "max": 80.0753,
+   "over20": 2,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 30.167,
+   "p95": 91.7592,
+   "p99": 91.7592,
+   "max": 91.7592,
+   "over20": 2,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "packed-150@2",
+  "phase": "held",
+  "n": 360,
+  "higher": [
+   "max",
+   "over20"
+  ],
+  "control": {
+   "p50": 10.0753,
+   "p95": 40.3103,
+   "p99": 66.1924,
+   "max": 84.5835,
+   "over20": 70,
+   "over40": 19,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 9.991,
+   "p95": 39.5161,
+   "p99": 61.5508,
+   "max": 91.7592,
+   "over20": 76,
+   "over40": 18,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "packed-150@2",
+  "phase": "sale",
+  "n": 2,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 21.8455,
+   "p95": 27.2431,
+   "p99": 27.2431,
+   "max": 27.2431,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 22.163,
+   "p95": 30.6865,
+   "p99": 30.6865,
+   "max": 30.6865,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "packed-150@2",
+  "phase": "closing",
+  "n": 2,
+  "higher": [
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 16.1623,
+   "p95": 45.0815,
+   "p99": 45.0815,
+   "max": 45.0815,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 12.7202,
+   "p95": 46.6683,
+   "p99": 46.6683,
+   "max": 46.6683,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "packedflat-150@5",
+  "phase": "all",
+  "n": 2220,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 3.0078,
+   "p95": 16.0716,
+   "p99": 32.942,
+   "max": 58.6118,
+   "over20": 68,
+   "over40": 15,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 3.011,
+   "p95": 15.7215,
+   "p99": 31.8483,
+   "max": 58.1129,
+   "over20": 61,
+   "over40": 9,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "packedflat-150@5",
+  "phase": "entry",
+  "n": 2,
+  "higher": [],
+  "control": {
+   "p50": 15.309,
+   "p95": 24.0437,
+   "p99": 24.0437,
+   "max": 24.0437,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 14.9897,
+   "p95": 16.0913,
+   "p99": 16.0913,
+   "max": 16.0913,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "packedflat-150@5",
+  "phase": "held",
+  "n": 900,
+  "higher": [],
+  "control": {
+   "p50": 3.02,
+   "p95": 14.0952,
+   "p99": 23.9245,
+   "max": 51.978,
+   "over20": 17,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 2.988,
+   "p95": 13.9891,
+   "p99": 21.7983,
+   "max": 39.8546,
+   "over20": 14,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "packedflat-150@5",
+  "phase": "sale",
+  "n": 2,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 12.3634,
+   "p95": 38.3947,
+   "p99": 38.3947,
+   "max": 38.3947,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 12.8598,
+   "p95": 36.4886,
+   "p99": 36.4886,
+   "max": 36.4886,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "packedflat-150@5",
+  "phase": "closing",
+  "n": 2,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 18.0696,
+   "p95": 47.3947,
+   "p99": 47.3947,
+   "max": 47.3947,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 18.3783,
+   "p95": 36.0424,
+   "p99": 36.0424,
+   "max": 36.0424,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "packedflat-8@1",
+  "phase": "all",
+  "n": 444,
+  "higher": [
+   "p50",
+   "max"
+  ],
+  "control": {
+   "p50": 9.4481,
+   "p95": 36.1271,
+   "p99": 55.0438,
+   "max": 71.099,
+   "over20": 63,
+   "over40": 15,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 9.4624,
+   "p95": 33.9718,
+   "p99": 52.6407,
+   "max": 82.6381,
+   "over20": 59,
+   "over40": 10,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "packedflat-8@1",
+  "phase": "entry",
+  "n": 2,
+  "higher": [],
+  "control": {
+   "p50": 14.0475,
+   "p95": 18.0247,
+   "p99": 18.0247,
+   "max": 18.0247,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 12.3814,
+   "p95": 17.1387,
+   "p99": 17.1387,
+   "max": 17.1387,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "packedflat-8@1",
+  "phase": "held",
+  "n": 180,
+  "higher": [
+   "p50",
+   "over20"
+  ],
+  "control": {
+   "p50": 8.6814,
+   "p95": 35.0768,
+   "p99": 45.9989,
+   "max": 55.0438,
+   "over20": 20,
+   "over40": 4,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 8.7507,
+   "p95": 34.9392,
+   "p99": 43.6208,
+   "max": 52.3074,
+   "over20": 24,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "packedflat-8@1",
+  "phase": "sale",
+  "n": 2,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 10.9369,
+   "p95": 71.099,
+   "p99": 71.099,
+   "max": 71.099,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 11.6617,
+   "p95": 82.6381,
+   "p99": 82.6381,
+   "max": 82.6381,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "packedflat-8@1",
+  "phase": "closing",
+  "n": 2,
+  "higher": [],
+  "control": {
+   "p50": 22.2745,
+   "p95": 22.3853,
+   "p99": 22.3853,
+   "max": 22.3853,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 15.2617,
+   "p95": 21.5893,
+   "p99": 21.5893,
+   "max": 21.5893,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "exit8-8@1",
+  "phase": "all",
+  "n": 1776,
+  "higher": [
+   "p50",
+   "over40"
+  ],
+  "control": {
+   "p50": 10.0185,
+   "p95": 35.654,
+   "p99": 50.4235,
+   "max": 92.2729,
+   "over20": 296,
+   "over40": 63,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 10.1977,
+   "p95": 35.1073,
+   "p99": 50.1958,
+   "max": 91.6158,
+   "over20": 291,
+   "over40": 66,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "exit8-8@1",
+  "phase": "entry",
+  "n": 8,
+  "higher": [],
+  "control": {
+   "p50": 16.8955,
+   "p95": 55.2143,
+   "p99": 55.2143,
+   "max": 55.2143,
+   "over20": 4,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 12.6229,
+   "p95": 38.4229,
+   "p99": 38.4229,
+   "max": 38.4229,
+   "over20": 4,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "exit8-8@1",
+  "phase": "held",
+  "n": 720,
+  "higher": [
+   "p50",
+   "max"
+  ],
+  "control": {
+   "p50": 9.8721,
+   "p95": 36.4855,
+   "p99": 49.2814,
+   "max": 59.8576,
+   "over20": 125,
+   "over40": 23,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 10.027,
+   "p95": 32.9449,
+   "p99": 47.2693,
+   "max": 91.6158,
+   "over20": 111,
+   "over40": 19,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "exit8-8@1",
+  "phase": "sale",
+  "n": 8,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 29.6851,
+   "p95": 92.2729,
+   "p99": 92.2729,
+   "max": 92.2729,
+   "over20": 7,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 30.4138,
+   "p95": 47.748,
+   "p99": 47.748,
+   "max": 47.748,
+   "over20": 7,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "exit8-8@1",
+  "phase": "closing",
+  "n": 8,
+  "higher": [],
+  "control": {
+   "p50": 9.5936,
+   "p95": 40.3258,
+   "p99": 40.3258,
+   "max": 40.3258,
+   "over20": 2,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 9.5374,
+   "p95": 32.3142,
+   "p99": 32.3142,
+   "max": 32.3142,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-150@5",
+  "phase": "all",
+  "n": 1110,
+  "higher": [
+   "p95",
+   "p99",
+   "max",
+   "over20",
+   "over40",
+   "over100",
+   "over200"
+  ],
+  "control": {
+   "p50": 4.6421,
+   "p95": 22.9433,
+   "p99": 47.0026,
+   "max": 83.339,
+   "over20": 80,
+   "over40": 22,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 4.524,
+   "p95": 24.3419,
+   "p99": 49.1682,
+   "max": 239.0976,
+   "over20": 88,
+   "over40": 25,
+   "over100": 1,
+   "over200": 1
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-150@5",
+  "phase": "entry",
+  "n": 1,
+  "higher": [],
+  "control": {
+   "p50": 83.339,
+   "p95": 83.339,
+   "p99": 83.339,
+   "max": 83.339,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 46.5326,
+   "p95": 46.5326,
+   "p99": 46.5326,
+   "max": 46.5326,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-150@5",
+  "phase": "held",
+  "n": 450,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "over40"
+  ],
+  "control": {
+   "p50": 3.4494,
+   "p95": 16.5369,
+   "p99": 39.9591,
+   "max": 83.339,
+   "over20": 17,
+   "over40": 4,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 3.5552,
+   "p95": 17.6556,
+   "p99": 40.6735,
+   "max": 50.331,
+   "over20": 14,
+   "over40": 7,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-150@5",
+  "phase": "sale",
+  "n": 1,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 16.6743,
+   "p95": 16.6743,
+   "p99": 16.6743,
+   "max": 16.6743,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 18.6554,
+   "p95": 18.6554,
+   "p99": 18.6554,
+   "max": 18.6554,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-150@5",
+  "phase": "closing",
+  "n": 1,
+  "higher": [],
+  "control": {
+   "p50": 18.739,
+   "p95": 18.739,
+   "p99": 18.739,
+   "max": 18.739,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 14.8071,
+   "p95": 14.8071,
+   "p99": 14.8071,
+   "max": 14.8071,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-8@5",
+  "phase": "all",
+  "n": 1110,
+  "higher": [
+   "p50",
+   "p99",
+   "over20",
+   "over40"
+  ],
+  "control": {
+   "p50": 3.5208,
+   "p95": 18.9664,
+   "p99": 34.8777,
+   "max": 61.6441,
+   "over20": 47,
+   "over40": 6,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 3.5621,
+   "p95": 18.8824,
+   "p99": 36.7049,
+   "max": 50.7481,
+   "over20": 49,
+   "over40": 8,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-8@5",
+  "phase": "entry",
+  "n": 1,
+  "higher": [],
+  "control": {
+   "p50": 58.0051,
+   "p95": 58.0051,
+   "p99": 58.0051,
+   "max": 58.0051,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 47.8965,
+   "p95": 47.8965,
+   "p99": 47.8965,
+   "max": 47.8965,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-8@5",
+  "phase": "held",
+  "n": 450,
+  "higher": [
+   "p95",
+   "over20"
+  ],
+  "control": {
+   "p50": 4.3003,
+   "p95": 17.7551,
+   "p99": 42.3021,
+   "max": 61.6441,
+   "over20": 17,
+   "over40": 5,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 4.2973,
+   "p95": 19.8324,
+   "p99": 42.2618,
+   "max": 49.1502,
+   "over20": 22,
+   "over40": 5,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-8@5",
+  "phase": "sale",
+  "n": 1,
+  "higher": [],
+  "control": {
+   "p50": 25.3968,
+   "p95": 25.3968,
+   "p99": 25.3968,
+   "max": 25.3968,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 23.2773,
+   "p95": 23.2773,
+   "p99": 23.2773,
+   "max": 23.2773,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-8@5",
+  "phase": "closing",
+  "n": 1,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 34.8777,
+   "p95": 34.8777,
+   "p99": 34.8777,
+   "max": 34.8777,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 36.509,
+   "p95": 36.509,
+   "p99": 36.509,
+   "max": 36.509,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-150@1",
+  "phase": "all",
+  "n": 222,
+  "higher": [
+   "p95",
+   "max",
+   "over20",
+   "over40"
+  ],
+  "control": {
+   "p50": 9.019,
+   "p95": 30.7123,
+   "p99": 50.5168,
+   "max": 56.3234,
+   "over20": 28,
+   "over40": 7,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 9.0189,
+   "p95": 33.8574,
+   "p99": 48.8687,
+   "max": 77.6391,
+   "over20": 32,
+   "over40": 8,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-150@1",
+  "phase": "entry",
+  "n": 1,
+  "higher": [],
+  "control": {
+   "p50": 42.6429,
+   "p95": 42.6429,
+   "p99": 42.6429,
+   "max": 42.6429,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 40.6273,
+   "p95": 40.6273,
+   "p99": 40.6273,
+   "max": 40.6273,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-150@1",
+  "phase": "held",
+  "n": 90,
+  "higher": [
+   "p95",
+   "over40"
+  ],
+  "control": {
+   "p50": 7.3137,
+   "p95": 31.9248,
+   "p99": 51.3154,
+   "max": 51.3154,
+   "over20": 15,
+   "over40": 4,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 6.9772,
+   "p95": 40.6273,
+   "p99": 44.6022,
+   "max": 44.6022,
+   "over20": 15,
+   "over40": 5,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-150@1",
+  "phase": "sale",
+  "n": 1,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 34.8911,
+   "p95": 34.8911,
+   "p99": 34.8911,
+   "max": 34.8911,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 77.6391,
+   "p95": 77.6391,
+   "p99": 77.6391,
+   "max": 77.6391,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-150@1",
+  "phase": "closing",
+  "n": 1,
+  "higher": [],
+  "control": {
+   "p50": 18.7607,
+   "p95": 18.7607,
+   "p99": 18.7607,
+   "max": 18.7607,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 16.9891,
+   "p95": 16.9891,
+   "p99": 16.9891,
+   "max": 16.9891,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-8@1",
+  "phase": "all",
+  "n": 222,
+  "higher": [
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 8.1234,
+   "p95": 31.8337,
+   "p99": 48.7344,
+   "max": 56.6651,
+   "over20": 27,
+   "over40": 7,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 8.0525,
+   "p95": 29.8264,
+   "p99": 52.3021,
+   "max": 70.8351,
+   "over20": 21,
+   "over40": 8,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-8@1",
+  "phase": "entry",
+  "n": 1,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 11.6049,
+   "p95": 11.6049,
+   "p99": 11.6049,
+   "max": 11.6049,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 15.7506,
+   "p95": 15.7506,
+   "p99": 15.7506,
+   "max": 15.7506,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-8@1",
+  "phase": "held",
+  "n": 90,
+  "higher": [
+   "p50",
+   "over40"
+  ],
+  "control": {
+   "p50": 5.983,
+   "p95": 23.2282,
+   "p99": 44.789,
+   "max": 44.789,
+   "over20": 5,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 6.0095,
+   "p95": 18.9187,
+   "p99": 43.1449,
+   "max": 43.1449,
+   "over20": 4,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-8@1",
+  "phase": "sale",
+  "n": 1,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 28.3566,
+   "p95": 28.3566,
+   "p99": 28.3566,
+   "max": 28.3566,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 70.8351,
+   "p95": 70.8351,
+   "p99": 70.8351,
+   "max": 70.8351,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paired",
+  "group": "opposite-8@1",
+  "phase": "closing",
+  "n": 1,
+  "higher": [],
+  "control": {
+   "p50": 9.2797,
+   "p95": 9.2797,
+   "p99": 9.2797,
+   "max": 9.2797,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 7.7383,
+   "p95": 7.7383,
+   "p99": 7.7383,
+   "max": 7.7383,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Control",
+  "group": "sameOld-8@1",
+  "phase": "all",
+  "n": 1776,
+  "higher": [
+   "over20"
+  ],
+  "control": {
+   "p50": 22.9351,
+   "p95": 43.2779,
+   "p99": 54.938,
+   "max": 128.0705,
+   "over20": 1167,
+   "over40": 134,
+   "over100": 2,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 22.6974,
+   "p95": 41.6733,
+   "p99": 52.2128,
+   "max": 86.3686,
+   "over20": 1197,
+   "over40": 118,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Control",
+  "group": "sameOld-8@1",
+  "phase": "entry",
+  "n": 8,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 35.8685,
+   "p95": 54.2577,
+   "p99": 54.2577,
+   "max": 54.2577,
+   "over20": 8,
+   "over40": 4,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 38.7284,
+   "p95": 86.3686,
+   "p99": 86.3686,
+   "max": 86.3686,
+   "over20": 8,
+   "over40": 4,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Control",
+  "group": "sameOld-8@1",
+  "phase": "held",
+  "n": 720,
+  "higher": [],
+  "control": {
+   "p50": 21.0592,
+   "p95": 42.9533,
+   "p99": 54.2577,
+   "max": 104.5291,
+   "over20": 393,
+   "over40": 55,
+   "over100": 1,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 20.4678,
+   "p95": 38.9152,
+   "p99": 51.0551,
+   "max": 86.3686,
+   "over20": 382,
+   "over40": 32,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Control",
+  "group": "sameOld-8@1",
+  "phase": "sale",
+  "n": 8,
+  "higher": [
+   "p95",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 36.104,
+   "p95": 45.0966,
+   "p99": 45.0966,
+   "max": 45.0966,
+   "over20": 8,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 31.6783,
+   "p95": 58.6456,
+   "p99": 58.6456,
+   "max": 58.6456,
+   "over20": 8,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Control",
+  "group": "sameOld-8@1",
+  "phase": "closing",
+  "n": 8,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 33.8723,
+   "p95": 47.3736,
+   "p99": 47.3736,
+   "max": 47.3736,
+   "over20": 8,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 34.9374,
+   "p95": 48.837,
+   "p99": 48.837,
+   "max": 48.837,
+   "over20": 8,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Control",
+  "group": "sameNew-8@1",
+  "phase": "all",
+  "n": 1776,
+  "higher": [
+   "p50",
+   "max"
+  ],
+  "control": {
+   "p50": 22.916,
+   "p95": 46.3243,
+   "p99": 63.4533,
+   "max": 77.9631,
+   "over20": 1188,
+   "over40": 184,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 22.9192,
+   "p95": 45.5777,
+   "p99": 59.4746,
+   "max": 91.9103,
+   "over20": 1185,
+   "over40": 167,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Control",
+  "group": "sameNew-8@1",
+  "phase": "entry",
+  "n": 8,
+  "higher": [],
+  "control": {
+   "p50": 61.3375,
+   "p95": 67.4712,
+   "p99": 67.4712,
+   "max": 67.4712,
+   "over20": 8,
+   "over40": 5,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 43.2341,
+   "p95": 67.1874,
+   "p99": 67.1874,
+   "max": 67.1874,
+   "over20": 8,
+   "over40": 5,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Control",
+  "group": "sameNew-8@1",
+  "phase": "held",
+  "n": 720,
+  "higher": [
+   "p50",
+   "max",
+   "over20"
+  ],
+  "control": {
+   "p50": 21.167,
+   "p95": 43.7307,
+   "p99": 63.4533,
+   "max": 70.2476,
+   "over20": 415,
+   "over40": 55,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 21.4116,
+   "p95": 43.4477,
+   "p99": 59.8544,
+   "max": 71.949,
+   "over20": 421,
+   "over40": 54,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Control",
+  "group": "sameNew-8@1",
+  "phase": "sale",
+  "n": 8,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 40.9838,
+   "p95": 72.5209,
+   "p99": 72.5209,
+   "max": 72.5209,
+   "over20": 8,
+   "over40": 5,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 42.7947,
+   "p95": 68.5175,
+   "p99": 68.5175,
+   "max": 68.5175,
+   "over20": 8,
+   "over40": 5,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Control",
+  "group": "sameNew-8@1",
+  "phase": "closing",
+  "n": 8,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 29.7862,
+   "p95": 52.0467,
+   "p99": 52.0467,
+   "max": 52.0467,
+   "over20": 8,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 30.1495,
+   "p95": 91.9103,
+   "p99": 91.9103,
+   "max": 91.9103,
+   "over20": 8,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "stages",
+  "phase": "launch",
+  "n": 2,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 844.682,
+   "p95": 1053.8033,
+   "p99": 1053.8033,
+   "max": 1053.8033,
+   "over20": 2,
+   "over40": 2,
+   "over100": 2,
+   "over200": 2
+  },
+  "candidate": {
+   "p50": 982.1041,
+   "p95": 1045.7116,
+   "p99": 1045.7116,
+   "max": 1045.7116,
+   "over20": 2,
+   "over40": 2,
+   "over100": 2,
+   "over200": 2
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "stages",
+  "phase": "send",
+  "n": 98,
+  "higher": [],
+  "control": {
+   "p50": 0.2558,
+   "p95": 0.4714,
+   "p99": 0.8321,
+   "max": 0.8321,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 0.2349,
+   "p95": 0.3853,
+   "p99": 0.4558,
+   "max": 0.4558,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "stages",
+  "phase": "firstCommit",
+  "n": 2,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 281.0045,
+   "p95": 383.0911,
+   "p99": 383.0911,
+   "max": 383.0911,
+   "over20": 2,
+   "over40": 2,
+   "over100": 2,
+   "over200": 2
+  },
+  "candidate": {
+   "p50": 311.8696,
+   "p95": 359.6474,
+   "p99": 359.6474,
+   "max": 359.6474,
+   "over20": 2,
+   "over40": 2,
+   "over100": 2,
+   "over200": 2
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "stages",
+  "phase": "commit",
+  "n": 98,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20",
+   "over40",
+   "over100",
+   "over200"
+  ],
+  "control": {
+   "p50": 14.2563,
+   "p95": 76.2354,
+   "p99": 383.0911,
+   "max": 383.0911,
+   "over20": 38,
+   "over40": 22,
+   "over100": 3,
+   "over200": 2
+  },
+  "candidate": {
+   "p50": 16.3249,
+   "p95": 145.2048,
+   "p99": 524.1207,
+   "max": 524.1207,
+   "over20": 41,
+   "over40": 26,
+   "over100": 8,
+   "over200": 4
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "stages",
+  "phase": "first",
+  "n": 2,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 112.8375,
+   "p95": 126.9525,
+   "p99": 126.9525,
+   "max": 126.9525,
+   "over20": 2,
+   "over40": 2,
+   "over100": 2,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 118.6447,
+   "p95": 136.234,
+   "p99": 136.234,
+   "max": 136.234,
+   "over20": 2,
+   "over40": 2,
+   "over100": 2,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "stages",
+  "phase": "second",
+  "n": 2,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 50.6403,
+   "p95": 79.7565,
+   "p99": 79.7565,
+   "max": 79.7565,
+   "over20": 2,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 65.4587,
+   "p95": 87.5957,
+   "p99": 87.5957,
+   "max": 87.5957,
+   "over20": 2,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "stages",
+  "phase": "firstTwo",
+  "n": 2,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 163.4778,
+   "p95": 206.709,
+   "p99": 206.709,
+   "max": 206.709,
+   "over20": 2,
+   "over40": 2,
+   "over100": 2,
+   "over200": 1
+  },
+  "candidate": {
+   "p50": 184.1034,
+   "p95": 223.8297,
+   "p99": 223.8297,
+   "max": 223.8297,
+   "over20": 2,
+   "over40": 2,
+   "over100": 2,
+   "over200": 1
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "stages",
+  "phase": "entry",
+  "n": 2,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 44.5285,
+   "p95": 56.6369,
+   "p99": 56.6369,
+   "max": 56.6369,
+   "over20": 2,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 44.789,
+   "p95": 49.041,
+   "p99": 49.041,
+   "max": 49.041,
+   "over20": 2,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "stages",
+  "phase": "held",
+  "n": 40,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20",
+   "over40",
+   "over100",
+   "over200"
+  ],
+  "control": {
+   "p50": 11.94,
+   "p95": 47.4907,
+   "p99": 56.6369,
+   "max": 56.6369,
+   "over20": 12,
+   "over40": 5,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 12.5754,
+   "p95": 59.46,
+   "p99": 460.722,
+   "max": 460.722,
+   "over20": 16,
+   "over40": 9,
+   "over100": 1,
+   "over200": 1
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "stages",
+  "phase": "all",
+  "n": 98,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20",
+   "over40",
+   "over100",
+   "over200"
+  ],
+  "control": {
+   "p50": 12.3914,
+   "p95": 65.5329,
+   "p99": 126.9525,
+   "max": 126.9525,
+   "over20": 34,
+   "over40": 18,
+   "over100": 2,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 13.7512,
+   "p95": 76.3178,
+   "p99": 460.722,
+   "max": 460.722,
+   "over20": 36,
+   "over40": 23,
+   "over100": 3,
+   "over200": 1
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "cpuTrace",
+  "phase": "launch",
+  "n": 2,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 354.7753,
+   "p95": 374.134,
+   "p99": 374.134,
+   "max": 374.134,
+   "over20": 2,
+   "over40": 2,
+   "over100": 2,
+   "over200": 2
+  },
+  "candidate": {
+   "p50": 361.3315,
+   "p95": 364.6829,
+   "p99": 364.6829,
+   "max": 364.6829,
+   "over20": 2,
+   "over40": 2,
+   "over100": 2,
+   "over200": 2
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "cpuTrace",
+  "phase": "send",
+  "n": 98,
+  "higher": [],
+  "control": {
+   "p50": 0.0392,
+   "p95": 0.1648,
+   "p99": 1.0015,
+   "max": 1.0015,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 0.033,
+   "p95": 0.1294,
+   "p99": 0.8219,
+   "max": 0.8219,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "cpuTrace",
+  "phase": "firstCommit",
+  "n": 2,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20"
+  ],
+  "control": {
+   "p50": 17.5768,
+   "p95": 23.9547,
+   "p99": 23.9547,
+   "max": 23.9547,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 20.5473,
+   "p95": 29.3407,
+   "p99": 29.3407,
+   "max": 29.3407,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "cpuTrace",
+  "phase": "commit",
+  "n": 98,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 2.32,
+   "p95": 20.6808,
+   "p99": 70.0762,
+   "max": 70.0762,
+   "over20": 5,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 2.4547,
+   "p95": 16.4813,
+   "p99": 29.3407,
+   "max": 29.3407,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "cpuTrace",
+  "phase": "first",
+  "n": 2,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 16.8303,
+   "p95": 23.3706,
+   "p99": 23.3706,
+   "max": 23.3706,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 19.8137,
+   "p95": 28.0842,
+   "p99": 28.0842,
+   "max": 28.0842,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "cpuTrace",
+  "phase": "second",
+  "n": 2,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 6.0855,
+   "p95": 19.7601,
+   "p99": 19.7601,
+   "max": 19.7601,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 6.7938,
+   "p95": 8.7584,
+   "p99": 8.7584,
+   "max": 8.7584,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "cpuTrace",
+  "phase": "firstTwo",
+  "n": 2,
+  "higher": [],
+  "control": {
+   "p50": 29.4561,
+   "p95": 36.5904,
+   "p99": 36.5904,
+   "max": 36.5904,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 28.5721,
+   "p95": 34.878,
+   "p99": 34.878,
+   "max": 34.878,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "cpuTrace",
+  "phase": "entry",
+  "n": 2,
+  "higher": [],
+  "control": {
+   "p50": 6.0886,
+   "p95": 7.7478,
+   "p99": 7.7478,
+   "max": 7.7478,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 5.5438,
+   "p95": 7.0668,
+   "p99": 7.0668,
+   "max": 7.0668,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "cpuTrace",
+  "phase": "held",
+  "n": 40,
+  "higher": [
+   "p50",
+   "p95"
+  ],
+  "control": {
+   "p50": 1.5367,
+   "p95": 7.7553,
+   "p99": 21.8555,
+   "max": 21.8555,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 1.8419,
+   "p95": 10.7494,
+   "p99": 14.6248,
+   "max": 14.6248,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "cpuTrace",
+  "phase": "all",
+  "n": 98,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 1.8364,
+   "p95": 19.3734,
+   "p99": 65.5011,
+   "max": 65.5011,
+   "over20": 3,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 1.8419,
+   "p95": 12.5673,
+   "p99": 28.0842,
+   "max": 28.0842,
+   "over20": 1,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "windows",
+  "phase": "launch",
+  "n": 4,
+  "higher": [
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 371.4799,
+   "p95": 412.1273,
+   "p99": 412.1273,
+   "max": 412.1273,
+   "over20": 4,
+   "over40": 4,
+   "over100": 4,
+   "over200": 4
+  },
+  "candidate": {
+   "p50": 358.4075,
+   "p95": 424.1427,
+   "p99": 424.1427,
+   "max": 424.1427,
+   "over20": 4,
+   "over40": 4,
+   "over100": 4,
+   "over200": 4
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "windows",
+  "phase": "send",
+  "n": 196,
+  "higher": [
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 0.0444,
+   "p95": 0.2003,
+   "p99": 0.3341,
+   "max": 0.4615,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 0.0367,
+   "p95": 0.2238,
+   "p99": 0.4281,
+   "max": 0.8069,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "windows",
+  "phase": "firstCommit",
+  "n": 4,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 17.3129,
+   "p95": 56.3691,
+   "p99": 56.3691,
+   "max": 56.3691,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 18.4876,
+   "p95": 43.3409,
+   "p99": 43.3409,
+   "max": 43.3409,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "windows",
+  "phase": "commit",
+  "n": 196,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20",
+   "over40"
+  ],
+  "control": {
+   "p50": 2.8535,
+   "p95": 15.7067,
+   "p99": 31.058,
+   "max": 56.3691,
+   "over20": 4,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 2.936,
+   "p95": 18.702,
+   "p99": 49.1815,
+   "max": 57.6105,
+   "over20": 8,
+   "over40": 4,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "windows",
+  "phase": "first",
+  "n": 4,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 16.6011,
+   "p95": 54.6965,
+   "p99": 54.6965,
+   "max": 54.6965,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 17.8353,
+   "p95": 42.2537,
+   "p99": 42.2537,
+   "max": 42.2537,
+   "over20": 1,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "windows",
+  "phase": "second",
+  "n": 4,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 8.7244,
+   "p95": 12.3077,
+   "p99": 12.3077,
+   "max": 12.3077,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 10.552,
+   "p95": 16.8387,
+   "p99": 16.8387,
+   "max": 16.8387,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "windows",
+  "phase": "firstTwo",
+  "n": 4,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 27.7535,
+   "p95": 63.4209,
+   "p99": 63.4209,
+   "max": 63.4209,
+   "over20": 4,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 28.3873,
+   "p95": 59.0924,
+   "p99": 59.0924,
+   "max": 59.0924,
+   "over20": 4,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "windows",
+  "phase": "entry",
+  "n": 4,
+  "higher": [
+   "p50"
+  ],
+  "control": {
+   "p50": 7.0056,
+   "p95": 10.9753,
+   "p99": 10.9753,
+   "max": 10.9753,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 7.6796,
+   "p95": 10.3585,
+   "p99": 10.3585,
+   "max": 10.3585,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "windows",
+  "phase": "held",
+  "n": 80,
+  "higher": [],
+  "control": {
+   "p50": 1.9147,
+   "p95": 10.9753,
+   "p99": 29.1292,
+   "max": 29.1292,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 1.7774,
+   "p95": 10.341,
+   "p99": 28.3252,
+   "max": 28.3252,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "windows",
+  "phase": "all",
+  "n": 196,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20",
+   "over40"
+  ],
+  "control": {
+   "p50": 2.2961,
+   "p95": 14.9775,
+   "p99": 29.1292,
+   "max": 54.6965,
+   "over20": 3,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 2.4497,
+   "p95": 17.8353,
+   "p99": 45.2821,
+   "max": 54.8706,
+   "over20": 7,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "stdin",
+  "phase": "first",
+  "n": 2,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 21.3905,
+   "p95": 23.0493,
+   "p99": 23.0493,
+   "max": 23.0493,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 24.8795,
+   "p95": 40.2868,
+   "p99": 40.2868,
+   "max": 40.2868,
+   "over20": 2,
+   "over40": 1,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "stdin",
+  "phase": "second",
+  "n": 2,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 5.791,
+   "p95": 8.889,
+   "p99": 8.889,
+   "max": 8.889,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 6.2423,
+   "p95": 15.8026,
+   "p99": 15.8026,
+   "max": 15.8026,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "stdin",
+  "phase": "firstTwo",
+  "n": 2,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over40"
+  ],
+  "control": {
+   "p50": 27.1815,
+   "p95": 31.9383,
+   "p99": 31.9383,
+   "max": 31.9383,
+   "over20": 2,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 40.6821,
+   "p95": 46.5291,
+   "p99": 46.5291,
+   "max": 46.5291,
+   "over20": 2,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "stdin",
+  "phase": "entry",
+  "n": 2,
+  "higher": [
+   "p95",
+   "p99",
+   "max"
+  ],
+  "control": {
+   "p50": 8.292,
+   "p95": 8.8186,
+   "p99": 8.8186,
+   "max": 8.8186,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 7.5579,
+   "p95": 9.9426,
+   "p99": 9.9426,
+   "max": 9.9426,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "stdin",
+  "phase": "held",
+  "n": 182,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20",
+   "over40"
+  ],
+  "control": {
+   "p50": 1.805,
+   "p95": 6.0852,
+   "p99": 10.0684,
+   "max": 14.4845,
+   "over20": 0,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 1.9612,
+   "p95": 8.4857,
+   "p99": 41.1199,
+   "max": 57.591,
+   "over20": 6,
+   "over40": 2,
+   "over100": 0,
+   "over200": 0
+  }
+ },
+ {
+  "kind": "Paced",
+  "group": "stdin",
+  "phase": "all",
+  "n": 422,
+  "higher": [
+   "p50",
+   "p95",
+   "p99",
+   "max",
+   "over20",
+   "over40"
+  ],
+  "control": {
+   "p50": 1.8776,
+   "p95": 7.9696,
+   "p99": 23.0493,
+   "max": 38.3023,
+   "over20": 6,
+   "over40": 0,
+   "over100": 0,
+   "over200": 0
+  },
+  "candidate": {
+   "p50": 1.9193,
+   "p95": 9.3304,
+   "p99": 36.5997,
+   "max": 57.591,
+   "over20": 11,
+   "over40": 3,
+   "over100": 0,
+   "over200": 0
+  }
+ }
+]

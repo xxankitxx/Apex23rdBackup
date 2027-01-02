@@ -73,42 +73,35 @@
   // to the worst possible counter-vote. Do not round before comparing thresholds.
   // `kept` holds this publication's rows: the readings the strikes of one side share are
   // weighted once. `slim` leaves out the drill-down facts of a reading nobody displays.
+  function scoredRow(r,i,kept,slim) {
+    if(!kept || !r)return weight(r,i);
+    // A missing anchor can be the same object on all strikes of a side.
+    // Distinct anchors remain distinct by reference. Queue readings are
+    // always specific to a contract, so skip their map entries entirely.
+    const shared=slim && i!==2 && (i!==0 || r.value==null);
+    if(shared){
+      const prior=kept.get(r);
+      if(prior && prior.id===owners[i][0])return prior;
+    }
+    const row=weight(r,i);
+    if(slim)row.facts=undefined;
+    if(shared)kept.set(r,row);
+    return row;
+  }
   function assess(raw, essential, pending, kept, slim) {
-    const rows = owners.map(([id],i) => {
-      const r=raw[id];
-      if(!kept || !r) return weight(r,i);
-      let own=kept.get(r);
-      if(!own) kept.set(r,own=[]);
-      const at=2*i+(slim?1:0);
-      if(!own[at]) {
-        own[at]=weight(r,i);
-        if(slim) own[at].facts=undefined;
-      }
-      return own[at];
-    });
+    return assessRows(raw,essential,pending,kept,slim,false);
+  }
+  function assessRows(raw, essential, pending, kept, slim, reading) {
+    const rows=[scoredRow(raw.anchor,0,kept,slim),scoredRow(raw.stocks,1,kept,slim),
+      scoredRow(raw.flow,2,kept,slim),scoredRow(raw.position,3,kept,slim),
+      scoredRow(raw.structure,4,kept,slim),scoredRow(raw.sellers,5,kept,slim)];
     let p = 0, n = 0, coverage = 0;
     for (const r of rows) {
       p += Math.max(0,r.points)+r.overlap; n += Math.max(0,-r.points)+r.overlap;
       coverage += r.quality*r.budget;
     }
     const counter=rows[0].quality>0 && raw.anchor?.confirmation*(p-n)<0;
-    const a=verdict(p,n,coverage,essential,rows[2].quality>0,pending,counter);
-    // Keep the original worst-case grade for comparison and the research selector.
-    a.strictGrade=a.grade;
-    a.gradeVersion=2;
-    const support=gradeSupport(rows[0].points,rows[1].points,rows[2].points,rows[3].points,
-      rows[4].points,rows[5].points,15*rows[4].quality,a.coverage,a.score!==null);
-    a.grade=support.grade;
-    a.support=support;
-    // Direction is a separate statement about current evidence. Never feed it back
-    // as an extra vote or use the sequence or exit depth as directional evidence.
-    const r=rows[4], gap=r.budget*(1-r.quality);
-    const other=Math.max(0,100-a.coverage-gap);
-    const lower=a.net-(other+(r.remainingAgainst??gap)), upper=a.net+(other+(r.remainingFor??gap));
-    a.directionLo=lower; a.directionHi=upper;
-    a.direction=classify(a.coverage,lower,upper);
-    a.rows=rows;
-    return a;
+    return verdict(p,n,coverage,essential,rows[2].quality>0,pending,counter,rows,reading?raw:null);
   }
 
   // Evidence grade v2. Six signed net votes, each counted once. No future prices,
@@ -153,25 +146,65 @@
       ', with missing evidence against it '+pct(v.adverse)+'. Each needs 35%.';
   }
   // Resolve a restored entry by the same unrounded arithmetic as the live display.
-  function verdict(p,n,coverage,essential,queue,pending,counter) {
+  const exitVerdicts=['top','sweep','short','unknown'];
+  function verdict(p,n,coverage,essential,queue,pending,counter,rows,reading) {
     coverage=Math.min(100,coverage);
     if (Math.abs(coverage-75)<1e-12) coverage=75;
     const gross=p+n, net=p-n, missing=100-coverage, lo=net-missing, hi=net+missing;
     const conflict=gross ? 2*Math.min(p,n)/gross : null, contested=gross>=30 && conflict>=.5;
     const robust=Math.min(p,n)+missing < Math.max(p,n)/3;
     const available=coverage>=75 && essential === true && queue;
-    const grade=!available ? 'Insufficient evidence' : pending && SWITCH.ANCHOR_BLOCKS_GRADE || contested || counter || !robust ? 'Mixed' :
+    const strictGrade=!available ? 'Insufficient evidence' : pending && SWITCH.ANCHOR_BLOCKS_GRADE || contested || counter || !robust ? 'Mixed' :
       lo>=35 ? 'Well supported' : hi<=-35 ? 'Poorly supported' : 'Mixed';
+    const score=available ? net : null;
+    // Restored entries check their saved factor vector separately in consistent().
+    if(!rows)return {grade:strictGrade,score,coverage};
+    const support=gradeSupport(rows[0].points,rows[1].points,rows[2].points,rows[3].points,
+      rows[4].points,rows[5].points,15*rows[4].quality,coverage,score!==null);
+    // Direction is a separate statement about current evidence. Never feed it back
+    // as an extra vote or use the sequence or exit depth as directional evidence.
+    const r=rows[4], gap=r.budget*(1-r.quality);
+    const other=Math.max(0,100-coverage-gap);
+    const directionLo=net-(other+(r.remainingAgainst??gap)), directionHi=net+(other+(r.remainingFor??gap));
+    // Standalone scores and paused publications have no quote fields.
+    const direction=classify(coverage,directionLo,directionHi);
+    if(!reading)return {p, n, net,coverage, lo, hi, conflict, contested, pending, essential,counter,robust,
+      score,grade:support.grade,strictGrade,gradeVersion:2,support,directionLo,directionHi,direction,rows};
+    // Allocate the candidate's fixed fields together. Flat publications
+    // keep up to 16 of these per frame for a possible later purchase.
+    const {side,strike,qty,flow}=reading;
     return {p, n, net,coverage, lo, hi, conflict, contested, pending, essential,counter,robust,
-      score:available ? net : null, grade};
+      score,grade:support.grade,strictGrade,gradeVersion:2,support,directionLo,directionHi,direction,rows,
+      side,strike,qty,bidQty:flow.bidQty,
+      // A valid top alone does not guarantee a full sale.
+      exitVerdict:exitVerdicts.includes(flow.exitVerdict)?flow.exitVerdict:null,
+      sweepAvg:valid(flow.sweepAvg)&&flow.sweepAvg>0?flow.sweepAvg:null,
+      flowReady:flow.ready===true,
+      // docs/187 item 8: the size test grading this reading ('top' before SWEEP_FROM).
+      sizeBasis:flow.sizeBasis==='sweep'?'sweep':'top',
+      depthShort:flow.depthShort===true,depthUnknown:flow.depthUnknown===true,
+      at:reading.s.published_s,clock:reading.base.clock,text:null};
   }
 
   // ---- Idea 7 (docs/181 section 7): one reading, three adjacent explanations ----
   // Roster names as the owner knows them (docs/181 section 8). Display only.
   const BOOKS={ts_c20_9y:'Leader',spot_orb45:'Opening range',apex_edge:'Pullback',noise_brk:'Breakout',spot_pb45:'Filler'};
   const bookName=k=>typeof k==='string' && Object.hasOwn(BOOKS,k) ? BOOKS[k] : (typeof k==='string' && k ? k : 'The source book');
-  const grouped=new Intl.NumberFormat('en-IN');   // one formatter, not a new one looked up at every call
-  const whole=n=>Number.isSafeInteger(n) ? grouped.format(n) : '—';
+  // The isolated worker formats integer quantities and rounded rupees.
+  // Group the last three digits, then pairs, without initializing ICU on
+  // startup or moving that first-use expense to the first held quote.
+  // The page keeps its locale formatter. No price or score is rounded here.
+  let grouped;
+  function whole(n){
+    if(!Number.isSafeInteger(n))return '—';
+    if(!window.evidenceObserver)return (grouped??=new Intl.NumberFormat('en-IN')).format(n);
+    const digits=String(Math.abs(n)),sign=n<0||Object.is(n,-0)?'-':'';
+    let end=digits.length-3;
+    if(end<=0)return sign+digits;
+    let tail=digits.slice(end);
+    for(;end>2;end-=2)tail=digits.slice(end-2,end)+','+tail;
+    return sign+digits.slice(0,end)+','+tail;
+  }
   const two=n=>valid(n) ? near(n,2) : '—';
   // Below this covered weight a balance is described, never presented as a lean.
   const THIN=25;
@@ -411,8 +444,13 @@
     const short=l=>String(l).split(' · ')[0];
     const completeness={tone:cov>=75?'plus':'need',text:two(cov)+' of 100 covered'+
       (gaps.length?' · missing '+gaps.slice(0,2).map(x=>short(x[0])+' '+two(x[1])).join(', '):'')};
+    return [{k:'Direction',...direction},{k:'Evidence',...completeness},{k:'Exit',...exitDial(a)},{k:'AVWAP',tone:a.pending?'need':'quiet',text:setupWord(a)}];
+  }
+  // The holding paragraph needs only the exit sentence. Avoid sorting gaps and
+  // formatting the other three dials every time a paragraph is written.
+  function exitDial(a) {
     const q=a.qty, b=a.bidQty;
-    const exit=!Number.isSafeInteger(q)||q<1 ? {tone:'need',text:'Exit · full quantity unknown'} :
+    return !Number.isSafeInteger(q)||q<1 ? {tone:'need',text:'Exit · full quantity unknown'} :
       !Number.isSafeInteger(b)||b<1 ? {tone:'need',text:'Exit · top-bid size unavailable for '+whole(q)+' units'} :
       b>=q ? {tone:'plus',text:'Exit · top bid shows '+whole(b)+' for '+whole(q)+' units'} :
       a.sizeBasis==='sweep' && a.exitVerdict==='sweep' && a.sweepAvg ? {tone:'plus',text:'Exit · visible bids take all '+whole(q)+' near ₹'+two(a.sweepAvg)+' · top bid '+whole(b)} :
@@ -420,7 +458,6 @@
       a.sizeBasis==='sweep' ? {tone:'need',text:'Exit · depth short · top bid covers '+whole(b)+' of '+whole(q)+' units'} :
       a.exitVerdict==='sweep' && a.sweepAvg ? {tone:'need',text:'Exit · top bid '+whole(b)+' of '+whole(q)+' · visible bids take all near ₹'+two(a.sweepAvg)} :
       {tone:'minus',text:'Exit · top bid covers '+whole(b)+' of '+whole(q)+' units'+(a.exitVerdict==='short'?' · visible bids fall short':'')};
-    return [{k:'Direction',...direction},{k:'Evidence',...completeness},{k:'Exit',...exit},{k:'AVWAP',tone:a.pending?'need':'quiet',text:setupWord(a)}];
   }
 
   // One factual paragraph from this observation alone: who entered, who
@@ -468,7 +505,7 @@
       out.push('The OI polls span more than the stress window. They cannot establish that writers covered after the move.');
     if(a.direction && cov>=THIN && a.rows[4]?.remainingFor!=null)
       out.push(directionWord(a)+'. Allowing for the two sides of each level, the range is '+sig(a.directionLo)+' to '+sig(a.directionHi)+'. '+sentence(setupWord(a)));
-    const [, , exit]=dials(a);
+    const exit=exitDial(a);
     out.push(exit.text.replace(/^Exit · /,'').replace(/^./,x=>x.toUpperCase())+' at this instant.');
     out.push(a.score==null ? 'The panel cannot establish a directional grade.' :
       a.gradeVersion===2?'Evidence grade · '+a.grade+'. '+supportText(a):'Strict grade · '+a.grade+'.');
@@ -821,7 +858,7 @@
       !(num(s.feed_age_ms)&&s.feed_age_ms>4500)&&!(num(s.engine_age_ms)&&s.engine_age_ms>4500);
     const pause=why=>{reason=why;};
     const partial=n=>Number.isSafeInteger(n)&&n>=0&&n<qty;
-    function sample(q,stamp){
+    function sample(q,stamp,direct=false){
       if(!q?.held || q.k!==p.strike+'|'+p.rr || q.qty!==qty || !live)return;
       const x=q.exit,r=q.result;
       const at=num(x?.quoteAt)&&num(x?.depthAt)?Math.min(x.quoteAt,x.depthAt):null;
@@ -833,16 +870,19 @@
         Math.abs(r.proceeds/qty-leg.avg)<.001&&num(x.top?.price)&&r.proceeds/qty<=x.top.price+.011);
       const priced=coherent&&(x?.verdict==='top'||x?.verdict==='sweep')&&(x.qty==null||x.qty===qty)&&n===qty&&r?.basisKind==='account'&&!r.unpriced&&
         num(r.netRs)&&num(r.debit)&&Math.abs(r.debit-paid)<.02;
-      if(num(at)){
+      if(num(at)&&(!direct||priced)){
         const newest=Math.max(x.quoteAt,x.depthAt);
         if(at<p.t_in || newest>now+.001 || num(stamp)&&newest>asof+.001)return;
       }
       if(full && num(at) && at<full.at && priced)return;
+      if(!direct && full?.direct && num(at) && num(x?.depthAt) && x.depthAt<full.depthAt-.00005 &&
+          x.quoteAt<=full.quoteAt+.00005)return;
       if(priced && num(at) && at>blocked && now-at<=SALE.fresh_s){
         const bid=x.top?.price??x.top?.avg;
         if(num(bid)&&(!(bid>0)||num(leg.avg)&&leg.avg>bid+.011))return;
         full={net:r.netRs,at,bid,top:x.top?.units,avg:leg.avg,quoteAt:x.quoteAt,depthAt:x.depthAt,
           fees:num(r.sellFees)?r.sellFees+p.buy_fee:null,est:p.fill_in!=='sweep',basis:x.verdict};
+        if(direct)full.direct=true;
         seen=asof;shown=qty;reason='';
       }else if(!priced){
         // A local miss may simply mean this tab has no ladder. A separate
@@ -855,14 +895,16 @@
         }
         if(!x && !full && shown>0 && !partial(n))return;
         seen=asof;shown=partial(n)?n:0;
-        pause(shown?whole(shown)+' of '+whole(qty)+' visible':x?.verdict==='short'?'Depth short':'Awaiting full bids');
-        if(num(at) && (x.verdict==='short'||x.verdict==='unknown'||!coherent))blocked=Math.max(blocked,at);
+        pause(shown?whole(shown)+' of '+whole(qty)+' visible':direct&&q.why?q.why:x?.verdict==='short'?'Depth short':'Awaiting full bids');
+        if(direct)blocked=Math.max(blocked,Math.min(asof,q.quoteAt)-.00005);
+        else if(num(at) && (x.verdict==='short'||x.verdict==='unknown'||!coherent))blocked=Math.max(blocked,at);
       }
     }
     // Older sources cannot replace a more recent observation. Local depth
     // needs no observer process, scoring calculation or extra subscription.
     sample(pack?.analysis?.queue,pack?.at);
     sample(local,s?.published_s);
+    if(tick?.preview)sample(tick.preview,tick.sample,true);
     if(!valid)pause('Check purchase price');
     else if(!live){
       pause(s.blackout?.on?'Feed paused':'Price paused');
@@ -889,7 +931,9 @@
     const view={net,at:full?.at,units:shown,of:qty,ageMs:Number.isFinite(age)?Math.ceil(age*1000):null,
       state:active?'live':full?'old':'waiting',est:full?.est,reason,full};
     if(!full)return {keep,view,text:'Net if sold unknown · '+(reason||'Awaiting full bids'),tone:'need',state:shown?'short':'unknown'};
-    const n=Math.round(full.net),money=(full.est?'~':'')+(n<0?'−':n>0?'+':'')+'₹'+Math.abs(n).toLocaleString('en-IN');
+    const n=Math.round(full.net),amount=Math.abs(n);
+    const money=(full.est?'~':'')+(n<0?'−':n>0?'+':'')+'₹'+
+      (Number.isSafeInteger(amount)?whole(amount):amount.toLocaleString('en-IN'));
     const elapsed=Number.isFinite(age)&&age>=0?Math.round(age)+'s ago':'age unknown';
     const text=active?'Net if sold '+money+' · '+whole(qty)+'/'+whole(qty)+' units · '+elapsed:
       'Last full bid '+money+' · '+elapsed+' · '+reason;
@@ -940,7 +984,7 @@
   }
   function shared(s, side, stockFrame) {
     const l=read(window.ApexLevels,s,side,{sideWatch:window.apexSideWatch,brief:stockFrame.brief,levelFrame:stockFrame.levelFrame});
-    return {anchor:l.anchor || {reason:l.reason}, structure:l.structure || {reason:l.reason},
+    return {clock:s.now.slice(11),anchor:l.anchor || {reason:l.reason}, structure:l.structure || {reason:l.reason},
       stocks:read(window.ApexStocks,s,side,stockFrame)};
   }
   // 24 Dec: a reading below zero only means the laptop clock runs slow; down to -5 s the prices are still current.
@@ -980,7 +1024,7 @@
     }
     return {CE,PE,ids};
   }
-  function evaluate(s, side, strike, base,display,flows,kept,brief,index) {
+  function evaluate(s, side, strike, base,display,flows,kept,brief,index,key,candidate) {
     // The presentation total is rounded to rupees. Use the same paise and
     // full lots as config.all_in_lots. Older publishers omit capital_exact.
     const pos=s.pos, lot=s.lot_size, book=s.book;
@@ -993,11 +1037,15 @@
     // A token mismatch still takes the original independent validation.
     const token=pos?.id;
     let tokenRow,conflict=false;
-    const indexed=index && (side==='CE'||side==='PE') && Number.isFinite(strike) && index[side].has(strike);
+    // In the raw index null means ambiguous. The verified flow map also
+    // uses null for out-of-band contracts, which still need the raw scan.
+    const entry=index && (side==='CE'||side==='PE') && Number.isFinite(strike) ?
+      index.uniqueHeroes ? candidate ?? (index.heroActive||index.heroes).get(strike+side) ?? undefined :
+        index[side].get(strike) : undefined;
+    const indexed=entry!==undefined;
     if(indexed){
-      const row=index[side].get(strike);
-      matched=row!==undefined;
-      h=row??null;
+      matched=true;
+      h=entry;
     }else if(Array.isArray(s.heroes)){
       for(const row of s.heroes){
         if(token!==undefined && row?.id===token){
@@ -1014,25 +1062,30 @@
       matched=!!rows?.length;
       h=rows?.length===1?rows[0]:null;
     }
-    const quote=h && (h.key===undefined || h.key===contract(s,side,strike)) &&
+    if(h?.key!==undefined && key===undefined)key=contract(s,side,strike);
+    const quote=h && (h.key===undefined || h.key===key) &&
       (h.expiry===undefined || h.expiry===s.w0) && (h.id===undefined ||
         Number.isSafeInteger(h.id) && h.id>=0 &&
-        (indexed?index.ids.get(h.id)===h:tokenRow===h && token===h.id ? !conflict :
+        (indexed?!!index.uniqueHeroes || index.ids.get(h.id)===h:tokenRow===h && token===h.id ? !conflict :
           !s.heroes.some(r=>r!==h && r?.id===h.id))) ? h : null;
     const ask=quote?.ask, paise=Math.round(ask*100);
     const qty=pos ? pos.qty : valid(capital) && capital>0 && Number.isSafeInteger(lot) && lot>0 && valid(ask) && paise>0
       ? Math.floor(Math.abs(ask*100-paise)>1e-7 ? capital/(lot*ask) : Math.round(capital*100)/(lot*paise))*lot : null;
     const slim=!display;
-    const f=read(flows,s,side,{strike, qty, slim, brief:!!brief});
+    // scoredRow discards the unselected queue's facts. Keep its complete
+    // price and size tests, diagnostics and proof for a later purchase.
+    const f=read(flows,s,side,{strike, qty, slim, brief:!!brief,omitQueueFacts:slim && !!kept});
     const same=!pos || pos.rr===side && ['CE','PE'].includes(side) && !!s.w0 &&
       Number.isSafeInteger(pos.strike) && pos.strike>0 && pos.strike===strike &&
-      pos.key===contract(s,side,strike) && (!pos.expiry||pos.expiry===s.w0);
-    const unavailable={reason:f.reason || 'The selected contract has no matching current quote.'};
+      pos.key===(key??contract(s,side,strike)) && (!pos.expiry||pos.expiry===s.w0);
+    const matchedFlow=same && f.flow?.strike===strike;
+    const unavailable=matchedFlow && f.position && f.sellers ? null :
+      {reason:f.reason || 'The selected contract has no matching current quote.'};
     const carried=same&&pos&&!matched&&f.flow?.strike===strike&&f.flow.heldQuote;
     const heldQuote=carried&&carried.id===pos.id&&carried.key===pos.key?carried:null;
     const offBand=pos && !quote && !heldQuote && Math.abs(s.atm-strike)>100;
     const flow=offBand ? {reason:'Held strike outside ATM ±100. A separate depth estimate cannot qualify the live queue.'}
-      : same && f.flow?.strike===strike ? f.flow : unavailable;
+      : matchedFlow ? f.flow : unavailable;
     const holdReason=!pos ? '' :
       !same || !validOwner(s,pos) || !valid(pos.t_in) || pos.t_in<=0 || pos.t_in>s.published_s ||
       pos.trigger_t!=null && (!valid(pos.trigger_t) || pos.trigger_t<=0 || pos.trigger_t>pos.t_in) ||
@@ -1042,19 +1095,11 @@
     let anchor;
     try { anchor=base.anchor?.forStrike?.(strike,display,slim||!!brief) || base.anchor; }
     catch { anchor={reason:'Strike-specific anchor calculation failed.'}; }
-    const a=assess({...base, anchor, flow, position:same && f.position || unavailable,
-      sellers:same && f.sellers || unavailable}, essential, anchor?.pending!==false || anchor?.value==null, kept, slim);
+    const result=assessRows({anchor,stocks:base.stocks,flow,position:same && f.position || unavailable,
+      structure:base.structure,sellers:same && f.sellers || unavailable,side,strike,qty,s,base}, essential,
+      anchor?.pending!==false || anchor?.value==null, kept, slim, true);
     // Unselected candidates are frozen numerically. Format their paragraphs
     // only if the corresponding trade actually arrives.
-    // assess returns a fresh object. Only the weighted rows can be shared.
-    const result=Object.assign(a,{side,strike,qty,bidQty:flow.bidQty,
-      // Idea 3: what a sweep of the visible bids would do. Shown beside the
-      // selected quote check. A valid top alone does not guarantee a full sale.
-      exitVerdict:['top','sweep','short','unknown'].includes(flow.exitVerdict)?flow.exitVerdict:null,
-      sweepAvg:valid(flow.sweepAvg)&&flow.sweepAvg>0?flow.sweepAvg:null,flowReady:flow.ready===true,
-      // docs/187 item 8: which size test graded this reading ('top' before SWEEP_FROM).
-      sizeBasis:flow.sizeBasis==='sweep'?'sweep':'top',depthShort:flow.depthShort===true,depthUnknown:flow.depthUnknown===true,
-      at:s.published_s,clock:s.now.slice(11),text:null});
     // Only a displayed reading carries the drill-down tables.
     if(!slim)result.context=context(s);
     if(holdReason)result.holdReason=holdReason;
@@ -1390,7 +1435,10 @@
         let n=0;
         for (const t of s.trades || []) {
           if(t.adjustment)continue;
-          pin(s,t);
+          // The oldest retained publication must be at or before the
+          // trigger. Count older trades toward the same three-row limit
+          // without rebuilding identities and scanning impossible frames.
+          if(valid(t.trigger_t) && t.trigger_t>=frames[0].at)pin(s,t);
           if(++n===3)break;
         }
       }
@@ -1408,7 +1456,13 @@
           flows=(_,rr,aux)=>batch(rr,aux);
         }
       }catch{flows=null;}
-      const index=!pos && fresh && Array.isArray(s.heroes) && s.heroes.length>candidateLimit ? quoteIndex(s.heroes) : null;
+      // A complete flow identity check proves contract and token uniqueness
+      // across this immutable publication. Use its active quotes for in-band
+      // readings and the raw row for each candidate, even outside that band.
+      // On any uncertainty keep the independent scans, including the tail.
+      const frame=window.observerInputs;
+      const index=frame?.state===s && frame.uniqueHeroes && frame.uniqueHeroes===s.heroes && frame.heroes ? frame :
+        !pos && fresh && Array.isArray(s.heroes) && s.heroes.length>candidateLimit ? quoteIndex(s.heroes) : null;
       const current=evaluate(s,focus,strike,base,true,flows,kept,brief,index);
       let other=null;
       if (!pos) {
@@ -1426,13 +1480,24 @@
             if (!['CE','PE'].includes(h?.rr) || !valid(h.strike)) continue;
             const view=h.rr===focus ? current : other;
             // Only visible readings need a copy of the two anchor tables.
-            const r=h.strike===view.strike ? view : evaluate(s,h.rr,h.strike,h.rr===focus ? base : otherBase,false,flows,kept,undefined,index);
-            data.set(contract(s,h.rr,h.strike),r);
+            // A complete identity check already compared every supplied
+            // key with this contract. Derive absent or unverified keys here.
+            const key=index?.uniqueHeroes && h.key!=null ? h.key : contract(s,h.rr,h.strike);
+            const r=h.strike===view.strike ? view : evaluate(s,h.rr,h.strike,h.rr===focus ? base : otherBase,false,flows,kept,undefined,index,key,h);
+            data.set(key,r);
           }
           frames.push({at:now,data});
         }
       }
-      frames=pos ? [] : frames.filter(f=>now-f.at<=5).slice(-192);
+      // Clock reversals reset the history above. Expired rows therefore
+      // form a prefix, and the exact five-second boundary stays eligible.
+      if(pos)frames.length=0;
+      else{
+        let drop=Math.max(0,frames.length-192);
+        while(drop<frames.length && now-frames[drop].at>5)drop++;
+        if(drop===1)frames.shift();
+        else if(drop>1)frames=frames.slice(drop);
+      }
       if (fresh) { try { stage(s,pos?current:null,sequence,worker,confirmed); } catch { /* the reading itself is unaffected */ } }
       const reviews=nextReviews(s,confirmed);
       // The journal already evaluated the contracts in this publication.

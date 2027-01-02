@@ -1,0 +1,4224 @@
+{
+ "groups": {
+  "same-150@1": {
+   "all": {
+    "before": {
+     "n": 444,
+     "p50": 7.2309,
+     "p95": 12.0006,
+     "p99": 15.0372,
+     "max": 17.3286,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 63,
+     "overlapMs": 160.778
+    },
+    "after": {
+     "n": 444,
+     "p50": 7.2686,
+     "p95": 10.9147,
+     "p99": 13.5365,
+     "max": 16.2992,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 56,
+     "overlapMs": 126.173
+    }
+   },
+   "held": {
+    "before": {
+     "n": 180,
+     "p50": 6.2185,
+     "p95": 10.3449,
+     "p99": 14.0247,
+     "max": 16.1122,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 22,
+     "overlapMs": 55.885
+    },
+    "after": {
+     "n": 180,
+     "p50": 6.2162,
+     "p95": 9.185,
+     "p99": 11.9924,
+     "max": 13.5365,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 21,
+     "overlapMs": 43.079
+    }
+   },
+   "entry": {
+    "before": {
+     "n": 2,
+     "p50": 12.4229,
+     "p95": 14.0247,
+     "p99": 14.0247,
+     "max": 14.0247,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 2,
+     "p50": 11.9924,
+     "p95": 13.5365,
+     "p99": 13.5365,
+     "max": 13.5365,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "closing": {
+    "before": {
+     "n": 2,
+     "p50": 7.1647,
+     "p95": 13.2071,
+     "p99": 13.2071,
+     "max": 13.2071,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 1.808
+    },
+    "after": {
+     "n": 2,
+     "p50": 10.253,
+     "p95": 13.2562,
+     "p99": 13.2562,
+     "max": 13.2562,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 2.084
+    }
+   },
+   "oldPeakIndex": {
+    "before": {
+     "n": 2,
+     "p50": 6.8655,
+     "p95": 12.3177,
+     "p99": 12.3177,
+     "max": 12.3177,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 3.717
+    },
+    "after": {
+     "n": 2,
+     "p50": 7.5973,
+     "p95": 7.7018,
+     "p99": 7.7018,
+     "max": 7.7018,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "slower": 205,
+   "medianDifference": -0.1088,
+   "probeUs": {
+    "before": {
+     "n": 444,
+     "p50": 19.6,
+     "p95": 23.1,
+     "p99": 25.9,
+     "max": 70.8,
+     "over20": 113,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0
+    },
+    "after": {
+     "n": 444,
+     "p50": 19.6,
+     "p95": 23.9,
+     "p99": 28.9,
+     "max": 73.9,
+     "over20": 116,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0
+    }
+   },
+   "worstUpdate": {
+    "i": 130,
+    "first": "after",
+    "after": {
+     "at": 140161282.91,
+     "elapsed": 16.2992,
+     "pre": 22.3,
+     "post": 24,
+     "cpu": 16,
+     "parse": 0.4602,
+     "files": 0.1998,
+     "calc": 7.944,
+     "sample": 1.1778,
+     "row": 0.6387,
+     "snapshot": 5.7117,
+     "scores": 4.1619,
+     "books": 3.031,
+     "learn": 0.4861,
+     "record": 0.6229,
+     "pack": 0.0157,
+     "serialize": 2.1074,
+     "write": 1.49,
+     "swap": 2.0807,
+     "gc": 0
+    },
+    "before": {
+     "at": 140161299.313,
+     "elapsed": 13.3379,
+     "pre": 23.9,
+     "post": 23.2,
+     "cpu": 0,
+     "parse": 0.4248,
+     "files": 0.1729,
+     "calc": 7.3569,
+     "sample": 1.2981,
+     "row": 0.5167,
+     "snapshot": 3.374,
+     "scores": 3.9967,
+     "books": 2.7573,
+     "learn": 0.4255,
+     "record": 0.4958,
+     "pack": 0.0151,
+     "serialize": 1.8947,
+     "write": 0.7138,
+     "swap": 0.7396,
+     "gc": 0
+    }
+   }
+  },
+  "python-150@1": {
+   "all": {
+    "before": {
+     "n": 888,
+     "p50": 10.1992,
+     "p95": 17.3631,
+     "p99": 23.557,
+     "max": 27.8744,
+     "over20": 21,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 120,
+     "overlapMs": 372.774
+    },
+    "after": {
+     "n": 888,
+     "p50": 9.9561,
+     "p95": 16.7617,
+     "p99": 22.4564,
+     "max": 39.2347,
+     "over20": 15,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 109,
+     "overlapMs": 323.041
+    }
+   },
+   "held": {
+    "before": {
+     "n": 360,
+     "p50": 9.0288,
+     "p95": 14.8641,
+     "p99": 22.3376,
+     "max": 25.021,
+     "over20": 7,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 40,
+     "overlapMs": 120.085
+    },
+    "after": {
+     "n": 360,
+     "p50": 8.8631,
+     "p95": 15.0937,
+     "p99": 20.5231,
+     "max": 31.6338,
+     "over20": 6,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 44,
+     "overlapMs": 129.966
+    }
+   },
+   "entry": {
+    "before": {
+     "n": 4,
+     "p50": 15.6039,
+     "p95": 23.067,
+     "p99": 23.067,
+     "max": 23.067,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 2.584
+    },
+    "after": {
+     "n": 4,
+     "p50": 14.2918,
+     "p95": 19.0313,
+     "p99": 19.0313,
+     "max": 19.0313,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "closing": {
+    "before": {
+     "n": 4,
+     "p50": 12.9985,
+     "p95": 17.9771,
+     "p99": 17.9771,
+     "max": 17.9771,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 2,
+     "overlapMs": 5.326
+    },
+    "after": {
+     "n": 4,
+     "p50": 13.0475,
+     "p95": 17.8227,
+     "p99": 17.8227,
+     "max": 17.8227,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 2.997
+    }
+   },
+   "oldPeakIndex": {
+    "before": {
+     "n": 4,
+     "p50": 9.0608,
+     "p95": 17.3631,
+     "p99": 17.3631,
+     "max": 17.3631,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 4.323
+    },
+    "after": {
+     "n": 4,
+     "p50": 9.1447,
+     "p95": 12.4255,
+     "p99": 12.4255,
+     "max": 12.4255,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "slower": 395,
+   "medianDifference": -0.1788,
+   "probeUs": {
+    "before": {
+     "n": 888,
+     "p50": 27.4,
+     "p95": 34.6,
+     "p99": 41.2,
+     "max": 214.4,
+     "over20": 887,
+     "over40": 10,
+     "over100": 3,
+     "over200": 1
+    },
+    "after": {
+     "n": 888,
+     "p50": 27.3,
+     "p95": 36,
+     "p99": 47.8,
+     "max": 178.1,
+     "over20": 888,
+     "over40": 18,
+     "over100": 3,
+     "over200": 0
+    }
+   },
+   "worstUpdate": {
+    "i": 33,
+    "first": "before",
+    "before": {
+     "at": 140435144.837,
+     "elapsed": 12.1118,
+     "pre": 30,
+     "post": 31.4,
+     "cpu": 0,
+     "parse": 0.5416,
+     "files": 0.2292,
+     "calc": 4.5316,
+     "sample": 1.6512,
+     "row": 0.3223,
+     "snapshot": 4.6796,
+     "scores": 3.8941,
+     "books": 0.5365,
+     "learn": 0.255,
+     "record": 0.0176,
+     "pack": 0.0183,
+     "serialize": 2.0472,
+     "write": 1.4162,
+     "swap": 1.1821,
+     "gc": 0
+    },
+    "after": {
+     "at": 140435157.079,
+     "elapsed": 39.2347,
+     "pre": 31.4,
+     "post": 34.7,
+     "cpu": 46,
+     "parse": 0.6641,
+     "files": 0.2955,
+     "calc": 16.1271,
+     "sample": 2.1538,
+     "row": 0.4721,
+     "snapshot": 19.291,
+     "scores": 13.446,
+     "books": 2.5423,
+     "learn": 2.1812,
+     "record": 0.0272,
+     "pack": 0.0212,
+     "serialize": 11.479,
+     "write": 3.0152,
+     "swap": 4.7561,
+     "gc": 5.6511
+    }
+   }
+  },
+  "loadedPairs-150@1": {
+   "all": {
+    "before": {
+     "n": 444,
+     "p50": 11.3054,
+     "p95": 21.816,
+     "p99": 36.8488,
+     "max": 49.5147,
+     "over20": 33,
+     "over40": 3,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 66,
+     "overlapMs": 289.226
+    },
+    "after": {
+     "n": 444,
+     "p50": 10.968,
+     "p95": 23.5962,
+     "p99": 31.2905,
+     "max": 43.9172,
+     "over20": 32,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 46,
+     "overlapMs": 200.967
+    }
+   },
+   "held": {
+    "before": {
+     "n": 180,
+     "p50": 11.2948,
+     "p95": 25.0683,
+     "p99": 38.7992,
+     "max": 43.227,
+     "over20": 19,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 24,
+     "overlapMs": 121.228
+    },
+    "after": {
+     "n": 180,
+     "p50": 11.1672,
+     "p95": 26.486,
+     "p99": 31.2905,
+     "max": 32.4247,
+     "over20": 21,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 16,
+     "overlapMs": 73.792
+    }
+   },
+   "entry": {
+    "before": {
+     "n": 2,
+     "p50": 19.0783,
+     "p95": 32.5749,
+     "p99": 32.5749,
+     "max": 32.5749,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 5.615
+    },
+    "after": {
+     "n": 2,
+     "p50": 17.5216,
+     "p95": 31.2905,
+     "p99": 31.2905,
+     "max": 31.2905,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "closing": {
+    "before": {
+     "n": 2,
+     "p50": 10.0276,
+     "p95": 12.208,
+     "p99": 12.208,
+     "max": 12.208,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 2,
+     "p50": 9.829,
+     "p95": 11.185,
+     "p99": 11.185,
+     "max": 11.185,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "oldPeakIndex": {
+    "before": {
+     "n": 2,
+     "p50": 19.1118,
+     "p95": 31.7111,
+     "p99": 31.7111,
+     "max": 31.7111,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 2,
+     "overlapMs": 17.164
+    },
+    "after": {
+     "n": 2,
+     "p50": 10.3063,
+     "p95": 14.6959,
+     "p99": 14.6959,
+     "max": 14.6959,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "slower": 185,
+   "medianDifference": -0.2078,
+   "probeUs": {
+    "before": {
+     "n": 444,
+     "p50": 46,
+     "p95": 97.1,
+     "p99": 136,
+     "max": 447.4,
+     "over20": 444,
+     "over40": 345,
+     "over100": 19,
+     "over200": 3
+    },
+    "after": {
+     "n": 444,
+     "p50": 46,
+     "p95": 103.5,
+     "p99": 135.5,
+     "max": 182.6,
+     "over20": 444,
+     "over40": 346,
+     "over100": 24,
+     "over200": 0
+    }
+   },
+   "worstUpdate": {
+    "i": 130,
+    "first": "before",
+    "before": {
+     "at": 140482489.057,
+     "elapsed": 49.5147,
+     "pre": 113.6,
+     "post": 108.7,
+     "cpu": 47,
+     "parse": 1.7127,
+     "files": 0.6155,
+     "calc": 23.8218,
+     "sample": 5.1198,
+     "row": 2.2032,
+     "snapshot": 15.4553,
+     "scores": 13.5567,
+     "books": 7.9018,
+     "learn": 1.2787,
+     "record": 2.0605,
+     "pack": 0.0578,
+     "serialize": 8.6686,
+     "write": 2.9468,
+     "swap": 3.7452,
+     "gc": 0
+    },
+    "after": {
+     "at": 140482538.996,
+     "elapsed": 43.9172,
+     "pre": 109.1,
+     "post": 46.2,
+     "cpu": 47,
+     "parse": 2.2096,
+     "files": 0.6442,
+     "calc": 30.2405,
+     "sample": 2.955,
+     "row": 1.1545,
+     "snapshot": 6.1814,
+     "scores": 18.5556,
+     "books": 8.6782,
+     "learn": 1.8983,
+     "record": 2.5681,
+     "pack": 0.0248,
+     "serialize": 3.9828,
+     "write": 1.2141,
+     "swap": 0.946,
+     "gc": 0
+    }
+   }
+  },
+  "loadedSame-150@1": {
+   "all": {
+    "before": {
+     "n": 444,
+     "p50": 11.1964,
+     "p95": 21.553,
+     "p99": 38.2685,
+     "max": 58.1951,
+     "over20": 28,
+     "over40": 4,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 70,
+     "overlapMs": 337.667
+    },
+    "after": {
+     "n": 444,
+     "p50": 11.4653,
+     "p95": 22.3268,
+     "p99": 33.9389,
+     "max": 61.4432,
+     "over20": 32,
+     "over40": 2,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 50,
+     "overlapMs": 232.16
+    }
+   },
+   "held": {
+    "before": {
+     "n": 180,
+     "p50": 10.0986,
+     "p95": 16.901,
+     "p99": 29.6951,
+     "max": 51.8425,
+     "over20": 4,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 27,
+     "overlapMs": 113.627
+    },
+    "after": {
+     "n": 180,
+     "p50": 10.0406,
+     "p95": 18.603,
+     "p99": 39.1277,
+     "max": 55.7416,
+     "over20": 7,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 17,
+     "overlapMs": 84.4
+    }
+   },
+   "entry": {
+    "before": {
+     "n": 2,
+     "p50": 14.4233,
+     "p95": 19.4201,
+     "p99": 19.4201,
+     "max": 19.4201,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 2,
+     "p50": 12.3323,
+     "p95": 19.5535,
+     "p99": 19.5535,
+     "max": 19.5535,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 3.379
+    }
+   },
+   "closing": {
+    "before": {
+     "n": 2,
+     "p50": 8.1143,
+     "p95": 35.0529,
+     "p99": 35.0529,
+     "max": 35.0529,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 2,
+     "p50": 14.8826,
+     "p95": 27.2382,
+     "p99": 27.2382,
+     "max": 27.2382,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 2.896
+    }
+   },
+   "oldPeakIndex": {
+    "before": {
+     "n": 2,
+     "p50": 11.1192,
+     "p95": 20.9625,
+     "p99": 20.9625,
+     "max": 20.9625,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 5.229
+    },
+    "after": {
+     "n": 2,
+     "p50": 12.2116,
+     "p95": 17.2261,
+     "p99": 17.2261,
+     "max": 17.2261,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 5.499
+    }
+   },
+   "slower": 232,
+   "medianDifference": 0.0391,
+   "probeUs": {
+    "before": {
+     "n": 444,
+     "p50": 43,
+     "p95": 58.7,
+     "p99": 129.6,
+     "max": 218.8,
+     "over20": 444,
+     "over40": 331,
+     "over100": 10,
+     "over200": 1
+    },
+    "after": {
+     "n": 444,
+     "p50": 43.2,
+     "p95": 59.6,
+     "p99": 131.9,
+     "max": 154.3,
+     "over20": 444,
+     "over40": 333,
+     "over100": 13,
+     "over200": 0
+    }
+   },
+   "worstUpdate": {
+    "i": 130,
+    "first": "before",
+    "before": {
+     "at": 140498102.157,
+     "elapsed": 45.09,
+     "pre": 60.7,
+     "post": 107.8,
+     "cpu": 47,
+     "parse": 1.4331,
+     "files": 0.4984,
+     "calc": 21.6966,
+     "sample": 2.5879,
+     "row": 1.4659,
+     "snapshot": 17.0777,
+     "scores": 11.2607,
+     "books": 8.3343,
+     "learn": 1.3493,
+     "record": 1.8485,
+     "pack": 0.0356,
+     "serialize": 9.2015,
+     "write": 3.747,
+     "swap": 4.0622,
+     "gc": 0
+    },
+    "after": {
+     "at": 140498147.588,
+     "elapsed": 61.4432,
+     "pre": 119.7,
+     "post": 53.7,
+     "cpu": 62,
+     "parse": 2.0956,
+     "files": 0.5216,
+     "calc": 35.3523,
+     "sample": 6.6412,
+     "row": 2.4582,
+     "snapshot": 13.7067,
+     "scores": 20.325,
+     "books": 11.8663,
+     "learn": 2.7404,
+     "record": 2.8973,
+     "pack": 0.0578,
+     "serialize": 10.7795,
+     "write": 1.5459,
+     "swap": 1.2942,
+     "gc": 0
+    }
+   }
+  },
+  "sustained-150@1": {
+   "all": {
+    "before": {
+     "n": 888,
+     "p50": 10.3893,
+     "p95": 17.5856,
+     "p99": 26.1428,
+     "max": 47.4404,
+     "over20": 28,
+     "over40": 3,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 117,
+     "overlapMs": 418.88
+    },
+    "after": {
+     "n": 888,
+     "p50": 10.2167,
+     "p95": 16.8046,
+     "p99": 22.4051,
+     "max": 39.5146,
+     "over20": 21,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 116,
+     "overlapMs": 451.375
+    }
+   },
+   "held": {
+    "before": {
+     "n": 360,
+     "p50": 9.2256,
+     "p95": 15.7234,
+     "p99": 22.917,
+     "max": 40.8372,
+     "over20": 9,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 39,
+     "overlapMs": 134.429
+    },
+    "after": {
+     "n": 360,
+     "p50": 9.0621,
+     "p95": 15.1737,
+     "p99": 20.6793,
+     "max": 39.5146,
+     "over20": 4,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 44,
+     "overlapMs": 162.371
+    }
+   },
+   "entry": {
+    "before": {
+     "n": 4,
+     "p50": 14.4329,
+     "p95": 20.1783,
+     "p99": 20.1783,
+     "max": 20.1783,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 2.653
+    },
+    "after": {
+     "n": 4,
+     "p50": 13.8781,
+     "p95": 16.218,
+     "p99": 16.218,
+     "max": 16.218,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 2.134
+    }
+   },
+   "closing": {
+    "before": {
+     "n": 4,
+     "p50": 15.9608,
+     "p95": 46.3462,
+     "p99": 46.3462,
+     "max": 46.3462,
+     "over20": 1,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 2,
+     "overlapMs": 9.562
+    },
+    "after": {
+     "n": 4,
+     "p50": 11.5717,
+     "p95": 20.0456,
+     "p99": 20.0456,
+     "max": 20.0456,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "oldPeakIndex": {
+    "before": {
+     "n": 4,
+     "p50": 9.0137,
+     "p95": 16.2132,
+     "p99": 16.2132,
+     "max": 16.2132,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 4.387
+    },
+    "after": {
+     "n": 4,
+     "p50": 9.0118,
+     "p95": 16.0595,
+     "p99": 16.0595,
+     "max": 16.0595,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 3.741
+    }
+   },
+   "slower": 365,
+   "medianDifference": -0.2158,
+   "probeUs": {
+    "before": {
+     "n": 888,
+     "p50": 40.6,
+     "p95": 55.7,
+     "p99": 83.7,
+     "max": 194.9,
+     "over20": 888,
+     "over40": 530,
+     "over100": 8,
+     "over200": 0
+    },
+    "after": {
+     "n": 888,
+     "p50": 40.6,
+     "p95": 54.8,
+     "p99": 128.4,
+     "max": 171.2,
+     "over20": 888,
+     "over40": 534,
+     "over100": 11,
+     "over200": 0
+    }
+   },
+   "worstUpdate": {
+    "i": 45,
+    "first": "before",
+    "before": {
+     "at": 140535218.924,
+     "elapsed": 40.8372,
+     "pre": 130.8,
+     "post": 129.8,
+     "cpu": 48,
+     "parse": 2.4693,
+     "files": 0.6933,
+     "calc": 12.9256,
+     "sample": 7.4309,
+     "row": 2.4759,
+     "snapshot": 14.1081,
+     "scores": 7.0777,
+     "books": 4.7347,
+     "learn": 3.1589,
+     "record": 0.1792,
+     "pack": 0.064,
+     "serialize": 5.4231,
+     "write": 3.7139,
+     "swap": 4.8664,
+     "gc": 0
+    },
+    "after": {
+     "at": 140535260.271,
+     "elapsed": 39.5146,
+     "pre": 129.5,
+     "post": 108.3,
+     "cpu": 46,
+     "parse": 2.6008,
+     "files": 0.7659,
+     "calc": 13.7552,
+     "sample": 6.1895,
+     "row": 1.9502,
+     "snapshot": 13.5148,
+     "scores": 7.2887,
+     "books": 5.2243,
+     "learn": 3.1104,
+     "record": 0.1812,
+     "pack": 0.0575,
+     "serialize": 5.2626,
+     "write": 3.4119,
+     "swap": 4.746,
+     "gc": 0
+    }
+   }
+  },
+  "normal-8@1": {
+   "all": {
+    "before": {
+     "n": 222,
+     "p50": 5.0572,
+     "p95": 9.0965,
+     "p99": 12.3847,
+     "max": 13.2751,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 10,
+     "overlapMs": 31.797
+    },
+    "after": {
+     "n": 222,
+     "p50": 4.8205,
+     "p95": 8.2595,
+     "p99": 13.3277,
+     "max": 18.077,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 12,
+     "overlapMs": 39.345
+    }
+   },
+   "held": {
+    "before": {
+     "n": 90,
+     "p50": 4.6451,
+     "p95": 8.1669,
+     "p99": 12.3847,
+     "max": 12.3847,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 3,
+     "overlapMs": 9.075
+    },
+    "after": {
+     "n": 90,
+     "p50": 4.3344,
+     "p95": 7.6328,
+     "p99": 13.3277,
+     "max": 13.3277,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 4,
+     "overlapMs": 8.547
+    }
+   },
+   "entry": {
+    "before": {
+     "n": 1,
+     "p50": 10.0492,
+     "p95": 10.0492,
+     "p99": 10.0492,
+     "max": 10.0492,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 1,
+     "p50": 7.4612,
+     "p95": 7.4612,
+     "p99": 7.4612,
+     "max": 7.4612,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "closing": {
+    "before": {
+     "n": 1,
+     "p50": 5.2267,
+     "p95": 5.2267,
+     "p99": 5.2267,
+     "max": 5.2267,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 1,
+     "p50": 7.8694,
+     "p95": 7.8694,
+     "p99": 7.8694,
+     "max": 7.8694,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "oldPeakIndex": {
+    "before": {
+     "n": 1,
+     "p50": 9.8601,
+     "p95": 9.8601,
+     "p99": 9.8601,
+     "max": 9.8601,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 5.137
+    },
+    "after": {
+     "n": 1,
+     "p50": 3.8924,
+     "p95": 3.8924,
+     "p99": 3.8924,
+     "max": 3.8924,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "slower": 95,
+   "medianDifference": -0.1697,
+   "probeUs": {
+    "before": {
+     "n": 222,
+     "p50": 20.8,
+     "p95": 32.3,
+     "p99": 40.4,
+     "max": 53,
+     "over20": 130,
+     "over40": 4,
+     "over100": 0,
+     "over200": 0
+    },
+    "after": {
+     "n": 222,
+     "p50": 20.8,
+     "p95": 34,
+     "p99": 41.6,
+     "max": 49.4,
+     "over20": 134,
+     "over40": 4,
+     "over100": 0,
+     "over200": 0
+    }
+   },
+   "worstUpdate": {
+    "i": 144,
+    "first": "before",
+    "before": {
+     "at": 140762454.36,
+     "elapsed": 13.2751,
+     "pre": 34,
+     "post": 46.1,
+     "cpu": 0,
+     "parse": 0.0869,
+     "files": 0.1464,
+     "calc": 2.9527,
+     "sample": 1.1483,
+     "row": 0.448,
+     "snapshot": 8.411,
+     "scores": null,
+     "books": null,
+     "learn": null,
+     "record": null,
+     "pack": null,
+     "serialize": null,
+     "write": 1.7866,
+     "swap": 1.3592,
+     "gc": 0
+    },
+    "after": {
+     "at": 140762467.778,
+     "elapsed": 18.077,
+     "pre": 46,
+     "post": 36,
+     "cpu": 31,
+     "parse": 0.1338,
+     "files": 0.2369,
+     "calc": 12.783,
+     "sample": 0.5915,
+     "row": 0.456,
+     "snapshot": 3.762,
+     "scores": null,
+     "books": null,
+     "learn": null,
+     "record": null,
+     "pack": null,
+     "serialize": null,
+     "write": 1.2086,
+     "swap": 1.053,
+     "gc": 8.3444
+    }
+   }
+  },
+  "normal-150@1": {
+   "all": {
+    "before": {
+     "n": 222,
+     "p50": 5.4062,
+     "p95": 9.5212,
+     "p99": 15.3428,
+     "max": 31.8631,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 17,
+     "overlapMs": 53.908
+    },
+    "after": {
+     "n": 222,
+     "p50": 5.2679,
+     "p95": 8.5906,
+     "p99": 11.308,
+     "max": 14.8426,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 10,
+     "overlapMs": 42.433
+    }
+   },
+   "held": {
+    "before": {
+     "n": 90,
+     "p50": 5.0872,
+     "p95": 7.7175,
+     "p99": 8.5861,
+     "max": 8.5861,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 3,
+     "overlapMs": 4.943
+    },
+    "after": {
+     "n": 90,
+     "p50": 5.0416,
+     "p95": 7.5051,
+     "p99": 14.8426,
+     "max": 14.8426,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 5,
+     "overlapMs": 22.207
+    }
+   },
+   "entry": {
+    "before": {
+     "n": 1,
+     "p50": 8.4089,
+     "p95": 8.4089,
+     "p99": 8.4089,
+     "max": 8.4089,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 1,
+     "p50": 6.2987,
+     "p95": 6.2987,
+     "p99": 6.2987,
+     "max": 6.2987,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "closing": {
+    "before": {
+     "n": 1,
+     "p50": 7.0519,
+     "p95": 7.0519,
+     "p99": 7.0519,
+     "max": 7.0519,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 1,
+     "p50": 8.0473,
+     "p95": 8.0473,
+     "p99": 8.0473,
+     "max": 8.0473,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "oldPeakIndex": {
+    "before": {
+     "n": 1,
+     "p50": 7.4184,
+     "p95": 7.4184,
+     "p99": 7.4184,
+     "max": 7.4184,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 1,
+     "p50": 5.1916,
+     "p95": 5.1916,
+     "p99": 5.1916,
+     "max": 5.1916,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "slower": 100,
+   "medianDifference": -0.0688,
+   "probeUs": {
+    "before": {
+     "n": 222,
+     "p50": 21.6,
+     "p95": 28.9,
+     "p99": 32.4,
+     "max": 92.3,
+     "over20": 161,
+     "over40": 2,
+     "over100": 0,
+     "over200": 0
+    },
+    "after": {
+     "n": 222,
+     "p50": 21.6,
+     "p95": 30.8,
+     "p99": 86,
+     "max": 156.5,
+     "over20": 158,
+     "over40": 6,
+     "over100": 2,
+     "over200": 0
+    }
+   },
+   "worstUpdate": {
+    "i": 112,
+    "first": "before",
+    "before": {
+     "at": 140765307.87,
+     "elapsed": 7.4474,
+     "pre": 27.2,
+     "post": 27,
+     "cpu": 15,
+     "parse": 0.4024,
+     "files": 0.2495,
+     "calc": 2.7795,
+     "sample": 0.3766,
+     "row": 0.3806,
+     "snapshot": 3.1851,
+     "scores": 1.8627,
+     "books": 0.7133,
+     "learn": 0.3015,
+     "record": 0.0391,
+     "pack": 0.0152,
+     "serialize": 0.6346,
+     "write": 1.7496,
+     "swap": 0.7783,
+     "gc": 0
+    },
+    "after": {
+     "at": 140765315.431,
+     "elapsed": 14.8426,
+     "pre": 26.9,
+     "post": 24.9,
+     "cpu": 16,
+     "parse": 9.7076,
+     "files": 0.2365,
+     "calc": 1.8654,
+     "sample": 0.2949,
+     "row": 0.3655,
+     "snapshot": 2.2988,
+     "scores": 1.152,
+     "books": 0.5463,
+     "learn": 0.253,
+     "record": 0.0309,
+     "pack": 0.0094,
+     "serialize": 0.6137,
+     "write": 0.9346,
+     "swap": 0.7224,
+     "gc": 8.888
+    }
+   }
+  },
+  "normal-8@5": {
+   "all": {
+    "before": {
+     "n": 1110,
+     "p50": 1.1347,
+     "p95": 6.0322,
+     "p99": 8.4246,
+     "max": 14.332,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 23,
+     "overlapMs": 93.797
+    },
+    "after": {
+     "n": 1110,
+     "p50": 1.0682,
+     "p95": 5.7888,
+     "p99": 8.4312,
+     "max": 15.9249,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 25,
+     "overlapMs": 107.251
+    }
+   },
+   "held": {
+    "before": {
+     "n": 450,
+     "p50": 1.2818,
+     "p95": 5.652,
+     "p99": 8.4246,
+     "max": 14.332,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 11,
+     "overlapMs": 35.921
+    },
+    "after": {
+     "n": 450,
+     "p50": 1.1784,
+     "p95": 5.0902,
+     "p99": 7.3322,
+     "max": 14.783,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 6,
+     "overlapMs": 26.697
+    }
+   },
+   "entry": {
+    "before": {
+     "n": 1,
+     "p50": 10.191,
+     "p95": 10.191,
+     "p99": 10.191,
+     "max": 10.191,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 1,
+     "p50": 8.1687,
+     "p95": 8.1687,
+     "p99": 8.1687,
+     "max": 8.1687,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "closing": {
+    "before": {
+     "n": 1,
+     "p50": 4.0141,
+     "p95": 4.0141,
+     "p99": 4.0141,
+     "max": 4.0141,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 1,
+     "p50": 9.1096,
+     "p95": 9.1096,
+     "p99": 9.1096,
+     "max": 9.1096,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "oldPeakIndex": {
+    "before": {
+     "n": 1,
+     "p50": 4.6193,
+     "p95": 4.6193,
+     "p99": 4.6193,
+     "max": 4.6193,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 1,
+     "p50": 4.1531,
+     "p95": 4.1531,
+     "p99": 4.1531,
+     "max": 4.1531,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "slower": 336,
+   "medianDifference": -0.0591,
+   "probeUs": {
+    "before": {
+     "n": 1110,
+     "p50": 21.5,
+     "p95": 29.4,
+     "p99": 43.3,
+     "max": 225.2,
+     "over20": 856,
+     "over40": 15,
+     "over100": 3,
+     "over200": 1
+    },
+    "after": {
+     "n": 1110,
+     "p50": 21.5,
+     "p95": 29.5,
+     "p99": 56,
+     "max": 1910.4,
+     "over20": 846,
+     "over40": 18,
+     "over100": 9,
+     "over200": 3
+    }
+   },
+   "worstUpdate": {
+    "i": 140,
+    "first": "before",
+    "before": {
+     "at": 140767916.514,
+     "elapsed": 4.9476,
+     "pre": 20.2,
+     "post": 21.5,
+     "cpu": 0,
+     "parse": 0.0494,
+     "files": 0.1116,
+     "calc": 1.4403,
+     "sample": 0.3578,
+     "row": 0.2116,
+     "snapshot": 2.7246,
+     "scores": null,
+     "books": null,
+     "learn": null,
+     "record": null,
+     "pack": null,
+     "serialize": null,
+     "write": 0.7187,
+     "swap": 0.607,
+     "gc": 0
+    },
+    "after": {
+     "at": 140767921.54,
+     "elapsed": 15.9249,
+     "pre": 21.5,
+     "post": 21.6,
+     "cpu": 16,
+     "parse": 0.058,
+     "files": 0.1113,
+     "calc": 12.4802,
+     "sample": 0.9186,
+     "row": 0.2158,
+     "snapshot": 2.0795,
+     "scores": null,
+     "books": null,
+     "learn": null,
+     "record": null,
+     "pack": null,
+     "serialize": null,
+     "write": 0.8153,
+     "swap": 0.6338,
+     "gc": 9.4449
+    }
+   }
+  },
+  "normal-150@5": {
+   "all": {
+    "before": {
+     "n": 1110,
+     "p50": 1.5252,
+     "p95": 8.3006,
+     "p99": 17.0158,
+     "max": 33.3569,
+     "over20": 3,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 65,
+     "overlapMs": 424.087
+    },
+    "after": {
+     "n": 1110,
+     "p50": 1.4402,
+     "p95": 6.8417,
+     "p99": 15.3106,
+     "max": 32.0075,
+     "over20": 5,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 40,
+     "overlapMs": 306.325
+    }
+   },
+   "held": {
+    "before": {
+     "n": 450,
+     "p50": 1.5693,
+     "p95": 6.7435,
+     "p99": 13.8139,
+     "max": 19.751,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 23,
+     "overlapMs": 115.184
+    },
+    "after": {
+     "n": 450,
+     "p50": 1.4615,
+     "p95": 6.0466,
+     "p99": 12.2142,
+     "max": 32.0075,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 13,
+     "overlapMs": 83.736
+    }
+   },
+   "entry": {
+    "before": {
+     "n": 1,
+     "p50": 16.8578,
+     "p95": 16.8578,
+     "p99": 16.8578,
+     "max": 16.8578,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 1,
+     "p50": 12.2142,
+     "p95": 12.2142,
+     "p99": 12.2142,
+     "max": 12.2142,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "closing": {
+    "before": {
+     "n": 1,
+     "p50": 8.4903,
+     "p95": 8.4903,
+     "p99": 8.4903,
+     "max": 8.4903,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 1,
+     "p50": 11.678,
+     "p95": 11.678,
+     "p99": 11.678,
+     "max": 11.678,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "oldPeakIndex": {
+    "before": {
+     "n": 1,
+     "p50": 4.903,
+     "p95": 4.903,
+     "p99": 4.903,
+     "max": 4.903,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 1,
+     "p50": 11.9459,
+     "p95": 11.9459,
+     "p99": 11.9459,
+     "max": 11.9459,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 5.439
+    }
+   },
+   "slower": 338,
+   "medianDifference": -0.0682,
+   "probeUs": {
+    "before": {
+     "n": 1110,
+     "p50": 23.2,
+     "p95": 29.4,
+     "p99": 38.1,
+     "max": 3905.8,
+     "over20": 1007,
+     "over40": 11,
+     "over100": 4,
+     "over200": 3
+    },
+    "after": {
+     "n": 1110,
+     "p50": 23.2,
+     "p95": 29.5,
+     "p99": 48.9,
+     "max": 483.1,
+     "over20": 1010,
+     "over40": 15,
+     "over100": 7,
+     "over200": 3
+    }
+   },
+   "worstUpdate": {
+    "i": 547,
+    "first": "after",
+    "after": {
+     "at": 140776375.923,
+     "elapsed": 32.0075,
+     "pre": 28.1,
+     "post": 23,
+     "cpu": 46,
+     "parse": 30.8635,
+     "files": 0.034,
+     "calc": 1.0412,
+     "sample": null,
+     "row": null,
+     "snapshot": null,
+     "scores": 0.75,
+     "books": 0.2388,
+     "learn": 0.0858,
+     "record": 0.0255,
+     "pack": null,
+     "serialize": null,
+     "write": null,
+     "swap": null,
+     "gc": 30.5298
+    },
+    "before": {
+     "at": 140776408.013,
+     "elapsed": 1.1134,
+     "pre": 23,
+     "post": 23,
+     "cpu": 0,
+     "parse": 0.147,
+     "files": 0.0086,
+     "calc": 0.9271,
+     "sample": null,
+     "row": null,
+     "snapshot": null,
+     "scores": 0.6656,
+     "books": 0.2234,
+     "learn": 0.0805,
+     "record": 0.0269,
+     "pack": null,
+     "serialize": null,
+     "write": null,
+     "swap": null,
+     "gc": 0
+    }
+   }
+  },
+  "cpu-150@1": {
+   "all": {
+    "before": {
+     "n": 888,
+     "p50": 9.3783,
+     "p95": 14.6322,
+     "p99": 18.386,
+     "max": 25.7014,
+     "over20": 4,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 121,
+     "overlapMs": 348.573
+    },
+    "after": {
+     "n": 888,
+     "p50": 9.0631,
+     "p95": 14.1291,
+     "p99": 18.0705,
+     "max": 32.2936,
+     "over20": 5,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 110,
+     "overlapMs": 331.006
+    }
+   },
+   "held": {
+    "before": {
+     "n": 360,
+     "p50": 8.407,
+     "p95": 12.586,
+     "p99": 16.7193,
+     "max": 23.1632,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 44,
+     "overlapMs": 118.016
+    },
+    "after": {
+     "n": 360,
+     "p50": 8.2421,
+     "p95": 13.2096,
+     "p99": 19.5563,
+     "max": 25.8911,
+     "over20": 3,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 42,
+     "overlapMs": 129.893
+    }
+   },
+   "entry": {
+    "before": {
+     "n": 4,
+     "p50": 16.7419,
+     "p95": 23.1632,
+     "p99": 23.1632,
+     "max": 23.1632,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 4,
+     "p50": 16.3574,
+     "p95": 25.8911,
+     "p99": 25.8911,
+     "max": 25.8911,
+     "over20": 2,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 3.341
+    }
+   },
+   "closing": {
+    "before": {
+     "n": 4,
+     "p50": 11.1648,
+     "p95": 15.5086,
+     "p99": 15.5086,
+     "max": 15.5086,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 4,
+     "p50": 13.1919,
+     "p95": 16.1308,
+     "p99": 16.1308,
+     "max": 16.1308,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 2,
+     "overlapMs": 5.44
+    }
+   },
+   "oldPeakIndex": {
+    "before": {
+     "n": 4,
+     "p50": 10.5285,
+     "p95": 17.2664,
+     "p99": 17.2664,
+     "max": 17.2664,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 4,
+     "p50": 10.2468,
+     "p95": 32.2936,
+     "p99": 32.2936,
+     "max": 32.2936,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 7.021
+    }
+   },
+   "slower": 379,
+   "medianDifference": -0.2149,
+   "probeUs": {
+    "before": {
+     "n": 888,
+     "p50": 26.9,
+     "p95": 32.4,
+     "p99": 38.6,
+     "max": 112.6,
+     "over20": 888,
+     "over40": 6,
+     "over100": 2,
+     "over200": 0
+    },
+    "after": {
+     "n": 888,
+     "p50": 26.9,
+     "p95": 33.3,
+     "p99": 40.2,
+     "max": 175.2,
+     "over20": 888,
+     "over40": 9,
+     "over100": 3,
+     "over200": 0
+    }
+   },
+   "worstUpdate": {
+    "i": 32,
+    "first": "after",
+    "after": {
+     "at": 140789019.381,
+     "elapsed": 32.2936,
+     "pre": 36,
+     "post": 40.5,
+     "cpu": 16,
+     "parse": 1.929,
+     "files": 0.3477,
+     "calc": 11.1397,
+     "sample": 12.0117,
+     "row": 0.5396,
+     "snapshot": 6.0095,
+     "scores": 8.107,
+     "books": 2.8719,
+     "learn": 0.4819,
+     "record": 0.0298,
+     "pack": 0.0805,
+     "serialize": 3.0046,
+     "write": 1.377,
+     "swap": 1.524,
+     "gc": 7.0215
+    },
+    "before": {
+     "at": 140789051.843,
+     "elapsed": 17.2664,
+     "pre": 40.5,
+     "post": 40.7,
+     "cpu": 16,
+     "parse": 0.9097,
+     "files": 0.3213,
+     "calc": 6.047,
+     "sample": 2.965,
+     "row": 0.4393,
+     "snapshot": 6.322,
+     "scores": 4.882,
+     "books": 1.0082,
+     "learn": 0.5306,
+     "record": 0.0253,
+     "pack": 0.0398,
+     "serialize": 2.6681,
+     "write": 1.6583,
+     "swap": 1.9344,
+     "gc": 0
+    }
+   }
+  },
+  "rich-150@1": {
+   "all": {
+    "before": {
+     "n": 444,
+     "p50": 10.1051,
+     "p95": 19.9939,
+     "p99": 31.2571,
+     "max": 47.3362,
+     "over20": 22,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 66,
+     "overlapMs": 246.038
+    },
+    "after": {
+     "n": 444,
+     "p50": 9.7186,
+     "p95": 19.3611,
+     "p99": 29.7405,
+     "max": 34.3786,
+     "over20": 17,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 47,
+     "overlapMs": 161.979
+    }
+   },
+   "held": {
+    "before": {
+     "n": 180,
+     "p50": 9.06,
+     "p95": 20.0999,
+     "p99": 31.3697,
+     "max": 47.3362,
+     "over20": 10,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 30,
+     "overlapMs": 113.153
+    },
+    "after": {
+     "n": 180,
+     "p50": 8.2321,
+     "p95": 19.3749,
+     "p99": 32.2405,
+     "max": 34.3786,
+     "over20": 7,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 15,
+     "overlapMs": 50.542
+    }
+   },
+   "entry": {
+    "before": {
+     "n": 2,
+     "p50": 12.1928,
+     "p95": 17.7283,
+     "p99": 17.7283,
+     "max": 17.7283,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 2,
+     "p50": 7.5863,
+     "p95": 29.7405,
+     "p99": 29.7405,
+     "max": 29.7405,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "closing": {
+    "before": {
+     "n": 2,
+     "p50": 6.134,
+     "p95": 25.1502,
+     "p99": 25.1502,
+     "max": 25.1502,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 4.474
+    },
+    "after": {
+     "n": 2,
+     "p50": 9.0533,
+     "p95": 16.0986,
+     "p99": 16.0986,
+     "max": 16.0986,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "oldPeakIndex": {
+    "before": {
+     "n": 2,
+     "p50": 9.6189,
+     "p95": 35.3728,
+     "p99": 35.3728,
+     "max": 35.3728,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 2,
+     "p50": 9.4364,
+     "p95": 25.2958,
+     "p99": 25.2958,
+     "max": 25.2958,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "slower": 184,
+   "medianDifference": -0.3131,
+   "probeUs": {
+    "before": {
+     "n": 444,
+     "p50": 25.9,
+     "p95": 46.2,
+     "p99": 107.4,
+     "max": 108.1,
+     "over20": 438,
+     "over40": 54,
+     "over100": 7,
+     "over200": 0
+    },
+    "after": {
+     "n": 444,
+     "p50": 25.9,
+     "p95": 46.2,
+     "p99": 109.7,
+     "max": 160.2,
+     "over20": 437,
+     "over40": 55,
+     "over100": 8,
+     "over200": 0
+    }
+   },
+   "worstUpdate": {
+    "i": 112,
+    "first": "after",
+    "after": {
+     "at": 140826087.351,
+     "elapsed": 34.3786,
+     "pre": 54,
+     "post": 107.7,
+     "cpu": 31,
+     "parse": 2.6959,
+     "files": 0.8141,
+     "calc": 12.6787,
+     "sample": 5.367,
+     "row": 1.6942,
+     "snapshot": 10.6298,
+     "scores": 9.5597,
+     "books": 2.2939,
+     "learn": 1.1375,
+     "record": 0.1036,
+     "pack": 0.0573,
+     "serialize": 4.5326,
+     "write": 2.736,
+     "swap": 3.2773,
+     "gc": 0
+    },
+    "before": {
+     "at": 140826122.029,
+     "elapsed": 47.3362,
+     "pre": 107.4,
+     "post": 92.3,
+     "cpu": 47,
+     "parse": 2.4167,
+     "files": 0.902,
+     "calc": 27.2673,
+     "sample": 4.0492,
+     "row": 1.3736,
+     "snapshot": 10.5619,
+     "scores": 24.4193,
+     "books": 2.2349,
+     "learn": 1.0825,
+     "record": 0.1192,
+     "pack": 0.0535,
+     "serialize": 3.9638,
+     "write": 3.5484,
+     "swap": 2.9658,
+     "gc": 14.1964
+    }
+   }
+  },
+  "rich-150@2": {
+   "all": {
+    "before": {
+     "n": 888,
+     "p50": 7.0212,
+     "p95": 20.9551,
+     "p99": 45.2381,
+     "max": 77.6377,
+     "over20": 51,
+     "over40": 9,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 144,
+     "overlapMs": 1142.297
+    },
+    "after": {
+     "n": 888,
+     "p50": 6.8852,
+     "p95": 18.5583,
+     "p99": 34.0887,
+     "max": 51.404,
+     "over20": 40,
+     "over40": 5,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 123,
+     "overlapMs": 951.587
+    }
+   },
+   "held": {
+    "before": {
+     "n": 360,
+     "p50": 6.252,
+     "p95": 15.1018,
+     "p99": 28.286,
+     "max": 38.305,
+     "over20": 9,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 35,
+     "overlapMs": 204.952
+    },
+    "after": {
+     "n": 360,
+     "p50": 5.9549,
+     "p95": 15.134,
+     "p99": 26.4044,
+     "max": 32.1743,
+     "over20": 4,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 31,
+     "overlapMs": 173.649
+    }
+   },
+   "entry": {
+    "before": {
+     "n": 2,
+     "p50": 17.2022,
+     "p95": 24.7308,
+     "p99": 24.7308,
+     "max": 24.7308,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 4.956
+    },
+    "after": {
+     "n": 2,
+     "p50": 13.416,
+     "p95": 27.1888,
+     "p99": 27.1888,
+     "max": 27.1888,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 4.295
+    }
+   },
+   "closing": {
+    "before": {
+     "n": 2,
+     "p50": 16.3031,
+     "p95": 19.4521,
+     "p99": 19.4521,
+     "max": 19.4521,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 2,
+     "overlapMs": 7.118
+    },
+    "after": {
+     "n": 2,
+     "p50": 12.4612,
+     "p95": 14.804,
+     "p99": 14.804,
+     "max": 14.804,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "oldPeakIndex": {
+    "before": {
+     "n": 2,
+     "p50": 19.0453,
+     "p95": 47.877,
+     "p99": 47.877,
+     "max": 47.877,
+     "over20": 1,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 2,
+     "overlapMs": 17.187
+    },
+    "after": {
+     "n": 2,
+     "p50": 9.8497,
+     "p95": 29.8534,
+     "p99": 29.8534,
+     "max": 29.8534,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "slower": 411,
+   "medianDifference": -0.0756,
+   "probeUs": {
+    "before": {
+     "n": 888,
+     "p50": 26.8,
+     "p95": 43.2,
+     "p99": 92.7,
+     "max": 1528.1,
+     "over20": 887,
+     "over40": 72,
+     "over100": 7,
+     "over200": 4
+    },
+    "after": {
+     "n": 888,
+     "p50": 26.4,
+     "p95": 43.2,
+     "p99": 96.2,
+     "max": 1246.1,
+     "over20": 887,
+     "over40": 69,
+     "over100": 7,
+     "over200": 1
+    }
+   },
+   "worstUpdate": {
+    "i": 456,
+    "first": "before",
+    "before": {
+     "at": 140838661.545,
+     "elapsed": 14.6789,
+     "pre": 27,
+     "post": 38,
+     "cpu": 15,
+     "parse": 0.6408,
+     "files": 0.2222,
+     "calc": 5.9368,
+     "sample": 2.3931,
+     "row": 0.3735,
+     "snapshot": 4.9391,
+     "scores": 5.1276,
+     "books": 0.6948,
+     "learn": 0.3335,
+     "record": 0.0251,
+     "pack": 0.0254,
+     "serialize": 2.6585,
+     "write": 1.0898,
+     "swap": 1.1555,
+     "gc": 0
+    },
+    "after": {
+     "at": 140838676.36,
+     "elapsed": 51.404,
+     "pre": 37.9,
+     "post": 38.1,
+     "cpu": 47,
+     "parse": 0.8415,
+     "files": 0.2831,
+     "calc": 40.1657,
+     "sample": 4.0622,
+     "row": 0.3995,
+     "snapshot": 5.3813,
+     "scores": 39.284,
+     "books": 0.7511,
+     "learn": 0.3856,
+     "record": 0.0284,
+     "pack": 0.0238,
+     "serialize": 2.9238,
+     "write": 1.2325,
+     "swap": 1.1888,
+     "gc": 34.5417
+    }
+   }
+  },
+  "packed-150@2": {
+   "all": {
+    "before": {
+     "n": 888,
+     "p50": 5.9619,
+     "p95": 13.9197,
+     "p99": 21.2792,
+     "max": 56.7739,
+     "over20": 11,
+     "over40": 2,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 90,
+     "overlapMs": 306.768
+    },
+    "after": {
+     "n": 888,
+     "p50": 5.8897,
+     "p95": 13.2137,
+     "p99": 19.2341,
+     "max": 45.1902,
+     "over20": 7,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 82,
+     "overlapMs": 279.721
+    }
+   },
+   "held": {
+    "before": {
+     "n": 360,
+     "p50": 5.6885,
+     "p95": 10.1222,
+     "p99": 15.4992,
+     "max": 17.8958,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 31,
+     "overlapMs": 100.483
+    },
+    "after": {
+     "n": 360,
+     "p50": 5.4553,
+     "p95": 10.6531,
+     "p99": 13.9951,
+     "max": 16.7199,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 28,
+     "overlapMs": 84.855
+    }
+   },
+   "entry": {
+    "before": {
+     "n": 2,
+     "p50": 14.5355,
+     "p95": 15.5136,
+     "p99": 15.5136,
+     "max": 15.5136,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 2,
+     "p50": 10.7471,
+     "p95": 16.7199,
+     "p99": 16.7199,
+     "max": 16.7199,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "closing": {
+    "before": {
+     "n": 2,
+     "p50": 8.4949,
+     "p95": 15.6345,
+     "p99": 15.6345,
+     "max": 15.6345,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 2,
+     "p50": 9.5986,
+     "p95": 14.1619,
+     "p99": 14.1619,
+     "max": 14.1619,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "oldPeakIndex": {
+    "before": {
+     "n": 2,
+     "p50": 11.7608,
+     "p95": 18.1281,
+     "p99": 18.1281,
+     "max": 18.1281,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 5.497
+    },
+    "after": {
+     "n": 2,
+     "p50": 10.2138,
+     "p95": 15.7209,
+     "p99": 15.7209,
+     "max": 15.7209,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 4.815
+    }
+   },
+   "slower": 333,
+   "medianDifference": -0.1355,
+   "probeUs": {
+    "before": {
+     "n": 888,
+     "p50": 34,
+     "p95": 58.4,
+     "p99": 102.6,
+     "max": 180.1,
+     "over20": 888,
+     "over40": 261,
+     "over100": 9,
+     "over200": 0
+    },
+    "after": {
+     "n": 888,
+     "p50": 34.1,
+     "p95": 58.1,
+     "p99": 100.4,
+     "max": 174.9,
+     "over20": 888,
+     "over40": 266,
+     "over100": 9,
+     "over200": 0
+    }
+   },
+   "worstUpdate": {
+    "i": 410,
+    "first": "after",
+    "after": {
+     "at": 141066008.061,
+     "elapsed": 45.1902,
+     "pre": 129.7,
+     "post": 107.9,
+     "cpu": 47,
+     "parse": 2.4876,
+     "files": 0.9393,
+     "calc": 16.0963,
+     "sample": 5.8241,
+     "row": 2.1795,
+     "snapshot": 16.9858,
+     "scores": 12.5523,
+     "books": 2.7771,
+     "learn": 1.5001,
+     "record": 0.0657,
+     "pack": 0.0823,
+     "serialize": 9.5003,
+     "write": 3.6316,
+     "swap": 3.7275,
+     "gc": 0
+    },
+    "before": {
+     "at": 141066053.693,
+     "elapsed": 25.6316,
+     "pre": 127.3,
+     "post": 64.4,
+     "cpu": 31,
+     "parse": 2.4202,
+     "files": 1.3528,
+     "calc": 10.902,
+     "sample": 3.3013,
+     "row": 1.0188,
+     "snapshot": 6.0439,
+     "scores": 8.681,
+     "books": 1.4619,
+     "learn": 0.7196,
+     "record": 0.0462,
+     "pack": 0.0377,
+     "serialize": 3.0631,
+     "write": 1.5783,
+     "swap": 1.3465,
+     "gc": 0
+    }
+   }
+  },
+  "packedflat-150@5": {
+   "all": {
+    "before": {
+     "n": 2220,
+     "p50": 1.5716,
+     "p95": 6.682,
+     "p99": 11.3747,
+     "max": 24.0206,
+     "over20": 3,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 70,
+     "overlapMs": 265.434
+    },
+    "after": {
+     "n": 2220,
+     "p50": 1.488,
+     "p95": 6.5955,
+     "p99": 10.3025,
+     "max": 17.8828,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 49,
+     "overlapMs": 185.778
+    }
+   },
+   "held": {
+    "before": {
+     "n": 900,
+     "p50": 1.682,
+     "p95": 6.1359,
+     "p99": 8.9503,
+     "max": 15.6295,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 31,
+     "overlapMs": 99.39
+    },
+    "after": {
+     "n": 900,
+     "p50": 1.5846,
+     "p95": 5.8438,
+     "p99": 8.9505,
+     "max": 15.505,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 17,
+     "overlapMs": 56.694
+    }
+   },
+   "entry": {
+    "before": {
+     "n": 2,
+     "p50": 10.4326,
+     "p95": 13.7342,
+     "p99": 13.7342,
+     "max": 13.7342,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 2,
+     "p50": 12.4504,
+     "p95": 15.505,
+     "p99": 15.505,
+     "max": 15.505,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 2.428
+    }
+   },
+   "closing": {
+    "before": {
+     "n": 2,
+     "p50": 8.0465,
+     "p95": 12.3816,
+     "p99": 12.3816,
+     "max": 12.3816,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 2,
+     "p50": 8.9886,
+     "p95": 9.2116,
+     "p99": 9.2116,
+     "max": 9.2116,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "oldPeakIndex": {
+    "before": {
+     "n": 2,
+     "p50": 5.0214,
+     "p95": 5.0922,
+     "p99": 5.0922,
+     "max": 5.0922,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 2,
+     "p50": 4.2501,
+     "p95": 5.1475,
+     "p99": 5.1475,
+     "max": 5.1475,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "slower": 622,
+   "medianDifference": -0.069,
+   "probeUs": {
+    "before": {
+     "n": 2220,
+     "p50": 34,
+     "p95": 58.4,
+     "p99": 71.7,
+     "max": 457.9,
+     "over20": 2220,
+     "over40": 589,
+     "over100": 15,
+     "over200": 3
+    },
+    "after": {
+     "n": 2220,
+     "p50": 34.2,
+     "p95": 58.4,
+     "p99": 71.6,
+     "max": 232.5,
+     "over20": 2220,
+     "over40": 616,
+     "over100": 7,
+     "over200": 2
+    }
+   },
+   "worstUpdate": {
+    "i": 705,
+    "first": "before",
+    "before": {
+     "at": 141087479.315,
+     "elapsed": 9.9551,
+     "pre": 34,
+     "post": 43,
+     "cpu": 16,
+     "parse": 0.2448,
+     "files": 0.148,
+     "calc": 4.0606,
+     "sample": 0.6416,
+     "row": 0.526,
+     "snapshot": 4.2789,
+     "scores": 3.3178,
+     "books": 0.6639,
+     "learn": 0.3793,
+     "record": 0.0264,
+     "pack": 0.0256,
+     "serialize": 1.8445,
+     "write": 1.1272,
+     "swap": 1.2725,
+     "gc": 0
+    },
+    "after": {
+     "at": 141087489.404,
+     "elapsed": 17.8828,
+     "pre": 42.9,
+     "post": 42.9,
+     "cpu": 15,
+     "parse": 0.4171,
+     "files": 0.2366,
+     "calc": 3.7829,
+     "sample": 8.5342,
+     "row": 0.9418,
+     "snapshot": 3.865,
+     "scores": 3.1213,
+     "books": 0.5246,
+     "learn": 0.2923,
+     "record": 0.0213,
+     "pack": 0.0324,
+     "serialize": 1.8056,
+     "write": 1.0214,
+     "swap": 0.9934,
+     "gc": 7.8377
+    }
+   }
+  },
+  "packedflat-8@1": {
+   "all": {
+    "before": {
+     "n": 444,
+     "p50": 5.2744,
+     "p95": 8.2111,
+     "p99": 11.8962,
+     "max": 25.5304,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 24,
+     "overlapMs": 58.11
+    },
+    "after": {
+     "n": 444,
+     "p50": 5.0116,
+     "p95": 7.4942,
+     "p99": 10.7053,
+     "max": 13.0704,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 18,
+     "overlapMs": 44.69
+    }
+   },
+   "held": {
+    "before": {
+     "n": 180,
+     "p50": 4.9148,
+     "p95": 7.4446,
+     "p99": 11.2408,
+     "max": 17.8607,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 6,
+     "overlapMs": 14.867
+    },
+    "after": {
+     "n": 180,
+     "p50": 4.843,
+     "p95": 7.0983,
+     "p99": 12.0211,
+     "max": 13.0704,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 10,
+     "overlapMs": 21.143
+    }
+   },
+   "entry": {
+    "before": {
+     "n": 2,
+     "p50": 9.1596,
+     "p95": 10.8544,
+     "p99": 10.8544,
+     "max": 10.8544,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 2,
+     "p50": 6.8172,
+     "p95": 12.0211,
+     "p99": 12.0211,
+     "max": 12.0211,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "closing": {
+    "before": {
+     "n": 2,
+     "p50": 6.8963,
+     "p95": 10.4046,
+     "p99": 10.4046,
+     "max": 10.4046,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 2,
+     "p50": 7.9106,
+     "p95": 9.6289,
+     "p99": 9.6289,
+     "max": 9.6289,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "oldPeakIndex": {
+    "before": {
+     "n": 2,
+     "p50": 4.3693,
+     "p95": 4.5394,
+     "p99": 4.5394,
+     "max": 4.5394,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    },
+    "after": {
+     "n": 2,
+     "p50": 3.6759,
+     "p95": 4.4059,
+     "p99": 4.4059,
+     "max": 4.4059,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 0,
+     "overlapMs": 0
+    }
+   },
+   "slower": 158,
+   "medianDifference": -0.2033,
+   "probeUs": {
+    "before": {
+     "n": 444,
+     "p50": 32.3,
+     "p95": 45.9,
+     "p99": 71.4,
+     "max": 499.5,
+     "over20": 444,
+     "over40": 77,
+     "over100": 2,
+     "over200": 1
+    },
+    "after": {
+     "n": 444,
+     "p50": 32.4,
+     "p95": 46,
+     "p99": 58.8,
+     "max": 153.9,
+     "over20": 444,
+     "over40": 64,
+     "over100": 1,
+     "over200": 0
+    }
+   },
+   "worstUpdate": {
+    "i": 96,
+    "first": "before",
+    "before": {
+     "at": 141095387.279,
+     "elapsed": 7.5297,
+     "pre": 40.5,
+     "post": 42.9,
+     "cpu": 15,
+     "parse": 0.0995,
+     "files": 0.1981,
+     "calc": 3.5536,
+     "sample": 0.481,
+     "row": 0.4251,
+     "snapshot": 2.6892,
+     "scores": 1.5328,
+     "books": 1.8186,
+     "learn": 0.6265,
+     "record": 0.0644,
+     "pack": 0.0171,
+     "serialize": 0.7197,
+     "write": 1.0905,
+     "swap": 0.8545,
+     "gc": 0
+    },
+    "after": {
+     "at": 141095394.954,
+     "elapsed": 13.0704,
+     "pre": 42.9,
+     "post": 43,
+     "cpu": 16,
+     "parse": 0.1389,
+     "files": 0.1956,
+     "calc": 4.4081,
+     "sample": 0.5246,
+     "row": 4.6274,
+     "snapshot": 3.0688,
+     "scores": 1.8045,
+     "books": 2.3889,
+     "learn": 0.9161,
+     "record": 0.0694,
+     "pack": 0.0189,
+     "serialize": 0.7807,
+     "write": 1.2918,
+     "swap": 0.9678,
+     "gc": 3.9323
+    }
+   }
+  },
+  "pool-150@1": {
+   "all": {
+    "before": {
+     "n": 1776,
+     "p50": 10.271,
+     "p95": 17.5477,
+     "p99": 24.9989,
+     "max": 47.4404,
+     "over20": 49,
+     "over40": 3,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 237,
+     "overlapMs": 791.654
+    },
+    "after": {
+     "n": 1776,
+     "p50": 10.0802,
+     "p95": 16.8046,
+     "p99": 22.4051,
+     "max": 39.5146,
+     "over20": 36,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 225,
+     "overlapMs": 774.416
+    }
+   },
+   "held": {
+    "before": {
+     "n": 720,
+     "p50": 9.151,
+     "p95": 15.4013,
+     "p99": 22.3376,
+     "max": 40.8372,
+     "over20": 16,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 79,
+     "overlapMs": 254.514
+    },
+    "after": {
+     "n": 720,
+     "p50": 8.9676,
+     "p95": 15.1737,
+     "p99": 20.5231,
+     "max": 39.5146,
+     "over20": 10,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 88,
+     "overlapMs": 292.337
+    }
+   },
+   "entry": {
+    "before": {
+     "n": 8,
+     "p50": 15.6039,
+     "p95": 23.067,
+     "p99": 23.067,
+     "max": 23.067,
+     "over20": 2,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 2,
+     "overlapMs": 5.236
+    },
+    "after": {
+     "n": 8,
+     "p50": 14.2918,
+     "p95": 19.0313,
+     "p99": 19.0313,
+     "max": 19.0313,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 2.134
+    }
+   },
+   "closing": {
+    "before": {
+     "n": 8,
+     "p50": 13.422,
+     "p95": 46.3462,
+     "p99": 46.3462,
+     "max": 46.3462,
+     "over20": 1,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 4,
+     "overlapMs": 14.889
+    },
+    "after": {
+     "n": 8,
+     "p50": 13.0475,
+     "p95": 20.0456,
+     "p99": 20.0456,
+     "max": 20.0456,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 2.997
+    }
+   },
+   "oldPeakIndex": {
+    "before": {
+     "n": 8,
+     "p50": 9.0608,
+     "p95": 17.3631,
+     "p99": 17.3631,
+     "max": 17.3631,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 2,
+     "overlapMs": 8.71
+    },
+    "after": {
+     "n": 8,
+     "p50": 9.1447,
+     "p95": 16.0595,
+     "p99": 16.0595,
+     "max": 16.0595,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0,
+     "overlapN": 1,
+     "overlapMs": 3.741
+    }
+   },
+   "slower": 760,
+   "medianDifference": -0.1942,
+   "probeUs": {
+    "before": {
+     "n": 1776,
+     "p50": 32.7,
+     "p95": 53.7,
+     "p99": 68.8,
+     "max": 214.4,
+     "over20": 1775,
+     "over40": 540,
+     "over100": 11,
+     "over200": 1
+    },
+    "after": {
+     "n": 1776,
+     "p50": 33.1,
+     "p95": 53.7,
+     "p99": 84.9,
+     "max": 178.1,
+     "over20": 1776,
+     "over40": 552,
+     "over100": 14,
+     "over200": 0
+    }
+   },
+   "worstUpdate": {
+    "i": 45,
+    "first": "before",
+    "before": {
+     "at": 140535218.924,
+     "elapsed": 40.8372,
+     "pre": 130.8,
+     "post": 129.8,
+     "cpu": 48,
+     "parse": 2.4693,
+     "files": 0.6933,
+     "calc": 12.9256,
+     "sample": 7.4309,
+     "row": 2.4759,
+     "snapshot": 14.1081,
+     "scores": 7.0777,
+     "books": 4.7347,
+     "learn": 3.1589,
+     "record": 0.1792,
+     "pack": 0.064,
+     "serialize": 5.4231,
+     "write": 3.7139,
+     "swap": 4.8664,
+     "gc": 0
+    },
+    "after": {
+     "at": 140535260.271,
+     "elapsed": 39.5146,
+     "pre": 129.5,
+     "post": 108.3,
+     "cpu": 46,
+     "parse": 2.6008,
+     "files": 0.7659,
+     "calc": 13.7552,
+     "sample": 6.1895,
+     "row": 1.9502,
+     "snapshot": 13.5148,
+     "scores": 7.2887,
+     "books": 5.2243,
+     "learn": 3.1104,
+     "record": 0.1812,
+     "pack": 0.0575,
+     "serialize": 5.2626,
+     "write": 3.4119,
+     "swap": 4.746,
+     "gc": 0
+    }
+   }
+  }
+ },
+ "controls": 928,
+ "pairs": 11136,
+ "windows": {
+  "before": {
+   "tab": 196,
+   "first": {
+    "n": 4,
+    "p50": 23.5953,
+    "p95": 29.8202,
+    "p99": 29.8202,
+    "max": 29.8202,
+    "over20": 4,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "all": {
+    "n": 196,
+    "p50": 2.5618,
+    "p95": 16.084,
+    "p99": 34.9984,
+    "max": 36.4326,
+    "over20": 8,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "held": {
+    "n": 80,
+    "p50": 1.939,
+    "p95": 12.0515,
+    "p99": 36.4326,
+    "max": 36.4326,
+    "over20": 3,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "entry": {
+    "n": 4,
+    "p50": 10.2178,
+    "p95": 12.549,
+    "p99": 12.549,
+    "max": 12.549,
+    "over20": 0,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "commit": {
+    "n": 196,
+    "p50": 3.5198,
+    "p95": 21.2612,
+    "p99": 37.2616,
+    "max": 37.8227,
+    "over20": 10,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "firstCommit": {
+    "n": 4,
+    "p50": 24.3888,
+    "p95": 30.43,
+    "p99": 30.43,
+    "max": 30.43,
+    "over20": 4,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "launch": {
+    "n": 4,
+    "p50": 327.641,
+    "p95": 355.5722,
+    "p99": 355.5722,
+    "max": 355.5722,
+    "over20": 4,
+    "over40": 4,
+    "over100": 4,
+    "over200": 4
+   },
+   "send": {
+    "n": 196,
+    "p50": 0.044,
+    "p95": 0.1014,
+    "p99": 0.2141,
+    "max": 0.4109,
+    "over20": 0,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   }
+  },
+  "after": {
+   "tab": 196,
+   "first": {
+    "n": 4,
+    "p50": 20.2852,
+    "p95": 23.9892,
+    "p99": 23.9892,
+    "max": 23.9892,
+    "over20": 3,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "all": {
+    "n": 196,
+    "p50": 2.3157,
+    "p95": 13.5731,
+    "p99": 23.9892,
+    "max": 27.3708,
+    "over20": 5,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "held": {
+    "n": 80,
+    "p50": 1.8653,
+    "p95": 11.7379,
+    "p99": 27.3708,
+    "max": 27.3708,
+    "over20": 1,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "entry": {
+    "n": 4,
+    "p50": 7.8584,
+    "p95": 11.7379,
+    "p99": 11.7379,
+    "max": 11.7379,
+    "over20": 0,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "commit": {
+    "n": 196,
+    "p50": 3.0215,
+    "p95": 15.0505,
+    "p99": 24.726,
+    "max": 27.6975,
+    "over20": 5,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "firstCommit": {
+    "n": 4,
+    "p50": 21.4517,
+    "p95": 24.726,
+    "p99": 24.726,
+    "max": 24.726,
+    "over20": 3,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "launch": {
+    "n": 4,
+    "p50": 334.3256,
+    "p95": 338.732,
+    "p99": 338.732,
+    "max": 338.732,
+    "over20": 4,
+    "over40": 4,
+    "over100": 4,
+    "over200": 4
+   },
+   "send": {
+    "n": 196,
+    "p50": 0.0418,
+    "p95": 0.0648,
+    "p99": 0.079,
+    "max": 0.1243,
+    "over20": 0,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   }
+  }
+ },
+ "stages": {
+  "before": {
+   "tab": 98,
+   "first": {
+    "n": 2,
+    "p50": 28.2453,
+    "p95": 41.79,
+    "p99": 41.79,
+    "max": 41.79,
+    "over20": 2,
+    "over40": 1,
+    "over100": 0,
+    "over200": 0
+   },
+   "all": {
+    "n": 98,
+    "p50": 3.5718,
+    "p95": 20.9216,
+    "p99": 41.79,
+    "max": 41.79,
+    "over20": 5,
+    "over40": 1,
+    "over100": 0,
+    "over200": 0
+   },
+   "held": {
+    "n": 40,
+    "p50": 2.47,
+    "p95": 15.176,
+    "p99": 21.747,
+    "max": 21.747,
+    "over20": 2,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "entry": {
+    "n": 2,
+    "p50": 7.7402,
+    "p95": 13.0423,
+    "p99": 13.0423,
+    "max": 13.0423,
+    "over20": 0,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "commit": {
+    "n": 98,
+    "p50": 4.4281,
+    "p95": 22.5013,
+    "p99": 52.9684,
+    "max": 52.9684,
+    "over20": 6,
+    "over40": 2,
+    "over100": 0,
+    "over200": 0
+   },
+   "firstCommit": {
+    "n": 2,
+    "p50": 29.0155,
+    "p95": 42.6615,
+    "p99": 42.6615,
+    "max": 42.6615,
+    "over20": 2,
+    "over40": 1,
+    "over100": 0,
+    "over200": 0
+   },
+   "launch": {
+    "n": 2,
+    "p50": 321.7887,
+    "p95": 377.1286,
+    "p99": 377.1286,
+    "max": 377.1286,
+    "over20": 2,
+    "over40": 2,
+    "over100": 2,
+    "over200": 2
+   },
+   "send": {
+    "n": 98,
+    "p50": 0.0513,
+    "p95": 0.1087,
+    "p99": 0.1473,
+    "max": 0.1473,
+    "over20": 0,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   }
+  },
+  "after": {
+   "tab": 98,
+   "first": {
+    "n": 2,
+    "p50": 30.9145,
+    "p95": 31.3173,
+    "p99": 31.3173,
+    "max": 31.3173,
+    "over20": 2,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "all": {
+    "n": 98,
+    "p50": 3.5863,
+    "p95": 24.4762,
+    "p99": 59.5345,
+    "max": 59.5345,
+    "over20": 10,
+    "over40": 1,
+    "over100": 0,
+    "over200": 0
+   },
+   "held": {
+    "n": 40,
+    "p50": 2.8873,
+    "p95": 20.4874,
+    "p99": 25.8413,
+    "max": 25.8413,
+    "over20": 3,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "entry": {
+    "n": 2,
+    "p50": 17.3758,
+    "p95": 18.4115,
+    "p99": 18.4115,
+    "max": 18.4115,
+    "over20": 0,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "commit": {
+    "n": 98,
+    "p50": 4.7738,
+    "p95": 25.3106,
+    "p99": 61.5062,
+    "max": 61.5062,
+    "over20": 12,
+    "over40": 1,
+    "over100": 0,
+    "over200": 0
+   },
+   "firstCommit": {
+    "n": 2,
+    "p50": 31.5168,
+    "p95": 31.9585,
+    "p99": 31.9585,
+    "max": 31.9585,
+    "over20": 2,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "launch": {
+    "n": 2,
+    "p50": 344.9433,
+    "p95": 356.534,
+    "p99": 356.534,
+    "max": 356.534,
+    "over20": 2,
+    "over40": 2,
+    "over100": 2,
+    "over200": 2
+   },
+   "send": {
+    "n": 98,
+    "p50": 0.0668,
+    "p95": 0.1238,
+    "p99": 0.3635,
+    "max": 0.3635,
+    "over20": 0,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   }
+  }
+ },
+ "cold": {
+  "flat": {
+   "before": {
+    "first": {
+     "n": 24,
+     "p50": 25.5,
+     "p95": 33.17,
+     "p99": 34.62,
+     "max": 34.62,
+     "over20": 22,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "placed": {
+     "n": 24,
+     "p50": 227.5306,
+     "p95": 284.0465,
+     "p99": 335.387,
+     "max": 335.387,
+     "over20": 24,
+     "over40": 24,
+     "over100": 24,
+     "over200": 23
+    },
+    "listener": {
+     "n": 24,
+     "p50": 203.6379,
+     "p95": 261.1973,
+     "p99": 314.0567,
+     "max": 314.0567,
+     "over20": 24,
+     "over40": 24,
+     "over100": 24,
+     "over200": 13
+    },
+    "total": {
+     "n": 24,
+     "p50": 241.334,
+     "p95": 297.0649,
+     "p99": 345.8716,
+     "max": 345.8716,
+     "over20": 24,
+     "over40": 24,
+     "over100": 24,
+     "over200": 24
+    },
+    "books": {
+     "n": 24,
+     "p50": 7.39,
+     "p95": 12.95,
+     "p99": 13.26,
+     "max": 13.26,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "scores": {
+     "n": 24,
+     "p50": 6.26,
+     "p95": 6.89,
+     "p99": 6.99,
+     "max": 6.99,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    }
+   },
+   "after": {
+    "first": {
+     "n": 24,
+     "p50": 31.86,
+     "p95": 43.97,
+     "p99": 45.85,
+     "max": 45.85,
+     "over20": 23,
+     "over40": 5,
+     "over100": 0,
+     "over200": 0
+    },
+    "placed": {
+     "n": 24,
+     "p50": 231.9318,
+     "p95": 441.6916,
+     "p99": 540.8811,
+     "max": 540.8811,
+     "over20": 24,
+     "over40": 24,
+     "over100": 24,
+     "over200": 23
+    },
+    "listener": {
+     "n": 24,
+     "p50": 191.3715,
+     "p95": 405.4139,
+     "p99": 495.5531,
+     "max": 495.5531,
+     "over20": 24,
+     "over40": 24,
+     "over100": 24,
+     "over200": 12
+    },
+    "total": {
+     "n": 24,
+     "p50": 258.9938,
+     "p95": 460.2321,
+     "p99": 563.284,
+     "max": 563.284,
+     "over20": 24,
+     "over40": 24,
+     "over100": 24,
+     "over200": 24
+    },
+    "books": {
+     "n": 24,
+     "p50": 9.86,
+     "p95": 13.04,
+     "p99": 14.85,
+     "max": 14.85,
+     "over20": 0,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "scores": {
+     "n": 24,
+     "p50": 6.85,
+     "p95": 21.03,
+     "p99": 24.16,
+     "max": 24.16,
+     "over20": 2,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    }
+   }
+  },
+  "wide": {
+   "before": {
+    "first": {
+     "n": 24,
+     "p50": 36.1,
+     "p95": 56.27,
+     "p99": 119.23,
+     "max": 119.23,
+     "over20": 24,
+     "over40": 7,
+     "over100": 1,
+     "over200": 0
+    },
+    "placed": {
+     "n": 24,
+     "p50": 247.5316,
+     "p95": 358.749,
+     "p99": 472.648,
+     "max": 472.648,
+     "over20": 24,
+     "over40": 24,
+     "over100": 24,
+     "over200": 24
+    },
+    "listener": {
+     "n": 24,
+     "p50": 211.0856,
+     "p95": 293.4715,
+     "p99": 435.2866,
+     "max": 435.2866,
+     "over20": 24,
+     "over40": 24,
+     "over100": 24,
+     "over200": 16
+    },
+    "total": {
+     "n": 24,
+     "p50": 263.9969,
+     "p95": 382.4463,
+     "p99": 487.7456,
+     "max": 487.7456,
+     "over20": 24,
+     "over40": 24,
+     "over100": 24,
+     "over200": 24
+    },
+    "books": {
+     "n": 24,
+     "p50": 10.09,
+     "p95": 17.18,
+     "p99": 42.05,
+     "max": 42.05,
+     "over20": 1,
+     "over40": 1,
+     "over100": 0,
+     "over200": 0
+    },
+    "scores": {
+     "n": 24,
+     "p50": 11.41,
+     "p95": 19.82,
+     "p99": 38.6,
+     "max": 38.6,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    }
+   },
+   "after": {
+    "first": {
+     "n": 24,
+     "p50": 33.96,
+     "p95": 64.98,
+     "p99": 67.34,
+     "max": 67.34,
+     "over20": 24,
+     "over40": 6,
+     "over100": 0,
+     "over200": 0
+    },
+    "placed": {
+     "n": 24,
+     "p50": 252.7681,
+     "p95": 468.43,
+     "p99": 557.9541,
+     "max": 557.9541,
+     "over20": 24,
+     "over40": 24,
+     "over100": 24,
+     "over200": 24
+    },
+    "listener": {
+     "n": 24,
+     "p50": 214.9423,
+     "p95": 427.8499,
+     "p99": 488.5674,
+     "max": 488.5674,
+     "over20": 24,
+     "over40": 24,
+     "over100": 24,
+     "over200": 14
+    },
+    "total": {
+     "n": 24,
+     "p50": 267.1677,
+     "p95": 482.8042,
+     "p99": 579.5998,
+     "max": 579.5998,
+     "over20": 24,
+     "over40": 24,
+     "over100": 24,
+     "over200": 24
+    },
+    "books": {
+     "n": 24,
+     "p50": 8.84,
+     "p95": 18.82,
+     "p99": 21.11,
+     "max": 21.11,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    },
+    "scores": {
+     "n": 24,
+     "p50": 10.65,
+     "p95": 18.34,
+     "p99": 24.34,
+     "max": 24.34,
+     "over20": 1,
+     "over40": 0,
+     "over100": 0,
+     "over200": 0
+    }
+   }
+  }
+ },
+ "stdin": {
+  "before": {
+   "all": {
+    "n": 422,
+    "p50": 2.0325,
+    "p95": 8.364,
+    "p99": 16.1842,
+    "max": 27.625,
+    "over20": 1,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "held": {
+    "n": 182,
+    "p50": 1.946,
+    "p95": 7.6208,
+    "p99": 10.3017,
+    "max": 19.242,
+    "over20": 0,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "first": {
+    "n": 2,
+    "p50": 19.4423,
+    "p95": 27.625,
+    "p99": 27.625,
+    "max": 27.625,
+    "over20": 1,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "lag": {
+    "n": 422,
+    "p50": 11,
+    "p95": 22,
+    "p99": 26,
+    "max": 50,
+    "over20": 34,
+    "over40": 1,
+    "over100": 0,
+    "over200": 0
+   },
+   "entry": {
+    "n": 2,
+    "p50": 9.0153,
+    "p95": 9.8009,
+    "p99": 9.8009,
+    "max": 9.8009,
+    "over20": 0,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   }
+  },
+  "after": {
+   "all": {
+    "n": 422,
+    "p50": 1.693,
+    "p95": 7.102,
+    "p99": 10.8959,
+    "max": 58.8759,
+    "over20": 1,
+    "over40": 1,
+    "over100": 0,
+    "over200": 0
+   },
+   "held": {
+    "n": 182,
+    "p50": 1.5774,
+    "p95": 5.9807,
+    "p99": 8.902,
+    "max": 8.9789,
+    "over20": 0,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "first": {
+    "n": 2,
+    "p50": 19.6896,
+    "p95": 58.8759,
+    "p99": 58.8759,
+    "max": 58.8759,
+    "over20": 1,
+    "over40": 1,
+    "over100": 0,
+    "over200": 0
+   },
+   "lag": {
+    "n": 422,
+    "p50": -2,
+    "p95": 16,
+    "p99": 20,
+    "max": 26,
+    "over20": 3,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   },
+   "entry": {
+    "n": 2,
+    "p50": 8.1487,
+    "p95": 8.902,
+    "p99": 8.902,
+    "max": 8.902,
+    "over20": 0,
+    "over40": 0,
+    "over100": 0,
+    "over200": 0
+   }
+  }
+ }
+}

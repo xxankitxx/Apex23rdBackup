@@ -1,6 +1,6 @@
 // ApexOptions dashboard.
 // Ticks arrive straight from the shared table (/ws/ticks) and are written to the
-// page the moment they land; the engine's view arrives ~4 times a second
+// page the moment they land; the engine's regular view arrives ~2 times a second
 // (/ws/state). The Triangle is drawn every animation frame from both.
 "use strict";
 
@@ -146,6 +146,7 @@ async function loadInstruments() {
       if (!instrumentIds.has(key)) instrumentIds.set(key, +id);
     }
     REGV = d.version;
+    watchHeldDepth();
     if (tickDown && tickQ.some(b => b.v === REGV && b.rows.length && b.at > 0 && Date.now() - b.at <= QUOTE_MS)) tickDown = false;
     if (S) setAtmIds(S);
     if (tickQ.length) {
@@ -200,7 +201,19 @@ function recoverTicks() {
   connectTicks();
 }
 
-function applyTicks(rows, at, sample) {
+// Ask for the already-copied levels of one row on this socket. No other
+// instrument receives a ladder. A reconnect or registry reload must rebind.
+function watchHeldDepth() {
+  const ws=tickLink.socket,p=S?.pos;
+  if (!ws || ws.readyState!==1 || REGV<0 || typeof ws.send!=='function') return;
+  const id=S?.mode==='live' && S.phase==='CTS' && Number.isSafeInteger(p?.id) &&
+    p.id>=0 && p.key && INST[p.id]?.key===p.key ? p.id : -1;
+  const hint='held:'+REGV+':'+id;
+  if (hint===ws.heldHint || id===-1 && !ws.heldHint) return;
+  try { ws.send(hint); ws.heldHint=hint; } catch { /* old connection closing */ }
+}
+
+function applyTicks(rows, at, sample, book) {
   // A held row can be at the back of a wide packet. Pass its first
   // occurrence through immediately. Every other row, including later
   // observations for the same instrument, still runs once in order.
@@ -208,14 +221,14 @@ function applyTicks(rows, at, sample) {
   let first = -1;
   if (Number.isInteger(id) && rows.length > 1) {
     for (let i=0; i<rows.length; i++) {
-      if (rows[i][0] === id) { first=i; onTick(rows[i], at, sample); break; }
+      if (rows[i][0] === id) { first=i; onTick(rows[i], at, sample, book); break; }
     }
   }
-  for (let i=0; i<rows.length; i++) if (i !== first) onTick(rows[i], at, sample);
+  for (let i=0; i<rows.length; i++) if (i !== first) onTick(rows[i], at, sample, rows.length===1?book:null);
 }
 
 function connectTicks() {
-  const ws = new WebSocket(`ws://${location.host}/ws/ticks?clock=1&fast=1&cadence=1&hb=1`);
+  const ws = new WebSocket(`ws://${location.host}/ws/ticks?clock=1&fast=1&cadence=1&hb=1&held=1`);
   tickLink.socket = ws;
   tickLink.heard = performance.now();
   tickLink.request?.abort();
@@ -257,7 +270,7 @@ function connectTicks() {
       return;
     }
     if (timely) tickDown = false;
-    applyTicks(d.r, at, 1000 * d.gateway_time_s);
+    applyTicks(d.r, at, 1000 * d.gateway_time_s, d.held);
   };
   ws.onclose = () => {
     if (ws !== tickLink.socket) return;
@@ -267,19 +280,26 @@ function connectTicks() {
   };
 }
 
-function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age], received = Date.now(), sample = NaN) {
+function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age], received = Date.now(), sample = NaN, book = null) {
   if (!validPrice(ltp) || !Number.isFinite(age) || age < 0) return;
   const q = quotes[id] ??= {};
-  let at = received - age;
+  // Depth-only packets preserve the original quote receipt. Reconstructing
+  // that time from two rounded clocks can otherwise reject the newer ladder.
+  const stamped=book?.id===id && id===S?.pos?.id && validPrice(book.quote_s) &&
+    Number.isFinite(sample) && book.quote_s*1000<=sample;
+  const made = stamped ? book.quote_s*1000 : Number.isFinite(sample) ? sample - age : NaN;
+  let at = received - (stamped ? Math.max(age,sample-made) : age);
   if (!Number.isFinite(at) || at <= 0) return;
   // An older quote must never replace a newer one. Judge that by the server's own times: they do not move when this
   // page's clock correction does. A sampling time that itself runs backwards means the server's clock was set back.
-  const made = Number.isFinite(sample) ? sample - age : NaN;
   if (Number.isFinite(made) && Number.isFinite(q.made)) {
     if (sample >= q.sample && made < q.made) return;
+    if (stamped && sample>=q.sample && made===q.made && validPrice(book.depth_s) &&
+        q.depthStamp>book.depth_s) return;
     if (at < q.at && q.at <= Date.now()) at = q.at;      // the correction changed in between: the price is new, its time never runs back
   } else if (at < q.at && q.at <= Date.now()) return;
   q.made = made; q.sample = sample;
+  if (stamped) q.depthStamp=book.depth_s;
   // Include time waiting on the socket, registry lookup and browser queue.
   // Health reads a sorted distribution. Replace the oldest sample in
   // place rather than shifting 499 entries for each packet in a burst.
@@ -301,8 +321,10 @@ function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age], received = Date.now()
     if (!twoSided(q) || !Number.isSafeInteger(bq) || bq <= 0 ||
         priorBid !== undefined && priorBid !== bid ||
         q.bq !== undefined && q.bq !== bq && (q.bq < S.pos.qty || bq < S.pos.qty))
-      q.bidRevision = at;
+      { q.bidRevision = at; q.revised_s=stamped?book.quote_s:null; }
     q.bq = bq;
+    q.book=stamped?book:null;
+    window.ApexTrade?.paintQuote?.(S.pos,q,received);
     if (!onTick.queued) {
       onTick.queued = true;
       requestAnimationFrame(() => {
@@ -390,7 +412,7 @@ function paintPx(el, v, prev, quiet) {
 // {"hb":1, engine_age_ms, feed_age_ms} frame when the engine's state has not changed for 1 s.
 const live = { at: Date.now(), engineAge: undefined, feedAge: undefined, open: false, everOpen: false };
 function noteAges(d) {
-  live.at = Date.now() - (live.transit || 0);
+  live.at = (live.receivedAt ?? Date.now()) - (live.transit || 0);
   live.heard = performance.now();
   live.accepted = (live.accepted || 0) + 1;
   live.engineAge = d.engine_age_ms; live.feedAge = d.feed_age_ms; live.loginRefused = !!d.login_refused;
@@ -398,7 +420,7 @@ function noteAges(d) {
 
 // Reject an older state before a new price, holding or diagnostic is painted.
 // Gateway and publisher share a clock. Browser wall clocks need not agree.
-function installState(d) {
+function installState(d, deliveryMs) {
   window.DashboardHealth?.received(d);
   if(d.mode==='live'){
     const t=d.published_s, age=d.gateway_time_s-t;
@@ -415,11 +437,15 @@ function installState(d) {
   // delivery. Repeated reads and healthy heartbeats cannot buy it new time.
   const spent=d.mode==='live' && Number.isFinite(d.gateway_time_s)
     ? Math.max(0,1000*(d.gateway_time_s-d.published_s)) : 0;
-  const observed=Date.now()-spent-(live.transit || 0);
+  // Use the same corrected receipt as the socket. Work in noteAges,
+  // health reporting or the browser scheduler must not move the market
+  // clock backwards and turn a newer, valid depth packet into a future bid.
+  const observed=(deliveryMs ?? (Date.now()-(live.transit || 0)))-spent;
   live.sourceSeen=S?.mode===d.mode && S?.published_s===d.published_s && Number.isFinite(live.sourceSeen)
     ? Math.min(live.sourceSeen,observed) : observed;
   live.rejected='';
   S=d;
+  if (typeof watchHeldDepth==='function') watchHeldDepth();
   checkStale(true);
   try { render(d); }
   finally {
@@ -456,8 +482,9 @@ function localGateway() {
 
 function waited(d) {
   live.transit = 0;
+  live.receivedAt = Date.now();
   if (!Number.isFinite(d.gateway_time_s)) return false;
-  const late = Date.now() / 1000 - d.gateway_time_s;
+  const late = live.receivedAt / 1000 - d.gateway_time_s;
   if (localGateway()) {
     // The page and the gateway read one clock, yet a browser can lag a Windows clock correction by up to a
     // minute. A queue drains in a burst; a set clock shows the same offset on frames that keep their rhythm.
@@ -510,7 +537,7 @@ async function recoverState() {
     if (!localGateway()) live.quick = Date.now()/1000 - d.gateway_time_s - took/1000;
     if (waited(d) || age + live.transit > STALE_MS) return;
     noteAges(d);
-    installState(d);
+    installState(d, live.at);
   } catch (e) {
     // The normal stale warning stays visible. Retry on the next budget.
   } finally {
@@ -538,7 +565,7 @@ function connectState() {
       live.retryDelay = 6000;
       noteAges(d);
       if (d.hb || nil(d.now)) { checkStale(); return; }
-      installState(d);
+      installState(d, live.at);
     } catch (e) { console.log(e); }
   };
   ws.onclose = () => {
@@ -3479,13 +3506,34 @@ window.ApexTrade = (() => {
     if (q && at > mem.sampled) {
       q.beatMark = mem.sampled;
       mem.now = px; mem.at = at; mem.pendingQuote = true;
-      // The visible LTP need not wait for a full trade, risk and score
-      // refresh. The trailing frame below remains authoritative for all.
-      const both = twoSided(q);
-      try { window.ApexLiveCard?.quote?.(mem.fill, px, both ? q.bid : null, both ? q.ask : null, at); }
-      catch (e) { console.log(e); }
     }
     return true;
+  }
+  // Called only after the current size and any bid revision are installed.
+  // The sale uses its own quote and depth clocks, even on a depth-only update.
+  function paintQuote(p,q,received) {
+    const price=q.at>mem.sampled, both=twoSided(q);
+    let sale=null;
+    if (q.book) {
+      try { sale=window.ApexInsights?.tickSale?.(S,bidSample(p),q.book,q.sample/1000); }
+      catch (e) { console.log(e); }
+    }
+    try {
+      const card=window.ApexLiveCard;
+      if (price) card?.quote?.(mem.fill,q.px,both?q.bid:null,both?q.ask:null,q.at);
+      if ((price||sale) && card?.mark && cur?.key===mem.fill) {
+        const qty=p.qty, paid=p.fill_entry, debit=p.true_fill===true?accountDebit(p,qty):null;
+        const px=price?q.px:cur.now, net=debit!==null&&validPrice(px)?px*qty-debit:null;
+        const peak=debit!==null&&mem.best>0?mem.best*qty-debit:null;
+        const t={key:mem.fill,units:qty,paid,netRs:net,netPct:net!==null?100*net/(paid*qty):null,
+          bestRs:peak,tradeBackRs:net!==null&&peak>.005*debit?Math.max(0,peak-net):null};
+        if (net!==null) {
+          const shown=card.mark(t,sale,price?q.at:null);
+          if(shown!==undefined && Number.isFinite(q.sample))
+            window.DashboardHealth?.quoteMark?.(S,shown?{...shown,ageMs:sale.ageMs}:null,Date.now()-received);
+        }
+      }
+    } catch(e) { console.log(e); }
   }
   function waits(s) {
     const rows = Array.isArray(s?.voice?.books) ? s.voice.books : [];
@@ -3580,8 +3628,8 @@ window.ApexTrade = (() => {
       const spread = q && q.px === px && twoSided(q);
       v.bid = spread ? q.bid : null;
       v.ask = spread ? q.ask : null;
-      if (q) v.bidCheck = { at:marketTime(s,q.at), bid:q.bid, ask:q.ask, qty:q.bq,
-        revised:Number.isFinite(q.bidRevision) ? marketTime(s,q.bidRevision) : null };
+      if (q) v.bidCheck = { at:q.book?.quote_s??marketTime(s,q.at), bid:q.bid, ask:q.ask, qty:q.bq,
+        revised:q.revised_s??(Number.isFinite(q.bidRevision) ? marketTime(s,q.bidRevision) : null) };
       if ((!old || !mem.at) && validPrice(px)) {
         mem.now = px;
         mem.at = !old && validPrice(tick) ? nowMs : newer ? q.at : Math.min(sampled, live.at - (live.feedAge ?? 0));
@@ -3679,10 +3727,12 @@ window.ApexTrade = (() => {
     ? s.published_s + (ms - live.sourceSeen)/1000 : null;
   const bidSample = p => {
     const q = p && S?.pos === p && heldQuote(p, Date.now());
-    return q ? {time:marketTime(S,q.at),bid:q.bid,ask:q.ask,bq:q.bq,
-      revised:Number.isFinite(q.bidRevision) ? marketTime(S,q.bidRevision) : null} : null;
+    return q ? {time:q.book?.quote_s??marketTime(S,q.at),bid:q.bid,ask:q.ask,bq:q.bq,
+      revised:q.revised_s??(Number.isFinite(q.bidRevision) ? marketTime(S,q.bidRevision) : null)} : null;
   };
-  return Object.freeze({ view, refresh, observe, quotePending, publicationPending, bidSample, marketTime });
+  const currentSale = key => mem.held && key===mem.fill && S?.pos===mem.current &&
+    !isStale() && !heldBlocked(S,S.pos) ? window.ApexInsights?.currentSale?.(S) : null;
+  return Object.freeze({ view, refresh, observe, paintQuote, quotePending, publicationPending, bidSample, marketTime, currentSale });
 })();
 
 // The source waits only change with the state. Skip their DOM work on price frames.
@@ -3922,7 +3972,7 @@ async function primeState() {
     const r = await fetch("/api/state", { cache: "no-store" }); if (!r.ok) return;
     const d = await r.json();
     if (S || !d || !d.now || waited(d)) return;
-    noteAges(d); installState(d);
+    noteAges(d); installState(d, live.at);
   } catch (e) { /* the socket will bring the state */ }
 }
 loadInstruments().then(() => { connectTicks(); connectState(); primeState(); spin(); });

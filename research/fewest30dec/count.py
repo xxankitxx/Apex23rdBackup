@@ -1,28 +1,38 @@
-"""30 Dec 2026: every book, group and account ranked by FEWEST LOSSES on the recorded sessions. Reads data/paper only; no replay.
+"""30 Dec 2026: every book, group and account ranked by FEWEST LOSSES. Reads saved paper and corrected ORB rows.
 A trade is lost when its result at rule prices, less COST (spread and charges, docs/193), is not above zero."""
-import json, glob, os, sys, itertools, pickle, numpy as np
+import json, sys, itertools, pickle, numpy as np
+from datetime import datetime
 from multiprocessing import Pool
-sys.path.insert(0, "D:/ApexOptions")
-COST = 0.52; R = "D:/ApexOptions/"
-days = [os.path.basename(f)[:10] for f in sorted(glob.glob(R + "data/paper/2026-??-??.json"))]
-days = [d for d in days if d >= "2026-10-28"]
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from research.fewest30dec.opening import correct_opening
+COST = 0.52
+PAPER = ROOT / "data/paper"
+days = sorted(p.stem for p in PAPER.glob("20??-??-??.json") if "2026-10-28" <= p.stem <= "2026-12-30")
 ACC = ("conductor", "trial_"); SKIP = {"RAW", "random_entry"}
+STUDY = tuple("2026-" + d for d in (
+    "11-17 11-18 11-19 11-20 11-23 11-25 11-26 11-27 11-30 12-01 12-02 12-03 12-04 12-07 12-08 "
+    "12-09 12-10 12-11 12-14 12-15 12-16 12-17 12-18 12-21 12-22 12-23 12-24 12-28 12-29 12-30"
+).split())
 
-def load():
+def load(sessions=days):
     X = {}
-    for i, d in enumerate(days):
-        j = json.load(open(R + f"data/paper/{d}.json", encoding="utf-8")); B = j.get("books") or j
-        for b, v in B.items():
-            if isinstance(v, dict):
-                X.setdefault(b, {})[i] = sorted((t["t_in"], t["t_out"], t["ret_pct"] - COST, t["strike"], t["rr"]) for t in v.get("trades") or [] if t.get("t_out") and t.get("ret_pct") is not None)
-    # Opening range with the right 09:15-10:00 range up to 24 Dec (docs/191, 193): those trades are already after costs
-    from datetime import datetime
-    o = pickle.load(open(R + "research/loss30/orb_right.pkl", "rb"))
-    for b in ("spot_orb45", "spot_orb45_r002", "spot_orb45_r003", "spot_orb45_r005"):
-        for i, d in enumerate(days):
-            if d > "2026-12-24" or i not in X.get(b, {}): continue
-            t0 = datetime.fromisoformat(d + "T09:00:00+05:30").timestamp(); side = {t[4] for t in X[b][i]}
-            X[b][i] = sorted((t0 + t["a"], t0 + t["z"], t["cost"], t["strike"], t["rr"]) for t in o if t["day"] == d and (b == "spot_orb45" or t["rr"] in side))
+    with (ROOT / "research/loss30/orb_right.pkl").open("rb") as f:
+        corrected = pickle.load(f)
+    for i, d in enumerate(sessions):
+        midnight = datetime.fromisoformat(d + "T00:00:00+05:30").timestamp()
+        j = json.loads((PAPER / f"{d}.json").read_bytes())
+        recorded = {b: v.get("trades") or [] for b, v in (j.get("books") or j).items() if isinstance(v, dict)}
+        for b, trades in correct_opening(d, recorded, corrected, COST).items():
+            # A partial ledger is missing coverage, never a zero-trade session.
+            if any(not t.get("t_in") or not t.get("t_out") or t.get("ret_pct") is None or
+                   not np.isfinite(t["ret_pct"]) or
+                   not midnight <= t["t_in"] <= t["t_out"] < midnight + 86400 for t in trades):
+                continue
+            X.setdefault(b, {})[i] = sorted(
+                ((t["t_in"], t["t_out"], t["ret_pct"] - COST, t["strike"], t["rr"]) for t in trades),
+                key=lambda t: t[0])
     return X
 
 def stat(per):                      # per: {day index: [results]}
@@ -33,7 +43,9 @@ def stat(per):                      # per: {day index: [results]}
 def walk(X, g, dd):                 # one position at a time; the first book of the group wins a tie
     out = {}
     for d in dd:
-        q = sorted((t[0], k, t[1], t[2]) for k, b in enumerate(g) for t in X[b].get(d, ())); free = 0; r = []
+        q = sorted(((t[0], k, t[1], t[2]) for k, b in enumerate(g) for t in X[b].get(d, ())),
+                   key=lambda row: row[:2])  # never break a tie with the later exit or P&L
+        free = 0; r = []
         for a, _, z, x in q:
             if a > free: r.append(x); free = z
         out[d] = r
@@ -45,8 +57,87 @@ G = None
 def init(x): global G; G = x
 def job(a): g, dd = a; return g, {n: stat(walk(G, g, v)) for n, v in dd.items()}
 
+
+def halves(sessions):
+    """Fixed Doc 244 dates. Addition or loss of a session must not move the split."""
+    A = [i for i, d in enumerate(sessions) if "2026-11-17" <= d <= "2026-12-08"]
+    B = [i for i, d in enumerate(sessions) if "2026-12-09" <= d <= "2026-12-30"]
+    if tuple(sessions[i] for i in A + B) != STUDY or list(sessions) != sorted(set(sessions)):
+        raise ValueError("Doc 244 needs both complete chronological 15-session halves")
+    return A, B
+
+
+def candidates(X, sample, min_trades):
+    """All choices, including overlap suppression and tie priority, use sample only."""
+    scores = {}
+    for b in sorted(X):
+        if b.startswith(ACC) or b in SKIP or any(d not in X[b] for d in sample):
+            continue
+        s = stat({d: [t[2] for t in X[b][d]] for d in sample})
+        if s and s["n"] >= min_trades:
+            scores[b] = s
+    keys = {b: {(d, t[3], t[4], round(t[0] / 5)) for d in sample for t in X[b][d]} for b in scores}
+    rep = []
+    for b in sorted(scores, key=lambda b: (-scores[b]["fresh"], b)):
+        if b in ("apex_edge", "spot_orb45", "ts_c20_9y") or all(
+                len(keys[b] & keys[r]) < .8 * min(len(keys[b]), len(keys[r])) for r in rep):
+            rep.append(b)
+    low = sorted(rep, key=lambda b: (scores[b]["rate"], b))[:22]
+    top = list(dict.fromkeys(low + rep[:22]))[:26]
+    lead = {"apex_edge": 0, "spot_orb45": 1}
+    groups = [tuple(sorted(g, key=lambda b: (lead.get(b, 9), scores[b]["rate"], b)))
+              for n in (2, 3, 4) for g in itertools.combinations(rep if n == 2 else top, n)]
+    return rep, groups
+
+
+def freeze(X, train):
+    _, groups = candidates(X, train, 10)
+    rows = []
+    for g in groups:
+        s = stat(walk(X, g, train))
+        if s and s["n"] >= 20:
+            rows.append((g, s))
+    return {
+        "20 picked for fewest losses": sorted(rows, key=lambda r: (r[1]["rate"], r[0]))[:20],
+        "20 picked for most money": sorted(rows, key=lambda r: (-r[1]["fresh"], r[0]))[:20],
+        "every group": rows,
+    }
+
+
+def measure(X, g, sample):
+    """None = missing, {} = observed but inactive, otherwise a measured group."""
+    if any(d not in X.get(b, {}) for b in g for d in sample):
+        return None
+    return stat(walk(X, g, sample)) or {}
+
+
+def report_split(X, sessions):
+    A, B = halves(sessions)
+    new = [i for i, d in enumerate(sessions) if d > "2026-12-30"]
+    print("Fixed first half 17 Nov to 8 Dec | second 9 to 30 Dec | additional", [sessions[i] for i in new])
+    frozen = freeze(X, A)
+    for label, selected in frozen.items():
+        print(label, "selected", len(selected))
+        if not selected:
+            continue
+        if label != "every group":
+            print("  frozen order:", ["+".join(g) for g, _ in selected])
+        for period, sample in (("first half", A), ("second half", B), ("additional", new)):
+            if not sample:
+                continue
+            results = [s if sample is A else measure(X, g, sample) for g, s in selected]
+            active = [s for s in results if s]
+            print(" ", period, "missing", results.count(None), "inactive", results.count({}),
+                  "in profit", sum(s["fresh"] > 0 for s in active), "among", len(active), "active")
+            if active:
+                print("   active group means: loss rate %.1f%%, average trade %+.2f%%" %
+                      (np.mean([s["rate"] for s in active]), np.mean([s["avg"] for s in active])))
+    pair = measure(X, ("apex_edge", "spot_orb45"), B)
+    print(line("pair, second half", pair) if pair else "pair, second half missing or inactive")
+
+
 if __name__ == "__main__":
-    X = load(); s17 = days.index("2026-11-17"); al = list(range(s17, len(days))); h = len(al) // 2; A, B = al[:h], al[h:]
+    X = load(); A, B = halves(days); al = A + B; s17 = A[0]
     print("sessions", len(al), days[s17], "to", days[-1], "| halves split at", days[B[0]])
     print("\n-- the live pair and its parts, all sessions from 28 Oct")
     full = list(range(len(days)))
@@ -60,41 +151,41 @@ if __name__ == "__main__":
     print(line("as traded, 9 Nov to 23 Dec", act("conductor", sub("2026-11-09", "2026-12-23")))); print(line("as traded, the pair, from 24 Dec", act("conductor", sub("2026-12-24")))); print(line("old rules (y23), from 24 Dec", act("conductor_y23", sub("2026-12-24"))))
     bk = [b for b in X if not b.startswith(ACC) and b not in SKIP and sum(i in X[b] for i in al) == len(al)]
     late = [b for b in X if not b.startswith(ACC) and b not in SKIP and b not in bk]
-    print("\nbooks with the whole period:", len(bk), "| started later:", len(late))
+    print("\nbooks with the whole period:", len(bk), "| partial coverage:", len(late))
     S = {b: stat({d: [t[2] for t in X[b][d]] for d in al}) for b in bk}; S = {b: s for b, s in S.items() if s}
     ok = [b for b in S if S[b]["n"] >= 20]
     print("-- fewest losses, 20+ trades"); [print(line(b, S[b])) for b in sorted(ok, key=lambda b: S[b]["rate"])[:16]]
     print("-- most money"); [print(line(b, S[b])) for b in sorted(ok, key=lambda b: -S[b]["fresh"])[:12]]
     print("books over 50 % won:", sum(S[b]["rate"] < 50 for b in ok), "of", len(ok), "| with a profit:", sum(S[b]["fresh"] > 0 for b in ok))
-    print("-- live since 2 Dec or later"); [print(line(f"{b} (from {days[min(X[b])]})", s)) for b in late for s in [stat({d: [t[2] for t in v] for d, v in X[b].items()})] if s and s["n"] >= 8]
+    print("-- incomplete books, observed days only"); [print(line(f"{b} (from {days[min(X[b])]})", s)) for b in late for s in [stat({d: [t[2] for t in v] for d, v in X[b].items() if d in al})] if s and s["n"] >= 8]
     print("\n-- accounts, whole period"); ac = {b: stat({d: [t[2] for t in X[b].get(d, [])] for d in al if d in X[b]}) for b in X if b.startswith(ACC)}
     for b in sorted((b for b in ac if ac[b]), key=lambda b: ac[b]["rate"]): print(line(f"{b} (from {days[min(X[b])][5:]})", ac[b]))
-    # one name for books that are nearly the same trades
-    key = {b: {(d, t[3], t[4], round(t[0] / 5)) for d in al for t in X[b][d]} for b in ok}; rep = []
-    for b in sorted(ok, key=lambda b: -S[b]["fresh"]):
-        if all(len(key[b] & key[r]) < .8 * min(len(key[b]), len(key[r])) for r in rep) or b in ("apex_edge", "spot_orb45", "ts_c20_9y"): rep.append(b)
-    top = sorted(rep, key=lambda b: S[b]["rate"])[:22] + sorted(rep, key=lambda b: -S[b]["fresh"])[:22]; top = list(dict.fromkeys(top + ["apex_edge", "spot_orb45", "ts_c20_9y"]))
-    gs = [g for g in itertools.combinations(rep, 2)] + [g for n in (3, 4) for g in itertools.combinations(top[:26], n)]
-    # Pullback and Opening range lead when they are in the group, as in the live account
-    lead = {"apex_edge": 0, "spot_orb45": 1}; gs = [tuple(sorted(g, key=lambda b: (lead.get(b, 9), S[b]["rate"]))) for g in gs]
+    print("Exploratory only. Groups below selected on all 30 sessions.")
+    rep, gs = candidates(X, al, 20)
     print("\ndistinct books", len(rep), "groups tried", len(gs), flush=True)
     dd = {"all": al, "A": A, "B": B}
-    with Pool(8, init, ({b: X[b] for b in rep},)) as p: W = [w for w in p.imap_unordered(job, [(g, dd) for g in gs], chunksize=100) if w[1]["all"] and w[1]["A"] and w[1]["B"]]
-    P = job.__globals__["stat"]; pair = {n: P(walk(X, ("apex_edge", "spot_orb45"), v)) for n, v in dd.items()}
+    with Pool(8, init, ({b: X[b] for b in rep},)) as p:
+        W = [w for w in p.imap(job, [(g, dd) for g in gs], chunksize=100) if w[1]["all"]]
+    pair = {n: measure(X, P2, v) for n, v in dd.items()}
+    if not all(pair.values()):
+        raise ValueError("Missing or inactive pair in the Doc 244 comparison")
     for n in dd: print(line("LIVE PAIR " + n, pair[n]))
     big = [w for w in W if w[1]["all"]["n"] >= 40]
     print("-- groups, fewest losses, 40+ trades"); [print(line("+".join(g), s["all"])) for g, s in sorted(big, key=lambda w: w[1]["all"]["rate"])[:10]]
     good = [w for w in big if w[1]["all"]["fresh"] >= pair["all"]["fresh"]]
     print("-- groups making at least the pair's money:", len(good)); [print(line("+".join(g), s["all"])) for g, s in sorted(good, key=lambda w: w[1]["all"]["rate"])[:8]]
     print("-- groups, most money"); [print(line("+".join(g), s["all"])) for g, s in sorted(big, key=lambda w: -w[1]["all"]["fresh"])[:6]]
-    print("\n== picked on the first half only, then judged on the second")
-    for nm, f in (("fewest losses", lambda s: s["rate"]), ("most money", lambda s: -s["fresh"])):
-        t = sorted([w for w in W if w[1]["A"]["n"] >= 20], key=lambda w: f(w[1]["A"]))[:20]
-        print(nm, "top 20: first half loss rate", round(np.mean([w[1]["A"]["rate"] for w in t]), 1), "-> second", round(np.mean([w[1]["B"]["rate"] for w in t]), 1), "| avg trade", round(np.mean([w[1]["A"]["avg"] for w in t]), 2), "->", round(np.mean([w[1]["B"]["avg"] for w in t]), 2), "| groups with a profit after:", sum(w[1]["B"]["fresh"] > 0 for w in t), "of 20")
-        print("   the winner:", line("+".join(t[0][0]), t[0][1]["B"]))
-    print("groups that beat the pair on losses AND money in BOTH halves:"); [print(line("+".join(g), s["all"])) for g, s in W if all(s[k]["rate"] < pair[k]["rate"] and s[k]["fresh"] > pair[k]["fresh"] for k in "AB")]
+    print("groups that beat the pair on losses AND money in BOTH halves:"); [print(line("+".join(g), s["all"])) for g, s in W if all(s[k] and s[k]["rate"] < pair[k]["rate"] and s[k]["fresh"] > pair[k]["fresh"] for k in "AB")]
     rng = np.random.default_rng(1); w2 = walk(X, P2, al); v = [np.array(x) for x in w2.values()]; bs = []
     for _ in range(4000):
         q = np.concatenate([v[i] for i in rng.integers(0, len(v), len(v))]); bs.append((100 * (q <= 0).mean(), q.mean()))
     print("pair, 90 % range by days: loss rate", np.percentile([b[0] for b in bs], (5, 95)).round(1), "avg trade", np.percentile([b[1] for b in bs], (5, 95)).round(2))
-    print("all groups, second half: middle loss rate", round(np.median([w[1]["B"]["rate"] for w in W]), 1), "| pair beaten on losses by", sum(w[1]["B"]["rate"] < pair["B"]["rate"] for w in W), "of", len(W), "and on both by", sum(w[1]["B"]["rate"] < pair["B"]["rate"] and w[1]["B"]["fresh"] > pair["B"]["fresh"] for w in W))
+    active = [s["B"] for _, s in W if s["B"]]
+    if active:
+        better = [s for s in active if s["rate"] < pair["B"]["rate"]]
+        print("Exploratory second half, active groups", len(active), "of", len(W),
+              "| median loss rate", round(np.median([s["rate"] for s in active]), 1),
+              "| pair beaten on losses by", len(better), "and on both by",
+              sum(s["fresh"] > pair["B"]["fresh"] for s in better))
+    print("\n== Independent selection on the first half only")
+    report_split(X, days)

@@ -59,6 +59,8 @@ def window(day, register=None, session=None):
 
     Dates come from the local trading calendar, not from successful trades or available files.
     An explicit, prospectively registered change takes precedence at the next boundary.
+    An interrupted comparison stays incomplete. Its cut-off is declared in the
+    register, never inferred from profits, missing data or changed fingerprints.
     """
     register = rounds.ROUNDS if register is None else register
     if session is None:
@@ -74,7 +76,16 @@ def window(day, register=None, session=None):
     while start <= end:
         d = start.isoformat()
         if session(start):
-            if len(seen) == spec["sessions"]:
+            cutoff = spec.get("interrupted_after")
+            if cutoff and seen and len(seen) < spec["sessions"] and spec["from"] <= cutoff < d:
+                # Consume this marker exactly once. No change of account set,
+                # window length or tests. Never take a proposal mid-round.
+                number += 1
+                spec.pop("interrupted_after")
+                spec.update({"from": d, "name": f"Round {number}", "fresh_after": cutoff,
+                             "registration_from": used})
+                seen = []
+            elif len(seen) == spec["sessions"]:
                 number += 1
                 # A successor dated on a holiday or inside a running round starts at the next
                 # boundary. It never cuts a round short and never stops the nightly count.
@@ -83,6 +94,9 @@ def window(day, register=None, session=None):
                     used = candidate["from"]
                     spec = dict(candidate, **{"from": d})
                 else:
+                    spec.pop("interrupted_after", None)
+                    spec.pop("fresh_after", None)
+                    spec.pop("registration_from", None)
                     spec = dict(spec, **{"from": d, "name": f"Round {number}", "continuation": True})
                 seen = []
             seen.append(d)
@@ -100,8 +114,12 @@ def register_notes(day, register=None, session=None):
         spec, seen = window(day, register, session)
     except ValueError:
         return []
+    if spec["from"] <= spec.get("interrupted_after", "") <= day and seen:
+        return [f"{spec['name']} was interrupted after {spec['interrupted_after']}. "
+                "The same accounts start a separate full comparison on the next session."]
     first = min(r["from"] for r in register)
-    later = sorted(r["from"] for r in register if r["from"] > spec["from"])
+    registered = spec.get("registration_from", spec["from"])
+    later = sorted(r["from"] for r in register if r["from"] > registered)
     if not later:
         return []
     cursor, left = max(date.fromisoformat(day), date.fromisoformat(first)-timedelta(days=1)), spec["sessions"] - len(seen) + 1
@@ -113,7 +131,7 @@ def register_notes(day, register=None, session=None):
     else:
         return []
     boundary = cursor.isoformat()
-    due = [r for r in register if spec["from"] < r["from"] <= boundary]
+    due = [r for r in register if registered < r["from"] <= boundary]
     if not due:
         name = next(r.get("name", "The next round") for r in register if r["from"] == later[0])
         return [f"{name} is dated {later[0]}, after the next start on {boundary}. The same challengers run again first."]
@@ -466,6 +484,8 @@ def assess(spec, dates, records):
                   last_day=dates[-1] if dates else None, scheduled_days=list(dates), eligible_dates=list(slim[live]),
                   rules_changed=drift, mark=baseline, policy_id=baseline if not moved else None,
                   continuation=bool(spec.get("continuation")), passed=[])
+    if spec.get("fresh_after"):
+        result["fresh_after"] = spec["fresh_after"]
     result["live_risk"] = _risk(list(slim[live].values()))
     result["live_runners"] = result["live_risk"]["runners"]
     for row in result["rows"]:

@@ -1,0 +1,10 @@
+{
+  "earlyChannel": {
+    "exit": 1,
+    "output": "Traceback (most recent call last):\r\n  File \"<string>\", line 14, in <module>\r\n    c.check(out)\r\n    ~~~~~~~^^^^^\r\n  File \"research/audits\\channel268.py\", line 39, in check\r\n    assert r['runtime']==dict(eager=True,cache=True,image=(r['build']=='after'))\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n{'image': False, 'eager': True, 'cache': True} {'build': '2f28fc09', 'files': 19, 'verifiedRuntime': True, 'builtinBytes': 14360766, 'ms': 2147.57}\r\n"
+  },
+  "earlyChannel2": {
+    "exit": 0,
+    "output": "{'image': True, 'eager': True, 'cache': True} {'build': '9805aa5f', 'files': 19, 'verifiedRuntime': True, 'builtinBytes': 14360182, 'ms': 1853.2}\r\nafter handler {'n': 49, 'p50': 1.6477, 'p95': 8.4883, 'p99': 20.8701, 'peak': 20.8701, 'over_200_ms': 0} held {'n': 20, 'p50': 1.2915, 'p95': 7.1849, 'p99': 8.59, 'peak': 8.59, 'over_200_ms': 0} peak send ms 0.2969 tab misses []\r\nverified 98 20.8701\r\n"
+  }
+}

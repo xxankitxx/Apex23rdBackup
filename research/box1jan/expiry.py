@@ -1,5 +1,5 @@
 import pickle,json,collections,datetime as dt,numpy as np
-T={k:pickle.load(open(f"D:/ApexOptions/research/box1jan/{k}.pkl","rb")) for k in("older","recent")}
+T={k:pickle.load(open(f"D:/ApexOptions/research/box1jan/{k}_g.pkl","rb")) for k in("older","recent")}
 E={}
 for l in open("D:/ApexOptions/research/live23dec/M/out2/hist.jsonl"):
     j=json.loads(l); E[j['day']]=j.get('exp')
@@ -12,7 +12,7 @@ for b in('apex_edge','spot_orb45'):
         for t in q:
             if t['b']==b:
                 if k=='older': n=(dt.date.fromisoformat(E[d])-dt.date.fromisoformat(d)).days
-                else: n=(7-(dt.date.fromisoformat(d).weekday()-1))%7
+                else: n=t['dte']  # actual contract date, including holiday shifts
                 g[n].append(t['ret'])
     print(b,k); [print('   days to expiry',n,s(a)) for n,a in sorted(g.items())]
 import glob,re

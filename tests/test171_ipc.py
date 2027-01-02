@@ -53,6 +53,7 @@ def test_watchdog_terminates_only_current_pending_pipe_before_any_blocking_log()
     old.poll.return_value = active.poll.return_value = None
     recorder.worker = active
     recorder.sent = 1               # 25 Dec (K6-2): eight seconds for a worker that has taken a publication; one that
+    recorder.accepted_bytes = 1_000_000   # 2 Jan: more than the pipe holds, so the worker has read
     recorder._pending = old, 1.     # is still starting gets START_LIMIT_S (tests/test_mend_python_25dec.py)
     recorder._check_pipe(90.)
     old.terminate.assert_not_called()
@@ -76,6 +77,7 @@ def test_stall_line_says_how_long_the_write_waited_and_when_the_worker_last_took
     proc.poll.return_value = None
     r.worker = proc
     r.sent, r.sent_bytes, r.last_sent, r.spawned = 1200, 150_000, 80., 10.
+    r.accepted_bytes = 1200 * 150_000
     r._pending = proc, 81.
     r._check_pipe(88.9)
     log.assert_not_called()                                   # the limit is still eight seconds

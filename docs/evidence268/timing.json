@@ -1,0 +1,362 @@
+{
+ "againwin": {
+  "started": 1798892273.1562614,
+  "ended": 1798892327.3645332,
+  "status": "done"
+ },
+ "againwinReverse": {
+  "started": 1798892218.3250735,
+  "ended": 1798892272.413633,
+  "status": "done"
+ },
+ "alt2": {
+  "started": 1798892328.1393287,
+  "ended": 1798892361.1588118,
+  "status": "done"
+ },
+ "alt4": {
+  "started": 1798892362.2566366,
+  "ended": 1798892418.6028879,
+  "status": "done"
+ },
+ "alt5": {
+  "started": 1798892419.580873,
+  "ended": 1798892464.257099,
+  "status": "done"
+ },
+ "arrivalBusy": {
+  "started": 1798890631.2304943,
+  "ended": 1798890697.6883035,
+  "status": "done"
+ },
+ "arrivalQuiet": {
+  "started": 1798892465.627555,
+  "ended": 1798892486.0217955,
+  "status": "done"
+ },
+ "arrivalRecheck": {
+  "started": 1798890982.1545014,
+  "ended": 1798891056.272486,
+  "status": "done"
+ },
+ "booksBmutation": {
+  "started": 1798890419.3341022,
+  "ended": 1798890429.9990675,
+  "status": "done"
+ },
+ "cache": {
+  "started": 1798893160.061228,
+  "ended": 1798893162.170232,
+  "status": "done"
+ },
+ "clockAB": {
+  "started": 1798892967.5685575,
+  "ended": 1798893058.741376,
+  "status": "done"
+ },
+ "clockBA": {
+  "started": 1798893059.6106577,
+  "ended": 1798893150.8013952,
+  "status": "done"
+ },
+ "coldPilot": {
+  "started": 1798890126.5637193,
+  "ended": 1798890131.6614335,
+  "status": "done"
+ },
+ "concurrent": {
+  "started": 1798890371.0013545,
+  "ended": 1798890394.3747864,
+  "status": "done"
+ },
+ "delayJS": {
+  "started": 1798893157.556815,
+  "ended": 1798893159.1334727,
+  "status": "done"
+ },
+ "earlyChannel": {
+  "started": 1798890122.4121873,
+  "ended": 1798890138.0832064,
+  "status": "failed"
+ },
+ "earlyChannel2": {
+  "started": 1798890177.28631,
+  "ended": 1798890192.7230392,
+  "status": "done"
+ },
+ "exit8": {
+  "started": 1798891390.384269,
+  "ended": 1798891434.909518,
+  "status": "done"
+ },
+ "faultJS": {
+  "started": 1798893156.3156722,
+  "ended": 1798893156.6517174,
+  "status": "done"
+ },
+ "finalJS": {
+  "started": 1798890394.3420691,
+  "ended": 1798890727.0728898,
+  "status": "done"
+ },
+ "finalPython": {
+  "started": 1798890366.8073983,
+  "ended": 1798890797.964206,
+  "status": "done"
+ },
+ "image2": {
+  "started": 1798892487.381679,
+  "ended": 1798892526.9440372,
+  "status": "done"
+ },
+ "image4": {
+  "started": 1798892528.1963303,
+  "ended": 1798892595.1467483,
+  "status": "done"
+ },
+ "image5": {
+  "started": 1798892597.6642082,
+  "ended": 1798892648.5879118,
+  "status": "done"
+ },
+ "imageOnly2": {
+  "started": 1798892787.7039213,
+  "ended": 1798892830.8801718,
+  "status": "done"
+ },
+ "imageOnly4": {
+  "started": 1798892833.1337368,
+  "ended": 1798892895.0479798,
+  "status": "done"
+ },
+ "imageOnly5": {
+  "started": 1798892897.0181496,
+  "ended": 1798892944.7033808,
+  "status": "done"
+ },
+ "imagePilot": {
+  "started": 1798889895.4631562,
+  "ended": 1798889900.156062,
+  "status": "done"
+ },
+ "imageSeq2": {
+  "started": 1798892650.0552506,
+  "ended": 1798892684.3098347,
+  "status": "done"
+ },
+ "imageSeq4": {
+  "started": 1798892685.5799558,
+  "ended": 1798892745.0515525,
+  "status": "done"
+ },
+ "imageSeq5": {
+  "started": 1798892746.9510207,
+  "ended": 1798892785.2170014,
+  "status": "done"
+ },
+ "isoFlat": {
+  "started": 1798890889.1316128,
+  "ended": 1798890930.7755804,
+  "status": "done"
+ },
+ "isoQuiet": {
+  "started": 1798891611.36645,
+  "ended": 1798891669.8729413,
+  "status": "done"
+ },
+ "isoRepeat": {
+  "started": 1798892131.1174533,
+  "ended": 1798892185.4795415,
+  "status": "done"
+ },
+ "isoRepeatFlat": {
+  "started": 1798892186.3756151,
+  "ended": 1798892217.1679897,
+  "status": "done"
+ },
+ "isoRich": {
+  "started": 1798890830.8935947,
+  "ended": 1798890887.8267689,
+  "status": "done"
+ },
+ "journals": {
+  "started": 1798893152.0439777,
+  "ended": 1798893155.376917,
+  "status": "done"
+ },
+ "launcherCheck": {
+  "started": 1798893164.3419294,
+  "ended": 1798893171.5213132,
+  "status": "done"
+ },
+ "loadA": {
+  "started": 1798891437.2322993,
+  "ended": 1798891461.0267594,
+  "status": "done"
+ },
+ "loadB": {
+  "started": 1798891462.7907593,
+  "ended": 1798891488.211326,
+  "status": "done"
+ },
+ "loaderControl": {
+  "started": 1798892945.9562626,
+  "ended": 1798892961.4466276,
+  "status": "done"
+ },
+ "logFlat": {
+  "started": 1798891707.4865315,
+  "ended": 1798891723.7970836,
+  "status": "done"
+ },
+ "logWide": {
+  "started": 1798891725.0162733,
+  "ended": 1798891740.4050446,
+  "status": "done"
+ },
+ "normal": {
+  "started": 1798891319.554891,
+  "ended": 1798891355.694395,
+  "status": "done"
+ },
+ "opposite": {
+  "started": 1798891356.8741014,
+  "ended": 1798891389.0858414,
+  "status": "done"
+ },
+ "packed": {
+  "started": 1798891542.555414,
+  "ended": 1798891567.564144,
+  "status": "done"
+ },
+ "packedflat": {
+  "started": 1798891570.1582494,
+  "ended": 1798891610.0209854,
+  "status": "done"
+ },
+ "pinPilot": {
+  "started": 1798890020.5343964,
+  "ended": 1798890024.3365715,
+  "status": "done"
+ },
+ "pipe": {
+  "started": 1798891947.410793,
+  "ended": 1798892038.569394,
+  "status": "done"
+ },
+ "pipeReverse": {
+  "started": 1798892039.2968903,
+  "ended": 1798892130.3387003,
+  "status": "done"
+ },
+ "postGuards": {
+  "started": 1798890946.780133,
+  "ended": 1798890972.9966593,
+  "status": "done"
+ },
+ "postJS": {
+  "started": 1798890943.163502,
+  "ended": 1798891255.2038646,
+  "status": "done"
+ },
+ "postPython": {
+  "started": 1798890939.7872,
+  "ended": 1798891315.1170022,
+  "status": "done"
+ },
+ "probePilot": {
+  "started": 1798889749.6118858,
+  "ended": 1798889751.7310743,
+  "status": "done"
+ },
+ "recovery": {
+  "started": 1798893172.746913,
+  "ended": 1798893179.093077,
+  "status": "done"
+ },
+ "reverseFlat": {
+  "started": 1798891741.7920914,
+  "ended": 1798891759.8870454,
+  "status": "done"
+ },
+ "reverseWide": {
+  "started": 1798891761.4998877,
+  "ended": 1798891785.2990084,
+  "status": "done"
+ },
+ "rich": {
+  "started": 1798891489.9975991,
+  "ended": 1798891540.5962622,
+  "status": "done"
+ },
+ "same": {
+  "started": 1798889701.5950155,
+  "ended": 1798889713.5460162,
+  "status": "done"
+ },
+ "sameIndependent": {
+  "started": 1798889684.5833304,
+  "ended": 1798889700.8982942,
+  "status": "done"
+ },
+ "scores": {
+  "started": 1798890700.4746964,
+  "ended": 1798890765.148977,
+  "status": "done"
+ },
+ "stages": {
+  "started": 1798890767.8211386,
+  "ended": 1798890829.649606,
+  "status": "done"
+ },
+ "sustained": {
+  "started": 1798890442.2452843,
+  "ended": 1798890523.9682298,
+  "status": "done"
+ },
+ "swap": {
+  "started": 1798890396.497087,
+  "ended": 1798890439.4392374,
+  "status": "done"
+ },
+ "transport-check": {
+  "started": 1798890081.7530699,
+  "ended": 1798890088.1861844,
+  "status": "done"
+ },
+ "transport-final": {
+  "started": 1798890111.2480447,
+  "ended": 1798890117.8822267,
+  "status": "done"
+ },
+ "vflat": {
+  "started": 1798891688.0862699,
+  "ended": 1798891706.1381905,
+  "status": "done"
+ },
+ "vflatMatch": {
+  "started": 1798890526.7640154,
+  "ended": 1798890575.0043323,
+  "status": "done"
+ },
+ "vwide": {
+  "started": 1798891671.5341299,
+  "ended": 1798891686.8716285,
+  "status": "done"
+ },
+ "vwideMatch": {
+  "started": 1798890579.3314407,
+  "ended": 1798890628.4732523,
+  "status": "done"
+ },
+ "win": {
+  "started": 1798891786.7443137,
+  "ended": 1798891841.3049204,
+  "status": "done"
+ },
+ "winReverse": {
+  "started": 1798891892.0356958,
+  "ended": 1798891946.6130486,
+  "status": "done"
+ }
+}

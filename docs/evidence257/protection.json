@@ -1,0 +1,149 @@
+{
+  "scope": "Doc 256 generated cases only. No market data. End-of-path marks are offered afresh to close remaining positions.",
+  "command": "node tests/protect257.cjs",
+  "cases": [
+    {
+      "name": "runner",
+      "rule": "Source exit",
+      "mark": null,
+      "floor": null,
+      "noise": null,
+      "best": 28671.6,
+      "delaySeconds": 1,
+      "exit": 130,
+      "net": 28671.6
+    },
+    {
+      "name": "reversal",
+      "rule": "retrace",
+      "mark": 104,
+      "floor": 9470.39,
+      "noise": 1265.0659999999998,
+      "best": 15534.38,
+      "delaySeconds": 1,
+      "exit": 97,
+      "net": -3441.61
+    },
+    {
+      "name": "flat",
+      "rule": "premium",
+      "mark": 105,
+      "floor": 4663.4,
+      "noise": 1050.9768,
+      "best": 14074.69,
+      "delaySeconds": 1,
+      "exit": 101,
+      "net": 450.91
+    },
+    {
+      "name": "onePoint",
+      "rule": "retrace",
+      "mark": 105,
+      "floor": 4909.7,
+      "noise": 1050.9768,
+      "best": 14074.69,
+      "delaySeconds": 1,
+      "exit": 105,
+      "net": 4343.42
+    },
+    {
+      "name": "breadth",
+      "rule": "retrace",
+      "mark": 107,
+      "floor": 8490.29,
+      "noise": 949.7732799999999,
+      "best": 15047.82,
+      "delaySeconds": 1,
+      "exit": 107,
+      "net": 6289.67
+    },
+    {
+      "name": "volatility",
+      "rule": "retrace",
+      "mark": 112,
+      "floor": 11777.13,
+      "noise": 474.8838399999996,
+      "best": 16994.07,
+      "delaySeconds": 1,
+      "exit": 112,
+      "net": 11155.31
+    },
+    {
+      "name": "thin",
+      "rule": "Source exit",
+      "mark": null,
+      "floor": null,
+      "noise": null,
+      "best": 12153.39,
+      "delaySeconds": 1,
+      "exit": 113.02564102564102,
+      "net": 12153.39
+    },
+    {
+      "name": "stale",
+      "rule": "retrace",
+      "mark": 104,
+      "floor": 8952.1,
+      "noise": 1058.7634399999997,
+      "best": 15047.82,
+      "delaySeconds": 1,
+      "exit": 97,
+      "net": -3441.61
+    },
+    {
+      "name": "jump",
+      "rule": "retrace",
+      "mark": 96,
+      "floor": 10006.8,
+      "noise": 0,
+      "best": 15047.82,
+      "delaySeconds": 1,
+      "exit": 95,
+      "net": -5387.86
+    },
+    {
+      "name": "unavailable",
+      "rule": "premium",
+      "mark": 105,
+      "floor": 4663.4,
+      "noise": 1050.9768,
+      "best": 14074.69,
+      "delaySeconds": 1,
+      "exit": 101,
+      "net": 450.91
+    },
+    {
+      "name": "interrupted",
+      "rule": "retrace",
+      "mark": 104,
+      "floor": 8983.24,
+      "noise": 934.2028,
+      "best": 15047.82,
+      "delaySeconds": 1,
+      "exit": 97,
+      "net": -3441.61
+    },
+    {
+      "name": "fast",
+      "rule": "premium",
+      "mark": 105,
+      "floor": 4663.4,
+      "noise": 1050.9768,
+      "best": 14074.69,
+      "delaySeconds": 0.2,
+      "exit": 105,
+      "net": 4343.42
+    },
+    {
+      "name": "put",
+      "rule": "retrace",
+      "mark": 104,
+      "floor": 8952.1,
+      "noise": 1058.7634399999997,
+      "best": 15047.82,
+      "delaySeconds": 1,
+      "exit": 97,
+      "net": -3441.61
+    }
+  ]
+}

@@ -187,7 +187,7 @@
       const t=s.published_s;
       if(!x||!positive(t)||t<=x.at||s.mode!=='live'||!(t>=dayStart&&t<dayStart+86400))return;
       if(x.disabled)frozen=true;
-      const prev=x.at, stream=[s.reconnects,s.blackout?.gaps_today].join('/');
+      const prev=x.at, stream=`${s.reconnects??''}/${s.blackout?.gaps_today??''}`;
       const gap=prev&&(t-prev>4.5||stream!==x.stream);
       x.at=t;x.stream=stream;
       if(frozen)return;
@@ -202,7 +202,7 @@
       if(x.ended)return;
       const ok=s.feed==='LIVE'&&!s.blackout?.on&&!s.conductor?.inputs?.paused&&Number.isFinite(s.health?.lag_s)&&
         Math.abs(s.health.lag_s)<=5&&units(s.slice_limit)&&units(s.lot_size)&&s.w0>=x.day;
-      const point=model?{fut:s.fut_ltp}:ranks?.day===x.day&&ranks.expiry===s.w0&&ranks.last===t&&
+      const point=!model&&ranks?.day===x.day&&ranks.expiry===s.w0&&ranks.last===t&&
         ranks.rows?.[0]?.at===t&&(!ranks.mode||ranks.mode===s.mode)?ranks.rows[0]:null;
       if(x.pos){
         if(gap)warn('Observation gap while holding');
@@ -248,12 +248,13 @@
           if(model)x.pos.test=wait.fillTest;
           x.pending=null;x.why='Bought · awaiting full-size bid';event('bought',{position:{...x.pos}});return;
         }
-        if(!positive(point.fut)||!(s.fut_trade_stamp_s>wait.at)||dir(wait)*(point.fut-wait.fut)<=0)return;
+        const fut=model?s.fut_ltp:point.fut;
+        if(!positive(fut)||!(s.fut_trade_stamp_s>wait.at)||dir(wait)*(fut-wait.fut)<=0)return;
         if(model){
           const q=price(s,{...wait,qty:wait.test.econ.qty},wait.at);
           if(!q||q.price<=wait.ask)return;
           x.pending={...wait,action:'buy',at:t,reason:'Futures advanced and full bid cleared the signal ask',
-            confirmBid:q.price,confirmFut:point.fut,confirmQuote:q.quoteAt,confirmDepth:q.depthAt};
+            confirmBid:q.price,confirmFut:fut,confirmQuote:q.quoteAt,confirmDepth:q.depthAt};
           x.arm=null;x.why='Confirmed · waiting for a later quote';event('confirmed',x.pending);return;
         }
         const q=quote(s,wait,null,x.cash);

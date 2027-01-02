@@ -1,0 +1,62 @@
+{
+ "acct": {
+  "started": 1798873922.9513257,
+  "ended": 1798874134.5899584,
+  "status": "done",
+  "progress": "224/224 publications matched, 16 delayed sales"
+ },
+ "atomic": {
+  "started": 1798873775.6213696,
+  "ended": 1798874046.6553323,
+  "status": "done",
+  "progress": "11/11 regressions, 80 mixed writes"
+ },
+ "clock": {
+  "started": 1798873525.2648084,
+  "ended": 1798873899.8243077,
+  "status": "done",
+  "progress": "Verified 40,832 callbacks, 2 stalls and 25 interior host samples in Python and Node"
+ },
+ "heap": {
+  "started": 1798873525.0984037,
+  "ended": 1798873782.533401,
+  "status": "done",
+  "progress": "217/217 paired frames, 7 delayed exits"
+ },
+ "io": {
+  "started": 1798873351.8968012,
+  "ended": 1798873574.1793542,
+  "status": "done",
+  "progress": "21 publications, 13 detail rows, 7 expected failures, prepared descriptor checks passed"
+ },
+ "ladder": {
+  "started": 1798873802.7259793,
+  "ended": 1798874071.3773513,
+  "status": "done",
+  "progress": "6,772 sample matches / 8,640 delayed exits / regression passed"
+ },
+ "loader": {
+  "started": 1798873524.9360042,
+  "ended": 1798873758.464624,
+  "status": "done",
+  "progress": "12 digests, 4 EOF launches, 13 output files checked"
+ },
+ "proc": {
+  "started": 1798873352.0388374,
+  "ended": 1798873506.9472048,
+  "status": "done",
+  "progress": "6/6 checks passed, 1,000 paired selections equivalent"
+ },
+ "sale": {
+  "started": 1798873352.180687,
+  "ended": 1798873640.1956227,
+  "status": "done",
+  "progress": "1,086 frames, 620 matching records, 6 suites passed"
+ },
+ "verify": {
+  "started": 1798874062.2082527,
+  "ended": 1798874231.239144,
+  "status": "done",
+  "progress": "6 of 6 files reviewed, 1,160 pairs checked"
+ }
+}

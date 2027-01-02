@@ -1,0 +1,807 @@
+[
+ {
+  "name": "alt5",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "alt5",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "alt5",
+   "150@5",
+   "150@5@1"
+  ]
+ },
+ {
+  "name": "alt4",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "alt4",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "alt4",
+   "150@4@1r",
+   "150@4r"
+  ]
+ },
+ {
+  "name": "alt2",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "alt2",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "alt2",
+   "150@2r",
+   "150@2@1r"
+  ]
+ },
+ {
+  "name": "image5",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "image5",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "image5",
+   "150@5",
+   "150@5@1"
+  ]
+ },
+ {
+  "name": "image4",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "image4",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "image4",
+   "150@4@1r",
+   "150@4r"
+  ]
+ },
+ {
+  "name": "image2",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "image2",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "image2",
+   "150@2r",
+   "150@2@1r"
+  ]
+ },
+ {
+  "name": "imageSeq2",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "imageSeq2",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "imageSeq2",
+   "150@2r",
+   "150@2@1r"
+  ]
+ },
+ {
+  "name": "imageSeq4",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "imageSeq4",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "imageSeq4",
+   "150@4@1r",
+   "150@4r"
+  ]
+ },
+ {
+  "name": "imageSeq5",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "imageSeq5",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "imageSeq5",
+   "150@5",
+   "150@5@1"
+  ]
+ },
+ {
+  "name": "isoFlat",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "isoFlat",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "isoFlat",
+   "150@5",
+   "150@5@1"
+  ]
+ },
+ {
+  "name": "isoQuiet",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "isoQuiet",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "isoQuiet",
+   "150@1r",
+   "150@2@1r",
+   "150@1@1r",
+   "150@2r"
+  ]
+ },
+ {
+  "name": "isoRepeatFlat",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "isoRepeatFlat",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "isoRepeatFlat",
+   "150@5@1",
+   "150@5"
+  ]
+ },
+ {
+  "name": "isoRepeat",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "isoRepeat",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "isoRepeat",
+   "150@2@1r",
+   "150@1r",
+   "150@2r",
+   "150@1@1r"
+  ]
+ },
+ {
+  "name": "alt5Reverse",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "alt5Reverse",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "alt5Reverse",
+   "150@5@1",
+   "150@5"
+  ]
+ },
+ {
+  "name": "image5Reverse",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "image5Reverse",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "image5Reverse",
+   "150@5@1",
+   "150@5"
+  ]
+ },
+ {
+  "name": "win",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "-u",
+   "research/audits/channel269.py",
+   "$env:APEX_ORIG"
+  ]
+ },
+ {
+  "name": "winReverse",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "-u",
+   "research/audits/channel269.py",
+   "$env:APEX_ORIG",
+   "--reverse"
+  ]
+ },
+ {
+  "name": "againwin",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "-u",
+   "research/audits/channel269.py",
+   "$env:APEX_ORIG",
+   "--repeat"
+  ]
+ },
+ {
+  "name": "againwinReverse",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "-u",
+   "research/audits/channel269.py",
+   "$env:APEX_ORIG",
+   "--reverse",
+   "--repeat"
+  ]
+ },
+ {
+  "name": "scores",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/phase269.py",
+   "$env:APEX_ORIG"
+  ]
+ },
+ {
+  "name": "stages",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "-u",
+   "research/audits/channel269.py",
+   "$env:APEX_ORIG",
+   "--phases"
+  ]
+ },
+ {
+  "name": "clockAB",
+  "command": [
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "--clock"
+  ]
+ },
+ {
+  "name": "clockBA",
+  "command": [
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "--clock",
+   "--reverse"
+  ]
+ },
+ {
+  "name": "vwideMatch",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "vwideMatch",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "24",
+   "vwideMatch.json",
+   "--primed",
+   "--siblings"
+  ]
+ },
+ {
+  "name": "vflatMatch",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "vflatMatch",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "24",
+   "vflatMatch.json",
+   "--primed",
+   "--windows",
+   "--siblings"
+  ]
+ },
+ {
+  "name": "vwide",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "vwide",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "24",
+   "vwide.json",
+   "--primed"
+  ]
+ },
+ {
+  "name": "vflat",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "vflat",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "24",
+   "vflat.json",
+   "--primed",
+   "--windows"
+  ]
+ },
+ {
+  "name": "logWide",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "logWide",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "24",
+   "logWide.json",
+   "--primed",
+   "--siblings",
+   "--log"
+  ]
+ },
+ {
+  "name": "logFlat",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "logFlat",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "24",
+   "logFlat.json",
+   "--primed",
+   "--windows",
+   "--siblings",
+   "--log"
+  ]
+ },
+ {
+  "name": "reverseWide",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "reverseWide",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "24",
+   "reverseWide.json",
+   "--primed",
+   "--siblings",
+   "--reverse"
+  ]
+ },
+ {
+  "name": "reverseFlat",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "reverseFlat",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "24",
+   "reverseFlat.json",
+   "--primed",
+   "--windows",
+   "--siblings",
+   "--reverse"
+  ]
+ },
+ {
+  "name": "arrivalBusy",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/arrival269.py",
+   "$env:APEX_ORIG",
+   "arrivalBusy",
+   "24"
+  ]
+ },
+ {
+  "name": "arrivalQuiet",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/arrival269.py",
+   "$env:APEX_ORIG",
+   "arrivalQuiet",
+   "24"
+  ]
+ },
+ {
+  "name": "concurrent",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "concurrent",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "concurrent",
+   "150@1r",
+   "150@1@1r"
+  ]
+ },
+ {
+  "name": "swap",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "swap",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "swap",
+   "150@1@1r",
+   "150@1r"
+  ]
+ },
+ {
+  "name": "sustained",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "sustained",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "sustained",
+   "150@1r",
+   "150@1@1r",
+   "150@1@1r",
+   "150@1r"
+  ]
+ },
+ {
+  "name": "normal",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "normal",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "normal",
+   "8@1",
+   "150@1",
+   "8@5",
+   "150@5"
+  ]
+ },
+ {
+  "name": "opposite",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "opposite",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "opposite",
+   "150@5@1",
+   "8@5@1",
+   "150@1@1",
+   "8@1@1"
+  ]
+ },
+ {
+  "name": "exit8",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "exit8",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "exit8",
+   "8@1",
+   "8@1@1",
+   "8@1@1",
+   "8@1",
+   "8@1@1",
+   "8@1",
+   "8@1",
+   "8@1@1"
+  ]
+ },
+ {
+  "name": "loadA",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "loadA",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "loadA",
+   "150@1r",
+   "150@1@1r",
+   "--load"
+  ]
+ },
+ {
+  "name": "loadB",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "loadB",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "loadB",
+   "150@1@1r",
+   "150@1r",
+   "--load"
+  ]
+ },
+ {
+  "name": "rich",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "rich",
+   "node",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "rich",
+   "150@1r",
+   "150@2@1r",
+   "150@1@1r",
+   "150@2r"
+  ]
+ },
+ {
+  "name": "packed",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "packed",
+   "node",
+   "--expose-gc",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "packed",
+   "150@2r",
+   "150@2@1r",
+   "--packed"
+  ]
+ },
+ {
+  "name": "packedflat",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "packedflat",
+   "node",
+   "--expose-gc",
+   "--max-old-space-size=96",
+   "--max-semi-space-size=16",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "packedflat",
+   "150@5",
+   "150@5@1",
+   "8@1@1",
+   "8@1",
+   "--packed"
+  ]
+ },
+ {
+  "name": "testsPY",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "-m",
+   "pytest",
+   "-p",
+   "no:cacheprovider",
+   "-q",
+   "-rs",
+   "--tb=short",
+   "tests/test_evolution257.py",
+   "tests/test_learning254.py",
+   "tests/test_round253.py",
+   "tests/test_challenge254.py",
+   "tests/test_review229.py",
+   "tests/test_evolution_223.py",
+   "tests/test_studies253.py",
+   "tests/test_rounds_28dec.py",
+   "tests/test_policy226.py",
+   "tests/test_policy229.py",
+   "tests/test_integration226.py",
+   "tests/test_eight_observer233.py",
+   "tests/test_calibration234.py",
+   "tests/test_opportunity234.py",
+   "tests/test_gateway252.py",
+   "tests/test172_feed.py",
+   "tests/test172_continuity.py",
+   "tests/test_publication241.py",
+   "tests/test_observer_wake240.py",
+   "tests/test_protect257.py",
+   "tests/test_recorder260.py",
+   "tests/test171_ipc.py",
+   "tests/test_pipe259.py",
+   "tests/test_ops169.py",
+   "tests/test_recorder_24dec.py",
+   "tests/test_mend_python_25dec.py",
+   "tests/test_slow_clock_25dec.py",
+   "tests/test_sr_pair230.py",
+   "tests/test174_host.py",
+   "tests/test_send263.py",
+   "tests/test_launch265.py",
+   "tests/test_runtime268.py",
+   "tests/test_delivery268.py",
+   "tests/test_prepared268.py"
+  ]
+ },
+ {
+  "name": "testsJS",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/checks269.py",
+   "$env:APEX_ORIG"
+  ]
+ },
+ {
+  "name": "sampleNew",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/profile269.py",
+   "$env:APEX_ORIG",
+   "sampleNew"
+  ]
+ },
+ {
+  "name": "sameIndependent",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "sameIndependent",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "sameIndependent",
+   "150@5",
+   "150@5@1"
+  ]
+ }
+]

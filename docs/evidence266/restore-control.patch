@@ -1,0 +1,672 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -7,8 +7,8 @@
+ // If the handle has not arrived yet, the synchronous path uses a different
+ // name. An old or foreign .ready.tmp is never truncated or unlinked.
+ function snapshotWriter(io,primary,prepare){
+-  const stem=primary.slice(0,-4),spare=stem+'.ready.tmp';
+-  let opening=false,closed=false,ready=null,staged=null,collisions=0;
++  const spare=primary.slice(0,-4)+'.ready.tmp';
++  let opening=false,closed=false,ready=null,staged=null;
+   const native=typeof io.openSync==='function';
+   const info={bigint:true};
+   // Never truncate a stale or replaced staging file. A prepared handle
+@@ -63,9 +63,7 @@
+     try{fd=io.openSync(primary,'wx');}
+     catch(e){
+       if(e.code!=='EEXIST')throw e;
+-      // Never append to an earlier fallback. Repeated stale files must
+-      // not grow the path beyond the Windows filename limit.
+-      primary=stem+'.'+Date.now()+'-'+(++collisions)+'.tmp';
++      primary=primary.slice(0,-4)+'.'+Date.now()+'-'+Math.floor(performance.now()*1000)+'.tmp';
+       fd=io.openSync(primary,'wx');
+     }
+     return identify(fd,primary);
+@@ -103,26 +101,6 @@
+     if(staged?.name===file)staged=null;
+     if(!terminal)warm();
+   },close(){closed=true;release();discard();}};
+-}
+-// Bound the steady-state P99 without retaining publications or sorting
+-// on the quote path. Only the normal summary scans the 0.1 ms bins.
+-function steadyLatency(){
+-  const bins=new Uint32Array(10002);
+-  let n=0,over=0;
+-  return {
+-    add(ms){
+-      n++;
+-      if(ms>100)over++;
+-      bins[Math.max(0,Math.min(10001,Math.ceil(ms*10)))]++;
+-    },
+-    report(){
+-      if(!n)return '';
+-      let rank=n-Math.floor(n/100),i=0;
+-      while(i<10001 && (rank-=bins[i])>0)i++;
+-      return ' · after first state n '+n+' >100 ms '+over+' P99 '+
+-        (i===10001?'>1000':'<='+(i/10).toFixed(1))+' ms';
+-    }
+-  };
+ }
+ // 23 Dec: `timers` is given only by the real process (never by a test double): {set,clear,every}.
+ // With it a refused snapshot swap is retried between publications instead of blocking this one.
+@@ -149,7 +127,7 @@
+   const stageNames=['parse','files','calc','sample','row','snapshot'];
+   let slowLogged=0,slowHeld=0,slowNext=0,slowEnd=0,served=0;
+   const usage=()=>{try{return process.cpuUsage();}catch{return null;}};
+-  const freshTally=()=>({since:mono(),n:0,rows:0,total:0,worst:0,stage:stageNames.map(()=>0),cpu:usage(),latency:steadyLatency(),
++  const freshTally=()=>({since:mono(),n:0,rows:0,total:0,worst:0,stage:stageNames.map(()=>0),cpu:usage(),
+     first:{worst:0},steady:{worst:0},entry:{worst:0},wide:{worst:0},held:{worst:0},over20:0,over40:0,over200:0});
+   let tally=freshTally(),firstState=true;
+   let previousPosition=null;
+@@ -219,8 +197,6 @@
+       (t.first.peak && t.first.peak!==t.entry.peak && t.first.peak!==t.wide.peak?
+         ' · first state '+t.first.worst.toFixed(2)+' ms'+peakParts(t.first):'')+
+       specificPeak('first held',t.entry)+specificPeak('continuing',t.held)+specificPeak('wide',t.wide));
+-    const latency=t.latency.report();
+-    if(latency)note('state latency'+latency);
+     tally=freshTally();
+   }
+   // tm: [start, end of parse, files, calc, sample, row, snapshot]; 0 = stage not reached.
+@@ -248,10 +224,7 @@
+       if(total>=40)tally.over40++;
+       if(total>=200)tally.over200++;
+       if(firstState)retainPeak(tally.first,tm,line,total);
+-      else {
+-        tally.latency.add(total);
+-        if(total>tally.steady.worst)retainPeak(tally.steady,tm,line,total);
+-      }
++      else if(total>tally.steady.worst)retainPeak(tally.steady,tm,line,total);
+       if(tm.entry && total>tally.entry.worst)retainPeak(tally.entry,tm,line,total);
+       if(tm.held && total>tally.held.worst)retainPeak(tally.held,tm,line,total);
+       if(tm.width>=100 && total>tally.wide.worst)retainPeak(tally.wide,tm,line,total);
+@@ -754,11 +727,10 @@
+     try{
+       const stat=fs.statSync(p,{throwIfNoEntry:false});
+       if(!stat){sideFiles.delete(name);return null;}
+-      const {size,mtimeMs,ctimeMs}=stat,had=sideFiles.get(name);
+-      if(had && Number.isFinite(mtimeMs) && had.size===size && had.mtimeMs===mtimeMs &&
+-          Object.is(had.ctimeMs,ctimeMs))return had.data;
++      const {size,mtimeMs,ctimeMs}=stat,mark=size+'/'+mtimeMs+'/'+ctimeMs,had=sideFiles.get(name);
++      if(Number.isFinite(mtimeMs)&&had?.mark===mark)return had.data;
+       const data=size<=1500000?JSON.parse(fs.readFileSync(p,'utf8')):null;
+-      sideFiles.set(name,{size,mtimeMs,ctimeMs,data});
++      sideFiles.set(name,{mark,data});
+       return data;
+     }catch{sideFiles.delete(name);return null;}
+   }
+@@ -1051,13 +1023,10 @@
+       // every fifth second while flat, every second while a trade is held.
+       const vote=r=>{
+         const rec=r.facts?.record, out={scope:(r.scope||'').slice(0,60)};
+-        if(rec && typeof rec==='object'){
+-          const names=Object.keys(rec),end=Math.min(40,names.length);
+-          for(let i=0;i<end;i++){
+-            const k=names[i],v=rec[k];
+-            if(typeof v==='number'?Number.isFinite(v):typeof v==='boolean'||v===null)out[k]=v;
+-            else if(typeof v==='string')out[k]=v.slice(0,60);
+-          }
++        if(rec && typeof rec==='object')for(const k of Object.keys(rec).slice(0,40)){
++          const v=rec[k];
++          if(typeof v==='number'?Number.isFinite(v):typeof v==='boolean'||v===null)out[k]=v;
++          else if(typeof v==='string')out[k]=v.slice(0,60);
+         }
+         return out;
+       };
+@@ -1067,14 +1036,10 @@
+       // docs/183 C-01, C-03: which recovery the calculator last ran, and each
+       // trade-stage record in full on the row where it was written or amended,
+       // so the journal alone can rebuild them with build and sequence.
+-      const stageRows=[];
+-      for(const row of journal.stages){
+-        const prior=stageSeen.get(row[0]);
+-        if(!prior){stageRows.push(row);continue;}
+-        for(let i=0;i<kinds.length;i++){
+-          if(row[1][kinds[i]]!==prior[i]){stageRows.push(row);break;}
+-        }
+-      }
++      const stageRows=journal.stages.filter(([id,st])=>{
++        const prior=stageSeen.get(id);
++        return !prior || kinds.some((k,i)=>st[k]!==prior[i]);
++      });
+       let kept={};
+       try{kept=record.row(s,f,analysis,b,sec);}catch(e){recordFault(e);}
+       const proof=r=>{
+@@ -1599,12 +1564,7 @@
+     out.copy(more,0,0,n);out=more;
+   };
+   const write=s=>{room(s.length*3);n+=out.write(s,n,'utf8');};
+-  const flush=()=>{
+-    if(!text)return;
+-    // Shared rows often leave just their separator between two byte copies.
+-    if(text===','){room(1);out[n++]=44;}else write(text);
+-    text='';
+-  };
++  const flush=()=>{if(text){write(text);text='';}};
+   // Finite numbers have the same ECMAScript decimal representation in JSON
+   // (including -0). Leave escaping and non-finite values to the standard writer.
+   // Only bounded short string literals. The key is the actual value,
+@@ -1679,14 +1639,7 @@
+     text+=']';
+   }
+   const shared=o=>once(o,plain);
+-  // Opposite sides can have different badges and conclusions but reuse
+-  // individual OI and seller tables. Only copy exact objects already
+-  // printed in this publication. Every table still gets its own lookup.
+-  const tableParts={tables:a=>list(a,shared)};
+-  const printFacts=x=>object(x,tableParts);
+-  const analysisFacts=x=>once(x,Array.isArray(x.tables)&&x.tables.length?printFacts:plain);
+-  const rowFacts=x=>once(x,Array.isArray(x.tables)&&seen.has(x.tables[0])?printFacts:plain);
+-  const rowParts={breakdown:shared,levels:shared,reactions:shared,matrix:shared,facts:rowFacts};
++  const rowParts={breakdown:shared,levels:shared,reactions:shared,matrix:shared,facts:shared};
+   const fields=x=>object(x,rowParts);
+   // Flow is contract-specific. Compact rows, including anchors, can
+   // share references across strikes within this pack. Keep the original
+@@ -1842,7 +1795,6 @@
+     plain(last===undefined?null:last);text+=']';
+   };
+   const analysis={oiFacts:shared,sellerFacts:shared,books,queue:printQueue,series};
+-  const bothSides={...analysis,oiFacts:analysisFacts,sellerFacts:analysisFacts};
+   const record=r=>keep(r,JSON.stringify);
+   const stages={fill:record,first:record,verified:record,decision:record,close:record};
+   const pair=print=>e=>list(e,print);
+@@ -1890,10 +1842,9 @@
+   const top={journal:j=>object(j,journal),analysis:a=>object(a,analysis),held:r=>object(r,heldParts),
+     srHistory:h=>object(h,history),
+     candidates:a=>list(a,candidate)};
+-  const flat={...top,analysis:a=>object(a,bothSides)};
+   return pack=>{
+     n=0;text='';used=0;
+-    try{object(pack,pack.candidates?.length>1?flat:top);flush();}finally{seen.clear();tails.clear();}
++    try{object(pack,top);flush();}finally{seen.clear();tails.clear();}
+     return out.subarray(0,n);
+   };
+ }
+--- a/apex/static/accounts254.js
++++ b/apex/static/accounts254.js
+@@ -8,6 +8,7 @@
+   const fresh=n=>num(n)&&n>=0&&n<=3;
+   const clock=n=>typeof n==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(n);
+   const keyOf=p=>['NIFTY','OPT',p.expiry,p.strike,p.rr].join('|');
++  const pairId=p=>'pair:'+p.key+':'+p.t_in;
+   const suite={A0:{},B:{adaptive:true},C:{entries:true},D:{entries:true,adaptive:true}};
+ 
+   // A signal is a private copy. Once admitted, its scalar contract
+@@ -212,18 +213,6 @@
+     });
+     const pairSuite=accounts.some(c=>c.opts.includePair!==false);
+     const seen=new Set();
+-    // The source often repeats the same position, then its receipt, for
+-    // many publications. Reuse only the text identifier. Every receipt
+-    // still passes the time, duplication and coverage checks below.
+-    let lastKey,lastTime,lastId;
+-    function pairId(p){
+-      const key=p.key,t=p.t_in;
+-      if(typeof key!=='string'||!num(t))return 'pair:'+key+':'+t;
+-      if(key!==lastKey||t!==lastTime){
+-        lastKey=key;lastTime=t;lastId='pair:'+key+':'+t;
+-      }
+-      return lastId;
+-    }
+     let stream=null;
+     function step(s,frame,{signals=[],terminal=false,sequenceBreak=false,heroes,decision}={}){
+       const rows=[],t=s.published_s,day=s.now?.slice(0,10),hh=s.now?.slice(11,16),last=x.at;
+@@ -307,12 +296,7 @@
+       }
+       function observe(c){
+         const {book,opts,stats:b}=c;
+-        // Every journal event starts with the same private signal fields.
+-        // Construct that prefix in journal order without enumerating and
+-        // spreading the full signal once per participating account.
+-        const emit=(kind,a,detail)=>rows.push({kind,book,id:a.id,origin:a.origin,sourceAt:a.sourceAt,
+-          signal:a.signal,key:a.key,rr:a.rr,strike:a.strike,expiry:a.expiry,instrument:a.instrument,
+-          family:a.family,lot:a.lot,slice:a.slice,at:x.at,cash:b.cash,...detail});
++        const emit=(kind,a,detail)=>rows.push({kind,book,...a,at:x.at,cash:b.cash,...detail});
+         const fault=reason=>{
+           b.invalid=true;b.status=reason;emit('account_fault',c.held?.a||c.order,{reason});
+         };
+--- a/apex/static/insight-flows.js
++++ b/apex/static/insight-flows.js
+@@ -198,7 +198,6 @@
+     }
+     frame.heroes=rows;
+     frame.heroActive=active;
+-    frame.uniqueHeroes=inputs;
+     return rows;
+   }
+   function heroRows(s) {
+@@ -247,10 +246,6 @@
+     }
+     if(frame && frame.state===s){
+       heroIndex=list ? {expiry:s.w0,list} : null;
+-      // A complete list proves uniqueness across the entire publication,
+-      // including contracts outside the flow band. Bind that proof to this
+-      // immutable array only. Missing or conflicting rows need a raw scan.
+-      frame.uniqueHeroes=list ? inputs : null;
+       frame.heroes=rows;
+       frame.heroActive=null;
+       if(candidates && rows.size>11){
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -141,8 +141,7 @@
+       const distance=Math.abs(px-z.p);
+       if(distance<last)ordered=false;
+       last=distance;
+-      if(kept!==i)zones[kept]=z;
+-      kept++;
++      zones[kept++]=z;
+     }
+     if(kept!==zones.length)zones.length=kept;
+     if(!ordered)zones.sort((a,b)=>Math.abs(px-a.p)-Math.abs(px-b.p));
+@@ -214,7 +213,7 @@
+         return match;
+       }
+       const zone = {id:++d.serial, p:level, kind, w, arm:0, touch:null, speed:null, reactions:[], fails:[], created:now,
+-        src:new Map().set(kind,until), failures:{1:0,'-1':0}, timeouts:{1:0,'-1':0}};
++        src:new Map([[kind,until]]), failures:{1:0,'-1':0}, timeouts:{1:0,'-1':0}};
+       d.zones.push(zone);
+       return zone;
+     }
+@@ -231,8 +230,8 @@
+     // level without first testing it from outside the band earns nothing.
+     for (const z of d.zones) {
+       const distance = px - z.p;
+-      if(z.reactions.length)expire(z.reactions,now);
+-      if(z.fails.length)expire(z.fails,now);
++      expire(z.reactions,now);
++      expire(z.fails,now);
+       if (z.touch !== null) {
+         if (distance * z.arm >= 2.5 * z.w && now - z.touch <= 90) {
+           record(z,z.arm,Math.abs(distance),now-z.touch);
+@@ -343,21 +342,11 @@
+     // Round numbers are the only standing sources shared by every chart.
+     // The 50 individual stocks need no arrays of futures-only sources.
+     const below=Math.floor(px/grid)*grid, above=Math.ceil(px/grid)*grid;
+-    for (const z of d.zones) {
+-      // Most cash and premium zones have only a grid source. Avoid a
+-      // Map iterator and [key, value] pairs per zone on every quote.
+-      // A coincident swing or futures source still gets its own expiry.
+-      if(!z.src.size)continue;
+-      if(z.src.size===1 && z.src.get('round')===Infinity) {
+-        if(!(Math.abs(below-z.p)<=z.w+w || Math.abs(above-z.p)<=z.w+w))z.src.delete('round');
+-        continue;
+-      }
+-      for (const [name,until] of z.src) {
+-        const keep=until!==Infinity ? now<until : name==='round' ?
+-          Math.abs(below-z.p)<=z.w+w || Math.abs(above-z.p)<=z.w+w :
+-          cur?.some(c=>c[0]===name && Math.abs(c[1]-z.p)<=z.w+w);
+-        if(!keep)z.src.delete(name);
+-      }
++    for (const z of d.zones) for (const [name,until] of z.src) {
++      const keep=until!==Infinity ? now<until : name==='round' ?
++        Math.abs(below-z.p)<=z.w+w || Math.abs(above-z.p)<=z.w+w :
++        cur?.some(c=>c[0]===name && Math.abs(c[1]-z.p)<=z.w+w);
++      if(!keep)z.src.delete(name);
+     }
+     if(cur)for (const [name,level] of cur) add(level,name);
+     add(below,'round');
+@@ -1566,7 +1555,7 @@
+     const d=observe(s,Math.floor(t),px,token,null,cross);
+     if(!d)return null;
+     if(cross.size>=128 && !cross.has(token))cross.delete(cross.keys().next().value);
+-    if(cross.get(token)!==d)cross.set(token,d);
++    cross.set(token,d);
+     const zone=z=>z?{level:z.z.p,count:z.count,strength:z.strength}:null;
+     return {price:d.px,support:zone(d.sup),resistance:zone(d.res)};
+   };
+--- a/apex/static/insight-model.js
++++ b/apex/static/insight-model.js
+@@ -1024,7 +1024,7 @@
+     }
+     return {CE,PE,ids};
+   }
+-  function evaluate(s, side, strike, base,display,flows,kept,brief,index,key,candidate) {
++  function evaluate(s, side, strike, base,display,flows,kept,brief,index,key) {
+     // The presentation total is rounded to rupees. Use the same paise and
+     // full lots as config.all_in_lots. Older publishers omit capital_exact.
+     const pos=s.pos, lot=s.lot_size, book=s.book;
+@@ -1038,8 +1038,7 @@
+     const token=pos?.id;
+     let tokenRow,conflict=false;
+     // A null entry is an ambiguous contract. Only undefined needs the fallback scan.
+-    const entry=index && (side==='CE'||side==='PE') && Number.isFinite(strike) ?
+-      index.heroActive ? candidate ?? index.heroActive.get(strike+side) : index[side].get(strike) : undefined;
++    const entry=index && (side==='CE'||side==='PE') && Number.isFinite(strike) ? index[side].get(strike) : undefined;
+     const indexed=entry!==undefined;
+     if(indexed){
+       matched=true;
+@@ -1064,7 +1063,7 @@
+     const quote=h && (h.key===undefined || h.key===key) &&
+       (h.expiry===undefined || h.expiry===s.w0) && (h.id===undefined ||
+         Number.isSafeInteger(h.id) && h.id>=0 &&
+-        (indexed?!!index.heroActive || index.ids.get(h.id)===h:tokenRow===h && token===h.id ? !conflict :
++        (indexed?index.ids.get(h.id)===h:tokenRow===h && token===h.id ? !conflict :
+           !s.heroes.some(r=>r!==h && r?.id===h.id))) ? h : null;
+     const ask=quote?.ask, paise=Math.round(ask*100);
+     const qty=pos ? pos.qty : valid(capital) && capital>0 && Number.isSafeInteger(lot) && lot>0 && valid(ask) && paise>0
+@@ -1454,13 +1453,7 @@
+           flows=(_,rr,aux)=>batch(rr,aux);
+         }
+       }catch{flows=null;}
+-      // A complete flow identity check proves contract and token uniqueness
+-      // across this immutable publication. Use its active quotes for in-band
+-      // readings and the raw row for each candidate, even outside that band.
+-      // On any uncertainty keep the independent scans, including the tail.
+-      const frame=window.observerInputs;
+-      const index=frame?.state===s && frame.uniqueHeroes && frame.uniqueHeroes===s.heroes && frame.heroActive ? frame :
+-        !pos && fresh && Array.isArray(s.heroes) && s.heroes.length>candidateLimit ? quoteIndex(s.heroes) : null;
++      const index=!pos && fresh && Array.isArray(s.heroes) && s.heroes.length>candidateLimit ? quoteIndex(s.heroes) : null;
+       const current=evaluate(s,focus,strike,base,true,flows,kept,brief,index);
+       let other=null;
+       if (!pos) {
+@@ -1480,7 +1473,7 @@
+             // Only visible readings need a copy of the two anchor tables.
+             // Derive the expected key once for validation and storage. Never trust a supplied key.
+             const key=contract(s,h.rr,h.strike);
+-            const r=h.strike===view.strike ? view : evaluate(s,h.rr,h.strike,h.rr===focus ? base : otherBase,false,flows,kept,undefined,index,key,h);
++            const r=h.strike===view.strike ? view : evaluate(s,h.rr,h.strike,h.rr===focus ? base : otherBase,false,flows,kept,undefined,index,key);
+             data.set(key,r);
+           }
+           frames.push({at:now,data});
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -414,7 +414,7 @@
+         row.mid=price(mid);
+         row.through=now[0]>then[1]?'ask':now[1]<then[0]?'bid':null;
+         row.cls=prem?oiNames[Math.sign(d)+','+prem]:(d>0?'OI up':'OI down')+' · premium flat';
+-        const a=c.depth?.[k],b=historyBook(old.depth,k);
++        const a=c.depth?.[k],b=old.depth?.[k];
+         if(ok(a?.volume)&&ok(b?.volume)&&a.volume>=b.volume&&a.stamp>b.stamp)row.volume=a.volume-b.volume;
+         if(d<0){
+           const tests=[true,row.through==='ask',move==null?null:move*sign(rr)>=5,row.volume==null?null:row.volume>0];
+@@ -759,40 +759,32 @@
+   function bookEvents(ctx,previous,events,t,made=t,signed){
+     return trackBooks(ctx,previous,events,t,made,signed);
+   }
+-  function dropEvent(own,events,key){
+-    own?.delete(key);
+-    events.delete(key);
+-  }
+   function trackBooks(ctx,previous,events,t,made=t,signed,byKey){
+-    const now=new Map(),rows=[],group=events.size?new Map():null;
++    const now=new Map(),rows=[],group=new Map();
+     const frame=window.observerInputs;
+     const verified=frame?.state && frame.state.published_s===t ? (frame.verifiedDepth??=new Map()) : null;
+     for(const [key,p] of events){
+       if(!group.has(p.k))group.set(p.k,new Map());
+       group.get(p.k).set(key,p);
+     }
+-    const depth=ctx?.depth,keys=Object.keys(depth||{});
+-    for(const k of keys){
+-      const d=depth[k];
++    for(const [k,d] of Object.entries(ctx?.depth||{})){
+       if(!aligned(d,t,made))continue;
+       const sums=eventDepth(d,verified);
+       if(!sums)continue;
+       const b=d.bids[0],a=d.asks[0],mid=(b[0]+a[0])/2;
+       const old=previous.get(k),{bidSize,askSize}=sums,q=bidSize+askSize;
+       const skew=(bidSize-askSize)/q;
+-      const orders=[sums.bidOrders,sums.askOrders],books=[d.bids,d.asks];
+-      // The private sample cursor never reads the public bookEvents
+-      // convenience pairs. Keep the public cursor and its ordering intact.
+-      const entry=byKey?{mid,orders,stamp:d.stamp,received:d.received,volume:d.volume,books}:
+-        {marks:[b[0],a[0]],mid,orders,top:[b[2],a[2]],qty:[b[1],a[1]],stamp:d.stamp,received:d.received,
+-          volume:d.volume,books};
++      const orders=[sums.bidOrders,sums.askOrders],marks=[b[0],a[0]],books=[d.bids,d.asks];
++      const entry={marks,mid,orders,top:[b[2],a[2]],qty:[b[1],a[1]],stamp:d.stamp,received:d.received,
++        volume:d.volume,books};
+       now.set(k,entry);
+       // Quiet ladders need no per-contract index until an event is born.
+-      let own=group?.get(k);
++      let own=group.get(k);
++      const drop=key=>{own?.delete(key);events.delete(key);};
+       // A reordered, late or missing update breaks every tracked price here.
+       if(!old||!Array.isArray(old.books)||d.stamp<old.stamp||d.received<old.received||d.stamp-old.stamp>4||
+           !ok(old.volume)||!ok(d.volume)||d.volume<old.volume){
+-        if(own)for(const key of own.keys())dropEvent(own,events,key);
++        if(own)for(const key of own.keys())drop(key);
+       }else if(d.stamp>old.stamp){
+         const dv=d.volume-old.volume,gap=d.stamp-old.stamp;
+         // Research already has a validated quote index. Read its rates only
+@@ -801,7 +793,7 @@
+         const buy=byKey?sg?.agg_b:sg?.buy,sell=byKey?sg?.agg_s:sg?.sell;
+         const rates=ok(buy)&&ok(sell)&&buy>=0&&sell>=0;
+         const born=[];
+-        let groupBorn;
++        let groups=[];
+         for(let side=0;side<2;side++){
+           const cur=books[side],was=old.books[side],opposite=books[1-side][0][0];
+           // Most ladders move in size at the same prices. In that case
+@@ -854,7 +846,7 @@
+           }
+           for(const f of found){
+             const token=k+'#'+side+'#'+f.p,prior=own?.get(token);
+-            if(f.merged){dropEvent(own,events,token);continue;}
++            if(f.merged){drop(token);continue;}
+             const amount=Math.abs(f.size),explained=f.size<0?dv/amount:null;
+             const through=!f.y&&(side?opposite>=f.p:opposite<=f.p);
+             // `claim` is the volume this change would need to be an execution.
+@@ -914,7 +906,7 @@
+             e.shared={id:share.id,volume:dv,levels,loss};
+           }
+           for(const m of claims)m.event.sharedConfidence=share.confidence;
+-          groupBorn=share;
++          groups=[share];
+         }else for(const m of claims){
+           m.event.attributed=Math.min(m.claim,dv-spent);spent+=m.event.attributed;
+         }
+@@ -930,13 +922,13 @@
+           (own??=new Map()).set(token,e);events.set(token,e);
+         }
+         entry.budget={at:t,volume:dv,attributed:spent,shared:pooled,unattributed:dv-spent-pooled,gap:price(gap)};
+-        entry.groups=groupBorn?[groupBorn,...(old.groups||[])]:old.groups;
+-        if(own?.size>8)for(const [key] of [...own].sort((x,y)=>(y[1].rel??0)-(x[1].rel??0)||y[1].at-x[1].at).slice(8))dropEvent(own,events,key);
++        entry.groups=groups.length?[...groups,...(old.groups||[])]:old.groups||[];
++        if(own?.size>8)for(const [key] of [...own].sort((x,y)=>(y[1].rel??0)-(x[1].rel??0)||y[1].at-x[1].at).slice(8))drop(key);
+       }
+       const pulses=[];
+       // Dropping the current key is safe. This pass inserts no keys.
+       if(own)for(const [key,p] of own){
+-        if(t-p.at>15){dropEvent(own,events,key);continue;}
++        if(t-p.at>15){drop(key);continue;}
+         const book=books[p.side],row=book.find(r=>r[0]===p.mark);
+         const crossed=p.side?b[0]>=p.mark:a[0]<=p.mark;
+         const state=row?'resting':crossed?'traded through':insideBook(book,p.mark,p.side)?'gone':'out of view';
+@@ -950,10 +942,10 @@
+       if(entry.budget===undefined){
+         // The same ladder seen again: the last interval's budget still stands.
+         const same=old&&d.stamp===old.stamp&&d.received>=old.received;
+-        entry.budget=same?old.budget??null:null;entry.groups=same?old.groups:null;
++        entry.budget=same?old.budget??null:null;entry.groups=same?old.groups||[]:[];
+       }
+       // Shared groups still on screen, each once.
+-      if(entry.groups?.length){
++      if(entry.groups.length){
+         const live=new Set(pulses.map(p=>p.shared?.id).filter(Boolean));
+         entry.groups=entry.groups.filter(g=>live.has(g.id));
+       }else entry.groups=[];
+@@ -966,7 +958,7 @@
+         validUntil:Math.min(d.stamp,d.received)+3});
+     }
+     for(const [key,p] of events)if(!now.has(p.k)||t-p.at>15)events.delete(key);
+-    return byKey?{now,rows,keys}:{now,rows};
++    return {now,rows};
+   }
+ 
+   // OI has a field receipt independent of the LTP clock. The feed does
+@@ -1186,44 +1178,27 @@
+   // still need every bid, but never an order count or a validated ask.
+   // Leave unverified books intact, including malformed first observations.
+   const savedBids=Symbol('historical bid pairs');
+-  function historyDepth(s,depth,keys){
++  function historyDepth(s,depth){
+     const frame=window.observerInputs;
+     if(!depth||!window.evidenceObserver||frame?.state!==s||!frame.verifiedDepth?.size)return depth;
+-    // One numeric array per publication. Each offset points to the two
+-    // clocks, cumulative volume, level count and up to five price/size pairs.
+     const saved=Object.create(null);
+-    const values=saved[savedBids]=new Array(14*keys.length);
+-    let next=0;
+-    for(const k of keys){
++    for(const k of Object.keys(depth)){
+       const d=depth[k];
+-      if(!frame.verifiedDepth.has(d)){
+-        // A malformed numeric book must never be mistaken for an offset.
+-        if(typeof d==='number')return depth;
+-        saved[k]=d;
+-        continue;
+-      }
+-      saved[k]=next;
+-      values[next++]=d.stamp;
+-      values[next++]=d.received;
+-      values[next++]=ok(d.volume)?d.volume:NaN;
+-      values[next++]=d.bids.length;
+-      for(let j=0;j<d.bids.length;j++){
+-        const bid=d.bids[j];
+-        values[next++]=bid[0];
+-        values[next++]=bid[1];
+-      }
++      if(!frame.verifiedDepth.has(d)){saved[k]=d;continue;}
++      const pairs=new Array(2*d.bids.length);
++      for(let i=0;i<d.bids.length;i++){
++        pairs[2*i]=d.bids[i][0];pairs[2*i+1]=d.bids[i][1];
++      }
++      saved[k]={stamp:d.stamp,received:d.received,volume:d.volume,[savedBids]:pairs};
+     }
+     return saved;
+   }
+-  function historyBook(depth,k,withBids=false){
+-    const i=depth?.[k];
+-    if(typeof i!=='number'||!depth[savedBids])return i;
+-    const v=depth[savedBids],book={stamp:v[i],received:v[i+1],volume:v[i+2]};
+-    if(withBids){
+-      const bids=book.bids=[];
+-      for(let j=i+4,end=j+2*v[i+3];j<end;j+=2)bids.push([v[j],v[j+1]]);
+-    }
+-    return book;
++  function exitBids(d){
++    const pairs=d[savedBids];
++    if(!pairs)return d.bids;
++    const bids=[];
++    for(let i=0;i<pairs.length;i+=2)bids.push([pairs[i],pairs[i+1]]);
++    return bids;
+   }
+   function exits(s,hist,ledger){
+     // Supplemental analysis only. Use the FIRST observed complete book
+@@ -1243,18 +1218,16 @@
+       if(ledger.some(v=>v.id===id))continue;
+       const item={id,book:name.book,k,decision:x.exit_trigger_t,qty:x.qty};
+       const stop=x.exit_trigger_t+5;
+-      const option=hist.find(v=>{
+-        if(!(v.t>=x.exit_trigger_t&&v.t<=stop&&v.t<=t))return false;
+-        const d=historyBook(v.depth,k);
+-        return aligned(d,v.t,v.made)&&d.stamp>=x.exit_trigger_t&&d.received>=x.exit_trigger_t&&d.received<=v.t;
+-      });
++      const option=hist.find(v=>v.t>=x.exit_trigger_t&&v.t<=stop&&v.t<=t&&
++        aligned(v.depth?.[k],v.t,v.made)&&v.depth[k].stamp>=x.exit_trigger_t &&
++        v.depth[k].received>=x.exit_trigger_t&&v.depth[k].received<=v.t);
+       if(!option && t<=stop)continue;
+       if(option){
+-        const d=historyBook(option.depth,k,true);
++        const d=option.depth[k];
+         item.stamp=d.stamp;
+         item.quoteAt=d.received;
+         item.observedAt=option.t;
+-        const bids=d.bids;
++        const bids=exitBids(d);
+         const valid=ladderOK(bids,false)&&(d.asks===undefined||
+           ladderOK(d.asks,true)&&d.asks[0][0]>=bids[0][0]);
+         const px=valid?sweep(bids,x.qty,false):null;
+@@ -1498,7 +1471,7 @@
+       }
+       const point={t,made:source?.made,atm:s.atm,signal,priceKey,net:a.net,px:positive(s.fut_ltp)&&ok(s.fut_trade_age_s)&&s.fut_trade_age_s>=0&&s.fut_trade_age_s<=3?s.fut_ltp:null,
+         vol:s.fut_book?.ttq,bid:s.fut_bid,ask:s.fut_ask,quoteAt:ok(s.fut_age)?t-s.fut_age:null,
+-        oi:c?.oi,terms:c?.terms,depth:historyDepth(s,c?.depth,q.keys)};
++        oi:c?.oi,terms:c?.terms,depth:historyDepth(s,c?.depth)};
+       hist.push(point);
+       while(hist.length && hist[0].t<t-100)hist.shift();
+       exits(s,hist,ledger);
+--- a/apex/static/learning254.js
++++ b/apex/static/learning254.js
+@@ -10,9 +10,6 @@
+   const local=['avwap','reversal','heavy','divergence','vacuum','premium','trend'];
+   const externalTypes=['failedLow','failedHigh','cover'];
+   const rights=['CE','PE'], offsets=[0,1,2,-1], direction=rr=>rr==='CE'?1:-1;
+-  const slots=rights.flatMap(rr=>offsets.map(offset=>({
+-    rr,dir:direction(rr),distance:direction(rr)*50*offset,name:rr+'/'+offset
+-  })));
+   const increment=(obj,key)=>obj[key]=(obj[key]||0)+1;
+   const refValid=(x,t)=>x&&t-x.t>=10&&t-x.t<=25;
+   const count=x=>Number.isSafeInteger(x)&&x>0;
+@@ -143,7 +140,6 @@
+     const plan=policy(progress,day,method), api=root.ApexResearch,cash=settings.start;
+     const suite=root.ApexAccounts254.create(settings,plan);
+     const probes=[],path=[],last=new Map(),seen=new Set(),branches=new Map(),lastStudy=new Map();
+-    let leadKey,leadTime;
+     let seq=0,first=null,previous=0,stream='',breaks=0,n=0,stamp=0,pulse=0,counted=0,extended=0;
+     const coverage={samples:0,quiet:0,unavailable:0,conflicts:0,capacity:0,missingBook:0,extendedCapacity:0,
+       failures:0,bars:0,regimes:Object.fromEntries(sessions.map(k=>[k,0])),refusals:{},
+@@ -193,18 +189,15 @@
+       const snapshot=()=>a===undefined?a=source(s):a;
+       const validSpot=pos(s.spot)&&fresh(s.spot_range?.age,5);
+       const k=validSpot?Math.ceil((s.spot-25)/50)*50:0;
+-      const gridFrame=Number.isSafeInteger(k+100)&&root.observerInputs?.state===s?root.observerInputs:null;
+       let cache;
+-      function current(h,slot){
++      function current(h){
+         const code=band(h.rr,h.strike);
+         const known=cache?.get(code);
+         if(known)return known;
+         let b=null,lastTouch=null,prior=null;
+         // Search at most one minute of points. Old rows or a different
+         // instrument must never supply a baseline, a touch or depletion.
+-        // The point just appended for this sample has time t. It cannot
+-        // supply a prior observation, even if an earlier slot filled it.
+-        for(let i=path.length-(sample?2:1);i>=0;i--){
++        for(let i=path.length-1;i>=0;i--){
+           const p=path[i];
+           if(t-p.t>25)break;
+           const z=p.legs[code];
+@@ -252,10 +245,7 @@
+           if(x.stocksAhead)x.stockLead={at:prior.t,f:prior.f,stocks:prior.stocks};
+         }
+         const view={x,b};
+-        // The grid is the final consumer and visits each normal slot once.
+-        // Still consult entries from lead, book and news proposals. Preserve
+-        // the general cache for mismatched rows or unsafe strike arithmetic.
+-        if(slot!==code||!gridFrame||heroes!==gridFrame.heroes)(cache??=new Map()).set(code,view);
++        (cache??=new Map()).set(code,view);
+         return view;
+       }
+       // Fixed grid after the actual funded purchase. A missing level is never
+@@ -365,13 +355,8 @@
+       }
+       let decision;
+       const p=s.pos;
+-      // A lead may remain visible through hundreds of updates. The set is
+-      // append-only, so a repeated primitive identity is already covered.
+-      const leadId=!terminal&&p&&p.key&&pos(p.t_in)&&(p.key!==leadKey||p.t_in!==leadTime)?
+-        p.key+'/'+p.t_in:null;
+-      if(leadId&&!seen.has(leadId)){
+-        seen.add(leadId);
+-        if(typeof p.key==='string'){leadKey=p.key;leadTime=p.t_in;}
++      if(!terminal&&p&&p.key&&pos(p.t_in)&&!seen.has(p.key+'/'+p.t_in)){
++        seen.add(p.key+'/'+p.t_in);
+         const h=read().get(band(p.rr,p.strike)),ok=quote(h)&&p.id===h.id;
+         const d=proposal('lead',p.src||'unknown',p,ok?h:null,[],ok?current(h).x:{});
+         d.sourceAt=p.t_in;d.timely=!p.pending&&fresh(t-p.t_in,5)&&ok;
+@@ -424,11 +409,11 @@
+           if(h.id!==e.instrument){refusedNews('token');continue;}
+           add(h,e.family,current(h),true);
+         }
+-        if(sample)for(const {rr,dir,distance,name} of slots){
+-          const code=band(rr,k-distance),h=k&&read().get(code);
+-          const slot=coverage.bySlot[name]??={samples:0,misses:0};
++        if(sample)for(const rr of rights)for(const offset of offsets){
++          const dir=direction(rr),code=band(rr,k-dir*50*offset),h=k&&read().get(code);
++          const slot=coverage.bySlot[rr+'/'+offset]??={samples:0,misses:0};
+           if(!quote(h)){coverage.unavailable++;slot.misses++;refuse(k?'optionQuote':'spot');continue;}
+-          const view=current(h,code);
++          const view=current(h);
+           path.at(-1).legs[code]=view.x;
+           coverage.samples++;slot.samples++;
+           if(gate)continue;

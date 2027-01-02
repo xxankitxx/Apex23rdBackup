@@ -10,7 +10,7 @@ const apex=path.dirname(current);
 const day='2026-12-23',base=Date.parse(day+'T10:00:00+05:30')/1000;
 const clock=t=>new Date((t+19800)*1000).toISOString().slice(0,19).replace('T',' ');
 const realNow=Date.now;
-function rig({script=current,env={},timers=false,hrtime=null,disk=null,structure=null}={}){
+function rig({script=current,env={},timers=false,hrtime=null,disk=null,structure=null,suffix='_42006'}={}){
   const r={now:base,stored:new Map(),logs:'',denials:0,code:'EBUSY',err:[],queue:[],pipe:null,appendCalls:0};
   const fake={
     statSync(p){
@@ -58,7 +58,7 @@ function rig({script=current,env={},timers=false,hrtime=null,disk=null,structure
     };
     Date.now=()=>r.now*1000;
     new Function('require','module','__dirname','process',fs.readFileSync(script,'utf8'))(load,m,apex,proc);
-    m.exports.main(r.dir,r.dir,'_42006',tm);
+    m.exports.main(r.dir,r.dir,suffix,tm);
   };
   r.send=(sequence,offset,extra={},received=offset)=>{
     r.now=base+received;

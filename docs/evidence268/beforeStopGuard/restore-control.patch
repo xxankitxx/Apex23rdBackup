@@ -1,0 +1,721 @@
+--- a/apex/evidence_recorder.py
++++ b/apex/evidence_recorder.py
+@@ -179,14 +179,12 @@
+     @classmethod
+     def _launch(cls, command, **kwargs):
+         pair = None
+-        initial = kwargs.pop("initial_worker", True)
+-        hold = kwargs.pop("hold", None)
+         if os.name == "nt":
+             if kwargs.get("env") and str(cls.SCRIPT) in command:
+                 # A missing optional accelerator must not disable observation.
+                 try:
+-                    from .observer_prepare import launch
+-                    command, kwargs["env"] = launch(cls.SCRIPT, command, kwargs["env"], first=initial, hold=hold)
++                    from .observer_prepare import apply
++                    command, kwargs["env"] = apply(cls.SCRIPT, command, kwargs["env"])
+                 except (ImportError, OSError, ValueError):
+                     pass
+             try:
+@@ -471,38 +469,16 @@
+             self.readings = False
+             self.log("readings", f"minute lines stopped: {type(error).__name__}")
+ 
+-    @classmethod
+-    def _startup_runtime(cls):
+-        # Only the first worker can use the exact executable checked at
+-        # preparation. Preflight and every recovery still start a fresh probe.
+-        if os.name == "nt":
+-            try:
+-                from .observer_prepare import prepared_version
+-                node = shutil.which("node")
+-                if node and os.path.isabs(node) and cls.SCRIPT.is_file():
+-                    version = prepared_version(cls.SCRIPT, node, cls.observer_env("check"), cls.MIN_NODE)
+-                    if version:
+-                        cls._single_cpu_node = None
+-                        return node, f"Node.js {version}"
+-            except (ImportError, OSError, AttributeError, TypeError, ValueError):
+-                pass
+-        return cls.runtime()
+-
+     def run(self):
+-        from contextlib import ExitStack
+         directory = self.directory()
+         flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)
+-        first = True
+         while not self.done.is_set():
+             reader = proc = None
+             backup = BackupAnchors()
+             backup.path = self.breadth_path()
+             try:
+                 self.status = "starting"
+-                initial = first
+-                check = self._startup_runtime if initial else self.runtime
+-                first = False
+-                node, reason = check()
++                node, reason = self.runtime()
+                 if not node:
+                     self.status = "unavailable"
+                     if reason == self.CHECK_FAILED:
+@@ -515,12 +491,11 @@
+                     return
+                 # A separate reader sequence keeps browser notifications untouched.
+                 reader = StateBlob()
+-                with (directory / "worker.log").open("ab") as log, ExitStack() as hold:
++                with (directory / "worker.log").open("ab") as log:
+                     self.started_ns = time.time_ns()
+                     self.worker_tag = str(self.started_ns)
+                     proc = self._launch(
+                         self.command(node),
+-                        initial_worker=initial, hold=hold,
+                         stdout=subprocess.DEVNULL, stderr=log, creationflags=flags,
+                         env=self.observer_env(self.worker_tag))
+                     self.worker = proc
+@@ -565,11 +540,6 @@
+             if not self.done.is_set():
+                 ran = self.ended - self.spawned if self.spawned is not None and self.ended is not None else 0.
+                 self.spawned = None
+-                # At most one immediate fallback, only after a failed image
+-                # launch and after the old child has definitely exited.
+-                args = getattr(proc, "args", None)
+-                failed_image = (initial and ran < self.START_LIMIT_S and isinstance(args, (list, tuple))
+-                                and any(str(a).startswith("--snapshot-blob=") for a in args))
+-                wait = 0.0 if failed_image else self._retry_wait(ran)
++                wait = self._retry_wait(ran)
+                 self.log("evidence-retry", f"Session observer interrupted after {ran:.0f} s. Retrying in {wait:.0f}s")
+                 self.done.wait(wait)
+--- a/apex/observer_prepare.py
++++ b/apex/observer_prepare.py
+@@ -6,203 +6,6 @@
+ """
+ import os
+ from pathlib import Path
+-
+-
+-_IMAGE_FLAGS = ["--no-lazy", "--max-old-space-size=96", "--max-semi-space-size=16"]
+-_BUILTINS = "for(const k of ['fs','path','url','net','crypto'])require(k);"
+-
+-
+-def _image_hash(path):
+-    import hashlib
+-    if path.is_symlink() or not 0 < path.stat().st_size <= 32 * 1024 * 1024:
+-        return None
+-    with path.open('rb') as src:
+-        return hashlib.file_digest(src, 'sha256').hexdigest()
+-
+-
+-def _prepare_image(folder, node, script, env, identity, flags):
+-    """Prepare only Node built-ins. No app code, app settings or papers in the builder."""
+-    import json
+-    import subprocess
+-    import tempfile
+-    if not identity or ["--no-lazy", *flags] != _IMAGE_FLAGS:
+-        return 0
+-    with tempfile.TemporaryDirectory(dir=folder, prefix="prepare-") as tmp:
+-        blob = Path(tmp) / 'builtins.blob'
+-        builder = Path(tmp) / 'init.cjs'
+-        builder.write_bytes(_BUILTINS.encode('ascii'))
+-        opt = "--snapshot-blob=" + str(blob)
+-        base = [node, *_IMAGE_FLAGS]
+-        options = dict(cwd=tmp, input=b'', capture_output=True, check=True, timeout=30,
+-                       creationflags=subprocess.CREATE_NO_WINDOW)
+-        clean = {k:env[k] for k in ("SystemRoot", "WINDIR") if k in env}
+-        built = subprocess.run([*base, '--build-snapshot', opt, str(builder)], env=clean, **options)
+-        digest = _image_hash(blob)
+-        if built.stdout or built.stderr or not digest:
+-            return 0
+-        # Check the real entry point in a different, entirely empty directory.
+-        with tempfile.TemporaryDirectory(prefix="apex-builtin-test-") as test:
+-            check = subprocess.run([*base, opt, str(script), test, test],
+-                env=dict(env, NODE_COMPILE_CACHE=str(folder / 'bytecode')), **dict(options,cwd=test))
+-            if (check.stdout or b'input closed by the gateway after 0 publications' not in check.stderr
+-                    or b'unavailable' in check.stderr or b'uncaught' in check.stderr
+-                    or (Path(test)/'current.json').exists() or identity != _identity(node)):
+-                return 0
+-        size = blob.stat().st_size
+-        meta = Path(tmp) / 'image.json'
+-        meta.write_text(json.dumps([identity, _IMAGE_FLAGS, digest]), encoding='ascii')
+-        # The marker is last. A partial refresh fails validation on the normal path.
+-        os.replace(blob, folder / "builtins.blob")
+-        os.replace(meta, folder / "image.json")
+-        return size
+-
+-
+-def _pin(blob):
+-    """Deny competing writes/deletes through the child open on Windows."""
+-    import ctypes as c
+-    import msvcrt
+-    from ctypes import wintypes as w
+-    create = c.WinDLL('kernel32', use_last_error=True).CreateFileW
+-    create.argtypes = [w.LPCWSTR,w.DWORD,w.DWORD,c.c_void_p,w.DWORD,w.DWORD,w.HANDLE]
+-    create.restype = w.HANDLE
+-    handle = create(str(blob),0x80000000,1,None,3,0,None)  # read, share read, open existing
+-    if handle == w.HANDLE(-1).value:
+-        raise c.WinError(c.get_last_error())
+-    try:
+-        fd = msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY | os.O_NOINHERIT)
+-    except BaseException:
+-        c.WinDLL('kernel32').CloseHandle(w.HANDLE(handle))
+-        raise
+-    try:
+-        return os.fdopen(fd, 'rb')
+-    except BaseException:
+-        os.close(fd)
+-        raise
+-
+-
+-def launch(script, command, env, *, first=True, hold=None):
+-    """Check optional prepared data before the first worker, outside the input loop."""
+-    args, child = apply(script, command, env)
+-    if not first or hold is None or args is command:
+-        return args, child
+-    import json
+-    try:
+-        flags = args[1:args.index(str(script))]
+-        # Permit an observer test preload, but no additional engine flags.
+-        while len(flags) >= 3 and flags[1] in ("-r","--require"):
+-            flags = [flags[0], *flags[3:]]
+-        if flags != _IMAGE_FLAGS:
+-            return args, child
+-        folder = Path(child['NODE_COMPILE_CACHE']).parent
+-        with (folder/'image.json').open('rb') as f:
+-            info = f.read(2049)
+-        if len(info) > 2048:
+-            return args, child
+-        identity, expected, digest = json.loads(info)
+-        blob = folder/'builtins.blob'
+-        if (expected == flags and _matches(identity,args[0])
+-                and isinstance(digest, str) and len(digest)==64):
+-            from contextlib import ExitStack
+-            with ExitStack() as pending:
+-                pending.enter_context(_pin(blob))
+-                if digest == _image_hash(blob):
+-                    hold.callback(pending.pop_all().close)
+-                    return [*args[:2], '--snapshot-blob='+str(blob), *args[2:]], child
+-    except (AttributeError, OSError, ValueError, TypeError, RecursionError):
+-        pass
+-    return args, child
+-
+-
+-def _wide_windows_host():
+-    """Only reuse a multi-CPU probe on an unrestricted single-group host."""
+-    if os.name != "nt":
+-        return None
+-    import ctypes as c
+-    from ctypes import wintypes as w
+-    dll = c.WinDLL("kernel32", use_last_error=True)
+-    # Process pseudo-handle. No handle to open or close, no priority edits.
+-    current = w.HANDLE(-1)
+-    system, allowed = c.c_size_t(), c.c_size_t()
+-    if (dll.GetActiveProcessorGroupCount() != 1 or
+-            not dll.GetProcessAffinityMask(current, c.byref(allowed), c.byref(system))
+-            or allowed.value != system.value or allowed.value.bit_count() < 2):
+-        return None
+-    job = w.BOOL()
+-    if not dll.IsProcessInJob(current, None, c.byref(job)):
+-        return None
+-    if job.value:
+-        rate = (w.DWORD * 2)()  # JobObjectCpuRateControlInformation
+-        if not dll.QueryInformationJobObject(None, 15, c.byref(rate), c.sizeof(rate), None) or rate[0]:
+-            return None
+-    return allowed.value
+-
+-
+-def _identity(node):
+-    mask = _wide_windows_host()
+-    if not mask:
+-        return None
+-    info = os.stat(node)
+-    if not info.st_ino:
+-        return None
+-    return [node, info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, mask]
+-
+-
+-def _matches(identity, node):
+-    return (type(identity) is list and len(identity)==6 and type(identity[0]) is str
+-            and all(type(x) is int for x in identity[1:]) and identity == _identity(node))
+-
+-
+-def _supported(version, minimum):
+-    if not isinstance(version, str) or not version.startswith('v'):
+-        return False
+-    parts = version[1:].split('.')
+-    return (len(parts) == 3 and all(x.isascii() and x.isdecimal() and len(x)<=5 for x in parts)
+-            and int(parts[0]) >= minimum)
+-
+-
+-def _save_probe(folder, node, env, original):
+-    """Record a successful offline probe, never a command or executable code."""
+-    import json
+-    import subprocess
+-    import tempfile
+-    if not original:
+-        return False
+-    data = subprocess.check_output(
+-        [node, "--single-threaded", "-p", "process.version+' '+require('node:os').availableParallelism()"],
+-        env=env, text=True, timeout=15, stdin=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+-        creationflags=subprocess.CREATE_NO_WINDOW)
+-    version, _, count = data.strip().partition(" ")
+-    from .evidence_recorder import Recorder
+-    if (not _supported(version, Recorder.MIN_NODE) or count != str(original[-1].bit_count())
+-            or _identity(node) != original):
+-        return False
+-    with tempfile.NamedTemporaryFile(dir=folder, delete=False) as test:
+-        tmp = Path(test.name)
+-        test.write(json.dumps([original, version]).encode())
+-    try:
+-        os.replace(tmp, folder / "node-check.json")
+-    finally:
+-        tmp.unlink(missing_ok=True)
+-    return True
+-
+-
+-def prepared_version(script, node, env, minimum):
+-    """A miss or ambiguity always means running the normal child probe."""
+-    import json
+-    try:
+-        folder = location(script, node, env)
+-        if not folder or not (folder / "ready").is_file() or not (folder / "bytecode").is_dir():
+-            return None
+-        with (folder / "node-check.json").open("rb") as f:
+-            data = f.read(2049)
+-        if len(data) > 2048:
+-            return None
+-        identity, version = json.loads(data)
+-        if _supported(version, minimum) and _matches(identity,node):
+-            return version
+-    except (OSError, ValueError, TypeError, AttributeError, RecursionError):
+-        pass
+-    return None
+ 
+ 
+ def location(script, node, env):
+@@ -252,13 +55,6 @@
+         raise RuntimeError("Prepared compilation unavailable on this configuration")
+     data = folder / "bytecode"
+     data.mkdir(parents=True, exist_ok=True)
+-    # Never let a failed refresh fall back to a stale success receipt.
+-    for marker in ("ready", "node-check.json", "image.json"):
+-        (folder / marker).unlink(missing_ok=True)
+-    try:
+-        original = _identity(node)
+-    except (AttributeError, OSError, ValueError):
+-        original = None
+     start = time.perf_counter()
+     with tempfile.TemporaryDirectory(prefix='observer-prepare-') as tmp:
+         # No preload, clock override, script or other argument from the caller.
+@@ -276,16 +72,7 @@
+     if count < 16:
+         raise RuntimeError("Runtime did not populate the code cache")
+     (folder / "ready").touch()
+-    try:
+-        probed = _save_probe(folder, node, env, original)
+-    except (AttributeError, OSError, ValueError, subprocess.SubprocessError):
+-        probed = False
+-    try:
+-        size = _prepare_image(folder, node, script, env, original, flags) if probed else 0
+-    except (AttributeError, OSError, ValueError, subprocess.SubprocessError):
+-        size = 0
+     return {"build": env["APEX_GATEWAY_BUILD_ID"], "files": count,
+-            "verifiedRuntime": probed, "builtinBytes": size,
+             "ms": round(1000*(time.perf_counter()-start), 2)}
+ 
+ 
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -1744,29 +1744,8 @@
+     room(len);out.copyWithin(n,prior.from,prior.to);n+=len;
+     text+=']';
+   }
+-  // Candidate readings usually have the same fields in the same order.
+-  // Remember only a bounded list of schema labels. Check every key and
+-  // value again, including omitted fields and reordered or extra keys.
+-  const readingKeys=[],readingLabels=[];
+-  function reading(r){
+-    let i=0;
+-    text+='{';
+-    for(const k in r){
+-      if(!Object.hasOwn(r,k))continue;
+-      const v=r[k];
+-      if(v===undefined)continue;
+-      if(readingKeys[i]===k)text+=readingLabels[i];
+-      else{
+-        const label=key(k)[i?1:0];
+-        text+=label;
+-        if(i<64&&k.length<=48){readingKeys[i]=k;readingLabels[i]=label;}
+-      }
+-      i++;
+-      if(k==='rows'&&v!==null&&typeof v==='object')candidateRows(v);
+-      else plain(v);
+-    }
+-    text+='}';
+-  }
++  const readingParts={rows:candidateRows};
++  const reading=r=>object(r,readingParts);
+   // The held reading is a single contract. Its two large shared fact tables
+   // were already printed in analysis. Other rows need no per-field walk,
+   // intermediate flush or offset map. Candidate lists still share full rows.
+--- a/apex/static/accounts254.js
++++ b/apex/static/accounts254.js
+@@ -50,14 +50,13 @@
+   // The public account API can be called with the same frame twice.
+   // Retain primitive inputs only. Neither the source ladder nor a previous
+   // account's mutable journal rows are a safe comparison reference.
+-  function sameInputs(request,ladder,n,limit,q,api){
++  function sameInputs(request,levels,q,api){
+     const values=request.inputs;
+-    if(!values||values.length!==2*n||request.price!==q.price||request.units!==q.qty||
++    if(!values||values.length!==2*levels.length||request.price!==q.price||request.units!==q.qty||
+        request.sweep!==api.sweep||request.affordable!==api.affordable||request.fees!==api.fees)return false;
+-    for(let i=0;i<n;i++){
+-      const row=ladder[i];
+-      if(!Array.isArray(row)||!positive(row[0])||!units(row[1])||row[0]!==values[2*i]||
+-          (i?row[1]:Math.min(row[1],limit))!==values[2*i+1])return false;
++    for(let i=0;i<levels.length;i++){
++      const row=levels[i];
++      if(!row||row[0]!==values[2*i]||row[1]!==values[2*i+1])return false;
+     }
+     return true;
+   }
+@@ -78,14 +77,11 @@
+     if(!Array.isArray(ladder)||!ladder.length)return null;
+     const limit=buy?h.aqty:!h?Infinity:Math.min(h.bqty,
+       fresh(h.depth_age_s)&&Math.abs(h.depth_bid-h.bid)<=.011&&units(h.depth_bqty)?h.depth_bqty:Infinity);
+-    // Compare the capped book before allocating its journal copy. Most
+-    // repeated held bids are neither a new peak nor a retained sample.
+-    const n=Math.min(5,ladder.length);
+-    if(request.fee!=null&&request.limit===limit&&sameInputs(request,ladder,n,limit,q,api))
+-      return {qty:q.qty,price:q.price,fee:request.fee,depthAt:q.depthAt,quoteAt:q.quoteAt,inputs:request.inputs};
+-    const levels=new Array(n);
++    const levels=new Array(Math.min(5,ladder.length));
+     for(let i=0;i<levels.length;i++)if(i in ladder)levels[i]=copyLevel(ladder[i]);
+     if(levels[0])levels[0][1]=Math.min(levels[0][1],limit);
++    if(request.fee!=null&&request.limit===limit&&sameInputs(request,levels,q,api))
++      return {qty:q.qty,price:q.price,fee:request.fee,depthAt:q.depthAt,quoteAt:q.quoteAt,levels};
+     if(api.sweep(levels,q.qty,buy)!==q.price)return null;
+     if(buy){
+       if(api.affordable(cash,a.lot,a.slice,levels)!==q.qty)return null;
+@@ -301,16 +297,11 @@
+       // of a mark used simultaneously as peak, trigger or noise sample.
+       function keep(q){
+         const levels=fillLevels(q);
+-        return levels===q.levels?q:{qty:q.qty,price:q.price,fee:q.fee,depthAt:q.depthAt,quoteAt:q.quoteAt,levels};
++        return levels===q.levels?q:{...q,levels};
+       }
+       // A fill already writes the scalar quote fields directly. Only the
+       // ladder needs a private copy unless it belongs to this account's peak.
+       function fillLevels(q){
+-        if(q.inputs){
+-          const values=q.inputs,levels=new Array(values.length/2);
+-          for(let i=0;i<levels.length;i++)levels[i]=[values[2*i],values[2*i+1]];
+-          return levels;
+-        }
+         return prior.shared&&prior.q===q?q.levels.map(copyLevel):q.levels;
+       }
+       let pairOffer,validated;
+--- a/apex/static/insight-flows.js
++++ b/apex/static/insight-flows.js
+@@ -608,17 +608,12 @@
+     let slots=peers.length;
+     for(const peer of peers)if(peer.key===leg)slots--;
+     let count=0;
+-    // An unselected strike with no own response and no excluded peer starts
+-    // at zero and adds the same votes in the same order on this side. Reuse
+-    // only those totals, never a returned array or a target's diagnostics.
++    // Strikes outside the eight references see identical text on each side.
++    // Share only the immutable string, never a returned array or a vote.
+     const allPeers=slots===peers.length;
+-    const common=now.peerInfo[side]??={labels:null,totals:null,future:null};
+-    const peersOnly=allPeers && own===null && !meta.facts;
+-    let labels=allPeers ? common.labels : null;
++    let labels=allPeers ? now.peerLabels[side] : null;
+     const names=labels==null?[]:null;
+-    if(peersOnly && common.totals){
+-      ({pos,neg,q,count}=common.totals);
+-    }else for(const peer of peers) {
++    for(const peer of peers) {
+       if(peer.key===leg)continue;
+       const same=peer.rr===side;
+       // A held reading only uses one direction, excluding its own queue.
+@@ -631,7 +626,6 @@
+       if(peer.x===null)continue;
+       add(same?peer.x:-peer.x,.35/slots,peer.kind);count++;
+     }
+-    if(peersOnly && !common.totals)common.totals={pos,neg,q,count};
+     const adjustedFuture=future==null?null:future*(side==='CE'?1:-1);
+     add(adjustedFuture,.25,now.futureKind?.kind);
+     if(!q){meta.reason='Depth unavailable';meta.detail=unavailable;return meta;}
+@@ -650,10 +644,9 @@
+       kind.kind==='unverified'?' · signed prints not published':kind.buy!=null?' · engine rates buy '+kind.buy+'/s, sell '+kind.sell+'/s, averaged with a ten-second half-life, may include older prints':'')+'.');
+     if(names){
+       labels=names.join(' · ');
+-      if(allPeers)common.labels=labels;
+-    }
+-    const futureText=common.future??=adjustedFuture===null?'missing':sign(adjustedFuture,0);
+-    items.push(`Direction-adjusted queue response · ${leg} ${heldOnly?'quote only':own===null?'missing':sign(own,0)} · futures ${futureText}.`,
++      if(allPeers)now.peerLabels[side]=labels;
++    }
++    items.push(`Direction-adjusted queue response · ${leg} ${heldOnly?'quote only':own===null?'missing':sign(own,0)} · futures ${adjustedFuture===null?'missing':sign(adjustedFuture,0)}.`,
+       labels,'Target 40%, other premiums 35%, futures 25%. Measures change, so sustained imbalances can read zero. Volume cannot identify a particular fill or buyer.');
+     const x=now.changes.get(leg);
+     const face=heldOnly?'Held quote only · peer and futures flow':own===null ? 'Waiting for queue history' : {aggression:x>0?'Buyers lifting the ask':x<0?'Sellers hitting the bid':'Call and put moved together',
+@@ -1046,7 +1039,7 @@
+     const [current,prior]=Array.isArray(polls)?polls:[];
+     // A poll change belongs to this minute only if the newer poll arrived in it.
+     const polled=!!(current&&prior&&current.stamp>old.t&&current.stamp<=now.t);
+-    const slots=new Array(10);
++    const legs=new Map(), slots=new Array(10);
+     for(let n=-2;n<=2;n++) for(let j=0;j<2;j++){
+       const rr=j===0?'CE':'PE';
+       const strike=k+n*step, leg=strike+rr, a=now.rows.get(leg), b=old.rows.get(leg);
+@@ -1079,6 +1072,7 @@
+       const row={leg,strike,rr,ask,bid:a.bid-b.bid,noise,stressed,lifted,iv,onset,held,oi,timing,own,here,
+         volume:units(a.ttq)&&units(b.ttq)&&a.ttq>=b.ttq?a.ttq-b.ttq:null,delta:b.delta};
+       slots[legSlot(n,j)]=row;
++      legs.set(leg,row);
+     }
+     // The order a futures move reaches short legs: calls from the lowest
+     // strike up on a rise, puts from the highest strike down on a fall.
+@@ -1153,9 +1147,7 @@
+     });
+     const label=['45s ago','30s ago','15s ago','now'];
+     const between=polled?clock(prior.stamp)+'–'+clock(current.stamp):null;
+-    // The slots already follow strike then right. Skip missing observations
+-    // without building a second map of the same ten contracts.
+-    const detail=slots.filter(Boolean).map(x=>[x.leg,sign(x.ask,2),x.lifted?'Yes':'No',
++    const detail=[...legs.values()].map(x=>[x.leg,sign(x.ask,2),x.lifted?'Yes':'No',
+       !x.iv?null:sign(x.iv.residual,2)+(x.iv.sign?'':' · within noise'),x.oi===null?null:sign(x.oi,0),
+       !x.stressed?'Not stressed':x.onset===null?'Stressed · start not seen':label[x.onset],
+       x.held===null?null:x.held?'Yes':'No',
+@@ -1342,7 +1334,7 @@
+     // Per publication only. Never retain a linked chain of frame objects.
+     const futureKind=judge(now.fut,prior?.fut,true);
+     const batch={...now,baseline:prior,changes:new Map(),kinds:new Map(),futureChange:futureKind.x,futureKind,
+-      book:null,tracks:new Map(),peerInfo:{CE:null,PE:null}};
++      book:null,tracks:new Map(),peerLabels:{CE:null,PE:null}};
+     if(prior)for(const [key,r] of endpoints){
+       // All input identities, including conflicting IDs well outside the
+       // band, were checked in heroRows. A rejected row never earns a vote.
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -385,30 +385,7 @@
+     const out=[];
+     for(let p=10;p<=30;p+=10){
+       const cost=((debit*(1+p/100)+fixed)/qty)/(1-1.18*.0003563-.0015)-bid;
+-      // The two IV cases often follow the same first few bisections.
+-      // Compare each independently, including the original addition of
+-      // the IV adjustment. Never move that adjustment across the inequality.
+-      const upper=half>=cost;
+-      if(!(h.iv>1 && low<cost && low-vega<cost && high>=cost && high-vega>=cost &&
+-          upper===(half-vega>=cost))){
+-        out.push([p,search(cost,0),h.iv>1?search(cost,-vega):null]);
+-        continue;
+-      }
+-      let lo=upper?0:100,hi=upper?100:200;
+-      for(let left=13;left>=0;left--){
+-        const m=(lo+hi)/2,v=projected(delta,gamma,dir===1,dir*m,carry,0);
+-        const base=v>=cost,adverse=v-vega>=cost;
+-        if(base!==adverse){
+-          out.push([p,bisect(delta,gamma,dir,carry,0,cost,base?lo:m,base?m:hi,left),
+-            bisect(delta,gamma,dir,carry,-vega,cost,adverse?lo:m,adverse?m:hi,left)]);
+-          break;
+-        }
+-        if(base)hi=m;else lo=m;
+-        if(!left){
+-          const value=Math.ceil(hi*10)/10;
+-          out.push([p,value,value]);
+-        }
+-      }
++      out.push([p,search(cost,0),h.iv>1?search(cost,-vega):null]);
+     }
+     return out;
+   }
+@@ -1067,11 +1044,7 @@
+ 
+   function stockContext(s,b,c){
+     const stocks=[],markets=[],seen=new Set();
+-    // The packet selector checks the roster length only. A malformed
+-    // display row must not discard the rest of the publication.
+-    for(const row of b?.stocks||[]){
+-      if(!Array.isArray(row))continue;
+-      const [sym,w,sector,stamp,px]=row;
++    for(const [sym,w,sector,stamp,px] of b?.stocks||[]){
+       if(seen.has(sym)||!positive(w))continue;
+       seen.add(sym);
+       const fresh=age(s.published_s,stamp,5)&&stamp<=b.made&&positive(px);
+--- a/apex/static/insight-stocks.js
++++ b/apex/static/insight-stocks.js
+@@ -157,9 +157,7 @@
+     while(top>0 && futMarks[top].pub>until)top--;
+     let kept=pasts.get(names);
+     if(!kept || kept.marked!==marked)pasts.set(names,kept={marked,by:new Map()});
+-    // The gap scale and minute-order counts depend only on this exact
+-    // history. A new mark, basket or cutoff selects a different entry.
+-    if(!kept.by.has(top))kept.by.set(top,{past:minutesFrom(names,top),usual:null,seq:null});
++    if(!kept.by.has(top))kept.by.set(top,minutesFrom(names,top));
+     return kept.by.get(top);
+   }
+   function minutesFrom(names,top) {
+@@ -212,9 +210,7 @@
+     const file=b?.weights_source==='dated_csv';
+     if(!b || !dated(b.asof) || b.asof>day || (!file && (!dated(b.verified) || b.asof>b.verified || b.verified>day)) ||
+        !b.stream || !Array.isArray(b.stocks) || b.stocks.length!==50) return invalid();
+-    // A validated packet is already unique, canonical and in roster order.
+-    // Keep that index for snapshot() instead of building it a second time.
+-    const rows=new Map(), primary=new Map(), ids=new Set(), ambiguous=new Set();
++    const seen=new Set(), primary=new Map(), rows=[], ids=new Set(), ambiguous=new Set();
+     for (const e of s.eq||[]) if(e?.sym) {
+       primary.set(e.sym,primary.has(e.sym)?null:e);
+       if(e.id!=null && ids.has(e.id)) ambiguous.add(e.id);
+@@ -228,12 +224,12 @@
+     for(const row of b.stocks) {
+       if(!Array.isArray(row)) return invalid();
+       const [sym,wn,group,at,price]=row;
+-      if(typeof sym!=='string' || !sym || sym!==sym.trim().toUpperCase() || rows.has(sym) || !positive(wn)) return invalid();
+-      weight+=wn;
++      if(typeof sym!=='string' || !sym || sym!==sym.trim().toUpperCase() || seen.has(sym) || !positive(wn)) return invalid();
++      seen.add(sym);weight+=wn;
+       const e=primary.get(sym), cash=within(e?.age_s) && positive(e?.ltp) && rowId(e.id) && !ambiguous.has(e.id);
+       const candle=packet && positive(at) && at<=b.made && within(s.published_s-at) && positive(price);
+       if(candle) candles++;else if(cash) fallback++;
+-      rows.set(sym,{sym,wn,group,wtag:'dated',source:candle?b.stream:'primary',kind:candle?'candle':'primary',gen,
++      rows.push({sym,wn,group,wtag:'dated',source:candle?b.stream:'primary',kind:candle?'candle':'primary',gen,
+         ltp:candle?price:cash?e.ltp:null,age_s:candle?s.published_s-at:cash?e.age_s:null,
+         chg:cash?e.chg:null, stream:b.stream, vintage:b.asof,
+         cash:cash?e.ltp:null, cashId:cash?e.id:null, cashAt:cash?s.published_s-e.age_s:null});
+@@ -250,7 +246,7 @@
+     const late=packet && Number.isInteger(b.stats?.stale) && b.stats.stale>=0 ? b.stats.stale : null;
+     const lateNames=new Set();
+     if(packet && b.cash_health && typeof b.cash_health==='object')
+-      for(const sym of rows.keys()) if(Array.isArray(b.cash_health[sym]) && b.cash_health[sym][3]==='stale')lateNames.add(sym);
++      for(const sym of seen) if(Array.isArray(b.cash_health[sym]) && b.cash_health[sym][3]==='stale')lateNames.add(sym);
+     const weightDays=file?(Date.parse(day)-Date.parse(b.asof))/86400000:null;
+     return {rows,observer,late,lateNames,weightDays,mapped:Number.isInteger(b.resolved)?b.resolved:null,asof:b.asof,
+       summary:`${alive?b.status:'Candle feed stale'} · ${b.resolved}/50 mapped · ${candles} candles · ${fallback} primary quotes. Weights as of ${b.asof}.${file?' Static file, '+weightDays+' calendar days old. No live weight verification.':''}`};
+@@ -262,11 +258,12 @@
+     if(status==='Streaming'&&candles<50)return 'Cash candles '+candles+'/50 fresh · '+fallback+' primary quotes';
+     return status||'Cash feed status unavailable';
+   }
+-  function primaryRows(s,conflicts) {
+-    const rows = new Map(), ids = new Map();
+-    for (const e of s.eq || []) {
++  function snapshot(s) {
++    const full=universe(s);
++    const rows = new Map(), ids = new Map(), conflicts = new Set();
++    for (const e of full?.rows || s.eq || []) {
+       if (!positive(e?.wn) || typeof e.sym !== 'string' || e.wtag === 'n/a') continue;
+-      if (s.mode==='live' && Number.isInteger(s.reconnects) && !rowId(e.id)) continue;
++      if (!full && s.mode==='live' && Number.isInteger(s.reconnects) && !rowId(e.id)) continue;
+       const sym = e.sym.trim().toUpperCase();
+       if (!sym) continue;
+       // Ignore duplicate subscriptions. Mark inconsistent identifiers or weights
+@@ -281,13 +278,7 @@
+           (prev.age_s === e.age_s && prev.ltp !== e.ltp))) conflicts.add(sym);
+       if (!prev || !within(prev.age_s) || (within(e.age_s) && e.age_s < prev.age_s)) rows.set(sym,e);
+     }
+-    return rows;
+-  }
+-  function snapshot(s) {
+-    const full=universe(s);
+-    const conflicts=full ? null : new Set();
+-    const rows=full?.rows || primaryRows(s,conflicts);
+-    const quotes = new Map(), missing=[];
++    const quotes = new Map();
+     let listed = [];
+     // A primary quote is only compared inside one connection of the main feed.
+     // Blackout publications seen here count too, should the gap counter not move.
+@@ -296,10 +287,7 @@
+     for (const [sym, e] of rows) {
+       weight += e.wn;
+       listed.push({sym,w:e.wn,group:label(e.group)});
+-      if (conflicts?.has(sym) || !within(e.age_s) || !positive(e.ltp)) {
+-        missing.push(sym);
+-        continue;
+-      }
++      if (conflicts.has(sym) || !within(e.age_s) || !positive(e.ltp)) continue;
+       quotes.set(sym,{sym, w:e.wn, tag:e.wtag, price:e.ltp, day:e.chg, group:e.group, source:e.source,
+         kind:e.kind||'primary',gen:e.gen,feed,
+         stream:e.stream,vintage:e.vintage,id:e.id,at:s.published_s-e.age_s,
+@@ -314,7 +302,7 @@
+     return {
+       at:s.published_s, quotes, omitted:rows.size-quotes.size, summary:full?.summary, observer:full?.observer,
+       feed, late:full ? full.late : null, lateNames:full?.lateNames || null,
+-      missing,
++      missing:[...rows.keys()].filter(k=>!quotes.has(k)),
+       listed, mapped:full ? full.mapped : rows.size, asof:full?.asof,weightDays:full?.weightDays,
+       fut:fut ? s.fut_ltp : null, futAt:fut ? s.published_s-s.fut_trade_age_s : null,
+       spot:positive(s.spot) && fresh(s.spot_range?.age) ? s.spot : null
+@@ -666,18 +654,10 @@
+     if(frame.fut==null || then==null) return stop('Future not fresh at both ends');
+     out.future=100*(frame.fut/then-1);
+     out.gap=out.basket-out.future;
+-    const history=minutesPast(names,t-60);
+-    out.seen=history.past.length;
+-    if(out.seen<LEAST) return stop('Needs '+LEAST+' earlier minutes');
+-    if(history.usual==null){
+-      let sum=0;
+-      for(const x of history.past){
+-        const gap=x.b-x.f;
+-        sum+=gap*gap;
+-      }
+-      history.usual=Math.max(.005,Math.sqrt(sum/out.seen));
+-    }
+-    out.usual=history.usual;
++    const past=minutesPast(names,t-60).map(x=>x.b-x.f);
++    out.seen=past.length;
++    if(past.length<LEAST) return stop('Needs '+LEAST+' earlier minutes');
++    out.usual=Math.max(.005,Math.sqrt(past.reduce((n,x)=>n+x*x,0)/past.length));
+     out.ratio=out.gap/out.usual;
+     out.read=Math.abs(out.ratio)<1 ? 'In step' : out.gap*out.basket>0 ? 'Leads' : 'Lags';
+     out.rel=Math.abs(out.ratio)<1 ? 'In step' : out.gap>0 ? 'Stronger than future' : 'Weaker than future';
+@@ -691,9 +671,7 @@
+   // they overlap, and one-minute marks cannot resolve a move of a few seconds,
+   // so this module never calls the result a lead.
+   function order(names,until) {
+-    const history=minutesPast(names,until);
+-    if(history.seq)return history.seq;
+-    const {past}=history, by=new Map(past.map(x=>[x.m,x]));
++    const past=minutesPast(names,until), by=new Map(past.map(x=>[x.m,x]));
+     const out={first:0,firstN:0,after:0,afterN:0,same:0,sameN:0};
+     for(const x of past) {
+       if(x.b && x.f){out.sameN++;if(x.b*x.f>0)out.same++;}
+@@ -702,7 +680,6 @@
+       if(y.b && x.f){out.firstN++;if(y.b*x.f>0)out.first++;}
+       if(y.f && x.b){out.afterN++;if(y.f*x.b>0)out.after++;}
+     }
+-    history.seq=out;
+     return out;
+   }
+ 
+@@ -897,8 +874,7 @@
+       rows:batch&&!common ? sources.map(r=>r.slice()) : sources});
+     if(common)common.prices=tables.at(-1);
+     const all50=n=>n===50 ? 'all 50' : 'not all 50';
+-    const firstRange=range(0);
+-    const ends=(span,nominal)=>span ? 'ends '+span+' s apart · nominal '+nominal : null;
++    const ends=(i,nominal)=>range(i) ? 'ends '+range(i)+' s apart · nominal '+nominal : null;
+     tables.push({title:'The 50-name index roster · coverage, freshness and time order',
+       note:'The 50 names are the separate stock process’s dated index list. The main feed’s own stock quotes and each book’s own list are smaller and are not this count. Shown only, not scored.',
+       head:['Check','Now','Out of','Note'],
+@@ -906,9 +882,9 @@
+         ['Fresh price · own stamp within '+LIMIT+' s',frame.quotes.size,50,all50(frame.quotes.size)],
+         ['Matched one-minute pair',count,50,all50(count)],
+         ['Scored',scoredN,50,all50(scoredN)],
+-        ['Matched weight · last 1m %',r2(horizons[0]),100,ends(firstRange,60)],
+-        ['Matched weight · prior 4m %',r2(horizons[1]),100,ends(range(1),240)],
+-        ['Matched weight · prior 10m %',r2(horizons[2]),100,ends(range(2),600)],
++        ['Matched weight · last 1m %',r2(horizons[0]),100,ends(0,60)],
++        ['Matched weight · prior 4m %',r2(horizons[1]),100,ends(1,240)],
++        ['Matched weight · prior 10m %',r2(horizons[2]),100,ends(2,600)],
+         ['Unseen allocation %',score ? r2(unseen) : null,100,score ? '±'+Number((.20*unseen).toFixed(2))+' pts'+(canFlip?' · sign could flip':'') : null],
+         ['Oldest price used · s',count ? r2(oldest) : null,LIMIT,'page limit, by the price’s own stamp'],
+         ['Late candles refused by the stock process',frame.late,null,frame.late==null ? 'not reported' :
+@@ -940,7 +916,7 @@
+       // @ seconds since the last. kept = intervals on a pre-interruption candle.
+       // ep = seconds between the one-minute endpoints. chg = names whose source changed.
+       prov:'late='+(frame.late==null?'?':frame.late)+'/'+lateNames.size+';cut='+cuts+(since==null?'':'@'+Number(since.toFixed(0)))+
+-        ';kept='+kept+';ep='+(firstRange||'?').replace('–','-')+';chg='+changed};
++        ';kept='+kept+';ep='+(range(0)||'?').replace('–','-')+';chg='+changed};
+     const out={badges:badges.slice(0,10),tables,record};
+     // Page-only provenance for the live trade. Reuse the exact signed votes already
+     // included in the stock budget. Keep the observer packet and journal unchanged.

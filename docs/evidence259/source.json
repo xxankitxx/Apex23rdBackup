@@ -1,0 +1,38 @@
+{
+  "apex/session_evidence.cjs": {
+    "before": "710b3eec8dde3ba4dbb82ad4fc596ce09697271c4eb3555a18021f40d6166684",
+    "after": "1d5ee3a7c7d36af753b381f638d71452082a5418f0602e4a4feef3c1b7377a97"
+  },
+  "apex/static/insight-model.js": {
+    "before": "25bbb69a1aa21ae375c00a95627ca59046ce30ea8c5d44f5af54b15edd809c88",
+    "after": "9897ba1307d79a53551779624ab6a06066c144ac9256044c57193bf8c654e77f"
+  },
+  "apex/static/insight-levels.js": {
+    "before": "d95565eb651d6330097b963521331c591214d4860f930c550e06e30121ebf6c6",
+    "after": "0f0b52e76ff8439e1d2450508ba9c665dc31649a903bac3c9653d37cbc084eca"
+  },
+  "apex/static/insight-stocks.js": {
+    "before": "8301a75d8cd86d79367f62768b363e7725a6190f59e4d8a08d7224842f477808",
+    "after": "f822d73d5e1e53b6dcfed2a1d8564ec26358cb22529d16cddd80eb0b55e1e609"
+  },
+  "apex/static/insight-flows.js": {
+    "before": "2174e5d17a6c9d491a7e7f06b328576ed3abe95fb86d59d1c0c636b3cec14c50",
+    "after": "fc316d2ce07917bf444612941f5297b08adf0d2a48a2ceb1fc228bbe67be81c1"
+  },
+  "apex/static/insight-research.js": {
+    "before": "e3fb5848a1063525d116a3f44a1e60a1b51520053069beb84a408f42575d6d8f",
+    "after": "de2511dd6578ed549e41ed07d72533106725a879b9bcb815fdee2deeac701d7e"
+  },
+  "apex/static/accounts254.js": {
+    "before": "8f91bb25537fea955107ffc1dd5cd2a91b32513cef96b4ccd04300aacb652478",
+    "after": "e237f2dd55a81f50d0cf30aaa2b6c862bde8fbf9de7fa794cf432aa957cb42ee"
+  },
+  "apex/static/learning254.js": {
+    "before": "249c5c099947889ce0aea0159196fd98a2f6b5b98d8caa8e3735abe62a4d5ddd",
+    "after": "16e456ca41623ba1288b7d707553e59f8f03e6304da8eb5ae41f52048ec9701f"
+  },
+  "apex/evidence_recorder.py": {
+    "before": "a3405023c2d13a07afe7d37169fc84dcc27004eba9a172df4eef721565d448c3",
+    "after": "a5bb6380252c2743506050ca0bcaa827655917f20279f221f558af46b85bd266"
+  }
+}

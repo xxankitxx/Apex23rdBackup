@@ -1,0 +1,493 @@
+{
+  "kind": "generated worker timing",
+  "utc": "2027-01-01T18:19:02.156Z",
+  "node": "v24.22.1",
+  "command": "node tests/timing254.cjs --doc257 2",
+  "hz": 2,
+  "order": [
+    "off",
+    "on",
+    "on",
+    "off"
+  ],
+  "total": 464,
+  "warmup": 20,
+  "enter": 80,
+  "sell": 260,
+  "notes": [
+    "2 generated publications per second. Last publication is terminal. No exchange or engine ticks.",
+    "Worker includes generated pipe delivery, JSON serialization and synchronous temporary-disk writes. Initialization excluded.",
+    "Control removes ApexLearning254 after startup. Study measures its step only, excluding external journal writes.",
+    "Times in milliseconds. Warm excludes first ten. Peak indices are zero-based within each slice."
+  ],
+  "runs": [
+    {
+      "width": 8,
+      "enabled": false,
+      "accepted": 464,
+      "gaps": 0,
+      "skipped": 0,
+      "failures": 0,
+      "legacyBooksClosed": 8,
+      "unchangedVsControl": true,
+      "worker": {
+        "firstMs": 77.7531,
+        "allMs": {
+          "n": 464,
+          "p50": 4.5148,
+          "p95": 11.7637,
+          "p99": 20.0534,
+          "max": 77.7531,
+          "maxIndex": 0
+        },
+        "warmMs": {
+          "n": 444,
+          "p50": 4.4813,
+          "p95": 11.5889,
+          "p99": 19.9016,
+          "max": 23.1533,
+          "maxIndex": 118
+        },
+        "holdingMs": {
+          "n": 180,
+          "p50": 4.1835,
+          "p95": 13.4495,
+          "p99": 20.5049,
+          "max": 23.1533,
+          "maxIndex": 58
+        }
+      },
+      "learning254": null,
+      "evidence": null
+    },
+    {
+      "width": 8,
+      "enabled": true,
+      "accepted": 464,
+      "gaps": 0,
+      "skipped": 0,
+      "failures": 0,
+      "legacyBooksClosed": 8,
+      "unchangedVsControl": true,
+      "worker": {
+        "firstMs": 64.7661,
+        "allMs": {
+          "n": 464,
+          "p50": 4.722,
+          "p95": 11.1593,
+          "p99": 19.902,
+          "max": 64.7661,
+          "maxIndex": 0
+        },
+        "warmMs": {
+          "n": 444,
+          "p50": 4.674,
+          "p95": 11.0366,
+          "p99": 16.6349,
+          "max": 29.8684,
+          "maxIndex": 240
+        },
+        "holdingMs": {
+          "n": 180,
+          "p50": 4.722,
+          "p95": 9.1308,
+          "p99": 15.6387,
+          "max": 16.0411,
+          "maxIndex": 160
+        }
+      },
+      "learning254": {
+        "firstMs": 5.9795,
+        "allMs": {
+          "n": 464,
+          "p50": 0.196,
+          "p95": 0.64,
+          "p99": 1.4152,
+          "max": 5.9795,
+          "maxIndex": 0
+        },
+        "warmMs": {
+          "n": 444,
+          "p50": 0.202,
+          "p95": 0.6241,
+          "p99": 1.3472,
+          "max": 1.6324,
+          "maxIndex": 62
+        },
+        "holdingMs": {
+          "n": 180,
+          "p50": 0.3082,
+          "p95": 0.8021,
+          "p99": 1.3472,
+          "max": 1.6324,
+          "maxIndex": 2
+        }
+      },
+      "evidence": {
+        "rows": 29,
+        "bytes": 25246,
+        "closedAccounts": 4,
+        "allInUnits": 975,
+        "branchKeys": [
+          "apex_edge"
+        ],
+        "closedBranches": 2,
+        "marks": 36,
+        "samples": 1160,
+        "breaks": 0,
+        "method": "581aed1bbab317e2457cc38a321b2204a73b9e7e6ec9106bc5c752dc3357512d"
+      }
+    },
+    {
+      "width": 8,
+      "enabled": true,
+      "accepted": 464,
+      "gaps": 0,
+      "skipped": 0,
+      "failures": 0,
+      "legacyBooksClosed": 8,
+      "unchangedVsControl": true,
+      "worker": {
+        "firstMs": 44.8374,
+        "allMs": {
+          "n": 464,
+          "p50": 4.1668,
+          "p95": 9.2871,
+          "p99": 14.2034,
+          "max": 44.8374,
+          "maxIndex": 0
+        },
+        "warmMs": {
+          "n": 444,
+          "p50": 4.0513,
+          "p95": 8.4869,
+          "p99": 12.8019,
+          "max": 23.3147,
+          "maxIndex": 264
+        },
+        "holdingMs": {
+          "n": 180,
+          "p50": 3.7668,
+          "p95": 7.5605,
+          "p99": 12.8019,
+          "max": 18.2611,
+          "maxIndex": 40
+        }
+      },
+      "learning254": {
+        "firstMs": 1.5312,
+        "allMs": {
+          "n": 464,
+          "p50": 0.1736,
+          "p95": 0.6251,
+          "p99": 1.2427,
+          "max": 3.654,
+          "maxIndex": 262
+        },
+        "warmMs": {
+          "n": 444,
+          "p50": 0.1758,
+          "p95": 0.544,
+          "p99": 1.0347,
+          "max": 3.654,
+          "maxIndex": 242
+        },
+        "holdingMs": {
+          "n": 180,
+          "p50": 0.2383,
+          "p95": 0.6781,
+          "p99": 1.0675,
+          "max": 1.109,
+          "maxIndex": 2
+        }
+      },
+      "evidence": {
+        "rows": 29,
+        "bytes": 25246,
+        "closedAccounts": 4,
+        "allInUnits": 975,
+        "branchKeys": [
+          "apex_edge"
+        ],
+        "closedBranches": 2,
+        "marks": 36,
+        "samples": 1160,
+        "breaks": 0,
+        "method": "581aed1bbab317e2457cc38a321b2204a73b9e7e6ec9106bc5c752dc3357512d"
+      }
+    },
+    {
+      "width": 8,
+      "enabled": false,
+      "accepted": 464,
+      "gaps": 0,
+      "skipped": 0,
+      "failures": 0,
+      "legacyBooksClosed": 8,
+      "unchangedVsControl": true,
+      "worker": {
+        "firstMs": 29.9227,
+        "allMs": {
+          "n": 464,
+          "p50": 4.0448,
+          "p95": 10.2571,
+          "p99": 14.288,
+          "max": 29.9227,
+          "maxIndex": 0
+        },
+        "warmMs": {
+          "n": 444,
+          "p50": 3.9856,
+          "p95": 9.8904,
+          "p99": 12.3422,
+          "max": 19.1564,
+          "maxIndex": 252
+        },
+        "holdingMs": {
+          "n": 180,
+          "p50": 3.8747,
+          "p95": 7.2173,
+          "p99": 10.0147,
+          "max": 12.2305,
+          "maxIndex": 0
+        }
+      },
+      "learning254": null,
+      "evidence": null
+    },
+    {
+      "width": 150,
+      "enabled": false,
+      "accepted": 464,
+      "gaps": 0,
+      "skipped": 0,
+      "failures": 0,
+      "legacyBooksClosed": 8,
+      "unchangedVsControl": true,
+      "worker": {
+        "firstMs": 38.1991,
+        "allMs": {
+          "n": 464,
+          "p50": 5.7308,
+          "p95": 14.2073,
+          "p99": 19.33,
+          "max": 38.1991,
+          "maxIndex": 0
+        },
+        "warmMs": {
+          "n": 444,
+          "p50": 5.7308,
+          "p95": 14.2073,
+          "p99": 18.8733,
+          "max": 29.0075,
+          "maxIndex": 101
+        },
+        "holdingMs": {
+          "n": 180,
+          "p50": 5.95,
+          "p95": 14.3033,
+          "p99": 22.9005,
+          "max": 29.0075,
+          "maxIndex": 41
+        }
+      },
+      "learning254": null,
+      "evidence": null
+    },
+    {
+      "width": 150,
+      "enabled": true,
+      "accepted": 464,
+      "gaps": 0,
+      "skipped": 0,
+      "failures": 0,
+      "legacyBooksClosed": 8,
+      "unchangedVsControl": true,
+      "worker": {
+        "firstMs": 32.367,
+        "allMs": {
+          "n": 464,
+          "p50": 4.6521,
+          "p95": 10.0297,
+          "p99": 16.2286,
+          "max": 32.367,
+          "maxIndex": 0
+        },
+        "warmMs": {
+          "n": 444,
+          "p50": 4.6228,
+          "p95": 9.3029,
+          "p99": 16.1659,
+          "max": 19.1029,
+          "maxIndex": 170
+        },
+        "holdingMs": {
+          "n": 180,
+          "p50": 4.5269,
+          "p95": 9.2004,
+          "p99": 16.5094,
+          "max": 19.1029,
+          "maxIndex": 110
+        }
+      },
+      "learning254": {
+        "firstMs": 0.6764,
+        "allMs": {
+          "n": 464,
+          "p50": 0.1799,
+          "p95": 0.5885,
+          "p99": 1.1,
+          "max": 1.8732,
+          "maxIndex": 384
+        },
+        "warmMs": {
+          "n": 444,
+          "p50": 0.1802,
+          "p95": 0.517,
+          "p99": 0.9746,
+          "max": 1.8732,
+          "maxIndex": 364
+        },
+        "holdingMs": {
+          "n": 180,
+          "p50": 0.2212,
+          "p95": 0.7394,
+          "p99": 1.1648,
+          "max": 1.2697,
+          "maxIndex": 68
+        }
+      },
+      "evidence": {
+        "rows": 29,
+        "bytes": 25246,
+        "closedAccounts": 4,
+        "allInUnits": 975,
+        "branchKeys": [
+          "apex_edge"
+        ],
+        "closedBranches": 2,
+        "marks": 36,
+        "samples": 1160,
+        "breaks": 0,
+        "method": "581aed1bbab317e2457cc38a321b2204a73b9e7e6ec9106bc5c752dc3357512d"
+      }
+    },
+    {
+      "width": 150,
+      "enabled": true,
+      "accepted": 464,
+      "gaps": 0,
+      "skipped": 0,
+      "failures": 0,
+      "legacyBooksClosed": 8,
+      "unchangedVsControl": true,
+      "worker": {
+        "firstMs": 33.6491,
+        "allMs": {
+          "n": 464,
+          "p50": 5.1604,
+          "p95": 12.9982,
+          "p99": 28.7522,
+          "max": 73.3747,
+          "maxIndex": 186
+        },
+        "warmMs": {
+          "n": 444,
+          "p50": 5.1604,
+          "p95": 12.583,
+          "p99": 25.4717,
+          "max": 73.3747,
+          "maxIndex": 166
+        },
+        "holdingMs": {
+          "n": 180,
+          "p50": 4.994,
+          "p95": 14.6953,
+          "p99": 25.4717,
+          "max": 73.3747,
+          "maxIndex": 106
+        }
+      },
+      "learning254": {
+        "firstMs": 1.0594,
+        "allMs": {
+          "n": 464,
+          "p50": 0.1922,
+          "p95": 0.7742,
+          "p99": 2.6806,
+          "max": 6.1173,
+          "maxIndex": 313
+        },
+        "warmMs": {
+          "n": 444,
+          "p50": 0.193,
+          "p95": 0.7724,
+          "p99": 2.6806,
+          "max": 6.1173,
+          "maxIndex": 293
+        },
+        "holdingMs": {
+          "n": 180,
+          "p50": 0.2673,
+          "p95": 0.7904,
+          "p99": 2.6806,
+          "max": 2.9481,
+          "maxIndex": 106
+        }
+      },
+      "evidence": {
+        "rows": 29,
+        "bytes": 25246,
+        "closedAccounts": 4,
+        "allInUnits": 975,
+        "branchKeys": [
+          "apex_edge"
+        ],
+        "closedBranches": 2,
+        "marks": 36,
+        "samples": 1160,
+        "breaks": 0,
+        "method": "581aed1bbab317e2457cc38a321b2204a73b9e7e6ec9106bc5c752dc3357512d"
+      }
+    },
+    {
+      "width": 150,
+      "enabled": false,
+      "accepted": 464,
+      "gaps": 0,
+      "skipped": 0,
+      "failures": 0,
+      "legacyBooksClosed": 8,
+      "unchangedVsControl": true,
+      "worker": {
+        "firstMs": 104.3273,
+        "allMs": {
+          "n": 464,
+          "p50": 4.7626,
+          "p95": 10.4578,
+          "p99": 21.8551,
+          "max": 104.3273,
+          "maxIndex": 0
+        },
+        "warmMs": {
+          "n": 444,
+          "p50": 4.5162,
+          "p95": 10.0216,
+          "p99": 12.8364,
+          "max": 21.3186,
+          "maxIndex": 352
+        },
+        "holdingMs": {
+          "n": 180,
+          "p50": 4.1487,
+          "p95": 9.6027,
+          "p99": 12.8364,
+          "max": 15.5488,
+          "maxIndex": 46
+        }
+      },
+      "learning254": null,
+      "evidence": null
+    }
+  ]
+}

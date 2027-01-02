@@ -166,6 +166,9 @@ def review(path, day):
     results = {k: defaultdict(Counter) for k in NAMES}
     groups = {k: Counter() for k in ("rotation", "covering", "breakout")}
     checks = Counter()
+    missing_reasons = Counter()
+    boundary = 0
+    matched_events = {k: set() for k in NAMES}
     openings, finished, last, reset = [], False, 0, 0
     scored = []
     for expected, r in enumerate(_rows(path, limit=64, maximum=90000, require_newline=True), 1):
@@ -176,6 +179,7 @@ def review(path, day):
         if k == "start":
             check(_pos(r["cash"]) and type(r["partial"]) is bool and
                   r.get("settings",{}).get("start",r["cash"]) == r["cash"])
+            boundary += 1
             openings.append(r)
             continue
         check(bool(openings))
@@ -187,6 +191,10 @@ def review(path, day):
         elif k in ("reset", "capacity", "conflict"):
             if k != "conflict":
                 reset += 1
+            if k == "reset":
+                boundary += 1
+                for reason in r.get("checks", ()):
+                    checks["reset_"+reason] += 1
             checks[k] += 1
         elif k == "signal":
             ident, src = r["id"], r["source"]
@@ -202,18 +210,25 @@ def review(path, day):
                 check(src["turnAt"] < t and src["rangeLow"] < r["fut"] < src["rangeHigh"]
                       and 25 <= src["regained"] <= 75)
             groups[r["pattern"]]["signals"] += 1
-            signals[ident] = {"signal": r}
+            signals[ident] = {"signal": r, "boundary": boundary, "protocol": openings[-1].get("protocol", 1)}
         elif k in ("entry", "miss", "outcome"):
             p = signals[r["id"]]
             c = p["signal"]
             g = groups[c["pattern"]]
             check("miss" not in p)
+            if p["boundary"] != boundary:
+                # The only legal crossover is explicit disposal of interrupted work.
+                check(r.get("why") == "Worker restart" and k in ("miss", "outcome") and
+                      r.get("net") is None and r["at"] == openings[-1]["at"])
             if k == "miss":
                 check("entry" not in p and r["why"])
                 p[k] = r
                 g["missed"] += 1
             elif k == "entry":
                 check("entry" not in p and r["key"] == c["key"] and t <= c["signal"]+5)
+                if p["protocol"] >= 2:
+                    check(type(r["instrument"]) is int and r["instrument"] >= 0 and
+                          c.get("instrument") in (None, r["instrument"]))
                 _fresh(t, c["signal"], r["quoteAt"], r["depthAt"])
                 _purchase(r["qty"], r["price"], r["fee"], c["lot"], c["slice"], c["cash"])
                 p[k] = r
@@ -229,7 +244,17 @@ def review(path, day):
                 if r["net"] is None:
                     check(bool(r["why"]))
                     g[f"missing_{h}"] += 1
+                    missing_reasons[r["why"]] += 1
                     continue
+                if p["protocol"] >= 2:
+                    check(((r["identity"] == "instrument" and type(r["instrument"]) is int and
+                            r["instrument"] == b["instrument"]) or
+                           (r["identity"] == "expiryDepth" and r["instrument"] is None)) and
+                          r["due"] == b["at"]+h and
+                          r["clock"]["published"] == t and type(r["gap"]) is bool and
+                          isinstance(r["failed"], list) and r["gap"] == bool(r["failed"]))
+                    if r["gap"]:
+                        g[f"gap_{h}"] += 1
                 check(b["at"]+h < t <= b["at"]+h+3 and r["key"] == c["key"] and r["qty"] == b["qty"])
                 _fresh(t, b["at"]+h, r["quoteAt"], r["depthAt"])
                 net = _net(r["qty"], b["price"], b["fee"], r["price"], c["slice"])
@@ -248,6 +273,8 @@ def review(path, day):
                 sources[book] = _source(path, day, book)
             saved = sources[book]
             ident = (book, r["t_in"], r["key"])
+            if openings[-1].get("protocol", 1) >= 2:
+                check(type(r["instrument"]) is int and r["instrument"] >= 0)
             if k == "pair_open":
                 check(ident not in controls and t == r["t_in"])
                 bought, cash = saved["bought", t, r["key"]]
@@ -255,13 +282,16 @@ def review(path, day):
                 check(r["decision"] == bought.get("confirmation", bought["trigger"]))
                 _purchase(r["qty"], r["entry"], r["buyFee"], r["lot"], r["slice"], cash)
                 _fresh(t, r["decision"], r["buyQuote"], r["buyDepth"])
-                controls[ident] = {k: r}
+                controls[ident] = {k: r, "boundary": boundary}
             else:
                 receipts = controls[ident]
-                check(k not in receipts and all(receipts["pair_open"][d] == r[d]
+                check(receipts["pair_open"].get("instrument") == r.get("instrument"))
+                check(receipts["boundary"] == boundary and k not in receipts and all(receipts["pair_open"][d] == r[d]
                                                for d in (*IDENTITY, "decision", "cash")))
                 if k in NAMES:
                     _pair(r, saved, receipts, results)
+                    if r["state"] == "matched":
+                        matched_events[k].add((r["t_in"], r["key"]))
                 else:
                     check(k in ("exit_signal", "exit_fill", "execution_fill", "execution_miss", "limit_fill", "limit_miss"))
                 receipts[k] = r
@@ -270,10 +300,35 @@ def review(path, day):
     # An append-only restart leaves pre-interruption observations incomplete.
     # A missing terminal issue is never converted to a zero or a simulated exit.
     partial = len(openings) != 1 or bool(openings[0]["partial"]) or bool(summary.get("partial"))
+    # Old journals may have lost pending work at a restart. Count it explicitly.
+    # Never synthesize an alternate fill or reward the partially observed path.
+    for (book, _, _), row in controls.items():
+        for k in NAMES.keys() - row.keys():
+            check(partial and row["boundary"] < boundary)
+            results[k][book]["unknown"] += 1
+            checks["unresolved_controls"] += 1
+    complete_counts = not partial or (all(o.get("protocol") == 2 and not o.get("priorMissing")
+                                          for o in openings) and summary.get("restarts") == len(openings)-1)
+    if not complete_counts:
+        for row in signals.values():
+            if "miss" in row:
+                continue
+            g = groups[row["signal"]["pattern"]]
+            if "entry" not in row:
+                g["missed"] += 1
+                checks["unresolved_signals"] += 1
+            else:
+                for h in (60, 180):
+                    if h not in row:
+                        g[f"missing_{h}"] += 1
+                        missing_reasons["Unresolved before restart"] += 1
     totals = sum(groups.values(), Counter())
-    if not partial:
+    if complete_counts:
         check(all("miss" in row or {"entry", 60, 180} <= row.keys() for row in signals.values()))
-        check(all(NAMES.keys() <= row.keys() for row in controls.values()))
+        if openings[-1].get("protocol") == 2:
+            check(summary["marked180"] == totals["marks_180"] and
+                  summary["positive180"] == totals["positive_180"] and
+                  summary["gapMarks"] == totals["gap_60"]+totals["gap_180"])
         for field, value in (("opportunities", len(signals)), ("quoted", totals["priced"]),
                              ("missed", totals["missed"]), ("marked", totals["marks_60"]),
                              ("missing", totals["missing_60"]+totals["missing_180"]),
@@ -297,7 +352,17 @@ def review(path, day):
                   paid=sum(1 for _, _, good, y in scored if good and y > 0),
                   false_positives=sum(1 for _, _, good, y in scored if good and y <= 0),
                   missed_positive=sum(1 for _, _, good, y in scored if not good and y > 0))
+    # A clock check for the next prospective entry study. Both independently
+    # repriced bids must come from one purchase. A stale futures print is
+    # independent of the option's own bid/size clocks and stays disclosed.
+    dual = sum(p["protocol"] >= 2 and all(h in p and _number(p[h].get("net")) for h in (60, 180))
+               for p in signals.values())
     return dict(patterns=groups, pairs={k: dict(v) for k, v in results.items()}, clocks=coverage,
+                paired_horizons=dual,
+                due=2*totals["priced"], measured=totals["marks_60"]+totals["marks_180"],
+                pause_marks=totals["gap_60"]+totals["gap_180"], missing_reasons=dict(missing_reasons),
+                distinct_matched={k: len(v) for k, v in matched_events.items()},
+                distinct_purchases=len(set().union(*matched_events.values())),
                 signals=len(signals), controls=len(controls), continuous=quality,
                 starts=len(openings), checks=checks, forecast=errors, build=start["build"],
                 settings=start.get("settings"), full_session=whole)
@@ -309,13 +374,17 @@ def analyze(path, day, out):
     label = "Recorded" if report["continuous"] else "Partial"
     if not report["continuous"]:
         out["issues"].append("Opportunity study interrupted. Comparisons are descriptive only.")
+    _metric(out, f"{label} · Observation coverage", f'{report["measured"]}/{report["due"]} full bids',
+            f'{report["starts"]} worker starts. {report["pause_marks"]} bids across a futures pause. '
+            'Only endpoint prices verified. Missing outcomes are unknown. '+
+            ', '.join(f'{reason} ({n})' for reason, n in report["missing_reasons"].items()))
     for kind, title in (("rotation", "Range turns"), ("covering", "Possible covering"), ("breakout", "Breaks")):
         g = report["patterns"][kind]
         _metric(out, f"{label} · {title}", f'{g["priced"]}/{g["signals"]} later asks',
                 f'Positive full bids after fees at 60s {g["positive_60"]}/{g["marks_60"]}, '
                 f'at 180s {g["positive_180"]}/{g["marks_180"]}. '
                 f'{g["missing_60"]+g["missing_180"]} missing, {g["overlap_60"]} first-minute pair overlaps. '
-                'Independent observations. Seller identity unknown.')
+                'Observations can overlap. Seller identity unknown.')
     m = report["forecast"]
     n = m["n"]
     _metric(out, f"{label} · 60s premium forecast",
@@ -333,6 +402,7 @@ def analyze(path, day, out):
         _metric(out, f"{label} · {title}", f'{a["better"]} better · {a["worse"]} worse · {a["same"]} equal',
                 f'{a["missed"]} missed including {a["missed_winners"]} winners, {a["unknown"]} unknown. '
                 f'{a["lost_winners"]} winners lost, {a["losses_avoided"]} losses avoided. '
+                f'{report["distinct_matched"][k]} distinct matched purchase times and contracts. '
                 'Matched differences after charges. Books overlap. '+differences)
 
 

@@ -141,15 +141,22 @@
       const distance=Math.abs(px-z.p);
       if(distance<last)ordered=false;
       last=distance;
-      zones[kept++]=z;
+      if(kept!==i)zones[kept]=z;
+      kept++;
     }
     if(kept!==zones.length)zones.length=kept;
     if(!ordered)zones.sort((a,b)=>Math.abs(px-a.p)-Math.abs(px-b.p));
     if(kept>48)zones.length=48;
   }
   function observe(s, now, px, id='FUT', ctx=null, charts=desks) {
-    const hard=[s.now.slice(0,10),s.w0,s.mode].join('/');
-    const soft=[s.reconnects,s.blackout?.gaps_today].join('/');
+    // Up to 50 cash charts and the index use the same two session keys.
+    // Only the worker owns an immutable publication. A fresh object is
+    // installed before every call chain and discarded in its finally block.
+    const active=window.observerInputs;
+    const inputs=active?.state===s ? active : null;
+    const hard=inputs?.levelHard??[s.now.slice(0,10),s.w0,s.mode].join('/');
+    const soft=inputs?.levelSoft??[s.reconnects,s.blackout?.gaps_today].join('/');
+    if(inputs && inputs.levelHard===undefined){inputs.levelHard=hard;inputs.levelSoft=soft;}
     let d=charts.get(id);
     // The feed accepts an exchange stamp up to two seconds older (feed_core.py px_ok).
     // A publication-clock rewind must never borrow a test from the future.
@@ -192,10 +199,13 @@
     const crossChart=id.startsWith("cross:");
     const w = crossChart ? Math.max(.05,px*.00035) : future ? (valid(s.domino?.sigma15) ? Math.max(1.5, Math.min(6, s.domino.sigma15 / 2)) : 3) :
       Math.max(.15,Math.min(3,px*.004));
-    // Approach speed: the causal move over the last ten seconds at most.
-    d.hist.push([now,px]);
-    while (d.hist.length > 1 && now - d.hist[0][0] > 10) d.hist.shift();
-    d.speed = now - d.hist[0][0] >= 2 ? (px - d.hist[0][1]) / (now - d.hist[0][0]) : null;
+    // Only the futures ladder displays approach speed and uses this
+    // ten-second window for volume. Retest strength uses travel and delay.
+    if (future) {
+      d.hist.push([now,px]);
+      while (d.hist.length > 1 && now - d.hist[0][0] > 10) d.hist.shift();
+      d.speed = now - d.hist[0][0] >= 2 ? (px - d.hist[0][1]) / (now - d.hist[0][0]) : null;
+    }
     function add(level, kind, until=Infinity) {
       if (!valid(level)) return null;
       for(const match of d.zones) {
@@ -204,7 +214,7 @@
         return match;
       }
       const zone = {id:++d.serial, p:level, kind, w, arm:0, touch:null, speed:null, reactions:[], fails:[], created:now,
-        src:new Map([[kind,until]]), failures:{1:0,'-1':0}, timeouts:{1:0,'-1':0}};
+        src:new Map().set(kind,until), failures:{1:0,'-1':0}, timeouts:{1:0,'-1':0}};
       d.zones.push(zone);
       return zone;
     }
@@ -221,8 +231,8 @@
     // level without first testing it from outside the band earns nothing.
     for (const z of d.zones) {
       const distance = px - z.p;
-      expire(z.reactions,now);
-      expire(z.fails,now);
+      if(z.reactions.length)expire(z.reactions,now);
+      if(z.fails.length)expire(z.fails,now);
       if (z.touch !== null) {
         if (distance * z.arm >= 2.5 * z.w && now - z.touch <= 90) {
           record(z,z.arm,Math.abs(distance),now-z.touch);
@@ -333,15 +343,26 @@
     // Round numbers are the only standing sources shared by every chart.
     // The 50 individual stocks need no arrays of futures-only sources.
     const below=Math.floor(px/grid)*grid, above=Math.ceil(px/grid)*grid;
-    for (const z of d.zones) for (const [name,until] of z.src) {
-      const keep=until!==Infinity ? now<until : name==='round' ?
-        Math.abs(below-z.p)<=z.w+w || Math.abs(above-z.p)<=z.w+w :
-        cur?.some(c=>c[0]===name && Math.abs(c[1]-z.p)<=z.w+w);
-      if(!keep)z.src.delete(name);
+    for (const z of d.zones) {
+      // Most cash and premium zones have only a grid source. Avoid a
+      // Map iterator and [key, value] pairs per zone on every quote.
+      // A coincident swing or futures source still gets its own expiry.
+      if(!z.src.size)continue;
+      if(z.src.size===1 && z.src.get('round')===Infinity) {
+        if(!(Math.abs(below-z.p)<=z.w+w || Math.abs(above-z.p)<=z.w+w))z.src.delete('round');
+        continue;
+      }
+      for (const [name,until] of z.src) {
+        const keep=until!==Infinity ? now<until : name==='round' ?
+          Math.abs(below-z.p)<=z.w+w || Math.abs(above-z.p)<=z.w+w :
+          cur?.some(c=>c[0]===name && Math.abs(c[1]-z.p)<=z.w+w);
+        if(!keep)z.src.delete(name);
+      }
     }
     if(cur)for (const [name,level] of cur) add(level,name);
     add(below,'round');
-    add(above,'round');
+    // add() is idempotent when both nearest grid points coincide.
+    if(above!==below)add(above,'round');
     // Two complete 15-second buckets on each shoulder. A swing becomes
     // knowable only on closure of the second bucket to its right.
     const index = Math.floor(now / 15);
@@ -405,20 +426,26 @@
       return out;
     }
     function nearest(side) {
-      const z = d.zones.find(z => (px - z.p) * side >= 0 && z.reactions.some(r => r.side === side));
-      return z ? rate(z,side) : null;
+      // Preserve the exact nearest-first and tie ordering. Most new
+      // charts have no reactions, so avoid predicates on every empty zone.
+      for(const z of d.zones){
+        if(!z.reactions.length || !((px-z.p)*side>=0))continue;
+        for(const r of z.reactions)if(r.side===side)return rate(z,side);
+      }
+      return null;
     }
     d.sup = nearest(1);
     d.res = nearest(-1);
-    const pair = d.sup && d.res ? d.sup.z.id + "/" + d.res.z.id : null;
-    if (pair !== d.pair) { d.pair = pair; d.diff = []; }
-    if (pair) {
-      d.diff.push([now,d.sup.strength - d.res.strength]);
-      while (d.diff.length && now - d.diff[0][0] > 900) d.diff.shift();
-    }
     d.px = px;
     d.w = w;
     if (future) {
+      // Only futures report changes in the balance of a defended pair.
+      const pair = d.sup && d.res ? d.sup.z.id + "/" + d.res.z.id : null;
+      if (pair !== d.pair) { d.pair = pair; d.diff = []; }
+      if (pair) {
+        d.diff.push([now,d.sup.strength - d.res.strength]);
+        while (d.diff.length && now - d.diff[0][0] > 900) d.diff.shift();
+      }
       // Every level on the chart, tested or not, nearest first. The next
       // obstacle in a direction is the nearest level strictly beyond price.
       // At equality the ladder shows support even if this zone has
@@ -446,13 +473,30 @@
     return fresh(s.fut_age) && fresh(s.fut_trade_age_s) &&
       (t===undefined || (valid(t) && t>=opened && fresh(s.published_s-t)));
   }
-  const stamp=t=>Number.isFinite(t)?[Math.floor(t/3600),Math.floor(t%3600/60),Math.floor(t%60)]
-    .map(n=>String(n).padStart(2,'0')).join(':'):null;
+  // Each ladder can print the same timestamp many times per publication.
+  // Retain only the fixed digits, never a quote or its formatted time.
+  const digits=Array.from({length:60},(_,i)=>String(i).padStart(2,'0'));
+  const pairDigits=n=>n>=0&&n<60?digits[n]:String(n).padStart(2,'0');
+  const stamp=t=>Number.isFinite(t)?pairDigits(Math.floor(t/3600))+':'+
+    pairDigits(Math.floor(t%3600/60))+':'+pairDigits(Math.floor(t%60)):null;
+  // observe() appends in time order and resets the series on rewind, gap
+  // or a change of pair. Use the first observation at or after the cutoff,
+  // including the left endpoint if an exact timestamp is present.
+  function firstBalance(history,cutoff){
+    let lo=0,hi=history.length;
+    while(lo<hi){
+      const mid=(lo+hi)>>>1;
+      if(history[mid][0]>=cutoff)hi=mid;
+      else lo=mid+1;
+    }
+    return history[lo];
+  }
   const whole=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g,',');
   const clip=t=>t.length>72?t.slice(0,71)+'…':t;
   const origin=z=>{
+    if(!z.src.size)return z.kind;
+    if(z.src.size===1)return z.src.keys().next().value;
     const names=[...z.src.keys()];
-    if(!names.length)names.push(z.kind);
     return names.slice(0,3).join(' + ')+(names.length>3?' +'+(names.length-3):'');
   };
   // A level with no hold on its present side is a candidate, whatever its source.
@@ -503,20 +547,22 @@
     const direction=side==='CE'?1:-1;
     const sigma=valid(s.domino?.sigma15)?s.domino.sigma15:null;
     const units=x=>sigma?' ('+(x/sigma).toFixed(1)+'σ)':'';
-    const record={sigma15:sigma};
+    let record;
     // Coverage is evidence, never a count of levels. Each side of each chart
     // owns half that chart's share and uses the tested fraction of it.
+    const include=(zone,multiplier,half)=>{
+      const budget=half*zone.depth;
+      const effect=budget*zone.strength;
+      if(multiplier>0){pos+=effect;coveredFor+=budget;}
+      else {neg+=effect;coveredAgainst+=budget;}
+      demonstrated+=half;
+      quality+=budget;
+      resolved+=zone.count+zone.failed+zone.stalled;
+    };
     const account=(d,sign,weight)=>{
-      for(const [zone,multiplier] of [[d.sup,sign],[d.res,-sign]]){
-        if(!zone)continue;
-        const half=.5*weight, budget=half*zone.depth;
-        const effect=budget*zone.strength;
-        if(multiplier>0){pos+=effect;coveredFor+=budget;}
-        else {neg+=effect;coveredAgainst+=budget;}
-        demonstrated+=half;
-        quality+=budget;
-        resolved+=zone.count+zone.failed+zone.stalled;
-      }
+      const half=.5*weight;
+      if(d.sup)include(d.sup,sign,half);
+      if(d.res)include(d.res,-sign,half);
     };
     let room=null,obstacle=null,d=null,candidates=0;
     // No trade for a few seconds while quotes keep arriving hides no price: only silence is a gap.
@@ -538,7 +584,7 @@
     if(d) {
       active.add('FUT');
       account(d,direction,.6);
-      candidates=d.ladder.filter(v=>!v.count).length;
+      for(const v of d.ladder)if(!v.count)candidates++;
       items.push('Nifty futures '+price(d.px)+' · sampled at most once per second in this observation stream.');
       for(const [name,z,next,helps] of [['Support',d.sup,d.down,direction>0],['Resistance',d.res,d.up,direction<0]]) {
         items.push(z ? name+' '+price(z.z.p)+' · '+origin(z.z)+' · '+z.count+' reactions · '+z.failed+' broken · '+z.stalled+' stalled · '+
@@ -557,12 +603,6 @@
           badges.push({text:name+' evidence depth '+Math.round(100*z.depth)+'% · '+n+' test'+(n===1?'':'s')+' · '+(weak?weak+' · weaker':'all held'),
             tone:weak?'need':'quiet'});
         }
-        const k=name==='Support'?'sup':'res';
-        Object.assign(record,{[k+'_level']:z?z.z.p:null,[k+'_held']:z?z.count:null,[k+'_failed']:z?z.failed:null,
-          [k+'_stalled']:z?z.stalled:null,[k+'_strength']:z?z.strength:null,[k+'_depth']:z?near(z.depth,3):null,
-          [k+'_last']:z&&z.last!==null?stamp(z.last):null,
-          [k+'_dist']:z?near(z.distance,2):null,[k+'_dist_sigma']:z&&sigma?near(z.distance/sigma,2):null,
-          [k+'_found']:z?stamp(z.z.created):null,[k+'_source']:z?origin(z.z).slice(0,48):null});
       }
       room=direction>0?d.res:d.sup;
       obstacle=direction>0?d.up:d.down;
@@ -571,15 +611,29 @@
           units(obstacle.distance)+' to '+whole(obstacle.z.p)+' · '+(obstacle.count?'tested':'candidate'),tone:'quiet'} :
         {text:'No level '+(direction>0?'above':'below')+' in view',tone:'quiet'});
       if(!d.sup&&!d.res)badges.push({text:'Candidates only — no tested level yet',tone:'need'});
-      Object.assign(record,{fut:d.px,room_pts:obstacle?near(obstacle.distance,2):null,
+      // Both sides emit the same ordered journal fields. Build them in
+      // place instead of generating and copying 22 property names per view.
+      const sup=d.sup,res=d.res;
+      record={sigma15:sigma,
+        sup_level:sup?sup.z.p:null,sup_held:sup?sup.count:null,sup_failed:sup?sup.failed:null,
+        sup_stalled:sup?sup.stalled:null,sup_strength:sup?sup.strength:null,sup_depth:sup?near(sup.depth,3):null,
+        sup_last:sup&&sup.last!==null?stamp(sup.last):null,
+        sup_dist:sup?near(sup.distance,2):null,sup_dist_sigma:sup&&sigma?near(sup.distance/sigma,2):null,
+        sup_found:sup?stamp(sup.z.created):null,sup_source:sup?origin(sup.z).slice(0,48):null,
+        res_level:res?res.z.p:null,res_held:res?res.count:null,res_failed:res?res.failed:null,
+        res_stalled:res?res.stalled:null,res_strength:res?res.strength:null,res_depth:res?near(res.depth,3):null,
+        res_last:res&&res.last!==null?stamp(res.last):null,
+        res_dist:res?near(res.distance,2):null,res_dist_sigma:res&&sigma?near(res.distance/sigma,2):null,
+        res_found:res?stamp(res.z.created):null,res_source:res?origin(res.z).slice(0,48):null,
+        fut:d.px,room_pts:obstacle?near(obstacle.distance,2):null,
         room_sigma:obstacle&&sigma?near(obstacle.distance/sigma,2):null,room_level:obstacle?obstacle.z.p:null,
         room_status:obstacle?(obstacle.count?'demonstrated':'candidate'):null,room_tested_pts:room?near(room.distance,2):null,
         speed:d.speed===null?null:near(d.speed,3),candidates,
-        gaps:d.gaps,watch_s:d.t-d.since,balance:null,balance_30s:null,balance_5m:null});
+        gaps:d.gaps,watch_s:d.t-d.since,balance:null,balance_30s:null,balance_5m:null};
       if(d.sup&&d.res){
         const changes=[],delta=d.sup.strength-d.res.strength;
         for(const span of [30,180,300,900]) {
-          const old=d.diff.find(r=>r[0]>=now-span);
+          const old=firstBalance(d.diff,now-span);
           if(old && old[0]<=now-span+2) {
             changes.push((span===30?'30s':span/60+'m')+' '+(delta>old[1]?'+':'')+(delta-old[1]));
             if(span===30)record.balance_30s=delta-old[1];
@@ -597,6 +651,7 @@
       if(visiting)badges.push({text:'Visit open at '+whole(visiting.z.p)+' since '+stamp(visiting.visit)+' · unresolved, no credit yet',tone:'need'});
       tables.push(futuresTable(d,sigma,frame));
     }else{
+      record={sigma15:sigma};
       // A look without a fresh futures price is an unobserved interval for
       // that chart: its next sample restarts the rolling inputs and cannot
       // settle a visit opened before it. Completed tests stay (docs 183 E-02).
@@ -633,9 +688,6 @@
       const p=s.pos, held=p && ['CE','PE'].includes(p.rr) && valid(p.strike) && (!p.expiry || p.expiry===s.w0) ? p.strike+'|'+p.rr : null;
       if(held && !active.has(held)) premium(held,p.rr,false);
     }
-    // A chart that misses a few publications keeps its dated record. The
-    // next sample restarts its rolling inputs. Forget it after the horizon.
-    for(const [key,x] of desks) if(!active.has(key) && (now-x.t>HORIZON || desks.size>40))desks.delete(key);
     // A zone may change sides or be recreated after a gap. Expose identity
     // separately from price so a history never silently switches barriers.
     const zoneView = z=>z?{level:z.z.p,count:z.count,strength:z.strength,distance:z.distance,
@@ -643,8 +695,13 @@
       failures:z.z.failures[z.side],timeouts:z.z.timeouts[z.side],
       failed:z.failed,stalled:z.stalled,depth:near(z.depth,3),reliability:near(z.reliability,3),
       last:z.last,lastTest:z.lastTest,visit:z.visit,source:origin(z.z),found:z.z.created}:null;
-    const reactions=Object.fromEntries([...desks].filter(([id])=>active.has(id))
-      .map(([id,x])=>[id,{price:x.px,support:zoneView(x.sup),resistance:zoneView(x.res)}]));
+    // Preserve desk insertion order. A chart that misses a few publications
+    // keeps its dated record until the horizon or size limit.
+    const reactions={};
+    for(const [id,x] of desks){
+      if(active.has(id))reactions[id]={price:x.px,support:zoneView(x.sup),resistance:zoneView(x.res)};
+      else if(now-x.t>HORIZON || desks.size>40)desks.delete(id);
+    }
     if(d){
       const next=v=>v?{level:v.z.p,distance:v.distance,sigma:sigma?v.distance/sigma:null,tested:v.count>0,source:origin(v.z)}:null;
       Object.assign(reactions.FUT,{up:next(d.up),down:next(d.down),candidates});
@@ -1527,7 +1584,7 @@
     const d=observe(s,Math.floor(t),px,token,null,cross);
     if(!d)return null;
     if(cross.size>=128 && !cross.has(token))cross.delete(cross.keys().next().value);
-    cross.set(token,d);
+    if(cross.get(token)!==d)cross.set(token,d);
     const zone=z=>z?{level:z.z.p,count:z.count,strength:z.strength}:null;
     return {price:d.px,support:zone(d.sup),resistance:zone(d.res)};
   };

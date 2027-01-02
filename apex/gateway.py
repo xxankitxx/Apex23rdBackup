@@ -9,9 +9,10 @@ GATEWAY process — serves the dashboard and pushes ticks to the browser.
                     wait 4 ms after processing and other clients 20 ms. Sends
                     only rows whose seqlock counter changed, as compact arrays
                     [id, ltp, bid, ask, bqty, aqty, ttq, oi, age_ms]
-                    plus an optional sampling clock. The table retains one
-                    value per instrument. This is not a tape of every print.
-  /ws/state         the engine's state, pushed whenever it changes (~4 Hz); when it has
+                    plus an optional sampling clock. An opted-in dashboard
+                    can select one held row for stamped, five-level depth.
+                    The table retains one value per instrument, not every print.
+  /ws/state         the engine's state, pushed whenever it changes (~2 Hz plus fills); when it has
                     not changed for 1 s a small {"hb":1, engine_age_ms, feed_age_ms} frame
                     is sent instead, so the page can tell "quiet" from "frozen" (C-08)
 The gateway never computes anything; a slow browser only slows itself.
@@ -157,11 +158,28 @@ def origin_ok(ws: WebSocket) -> bool:
 
 
 async def _until_closed(ws: WebSocket):
-    """Reads (and ignores) client messages so a vanished browser frees its slot promptly."""
+    """Drain client messages. A depth hint selects one row on this socket only."""
+    options = getattr(ws, "query_params", {})
+    held = options.get("held") == "1" and all(options.get(k) == "1" for k in ("clock", "fast", "cadence"))
     while True:
         m = await ws.receive()
         if m.get("type") == "websocket.disconnect":
             return
+        if held:
+            # Ignore unrelated messages. An invalid selection revokes the old
+            # one. Never queue requests, send an extra frame or touch the feed.
+            msg = m.get("text")
+            if not isinstance(msg, str) or not msg.startswith("held:"):
+                continue
+            ws._held_depth = None
+            if len(msg) > 32 or not msg.isascii():
+                continue
+            version, _, ident = msg[5:].partition(":")
+            if not version.isdecimal() or not ident.isdecimal():  # includes the explicit -1 clear
+                continue
+            version, ident = int(version), int(ident)
+            if ident < config.MAX_ROWS and version == int(T.c("reg_version")):
+                ws._held_depth = (version, ident)
 
 
 async def serve(ws: WebSocket, name: str, pump):
@@ -453,6 +471,37 @@ async def _dashboard_ticks(ws: WebSocket):
             release(1)
 
 
+def _held_depth(row, ident):
+    """Use just the same verified private row as the nine-column quote.
+
+    The broker updates quote and book clocks independently. A later depth
+    event must not renew the top quote or vice versa. Never compact holes,
+    sort a damaged ladder or round malformed quantities into executable size.
+    """
+    def levels(px, qty, ascending):
+        sides = []
+        ended = False
+        for p, q in zip(px.tolist(), qty.tolist(), strict=True):
+            if (p == 0 and q == 0) or (p != p and q != q):
+                ended = True
+                continue
+            if (ended or not (0 < p < 1e9 and p == round(p, 2))
+                    or not (0 < q <= 9007199254740991 and q.is_integer())
+                    or sides and (p <= sides[-1][0] if ascending else p >= sides[-1][0])):
+                return []
+            sides.append([p, int(q)])
+        return sides
+
+    quote = int(row["recv_ns"])
+    depth = int(row["depth_ns"])
+    bids = levels(row["bpx"], row["bq"], False)
+    asks = levels(row["apx"], row["aq"], True)
+    if quote <= 0 or depth <= 0 or not bids or not asks or bids[0][0] > asks[0][0]:
+        bids, asks = [], []
+    return dict(id=ident, quote_s=quote / 1e9 if quote > 0 else None,
+                depth_s=depth / 1e9 if depth > 0 else None, bids=bids, asks=asks)
+
+
 async def _ticks_pump(ws: WebSocket):
     # Optional clock for the dashboard. Quote ages below are measured at
     # sampling, before encoding, socket queues and the browser's event loop.
@@ -460,6 +509,7 @@ async def _ticks_pump(ws: WebSocket):
     clocked = options.get("clock") == "1"
     fast = clocked and options.get("fast") == "1"
     cadence = fast and options.get("cadence") == "1"
+    held = cadence and options.get("held") == "1"
     # Only an opted-in tab gets a quiet pulse. It carries no quotes and
     # cannot extend the age of an instrument, the engine or the feed.
     pulse = clocked and options.get("hb") == "1"
@@ -512,6 +562,15 @@ async def _ticks_pump(ws: WebSocket):
                     packet = {"r": out, "v": version}
                     if clocked:
                         packet["gateway_time_s"] = sampled_s
+                    if held:
+                        selected = getattr(ws, "_held_depth", None)
+                        if selected is not None and selected[0] == version:
+                            ident = selected[1]
+                            # ch is sorted and still aligned with r after the
+                            # seqlock mask. No second read of the live table.
+                            index = ch.searchsorted(ident)
+                            if index < ch.size and ch[index] == ident:
+                                packet["held"] = _held_depth(r[index], ident)
                     await ws.send_text(json.dumps(packet, separators=(",", ":")))
                     quiet_since = None
         t = time.monotonic()

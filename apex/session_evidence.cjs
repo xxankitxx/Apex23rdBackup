@@ -2,9 +2,131 @@
 // One consumer of the public dashboard stream. No engine import, network or broker.
 // stdin EOF is the lifetime boundary, including when the gateway exits abruptly.
 const fs=require('node:fs'), path=require('node:path');
+// At most one *empty*, exclusively created file ahead of the next save.
+// Only creation overlaps scoring. No payload, revision or commit is queued.
+// If the handle has not arrived yet, the synchronous path uses a different
+// name. An old or foreign .ready.tmp is never truncated or unlinked.
+function snapshotWriter(io,primary,prepare){
+  const stem=primary.slice(0,-4),spare=stem+'.ready.tmp';
+  let opening=false,closed=false,ready=null,staged=null,collisions=0;
+  const native=typeof io.openSync==='function';
+  const info={bigint:true};
+  // Never truncate a stale or replaced staging file. A prepared handle
+  // can span many ticks, and a refused swap can span several retries.
+  function owned(file,checkSize=false,placing=false){
+    if(!file)return false;
+    try{
+      const x=io.lstatSync(file.name,info),y=file.key;
+      return x.dev===y.dev&&x.ino===y.ino&&x.birthtimeNs===y.birthtimeNs&&
+        x.nlink===1n&&(!checkSize||x.size===BigInt(file.size));
+    }catch(err){
+      // Preserve the Windows lock code for the bounded placement retry.
+      // Cleanup must always leave an unverifiable path alone.
+      if(placing)throw err;
+      return false;
+    }
+  }
+  function remove(file){
+    if(owned(file))try{io.unlinkSync(file.name);}catch{}
+  }
+  function discard(){
+    const file=staged;staged=null;
+    remove(file);
+  }
+  function release(){
+    const file=ready;ready=null;
+    if(!file)return;
+    try{io.closeSync(file.fd);}catch{}
+    remove(file);
+  }
+  function identify(fd,name){
+    try{return {name,fd,key:io.fstatSync(fd,info),size:0};}
+    catch(e){try{io.closeSync(fd);}catch{}throw e;}
+  }
+  function warm(){
+    if(!prepare||closed||opening||ready||staged)return;
+    const start=performance.now();
+    opening=true;
+    try{
+      io.open(spare,'wx',(err,fd)=>{
+        opening=false;
+        if(err){prepare=false;return;}
+        try{ready=identify(fd,spare);}
+        catch{prepare=false;return;}
+        ready.ms=performance.now()-start;
+        if(closed)release();
+      });
+    }catch{opening=false;prepare=false;}
+  }
+  function create(){
+    let fd;
+    try{fd=io.openSync(primary,'wx');}
+    catch(e){
+      if(e.code!=='EEXIST')throw e;
+      // Never append to an earlier fallback. Repeated stale files must
+      // not grow the path beyond the Windows filename limit.
+      primary=stem+'.'+Date.now()+'-'+(++collisions)+'.tmp';
+      fd=io.openSync(primary,'wx');
+    }
+    return identify(fd,primary);
+  }
+  function write(bytes,tm){
+    if(closed)throw Error('Closed snapshot writer');
+    if(!native){io.writeFileSync(primary,bytes);return primary;}
+    const start=performance.now();
+    try{
+      discard();
+      if(ready&&!owned(ready,true))release();
+      staged=ready||create();ready=null;
+      if(staged.ms!==undefined)tm.preparedMs=staged.ms;
+    }finally{tm.openMs=performance.now()-start;}
+    const opened=performance.now(),fd=staged.fd;
+    try{
+      for(let i=0;i<bytes.length;){
+        const n=io.writeSync(fd,bytes,i,bytes.length-i);
+        if(!Number.isInteger(n)||n<=0||n>bytes.length-i)throw Error('Snapshot write made no progress');
+        i+=n;
+      }
+      staged.size=bytes.length;
+    }finally{
+      const written=performance.now();
+      tm.dataMs=written-opened;
+      try{io.closeSync(fd);}finally{tm.closeMs=performance.now()-written;}
+    }
+    return staged.name;
+  }
+  return {write,discard,place(file,current){
+    if(native&&(staged?.name!==file||!owned(staged,true,true)))throw Error('Snapshot staging file changed');
+    io.renameSync(file,current);
+    staged=null;
+  },placed(file,terminal){
+    if(staged?.name===file)staged=null;
+    if(!terminal)warm();
+  },close(){closed=true;release();discard();}};
+}
+// Bound the steady-state P99 without retaining publications or sorting
+// on the quote path. Only the normal summary scans the 0.1 ms bins.
+function steadyLatency(){
+  const bins=new Uint32Array(10002);
+  let n=0,over=0;
+  return {
+    add(ms){
+      n++;
+      if(ms>100)over++;
+      bins[Math.max(0,Math.min(10001,Math.ceil(ms*10)))]++;
+    },
+    report(){
+      if(!n)return '';
+      let rank=n-Math.floor(n/100),i=0;
+      while(i<10001 && (rank-=bins[i])>0)i++;
+      return ' · after first state n '+n+' >100 ms '+over+' P99 '+
+        (i===10001?'>1000':'<='+(i/10).toFixed(1))+' ms';
+    }
+  };
+}
 // 23 Dec: `timers` is given only by the real process (never by a test double): {set,clear,every}.
 // With it a refused snapshot swap is retried between publications instead of blocking this one.
-function main(dir,live,suffix='',timers=null) {
+function main(dir,live,suffix='',timers=null,sources=null) {
   if(suffix!=='' && (!/^_[1-9]\d{0,4}$/.test(suffix) || Number(suffix.slice(1))>65535))
     throw Error('Invalid dashboard port suffix');
   // The gateway appends this process's stderr to worker.log in the evidence folder.
@@ -27,8 +149,8 @@ function main(dir,live,suffix='',timers=null) {
   const stageNames=['parse','files','calc','sample','row','snapshot'];
   let slowLogged=0,slowHeld=0,slowNext=0,slowEnd=0,served=0;
   const usage=()=>{try{return process.cpuUsage();}catch{return null;}};
-  const freshTally=()=>({since:mono(),n:0,rows:0,total:0,worst:0,stage:stageNames.map(()=>0),cpu:usage(),
-    steady:{worst:0},entry:{worst:0},wide:{worst:0},held:{worst:0},over20:0,over40:0,over200:0});
+  const freshTally=()=>({since:mono(),n:0,rows:0,total:0,worst:0,stage:stageNames.map(()=>0),cpu:usage(),latency:steadyLatency(),
+    first:{worst:0},steady:{worst:0},entry:{worst:0},wide:{worst:0},held:{worst:0},over20:0,over40:0,over200:0});
   let tally=freshTally(),firstState=true;
   let previousPosition=null;
   // Deliveries are asynchronous. Report only the collection time actually
@@ -40,6 +162,7 @@ function main(dir,live,suffix='',timers=null) {
     collections=new PerformanceObserver(events=>{
       const entries=events.getEntries();
       overlap(tally,entries);
+      overlap(tally.first,entries);
       overlap(tally.steady,entries);
       overlap(tally.entry,entries);
       overlap(tally.wide,entries);
@@ -60,8 +183,15 @@ function main(dir,live,suffix='',timers=null) {
     });
     let part=' · peak seq '+t.seq+' stages ms '+ms.join('/');
     if(t.peak.length===11)part+=' (encode/write/swap '+[8,9,10].map(i=>Math.round(t.peak[i]-t.peak[i-1])).join('/')+')';
+    part+=ioParts(t.peak);
     if(t.gcMs>0)part+=' · GC overlap '+t.gcMs.toFixed(1)+' ms';
     return part;
+  }
+  function ioParts(tm){
+    if(tm.openMs==null)return '';
+    return ' (snapshot open/data/close ms '+[tm.openMs,tm.dataMs,tm.closeMs]
+      .map(x=>x==null?'-':x.toFixed(2)).join('/')+
+      (tm.preparedMs==null?'':' · prior open '+tm.preparedMs.toFixed(2)+' ms outside callback')+')';
   }
   // Separate cold entry, continuing position and wide-chain peaks so a
   // larger startup callback cannot erase the phase evidence for a trade.
@@ -71,7 +201,10 @@ function main(dir,live,suffix='',timers=null) {
     const parts=a.recordEnd==null?'':' scores/books/record '+[
       a.scoreEnd-a.scoreStart,a.booksEnd-a.scoreEnd,a.recordEnd-a.booksEnd
     ].map(v=>v.toFixed(2)).join('/');
-    return ' · '+label+' '+t.worst.toFixed(2)+' ms ('+a.width+' rows)'+peakParts(t)+parts;
+    // These are subdivisions, never additions, of books and encode.
+    const research=a.learnEnd==null?'':' (books include learning '+(a.learnEnd-a.learnStart).toFixed(2)+' ms)';
+    const pack=a.packEnd==null||!a[8]?'':' pack/serialize '+(a.packEnd-a[7]).toFixed(2)+'/'+(a[8]-a.packEnd).toFixed(2);
+    return ' · '+label+' '+t.worst.toFixed(2)+' ms ('+a.width+' rows)'+peakParts(t)+parts+research+pack;
   }
   function summary(){
     const t=tally,secs=Math.max(1,(mono()-t.since)/1000);
@@ -83,7 +216,11 @@ function main(dir,live,suffix='',timers=null) {
       (t.steady.peak && t.steady.peak!==t.peak?
         ' · after first '+t.steady.worst.toFixed(1)+' ms'+peakParts(t.steady):'')+
       ' · states >=20/40/200 ms '+t.over20+'/'+t.over40+'/'+t.over200+heap()+
+      (t.first.peak && t.first.peak!==t.entry.peak && t.first.peak!==t.wide.peak?
+        ' · first state '+t.first.worst.toFixed(2)+' ms'+peakParts(t.first):'')+
       specificPeak('first held',t.entry)+specificPeak('continuing',t.held)+specificPeak('wide',t.wide));
+    const latency=t.latency.report();
+    if(latency)note('state latency'+latency);
     tally=freshTally();
   }
   // tm: [start, end of parse, files, calc, sample, row, snapshot]; 0 = stage not reached.
@@ -110,7 +247,11 @@ function main(dir,live,suffix='',timers=null) {
       if(total>=20)tally.over20++;
       if(total>=40)tally.over40++;
       if(total>=200)tally.over200++;
-      if(!firstState && total>tally.steady.worst)retainPeak(tally.steady,tm,line,total);
+      if(firstState)retainPeak(tally.first,tm,line,total);
+      else {
+        tally.latency.add(total);
+        if(total>tally.steady.worst)retainPeak(tally.steady,tm,line,total);
+      }
       if(tm.entry && total>tally.entry.worst)retainPeak(tally.entry,tm,line,total);
       if(tm.held && total>tally.held.worst)retainPeak(tally.held,tm,line,total);
       if(tm.width>=100 && total>tally.wide.worst)retainPeak(tally.wide,tm,line,total);
@@ -124,7 +265,7 @@ function main(dir,live,suffix='',timers=null) {
     slowLogged++;slowNext=end+60000;
     const tab=line.indexOf('\t');
     note('slow publication '+Math.round(total)+' ms · '+(parts||'before parse')+' · sequence '+(tab>0?line.slice(0,Math.min(tab,16)):'?')+
-      ' · '+Math.round(line.length/1024)+' KB'+(slowHeld?' · '+slowHeld+' more not listed':'')+heap());
+      ' · '+Math.round(line.length/1024)+' KB'+ioParts(tm)+(slowHeld?' · '+slowHeld+' more not listed':'')+heap());
     slowHeld=0;
   }
   // The day's record stays open: one write a second, not open + write + close on a file of tens of MB.
@@ -163,7 +304,7 @@ function main(dir,live,suffix='',timers=null) {
     const tries=timers?3:5;
     let refusal;
     for(let attempt=0;attempt<tries;attempt++){
-      try{fs.renameSync(tmp,current);refusedSince=null;return true;}
+      try{writer.place(tmp,current);refusedSince=null;return true;}
       catch(err){
         if(!locked(err))throw err;
         refusal=err;
@@ -177,7 +318,7 @@ function main(dir,live,suffix='',timers=null) {
     pending=job;
     for(const ms of [4,12,40,120,280,600])job.handles.push(timers.set(()=>{
       if(pending!==job)return;
-      try{fs.renameSync(tmp,current);}
+      try{writer.place(tmp,current);}
       catch(err){
         if(ms<600&&locked(err))return;
         cancelSwap();refusedSince=null;failures++;snapshotFailures++;
@@ -198,7 +339,9 @@ function main(dir,live,suffix='',timers=null) {
   let premiumLab=null,labFile=null;
   // Separate diagnostics. Never borrow a book's journal or change the
   // transaction revision, snapshot cadence, or last accepted sequence.
-  let researchSettings=null,forward=null,forwardFile=null,forwardView=null,ordinal=0,lastBreaks='';
+  let researchSettings=null,forward=null,forwardFile=null,forwardView=null,ordinal=0,lastBreaks=0,forwardSeq=0;
+  let studies=null,studyFile=null,studyView=null,studyIndex=0,studySeq=0,studyFault=0;
+  let lab254=null,file254,method254,index254,seq254,fault254,setup254,news254,retry254,errors254;
   let paperDirty=false, rankCheckpoint=null, srObserver=null, paperGeneration=0, receiptDue=false;
   if(process.env?.APEX_SR_PAPER)try{
     require(path.join(__dirname,'static','sr-paper.js'));
@@ -235,6 +378,13 @@ function main(dir,live,suffix='',timers=null) {
         require(path.join(__dirname,'static',name+'.js'));
       researchSettings=settings;
     }catch(e){note('Opportunity diagnostics unavailable · '+where(e));}
+    try{
+      for(const name of ['entry253','exit253','studies253'])
+        require(path.join(__dirname,'static',name+'.js'));
+    }catch(e){note('Entry and exit observations unavailable · '+where(e));}
+    try{
+      for(const name of ['accounts254','learning254'])require(path.join(__dirname,'static',name+'.js'));
+    }catch(e){note('Evolution comparisons unavailable · '+where(e));}
   }catch(e){note('S/R experiment unavailable · '+where(e));}
   function checkpoint(file){
     const size=fs.statSync(file).size, bytes=Buffer.alloc(Math.min(65536,size));
@@ -251,13 +401,56 @@ function main(dir,live,suffix='',timers=null) {
     forward=null;forwardView={day,at,disabled:true,status:'Diagnostics unavailable · evidence withheld'};
     note('Opportunity diagnostics stopped · '+where(e));
   }
+  function stopStudies(day,at,e){
+    studies=null;studyView={day,at,disabled:true};
+    note('Entry and exit observations stopped · '+where(e));
+  }
+  function openStudies(day,previous,now){
+    studies=null;studyView=null;studyIndex=studySeq=studyFault=0;
+    if(!researchSettings||!win.ApexStudies253)return;
+    try{
+      studyFile=path.join(dir,'decisions-'+day+'.jsonl');
+      const tail=fs.existsSync(studyFile)?checkpoint(studyFile):null;
+      if(tail){
+        if(tail.day!==day||tail.v!==1||!Number.isFinite(tail.at)||tail.at>now+.25||
+          !Number.isSafeInteger(tail.seq)||tail.seq<1)throw Error('Invalid decision journal tail');
+        if(tail.kind==='finish'){studyView=tail.summary;return;}
+        studyIndex=tail.seq;
+      }
+      // Read a compact closing decision once per session. Never scan older
+      // journals during trading or share the production gate with other ports.
+      const progress=suffix?null:get(path.join(dir,'..','conductor','evolution','latest.json'));
+      studies=win.ApexStudies253.create(researchSettings,day,gatewayBuild,tail,progress,previous?.srObserver,studyMethod);
+    }catch(e){stopStudies(day,now,e);}
+  }
+  function studyStep(s,f,terminal){
+    if(!studies)return;
+    const day=s.now.slice(0,10),at=s.published_s;
+    try{
+      const fault=gaps+ageRejected+reordered+inputRejected+seqResets;
+      const {rows,x}=studies.step(s,f,terminal,!!studySeq&&(studyFault!==fault||previousSeq!==studySeq+2),
+        premiumLab?.publishedRows?.(s));
+      if(lab254)for(const e of rows)if(e.kind==='fbSignal')
+        news254.push({rr:e.rr,strike:e.strike,signal:e.signal,instrument:e.instrument,family:e.rr==='CE'?'failedLow':'failedHigh'});
+      studySeq=previousSeq;studyFault=fault;
+      if(!x)return;
+      if(rows.length){
+        const lines=rows.map(row=>JSON.stringify({...row,day,at,v:1,seq:++studyIndex})).join('\n')+'\n';
+        if(Buffer.byteLength(lines)>131072)throw Error('Oversized decision record');
+        fs.appendFileSync(studyFile,lines);
+      }
+      studyView=x;
+      if(terminal)studies=null;
+    }catch(e){stopStudies(day,at,e);}
+  }
   function openForward(day,previous,now){
-    forward=null;forwardView=null;ordinal=0;lastBreaks='';
+    forward=null;forwardView=null;ordinal=0;lastBreaks=0;forwardSeq=0;
     if(!researchSettings)return;
     try{
       forwardFile=path.join(dir,'opportunity-'+day+'.jsonl');
+      let tail=null;
       if(fs.existsSync(forwardFile)){
-        const tail=checkpoint(forwardFile);
+        tail=checkpoint(forwardFile);
         if(tail.day!==day||tail.v!==1||!Number.isFinite(tail.at)||tail.at>now+.25||
             !Number.isSafeInteger(tail.seq)||tail.seq<1)throw Error('Invalid diagnostic checkpoint');
         if(tail.kind==='finish'){
@@ -265,30 +458,44 @@ function main(dir,live,suffix='',timers=null) {
         }
         ordinal=tail.seq;
       }
-      forward={lab:win.ApexForward234.create(researchSettings),starting:true,
-        partial:!!(ordinal||previous?.srObserver)};
+      const lab=win.ApexForward234.create(researchSettings);
+      forward={lab,starting:true,watermark:tail?.at??0,voids:tail?lab.resume(tail):[],
+        partial:!!(ordinal||previous?.srObserver),priorMissing:!!(ordinal?(!tail.carry||tail.carry.priorMissing):previous?.srObserver)};
     }catch(e){stopForward(day,now,e);}
   }
   function forwardStep(s,f,terminal){
     if(!forward)return;
     const day=s.now.slice(0,10),at=s.published_s;
+    if(at<=forward.watermark)return;
     try{
-      const fault=[gaps,ageRejected,reordered,inputRejected,seqResets].join('/');
-      const views={};
-      for(const b of books)views[b.field]=b.account.snapshot();
+      // Each counter only increases within a worker session. The sum changes
+      // on every rejection, and the sequence check also catches skipped steps.
+      const fault=gaps+ageRejected+reordered+inputRejected+seqResets;
+      let views=null;
+      for(const b of books){
+        const account=b.account.snapshot();
+        if(forwardView?.active||account?.pos)(views??={})[b.field]=account;
+      }
       const br=premiumLab?.snapshot();
       const {rows,x}=forward.lab.step(s,f,views,terminal,!br?.disabled?br?.latest:null,
-        !!lastBreaks&&lastBreaks!==fault,premiumLab?.publishedRows?.(s));
-      lastBreaks=fault;
+        !!forwardSeq&&(lastBreaks!==fault||previousSeq!==forwardSeq+2),premiumLab?.publishedRows?.(s));
+      if(lab254)for(const e of rows)if(e.kind==='signal'&&e.pattern==='covering')
+        news254.push({rr:e.source.rr,strike:e.source.strike,signal:e.signal,instrument:e.instrument,family:'cover'});
+      lastBreaks=fault;forwardSeq=previousSeq;
       if(forward.starting){
         rows.unshift({kind:'start',partial:forward.partial,build:gatewayBuild,cash:researchSettings.start,
-          settings:researchSettings,close:s.fo_close??'15:45'});
+          protocol:2,priorMissing:forward.priorMissing,settings:researchSettings,close:s.fo_close??'15:45'},
+          ...forward.voids);
+        forward.voids=null;
         forward.starting=false;
       }
       if(forward.partial)x.partial=true;
+      if(forward.priorMissing)x.priorMissing=true;
       forwardView=x;
       if(terminal)rows.push({kind:'finish',summary:x,coverage:{gaps,ageRejected,reordered,inputRejected,seqResets}});
       if(rows.length){
+        // Same append and tail read as before. Never resume prices or trading state across workers.
+        if(!terminal)rows.at(-1).carry=forward.lab.checkpoint();
         const lines=rows.map(row=>JSON.stringify({...row,day,at,v:1,seq:++ordinal})).join('\n')+'\n';
         if(Buffer.byteLength(lines)>131072)throw Error('Oversized diagnostic batch');
         fs.appendFileSync(forwardFile,lines);
@@ -296,11 +503,74 @@ function main(dir,live,suffix='',timers=null) {
       if(terminal)forward=null;
     }catch(e){stopForward(day,at,e);}
   }
+  function open254(day){
+    lab254=null;retry254=false;index254=seq254=fault254=errors254=0;
+    if(!method254||!win.ApexLearning254)return;
+    try{
+      file254=path.join(dir,'evolution-'+day+'.jsonl');
+      // A second worker cannot reconstruct unobserved positions or a broken price path.
+      if(fs.existsSync(file254)){
+        if(checkpoint(file254).kind!=='finish')note('Evolution evidence incomplete after restart');
+        return;
+      }
+      const base=path.join(dir,'..','conductor','evolution');
+      const last=suffix?null:get(path.join(base,'latest.json'));
+      let prev=null;
+      if(last&&!last.round?.review_pending&&/^\d{4}-\d\d-\d\d$/.test(last.day)&&last.day<day){
+        // Read a bounded projection once, even if the dated audit exceeds the JSON view limit.
+        if(last.planDigest){
+          const p=path.join(base,'plans',last.day+'.json');
+          if(fs.statSync(p,{throwIfNoEntry:false})?.size<=1500000){
+            const raw=fs.readFileSync(p);
+            if(require('node:crypto').createHash('sha256').update(raw).digest('hex')===last.planDigest)
+              prev=JSON.parse(raw.toString('utf8'));
+          }
+          if(!prev)note('Evolution plan failed its digest check');
+        }else prev=get(path.join(base,'days',last.day+'.json'));
+      }
+      lab254=win.ApexLearning254.create(researchSettings,day,method254,gatewayBuild,
+        prev?.day===last?.day?prev:null);
+    }catch(e){note('Evolution comparison withheld · '+where(e));}
+  }
+  function step254(s,f,terminal,details){
+    if(!lab254)return;
+    const fault=gaps+ageRejected+reordered+inputRejected+seqResets;
+    let rows;
+    try{
+      if(details)details.learnStart=performance.now();
+      rows=lab254.step(s,f,{terminal,sequenceBreak:retry254||!!seq254&&(fault254!==fault||previousSeq!==seq254+2),
+        heroes:premiumLab?.publishedRows?.(s),events:setup254,external:news254,
+        unavailable:books.length!==8||books.some(b=>b.account.snapshot().disabled)||studyView?.disabled||forwardView?.disabled});
+      if(details)details.learnEnd=performance.now();
+    }catch(e){
+      retry254=true;
+      if(++errors254<=3||terminal)note('Evolution observation failed · '+where(e));
+      if(terminal)lab254=null;
+      return;
+    }
+    // A malformed observation is isolated. A torn journal cannot be made
+    // trustworthy by continuing to append, so keep write errors terminal.
+    retry254=false;seq254=previousSeq;fault254=fault;
+    try{
+      if(terminal&&errors254){
+        const coverage=rows.find(r=>r.kind==='finish')?.coverage;
+        if(coverage){coverage.frameFailures=errors254;coverage.failures=(coverage.failures||0)+errors254;}
+      }
+      if(rows.length){
+        const lines=rows.map(row=>JSON.stringify({...row,day:s.now.slice(0,10),at:s.published_s,v:1,seq:++index254})).join('\n')+'\n';
+        if(Buffer.byteLength(lines)>524288)throw Error('Oversized research batch');
+        fs.appendFileSync(file254,lines,{flag:rows[0].kind==='start'?'wx':'a'});
+      }
+      if(terminal)lab254=null;
+    }catch(e){lab254=null;note('Evolution comparison stopped · '+where(e));}
+  }
   function openPaper(day,previous,now){
     paperDirty=false;rankCheckpoint=null;srObserver=null;paperGeneration++;
     if(!books.length)return;
     receiptDue=true;
     openForward(day,previous,now);
+    openStudies(day,previous,now);
+    open254(day);
     // A process may have been interrupted between appending a book event
     // and swapping the dashboard snapshot. Recover each ledger separately.
     function coverage(o,at){
@@ -362,7 +632,7 @@ function main(dir,live,suffix='',timers=null) {
       paperDirty=true;
     }
   }
-  function paperStep(s,terminal,f){
+  function paperStep(s,terminal,f,details){
     if(!books.length)return;
     const t=s.published_s, ranks=recentSR.snapshot();
     if(srObserver&&t<=srObserver.lastAt)return;
@@ -396,6 +666,7 @@ function main(dir,live,suffix='',timers=null) {
     // the remaining bytes locally, never across publications. Appends and
     // their success or failure are still handled independently.
     let rankedTail,labTail;
+    if(lab254){setup254=[];news254=[];}
     for(const b of books){
       const a=b.account, events=a.events();
       if(!b.initial&&!events.length)continue;
@@ -409,11 +680,15 @@ function main(dir,live,suffix='',timers=null) {
         const line=head.slice(0,-1)+','+tail+'\n';
         if(Buffer.byteLength(line)>60000)throw Error('Oversized paper event');
         fs.appendFileSync(b.file,line);
+        if(lab254)for(const leg of events)if(leg.kind==='confirmed'||leg.kind==='signal')
+          setup254.push({book:b.field,leg});
         a.logged();b.initial=false;
         paperDirty=true;paperGeneration++;
       }catch(e){stopBook(b,e);}
     }
     forwardStep(s,f,terminal);
+    studyStep(s,f,terminal);
+    step254(s,f,terminal,details);
     if(receiptDue){
       // One receipt per startup, after journals are open and every account has
       // consumed its first publication. A process existing is insufficient.
@@ -432,17 +707,41 @@ function main(dir,live,suffix='',timers=null) {
   }
   const recentSR=win.ApexSRHistory.create();
   // Once per observer start. A dashboard template edit must not split identical score histories.
+  // The version is the digest of the full normalized sources. Feed the same
+  // bytes without allocating another copy of each file for the name prefix.
+  function addSource(digest,name,filename){
+    const source=sources?.get(filename+'.js')??fs.readFileSync(path.join(__dirname,'static',filename+'.js'),'utf8');
+    digest.update(name+'\0');
+    digest.update(source.includes('\r\n')?source.replace(/\r\n/g,'\n'):source);
+    digest.update('\0');
+  }
   let scoreBuild=null;
   try{
     const digest=require('node:crypto').createHash('sha256');
     for(const name of ['levels','stocks','flows','model','research']){
-      const source=fs.readFileSync(path.join(__dirname,'static','insight-'+name+'.js'),'utf8');
-      digest.update(name+'\0'+source.replace(/\r\n/g,'\n')+'\0');
+      addSource(digest,name,'insight-'+name);
     }
     scoreBuild=digest.digest('hex').slice(0,24);
   }catch(e){note('Score history version unavailable');}
+  let studyMethod=null;
+  if(researchSettings&&scoreBuild)try{
+    const digest=require('node:crypto').createHash('sha256').update(scoreBuild);
+    for(const name of ['entry253','exit253','studies253']){
+      addSource(digest,name,name);
+    }
+    studyMethod=digest.digest('hex').slice(0,24);
+  }catch(e){note('Decision study version unavailable');}
+  if(studyMethod&&win.ApexLearning254)try{
+    const digest=require('node:crypto').createHash('sha256').update(studyMethod);
+    for(const name of ['accounts254','learning254','sr-paper','sr-level-books','premium-lab','discovery234','forward234','execution234']){
+      addSource(digest,name,name);
+    }
+    method254=digest.digest('hex');
+  }catch(e){note('Evolution method unavailable');}
   const calc=win.ApexEvidence.create(), history=win.ApexResearch.create(), extremes=win.ApexExtremes.create();
-  const current=path.join(dir,'current.json'), tmp=path.join(dir,'snapshot-'+process.pid+'.tmp');
+  const current=path.join(dir,'current.json'), primary=path.join(dir,'snapshot-'+process.pid+'.tmp');
+  let tmp=primary;
+  const writer=snapshotWriter(fs,primary,!!timers && process.platform==='win32' && typeof fs.open==='function');
   function get(p){
     try{ if(fs.statSync(p,{throwIfNoEntry:false})?.size<=1500000)return JSON.parse(fs.readFileSync(p,'utf8')); }catch{}
     return null;
@@ -455,10 +754,11 @@ function main(dir,live,suffix='',timers=null) {
     try{
       const stat=fs.statSync(p,{throwIfNoEntry:false});
       if(!stat){sideFiles.delete(name);return null;}
-      const {size,mtimeMs,ctimeMs}=stat,mark=size+'/'+mtimeMs+'/'+ctimeMs,had=sideFiles.get(name);
-      if(Number.isFinite(mtimeMs)&&had?.mark===mark)return had.data;
+      const {size,mtimeMs,ctimeMs}=stat,had=sideFiles.get(name);
+      if(had && Number.isFinite(mtimeMs) && had.size===size && had.mtimeMs===mtimeMs &&
+          Object.is(had.ctimeMs,ctimeMs))return had.data;
       const data=size<=1500000?JSON.parse(fs.readFileSync(p,'utf8')):null;
-      sideFiles.set(name,{mark,data});
+      sideFiles.set(name,{size,mtimeMs,ctimeMs,data});
       return data;
     }catch{sideFiles.delete(name);return null;}
   }
@@ -508,12 +808,19 @@ function main(dir,live,suffix='',timers=null) {
   let flatPanel={};
   const record=recorder(win,()=>panelWhy);
   // The snapshot's bytes. encoder() copies what it has already written instead of printing it
-  // again. The plain way checks it on the first snapshot and every ten minutes; one difference,
-  // or any error, and this process stays with the plain way.
-  const quick=encoder(win.ApexResearch.origin);
-  let quickOn=true,quickCheck=0;
+  // again. Write canonical bytes first. Verify the accelerated path after
+  // the first swap attempt, still within the measured callback. This keeps
+  // initialization off the second snapshot without adding a queue or timer.
+  let quick,quickOn=true,quickCheck=0;
+  function checkEncoder(pack,bytes,sec){
+    try{
+      quick=encoder(win.ApexResearch.origin);
+      if(bytes.equals(quick(pack))){quickCheck=sec+600;return;}
+      quickOn=false;note('snapshot encoder differs from the plain way · plain way from now on');
+    }catch(e){quickOn=false;note('snapshot encoder stopped · plain way from now on · '+where(e));}
+  }
   function encode(pack,sec){
-    if(quickOn)try{
+    if(quickOn&&quick)try{
       const bytes=quick(pack);
       if(sec<quickCheck)return bytes;
       const plain=Buffer.from(JSON.stringify(pack));
@@ -575,6 +882,8 @@ function main(dir,live,suffix='',timers=null) {
       (a.peak==null||Array.isArray(a.peak.values)&&a.peak.values.length===6&&Number.isFinite(a.peak.netRs)&&a.peak.at<=at);
   }
   function startDay(day,now){
+    // A timer from the prior day cannot publish into the new session.
+    cancelSwap();refusedSince=null;writer.discard();
     firstState=true;
     previousPosition=null;
     session=day;extremes.reset();recentSR.reset();stageSeen.clear();owed=false;lastAnalysis=null;record.reset();
@@ -701,7 +1010,7 @@ function main(dir,live,suffix='',timers=null) {
       // Exactly one immutable publication. Share input validation between
       // consumers, never account decisions, quote sizes or execution prices.
       win.observerInputs={state:s,heroes:null,quotes:null,source:null,candidateRows:null,heldCall:null,
-        deferHeldText:!!s.pos && wrote===sec};
+        shareStockTables:true,deferHeldText:!!s.pos && wrote===sec};
       if(detailTiming)tm.scoreStart=performance.now();
       const f=calc.next(s,'CE',null,seq,worker,repeat);
       if(detailTiming)tm.scoreEnd=performance.now();
@@ -709,7 +1018,7 @@ function main(dir,live,suffix='',timers=null) {
       // Persist both summaries with the next ordinary snapshot.
       extremes.observe(s,f.current);
       try{recentSR.observe(s,f.current);}catch(e){recordFault(e);}
-      paperStep(s,terminal,f);
+      paperStep(s,terminal,f,detailTiming?tm:null);
       if(detailTiming)tm.booksEnd=performance.now();
       // Memory only, and never a reason to lose the row or the snapshot.
       try{record.note(s,f,s.pos?win.apexPanelData:flatPanel,seq,now,calc.recovery?.());}catch(e){recordFault(e);}
@@ -742,10 +1051,13 @@ function main(dir,live,suffix='',timers=null) {
       // every fifth second while flat, every second while a trade is held.
       const vote=r=>{
         const rec=r.facts?.record, out={scope:(r.scope||'').slice(0,60)};
-        if(rec && typeof rec==='object')for(const k of Object.keys(rec).slice(0,40)){
-          const v=rec[k];
-          if(typeof v==='number'?Number.isFinite(v):typeof v==='boolean'||v===null)out[k]=v;
-          else if(typeof v==='string')out[k]=v.slice(0,60);
+        if(rec && typeof rec==='object'){
+          const names=Object.keys(rec),end=Math.min(40,names.length);
+          for(let i=0;i<end;i++){
+            const k=names[i],v=rec[k];
+            if(typeof v==='number'?Number.isFinite(v):typeof v==='boolean'||v===null)out[k]=v;
+            else if(typeof v==='string')out[k]=v.slice(0,60);
+          }
         }
         return out;
       };
@@ -755,10 +1067,14 @@ function main(dir,live,suffix='',timers=null) {
       // docs/183 C-01, C-03: which recovery the calculator last ran, and each
       // trade-stage record in full on the row where it was written or amended,
       // so the journal alone can rebuild them with build and sequence.
-      const stageRows=journal.stages.filter(([id,st])=>{
-        const prior=stageSeen.get(id);
-        return !prior || kinds.some((k,i)=>st[k]!==prior[i]);
-      });
+      const stageRows=[];
+      for(const row of journal.stages){
+        const prior=stageSeen.get(row[0]);
+        if(!prior){stageRows.push(row);continue;}
+        for(let i=0;i<kinds.length;i++){
+          if(row[1][kinds[i]]!==prior[i]){stageRows.push(row);break;}
+        }
+      }
       let kept={};
       try{kept=record.row(s,f,analysis,b,sec);}catch(e){recordFault(e);}
       const proof=r=>{
@@ -865,46 +1181,33 @@ function main(dir,live,suffix='',timers=null) {
         pack.srObserver=srObserver;
         if(forwardView&&(forwardView.at===t||forwardView.ended||forwardView.disabled))
           pack.opportunity=forwardView;
+        if(studyView&&(studyView.at===t||studyView.ended||studyView.disabled))
+          pack.studies=studyView;
       }
       // Keep this generation marker last. The gateway checks both ends of
       // the envelope even when a stale file has a recent modification time.
       pack.worker=worker;
-      // Encode once: the same bytes are measured and written.
-      let bytes=encode(pack,sec);
-      if(pack.opportunity&&bytes.length>1500000){delete pack.opportunity;bytes=encode(pack,sec);}
-      // Protect the existing charts and raw account under payload pressure.
-      // Omitting a UI copy cannot affect either account or its event journal.
-      if(premiumLab&&bytes.length>1500000){
-        for(const b of books)if(b.lab)delete pack[b.field];
-        delete pack.premium;bytes=encode(pack,sec);
-      }
-      for(const b of books)if(b.level && bytes.length>1500000 && pack[b.field]){delete pack[b.field];bytes=encode(pack,sec);}
-      if(bytes.length>1500000 && pack.srPaperWeighted){
-        delete pack.srPaperWeighted;delete pack.srObserver;bytes=encode(pack,sec);
-      }
-      if(pack.chartInput && bytes.length>1500000){
-        delete pack.chartInput;bytes=encode(pack,sec);
-      }
-      // Keep the established dashboard available even if its optional
-      // additions would exceed the gateway's payload limit.
-      if(bytes.length>1500000 && pack.srPaper){delete pack.srPaper;bytes=encode(pack,sec);}
-      if(bytes.length>1500000 && pack.srHistory){delete pack.srHistory;bytes=encode(pack,sec);}
-      if(bytes.length>1500000)throw Error('snapshot limit');
+      if(detailTiming)tm.packEnd=performance.now();
+      const bytes=boundedSnapshot(pack,encode,books,premiumLab,1500000,sec);
       tm[8]=performance.now();
       cancelSwap();
-      fs.writeFileSync(tmp,bytes);
+      tmp=writer.write(bytes,tm);
       tm[9]=performance.now();
       // Windows can deny a rename while the gateway briefly has the old
       // snapshot open. Retry only here, in the isolated observer, never on
       // the engine or gateway. Keep the original market timestamp.
       const recorded=paperGeneration;
       const commit=()=>{
+        writer.placed(tmp,terminal);
         if(recorded===paperGeneration)paperDirty=false;
         wrote=snapAt=sec;lastTx=tx;lastLagValid=lagValid;
         if(!terminal || detailLogged || capped)writtenRevision=revision;
       };
       if(place(commit))commit();
       tm[10]=performance.now();
+      // boundedSnapshot removes omitted fields from both the pack and its
+      // byte stream. Compare the same final envelope, including compaction.
+      if(quickOn&&!quick)checkEncoder(pack,bytes,sec);
       tm[6]=mono();
     }catch(e){
       if(publishing)snapshotFailures++;
@@ -917,9 +1220,12 @@ function main(dir,live,suffix='',timers=null) {
   lines.on('close',()=>{
     collections?.disconnect();
     // A swap still waiting for a reader gets one last try: it may be the session's final snapshot.
-    if(pending){cancelSwap();try{fs.renameSync(tmp,current);}catch{}}
+    if(pending){cancelSwap();try{writer.place(tmp,current);writer.placed(tmp,true);}catch(e){
+      failures++;snapshotFailures++;note('final snapshot not placed · '+where(e));
+    }}
     closeLog();
-    try{fs.unlinkSync(tmp);}catch{}
+    writer.close();
+
     if(tally.n)summary();
     note('input closed by the gateway after '+served+' publications · up '+Math.round((mono()-began)/1000)+' s');
   });
@@ -1055,12 +1361,15 @@ function recorder(win,panelWhy=()=>({})){
     const cached=s.pos && batch?.state===s ? batch.heldCall : null;
     return cached && cached.reading===a && cached.panel===x ? cached.value : null;
   }
-  const vector=(function vector(m,call=null,a=m.a){
+  const vector=(function vector(m,call=null,a=m.a,missing=null){
     const {s,x}=m,c=call??E().callTotal(s,a,x),out={};
     // Several inputs are stamped with this publication's epoch. Reuse its
     // rounded timestamp only on an exact match, never to decide eligibility.
     const stamp=near(s.published_s);
     for(const r of c.rows){
+      // A late receipt contains just the newly answered reading and
+      // the complete call total. Its fill already carries the six scores.
+      if(missing&&(r.x==null||!missing.includes(r.id)))continue;
       const v=out[r.id]={v:near(r.x),at:null,age:null,from:null};
       let at;
       try{at=raw(r.id,s,a,x,v);}catch{v.from=null;}
@@ -1071,9 +1380,11 @@ function recorder(win,panelWhy=()=>({})){
       if(r.weight!==1)v.weight=r.weight;
       if(r.x==null){const f=FILE[r.id],limit=r.id==='lab'&&x?.labOld||E().CALL.old[LIMIT[r.id]];v.why=f&&!x?.[f]?m.files[NAME[f]]||'no file':v.age>limit?'source is '+Math.round(v.age)+' s old':'source is there, it gives no reading';}
     }
+    const summary={version:E().CALL.version,sw:E().turned(),total:near(c.total,1),n:c.n,of:c.of,state:c.bucket};
+    if(missing)return {call:summary,readings:out};
     const h=(s.heroes||[]).find(r=>r?.rr===a.side&&r.strike===a.strike)??a.heldQuote;
     return {schema:VECTOR_SCHEMA,at:s.published_s,delivered:near(m.received),sequence:m.sequence,holding:!!s.pos,
-      contract:[a.strike,a.side],call:{version:E().CALL.version,sw:E().turned(),total:near(c.total,1),n:c.n,of:c.of,state:c.bucket},readings:out,
+      contract:[a.strike,a.side],call:summary,readings:out,
       six:{net:near(a.net),coverage:near(a.coverage,1),score:near(a.score),grade:a.grade??null,gradeVersion:a.gradeVersion,strictGrade:a.strictGrade,essential:a.essential===true,pending:a.pending===true,
         rows:a.rows.map(r=>[r.id,r.budget,near(r.quality,4),r.quality?near(r.points):null,r.quality?null:String(r.reason||'').slice(0,110)])},
       size:{qty:a.qty??null,topBid:a.bidQty??null,test:a.sizeBasis??null,exit:a.exitVerdict??null},
@@ -1122,6 +1433,16 @@ function recorder(win,panelWhy=()=>({})){
       }
     }
   });
+  // Once the observer has finished a held publication, only a possible
+  // sale can read its scores again. Preserve vector() and callTotal() inputs
+  // without pinning the stock, level and quote tables for the whole window.
+  // Never change the published reading or the current row's identity.
+  function saleReading(a){
+    const rows=a.rows.map(r=>({id:r.id,budget:r.budget,quality:r.quality,points:r.points,reason:r.reason}));
+    return {at:a.at,side:a.side,strike:a.strike,net:a.net,coverage:a.coverage,score:a.score,grade:a.grade,
+      gradeVersion:a.gradeVersion,strictGrade:a.strictGrade,essential:a.essential,pending:a.pending,rows,
+      qty:a.qty,bidQty:a.bidQty,sizeBasis:a.sizeBasis,exitVerdict:a.exitVerdict,heldQuote:a.heldQuote,context:a.context};
+  }
   function note(s,f,x,sequence,received,recovery){
     const t=s.published_s,p=s.pos&&!s.pos.adjustment?s.pos:null,a=f?.current;
     const paused=s.pos?causes(s,a):f?.candidates?[]:causes(s,a);
@@ -1148,7 +1469,8 @@ function recorder(win,panelWhy=()=>({})){
     // vectors only need the open position, never copies of every prior sale.
     const m={s:{published_s:t,now:s.now,mode:s.mode,w0:s.w0,pos:s.pos,health:s.health,forecast:s.forecast,voice:s.voice,heroes,
         fut_age:s.fut_age,fut_trade_age_s:s.fut_trade_age_s,greek_age_s:s.greek_age_s,chain_stamp_s:s.chain_stamp_s},
-      a,all:f?.candidates,x,b:b?{made:b.made,asof:b.asof}:null,files:{...panelWhy()},pause:paused[0]??null,sequence,received};
+      // panelData replaces its reason table before populating a new one.
+      a,all:f?.candidates,x,b:b?{made:b.made,asof:b.asof}:null,files:panelWhy(),pause:paused[0]??null,sequence,received};
     const id=p&&ok(p.t_in)?idOf(p):null;
     if(held&&held.id!==id){waiting.push({...held,left:t});held=null;while(waiting.length>4)waiting.shift();}
     if(id&&!held){
@@ -1167,8 +1489,10 @@ function recorder(win,panelWhy=()=>({})){
         held.empty=Object.keys(v.readings).filter(k=>v.readings[k].v==null&&v.readings[k].weight!==0);
       }else if(good&&held.empty.length){
         const c=heldCall(s,a,x)??E().callTotal(s,a,x);
-        if(held.empty.some(k=>c.rows.find(r=>r.id===k)?.x!=null)){
-          const v=vector(m,c);
+        // Each call row has a unique reading id. Preserve the order of
+        // the unanswered fill readings when several arrive together.
+        if(c.rows.some(r=>r.x!=null && held.empty.includes(r.id))){
+          const v=vector(m,c,a,held.empty);
           held.empty=held.empty.filter(k=>{
             if(v.readings[k]?.v==null)return true;
             put(id,'late',p.t_in,{schema:VECTOR_SCHEMA,at:t,sequence,age:near(t-p.t_in,1),call:v.call,reading:k,...v.readings[k],age_of_source:v.readings[k].age,after:near(t-p.t_in,1)},'late '+k);
@@ -1176,14 +1500,20 @@ function recorder(win,panelWhy=()=>({})){
           });
         }
       }
-      held.seen.push({...m,good,why:m.pause||a?.holdReason||null});
+      m.good=good;
+      m.why=m.pause||a?.holdReason||null;
+      held.seen.push(m);
       while(held.seen.length>1&&t-held.seen[0].s.published_s>KEEP_S)held.seen.shift();
-      frames=[];
+      if(held.seen.length>1 && win.evidenceObserver && win.observerInputs?.state===s){
+        const prev=held.seen.at(-2);
+        prev.a=prev.good?saleReading(prev.a):null;
+      }
+      if(frames.length)frames=[];
     }else{
       frames.push(m);
       while(frames.length&&t-frames[0].s.published_s>KEEP_S||frames.length>40)frames.shift();
     }
-    waiting=waiting.filter(w=>{
+    if(waiting.length)waiting=waiting.filter(w=>{
       const q=(s.trades||[]).find(q=>q&&!q.adjustment&&idOf(q)===w.id);
       if(!q||!ok(q.t_out)||q.t_out>t){
         if(t-w.left<=WAIT_S)return true;
@@ -1215,7 +1545,12 @@ function recorder(win,panelWhy=()=>({})){
     const px=held?held.seen.at(-1)?.x:frames.at(-1)?.x??x,age=ages(s,px,b),files=panelWhy();
     // A source is written again when it goes missing, comes back or turns late, not when its age ticks.
     // The Lab's copy on disk is renewed every 15 s and read every 5 s: late only beyond the age up to which it was taken (labOld).
-    const late=Object.entries(age).filter(([k,v])=>v===null||v<-1||v>(k==='chain'?180:k==='side'?E().CALL.old.sidewatch:k==='lab'&&px?.labOld>15?px.labOld:15)).map(([k])=>k);
+    const late=[];
+    for(const k in age){
+      if(!Object.hasOwn(age,k))continue;
+      const v=age[k];
+      if(v===null||v<-1||v>(k==='chain'?180:k==='side'?E().CALL.old.sidewatch:k==='lab'&&px?.labOld>15?px.labOld:15))late.push(k);
+    }
     const mark=JSON.stringify([out.pause??null,all,broke?.at??null,late,files]);
     if(mark!==shown||sec-shownAt>=60||queue.length){
       out.input={causes:all,feed:s.feed??null,delay:near(s.health?.lag_s,1),battery:s.health?.on_battery??null,ages:age,late,files,broke};
@@ -1252,6 +1587,10 @@ function identity(s){
 function encoder(origin){
   let out=Buffer.allocUnsafe(1<<20),n=0,text='';
   const seen=new Map();
+  // Keep only numeric offset pairs across publications. Neither the objects
+  // nor their old byte ranges may be reused to look up a new snapshot.
+  const offsets=[];
+  let used=0;
   // What cannot change once made: ladder events, journal records, all chart points but the last.
   const lasting=new WeakMap();
   const room=k=>{
@@ -1259,11 +1598,39 @@ function encoder(origin){
     const more=Buffer.allocUnsafe(Math.max(out.length*2,n+k));
     out.copy(more,0,0,n);out=more;
   };
-  const flush=()=>{if(text){room(text.length*3);n+=out.write(text,n,'utf8');text='';}};
+  const write=s=>{room(s.length*3);n+=out.write(s,n,'utf8');};
+  const put=b=>{room(b.length);out.set(b,n);n+=b.length;};
+  // Active ladders repeat these exact separators before references to
+  // pulses already written. Keep the schema bytes, never an event value.
+  const leadLabel=Buffer.from('],"pulse":'),strongLabel=Buffer.from(',"strongest":');
+  const flush=()=>{
+    if(!text)return;
+    // Shared rows often leave just their separator between two byte copies.
+    if(text===','){room(1);out[n++]=44;}
+    else if(text==='],"pulse":')put(leadLabel);
+    else if(text===',"strongest":')put(strongLabel);
+    else write(text);
+    text='';
+  };
   // Finite numbers have the same ECMAScript decimal representation in JSON
   // (including -0). Leave escaping and non-finite values to the standard writer.
+  // Only bounded short string literals. The key is the actual value,
+  // never a strike, price lookup or a previous snapshot's object.
+  const quoted=new Map();
   const plain=v=>{
-    text+=v===null?'null':typeof v==='boolean'||Number.isFinite(v)?v:JSON.stringify(v);
+    if(v===null){text+='null';return;}
+    if(typeof v==='boolean'||Number.isFinite(v)){text+=v;return;}
+    if(typeof v==='string'&&v.length<=64){
+      let s=quoted.get(v);
+      if(s===undefined){s=JSON.stringify(v);if(quoted.size<128)quoted.set(v,s);}
+      text+=s;return;
+    }
+    // Large tables already have a contiguous JSON string. Joining one
+    // to a prefix and then flattening that string for Buffer.write makes
+    // another full copy, often widening the prefix to UTF-16 as well.
+    const json=JSON.stringify(v);
+    if(json?.length>=512){flush();write(json);}
+    else text+=json;
   };
   // The first time through `print`, after that a copy of those bytes. For this snapshot only.
   function once(o,print){
@@ -1272,12 +1639,18 @@ function encoder(origin){
     if(at){const size=at[1]-at[0];room(size);out.copyWithin(n,at[0],at[1]);n+=size;return;}
     const from=n;
     print(o);flush();
-    seen.set(o,[from,n]);
+    let pair=offsets[used];
+    if(!pair){
+      pair=[from,n];
+      if(used<128)offsets.push(pair);
+    }else{pair[0]=from;pair[1]=n;}
+    used++;
+    seen.set(o,pair);
   }
   function keep(o,make){
     let b=lasting.get(o);
     if(!b)lasting.set(o,b=Buffer.from(make(o)));
-    flush();room(b.length);b.copy(out,n);n+=b.length;
+    flush();put(b);
   }
   // Intern only the small schema keys. Values, prices and symbol names are
   // never memoized here. Cap the map even if a future schema adds dynamic keys.
@@ -1313,17 +1686,128 @@ function encoder(origin){
     text+=']';
   }
   const shared=o=>once(o,plain);
-  const rowParts={breakdown:shared,levels:shared,reactions:shared,matrix:shared,facts:shared};
+  // Opposite sides can have different badges and conclusions but reuse
+  // individual OI and seller tables. Only copy exact objects already
+  // printed in this publication. Every table still gets its own lookup.
+  const tableParts={tables:a=>list(a,shared)};
+  const printFacts=x=>object(x,tableParts);
+  const analysisFacts=x=>once(x,Array.isArray(x.tables)&&x.tables.length?printFacts:plain);
+  const rowFacts=x=>once(x,Array.isArray(x.tables)&&seen.has(x.tables[0])?printFacts:plain);
+  const rowParts={breakdown:shared,levels:shared,reactions:shared,matrix:shared,facts:rowFacts};
   const fields=x=>object(x,rowParts);
+  // Stock tables can share the sector and source data without sharing
+  // the leading, side-specific table. Visit each table on both sides.
+  const stockParts={...rowParts,facts:analysisFacts};
+  const stockFields=x=>object(x,stockParts);
+  // A compact, unscored queue row often repeats until depth arrives.
+  // Match the full ordered schema and every scalar, including every line
+  // of the explanation. A position in the list is only a lookup hint.
+  // Keep at most sixteen private copies, each from <= 2048 JSON characters.
+  const flowKeys='id,label,budget,value,quality,points,overlap,breakdown,levels,reactions,observer,facts,detail,scope,face,matrix,reason,items'.split(',');
+  const flowSlots=[];
+  let flowIndex=0;
+  function compactFlow(r){
+    const i=flowIndex++,a=r.items;
+    if(i>=16||!Array.isArray(a)||a.length>8||r.toJSON||a.toJSON)return plain(r);
+    const prior=flowSlots[i],old=prior?.row;
+    let same=Array.isArray(old?.items)&&old.items.length===a.length,j=0;
+    for(const k in r){
+      if(!Object.hasOwn(r,k))continue;
+      if(k!==flowKeys[j++])return plain(r);
+      if(k==='items')continue;
+      const v=r[k];
+      if(v!==null&&typeof v==='object')return plain(r);
+      if(same&&old[k]!==v)same=false;
+    }
+    if(j!==flowKeys.length)return plain(r);
+    for(let n=0;n<a.length;n++){
+      if(typeof a[n]!=='string')return plain(r);
+      if(same&&old.items[n]!==a[n])same=false;
+    }
+    if(same){flush();put(prior.bytes);return;}
+    const json=JSON.stringify(r);
+    // Do not retain the input or pin a whole shared Buffer slab for one
+    // short row. A JS accessor can change between validation and printing.
+    if(json.length<=2048){
+      const row=JSON.parse(json);
+      if(Array.isArray(row?.items)){
+        const bytes=Buffer.alloc(Buffer.byteLength(json));
+        bytes.write(json);
+        flowSlots[i]={row,bytes};
+      }
+    }
+    text+=json;
+  }
   // Flow is contract-specific. Compact rows, including anchors, can
   // share references across strikes within this pack. Keep the original
   // sub-table handling for the larger, detailed rows.
   const row=r=>{
-    if(r.id==='flow')plain(r);
+    if(r.id==='flow'){
+      if(r.value===null&&!r.facts)compactFlow(r);else plain(r);
+    }
+    else if(r.id==='stocks'&&r.facts)once(r,stockFields);
     else once(r,r.facts&&r.id!=='anchor'?fields:plain);
   };
-  const readingParts={rows:a=>list(a,row)};
-  const reading=r=>object(r,readingParts);
+  // Detailed rows still share fact tables with analysis. In compact
+  // readings, the last three rows often have identical object identities
+  // for every strike on a side. Reuse just that contiguous byte range.
+  // A change to any one of the rows takes the ordinary serialization path.
+  const tails=new Map();
+  function candidateRows(a){
+    if(a.length!==6||a[0]?.facts||!a[3]||!a[4]||!a[5])return list(a,row);
+    const prior=tails.get(a[3]);
+    if(!prior||prior.structure!==a[4]||prior.sellers!==a[5]){
+      list(a,row);
+      const first=seen.get(a[3]),mid=seen.get(a[4]),last=seen.get(a[5]);
+      if(first&&mid&&last&&first[1]+1===mid[0]&&mid[1]+1===last[0])
+        tails.set(a[3],{structure:a[4],sellers:a[5],from:first[0],to:last[1]});
+      return;
+    }
+    text+='[';
+    // The anchor and equity rows often repeat together. Reuse both,
+    // including their comma, only if these exact objects were consecutive.
+    // Flow is still serialized afresh for every contract.
+    const left=seen.get(a[0]),right=seen.get(a[1]);
+    let i=0;
+    if(left&&right&&left[1]+1===right[0]){
+      flush();
+      const len=right[1]-left[0];
+      room(len);out.copyWithin(n,left[0],right[1]);n+=len;
+      text+=',';i=2;
+    }
+    for(;i<3;i++){
+      const r=a[i];
+      if(r!==null&&typeof r==='object')row(r);else plain(r===undefined?null:r);
+      text+=',';
+    }
+    flush();
+    const len=prior.to-prior.from;
+    room(len);out.copyWithin(n,prior.from,prior.to);n+=len;
+    text+=']';
+  }
+  // Candidate readings usually have the same fields in the same order.
+  // Remember only a bounded list of schema labels. Check every key and
+  // value again, including omitted fields and reordered or extra keys.
+  const readingKeys=[],readingLabels=[];
+  function reading(r){
+    let i=0;
+    text+='{';
+    for(const k in r){
+      if(!Object.hasOwn(r,k))continue;
+      const v=r[k];
+      if(v===undefined)continue;
+      if(readingKeys[i]===k)text+=readingLabels[i];
+      else{
+        const label=key(k)[i?1:0];
+        text+=label;
+        if(i<64&&k.length<=48){readingKeys[i]=k;readingLabels[i]=label;}
+      }
+      i++;
+      if(k==='rows'&&v!==null&&typeof v==='object')candidateRows(v);
+      else plain(v);
+    }
+    text+='}';
+  }
   // The held reading is a single contract. Its two large shared fact tables
   // were already printed in analysis. Other rows need no per-field walk,
   // intermediate flush or offset map. Candidate lists still share full rows.
@@ -1334,7 +1818,14 @@ function encoder(origin){
     if(!e){plain(x);return;}
     keep(e,v=>JSON.stringify(v).slice(0,-1));
     const {response,age,state,now}=x;
-    text+=','+JSON.stringify({response,age,state,now}).slice(1);
+    // Use the ordinary decimal and escaped-string paths for complete
+    // pulses. Omitted fields and non-finite values retain JSON semantics.
+    if(Number.isFinite(response)&&Number.isFinite(age)&&typeof state==='string'&&
+        (now===null||Number.isFinite(now))){
+      text+=',"response":'+response+',"age":'+age+',"state":';
+      plain(state);
+      text+=',"now":'+now+'}';
+    }else text+=','+JSON.stringify({response,age,state,now}).slice(1);
   };
   const pulse=p=>once(p,printPulse);
   const pulses=a=>list(a,pulse);
@@ -1347,16 +1838,117 @@ function encoder(origin){
   const active=b=>b?.pulses?.length||b?.pulse||b?.strongest;
   const books=a=>a.some(active)?list(a,printBook):plain(a);
   const printQueue=q=>q.events?.length||q.strongest||q.strongestAny?object(q,queue):plain(q);
-  const analysis={oiFacts:shared,sellerFacts:shared,books,queue:printQueue,
-    series:a=>list(a,(r,i)=>{if(i===a.length-1)plain(r);else{
-      let s=lasting.get(r);
-      if(!s)lasting.set(r,s=JSON.stringify(r));
-      text+=s;
-    }})};
+  // A warm publication repeats the journal. Copy each unchanged range
+  // once, including its separators. Save
+  // private bytes, never a view into the next write or limit compaction.
+  // Leave short lists on the ordinary path and bound the extra storage.
+  function range(print,match,capture){
+    let previous;
+    return a=>{
+      if(!Array.isArray(a)||a.length<8){previous=null;print(a);return;}
+      flush();
+      if(previous && match(a,previous.keys)){
+        put(previous.bytes);return;
+      }
+      previous=null;
+      const from=n;
+      print(a);flush();
+      if(n-from<=262144){
+        const keys=capture(a);
+        if(keys)previous={keys,bytes:Buffer.from(out.subarray(from,n))};
+      }
+    };
+  }
+  // Only past chart points are immutable. The last point may change
+  // in place, even when the number and identity of the rows stay put.
+  // A growing or rolling chart used to flatten and UTF-8 encode all
+  // 360 past points again. Reuse the exact common prefix, allowing
+  // for the normal one-point shift at the 30-minute boundary.
+  let chart,storage;
+  function past(a){
+    const count=a.length-1,cache=count>=7&&count<=360;
+    text+='[';
+    let i=0,from;
+    if(cache){
+      flush();
+      from=n;
+      if(chart){
+        const {keys,size}=chart;
+        let offset=0,skip=0;
+        if(a[0]!==keys[0]&&a[0]===keys[1]&&typeof lasting.get(keys[0])==='string'){
+          skip=1;offset=Buffer.byteLength(lasting.get(keys[0]))+1;
+        }
+        const length=keys.length-skip;
+        if(count>=length){
+          while(i<length&&a[i]===keys[i+skip])i++;
+          if(i===length){
+            room(size-offset);storage.copy(out,n,offset,size);n+=size-offset;
+            if(!skip&&count===i)return;
+          }else i=0;
+        }
+      }
+    }
+    chart=null;
+    for(;i<count;i++){
+      const r=a[i];
+      if(r!==null && typeof r==='object'){
+        let s=lasting.get(r);
+        if(!s)lasting.set(r,s=JSON.stringify(r));
+        text+=s;
+      }else plain(r===undefined?null:r);
+      text+=',';
+    }
+    if(cache){
+      flush();
+      const size=n-from;
+      if(size<=262144){
+        if(!storage||storage.length<size)storage=Buffer.allocUnsafe(Math.min(262144,2*size));
+        out.copy(storage,0,from,n);
+        chart={keys:a.slice(0,-1),size};
+      }
+    }
+  }
+  const series=a=>{
+    if(!a.length){text+='[]';return;}
+    past(a);
+    const last=a[a.length-1];
+    plain(last===undefined?null:last);text+=']';
+  };
+  const analysis={oiFacts:shared,sellerFacts:shared,books,queue:printQueue,series};
+  const bothSides={...analysis,oiFacts:analysisFacts,sellerFacts:analysisFacts};
   const record=r=>keep(r,JSON.stringify);
   const stages={fill:record,first:record,verified:record,decision:record,close:record};
   const pair=print=>e=>list(e,print);
-  const journal={entries:a=>list(a,pair(record)),stages:a=>list(a,pair(st=>object(st,stages)))};
+  // Entries and individual stage readings are write-once records. The
+  // stage dictionary itself is mutable. Check its ordered keys AND values
+  // to catch late decisions, new closes and corrections to earlier stages.
+  function journalList(stage){
+    const entry=pair(stage?st=>object(st,stages):record);
+    function scan(a,keys,save){
+      let i=0;
+      for(const e of a){
+        if(!Array.isArray(e)||e.length!==2||typeof e[0]!=='string'||!e[1]||typeof e[1]!=='object')return false;
+        if(save)keys.push(e[0]);else if(keys[i++]!==e[0])return false;
+        const row=e[1];
+        if(!stage){
+          if(save)keys.push(row);else if(keys[i++]!==row)return false;
+          continue;
+        }
+        for(const k in row){
+          if(!Object.hasOwn(row,k))continue;
+          if(!Object.hasOwn(stages,k))return false;
+          if(save)keys.push(k,row[k]);else if(keys[i++]!==k||keys[i++]!==row[k])return false;
+        }
+        if(save)keys.push(null);else if(keys[i++]!==null)return false;
+      }
+      return save||i===keys.length;
+    }
+    return range(a=>list(a,entry),(a,keys)=>scan(a,keys,false),a=>{
+      const keys=[];
+      return a.length<=32&&scan(a,keys,true)?keys:null;
+    });
+  }
+  const journal={entries:journalList(false),stages:journalList(true)};
   // sr-history.js freezes each rank list, its points and both nested levels.
   // A changed rank replaces the list. Never memoize the latest observation
   // or its clock. A restored, mutable input gets normal JSON treatment.
@@ -1367,17 +1959,104 @@ function encoder(origin){
     record(a);
   };
   const history={support:ranks,resistance:ranks,supportPoints:ranks,resistancePoints:ranks};
+  const candidate=pair(reading);
   const top={journal:j=>object(j,journal),analysis:a=>object(a,analysis),held:r=>object(r,heldParts),
     srHistory:h=>object(h,history),
-    candidates:a=>list(a,pair(reading))};
+    candidates:a=>list(a,candidate)};
+  const flat={...top,analysis:a=>object(a,bothSides)};
   return pack=>{
-    n=0;text='';
-    try{object(pack,top);flush();}finally{seen.clear();}
+    n=0;text='';used=0;flowIndex=0;
+    try{object(pack,pack.candidates?.length>1?flat:top);flush();}finally{seen.clear();tails.clear();}
     return out.subarray(0,n);
   };
 }
-module.exports={identity,main,encoder,recorder,overlap};
+// Only an oversized envelope needs this pass. Its top-level fields are
+// independent JSON values. Locate their original UTF-8 spans once and
+// compact in place, in the same omission order as the dashboard contract.
+// No re-encoding, parsing market values or dropping a journal receipt.
+function boundedSnapshot(pack,encode,books,premiumLab,limit=1500000,sec){
+  const bytes=encode(pack,sec);
+  if(bytes.length<=limit)return bytes;
+  const fields=new Map();
+  let start=1,depth=0,quoted=false;
+  for(let i=1;i<bytes.length;i++){
+    const c=bytes[i];
+    if(quoted){
+      if(c===92)i++;
+      else if(c===34)quoted=false;
+    }else if(c===34)quoted=true;
+    else if(c===123||c===91)depth++;
+    else if(!depth&&(c===44||c===125)){
+      if(i>start){
+        // JSON keys may contain colons and escapes. Only decode the key.
+        let end=start+1;
+        while(end<i&&bytes[end]!==34){if(bytes[end]===92)end++;end++;}
+        if(bytes[start]!==34||bytes[end+1]!==58)throw Error('invalid snapshot key');
+        fields.set(JSON.parse(bytes.toString('utf8',start,end+1)),[start,i]);
+      }
+      start=i+1;
+    }else if(c===125||c===93)depth--;
+  }
+  let size=bytes.length;
+  const drop=k=>{
+    const span=fields.get(k);
+    if(span){
+      size-=span[1]-span[0]+(fields.size>1?1:0);
+      fields.delete(k);
+    }
+    delete pack[k];
+  };
+  if(pack.studies)drop('studies');
+  if(size>limit&&pack.opportunity)drop('opportunity');
+  if(size>limit&&premiumLab){
+    for(const b of books)if(b.lab)drop(b.field);
+    drop('premium');
+  }
+  for(const b of books)if(size>limit&&b.level&&pack[b.field])drop(b.field);
+  if(size>limit&&pack.srPaperWeighted){drop('srPaperWeighted');drop('srObserver');}
+  if(size>limit&&pack.chartInput)drop('chartInput');
+  if(size>limit&&pack.srPaper)drop('srPaper');
+  if(size>limit&&pack.srHistory)drop('srHistory');
+  if(size>limit)throw Error('snapshot limit');
+  let n=1;
+  for(const [from,to] of fields.values()){
+    if(n>1)bytes[n++]=44;
+    if(n!==from)bytes.copyWithin(n,from,to);
+    n+=to-from;
+  }
+  bytes[n++]=125;
+  if(n!==size)throw Error('invalid snapshot size');
+  return bytes.subarray(0,n);
+}
+// External recorder callers may reuse and edit their reason dictionary.
+// Preserve their historical snapshots. The internal panel replaces its map.
+module.exports={identity,main,encoder,snapshotWriter,
+  recorder:(win,reasons)=>recorder(win,reasons===undefined?undefined:()=>({...reasons()})),
+  overlap,boundedSnapshot};
 if(require.main===module){
   const background=(fn,ms)=>{const h=setInterval(fn,ms);h.unref?.();return h;};
-  main(process.argv[2],process.argv[3],process.argv[4],{set:(fn,ms)=>setTimeout(fn,ms),clear:h=>clearTimeout(h),every:background});
+  // Capture the source Node actually loaded, only during initialization.
+  // This avoids a second read of each scoring and account file. The native
+  // loader retains responsibility for resolution and compilation. Older
+  // runtimes or loaders without source fall back to the ordinary file read.
+  const sources=new Map();
+  let hook;
+  try{
+    const {registerHooks}=require('node:module');
+    if(typeof registerHooks==='function'){
+      const folder=require('node:url').pathToFileURL(path.join(__dirname,'static')+path.sep).href;
+      hook=registerHooks({load(url,context,next){
+        const loaded=next(url,context);
+        if(url.startsWith(folder)&&url.endsWith('.js')&&typeof loaded.source==='string')
+          sources.set(url.slice(folder.length),loaded.source);
+        return loaded;
+      }});
+    }
+  }catch{ /* Optional source reuse is unavailable. */ }
+  try{
+    main(process.argv[2],process.argv[3],process.argv[4],{set:(fn,ms)=>setTimeout(fn,ms),clear:h=>clearTimeout(h),every:background},sources);
+  }finally{
+    sources.clear();
+    hook?.deregister();
+  }
 }

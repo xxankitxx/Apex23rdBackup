@@ -29,7 +29,13 @@
   }
   function create(settings){
     const api=root.ApexResearch,active=new Map(),cache=new Map();
-    let last=0,stream='',ladders;
+    let last=0,stream='',ladders,futurePrice;
+    // Validate the common print once per publication, including a null
+    // result. Each book still enforces its own path and previous timestamp.
+    function observedFuture(s){
+      if(futurePrice===undefined)futurePrice=future(s);
+      return futurePrice;
+    }
     // Same input, clock, cash, size and contract only. Reset on every call.
     function quote(s,h,after,qty){
       const leg=h.leg,cash=qty===undefined?h.c.cash:0;
@@ -48,19 +54,21 @@
       return {altQty:c.qty,altEntry:c.entry,altBuyFee:c.buyFee,altIn:c.t_in,
         altBuyQuote:c.buyQuote,altBuyDepth:c.buyDepth,altDecision:c.decision};
     }
-    function sale(c,buy,t,signal,q){
-      const {fees,net}=costs(buy.altEntry,buy.altQty,buy.altBuyFee,q.price,c.slice);
+    function sale(c,buy,t,signal,q,verified){
+      const {fees,net}=verified??costs(buy.altEntry,buy.altQty,buy.altBuyFee,q.price,c.slice);
       return {...buy,altNet:net,altExit:q.price,altFees:fees,altTrigger:signal,altOut:t,
         altSellQuote:q.quoteAt,altSellDepth:q.depthAt};
     }
-    function open(s,book,a,events){
+    function open(s,book,a,events,heroes){
       const p=a.pos,t=s.published_s,decision=p.confirmation??p.trigger;
       if(p.t_in!==t||p.expiry!==s.w0||p.lot!==s.lot_size||p.slice!==s.slice_limit||
           !positive(a.cash)||!positive(decision)||decision>=t||
           p.key!=='NIFTY|OPT|'+p.expiry+'|'+p.strike+'|'+p.rr)return;
       const {key,strike,expiry,rr,t_in,qty,entry,buyFee,lot,slice,buyQuote,buyDepth}=p;
-      const cash=a.cash,c={book,key,t_in,qty,entry,buyFee,lot,slice,cash,buyQuote,buyDepth,decision};
-      const h={c,leg:{key,strike,expiry,rr},peak:null,mark:0,noise:0,checks:0,unavailable:0};
+      const code=strike+rr,instrument=heroes.get(code)?.id;
+      if(!Number.isSafeInteger(instrument)||instrument<0)return;
+      const cash=a.cash,c={book,key,t_in,qty,entry,buyFee,lot,slice,cash,buyQuote,buyDepth,decision,instrument};
+      const h={c,code,leg:{key,strike,expiry,rr},peak:null,mark:0,noise:0,checks:0,unavailable:0};
       // Recheck the control receipt against this publication, including maximum
       // fee-funded lots. Never start by adopting a trade already in progress.
       const q=quote(s,h,decision);
@@ -68,7 +76,7 @@
           qty%lot||money(api.fees(qty,qty*entry,true,slice))!==buyFee||qty*entry+buyFee>cash+.00001)return;
       h.frictions=money(buyFee+api.fees(qty,qty*entry,false,slice)+qty*Math.max(0,entry-q.bid));
       h.cap={topBid:q.bid,cap:(entry+q.bid)/2};
-      h.start=future(s);h.best=0;h.stamp=t;
+      h.start=observedFuture(s);h.best=0;h.stamp=t;
       active.set(book,h);
       events.push({kind:'pair_open',...c,...h.cap,topAsk:q.ask,walk:money(qty*(entry-q.ask)),friction:h.frictions});
     }
@@ -131,14 +139,20 @@
       h.early=sale(h.c,original(h.c),s.published_s,h.signal,q);
       events.push({kind:'exit_fill',...h.c,...h.early});
     }
-    function protect(s,f,h,a,events){
+    function protect(s,f,h,a,events,futures){
       const t=s.published_s,p=a.pos,c=h.c;
       if(h.signal){fillProtection(s,h,events);return;}
       if(a.pending?.action==='sell')return;
+      // A later endpoint is observable across a print outage. The first
+      // crossing of a path-dependent floor is not. Keep any prior decision.
+      const fut=futures?observedFuture(s):null;
+      if(fut==null||s.fut_trade_stamp_s<h.stamp&&s.fut_trade_stamp_s>c.t_in){
+        h.pathGap=true;h.unavailable++;return;
+      }
+      if(h.pathGap)return;
       // The book marks net at its entire position's post-fee bid. Ignore
       // repeated evidence. Confirm the quote independently at the trigger.
-      const fut=future(s);
-      if(fut==null||s.fut_trade_stamp_s<=c.t_in||s.fut_trade_stamp_s<h.stamp||h.start==null){
+      if(s.fut_trade_stamp_s<=c.t_in||s.fut_trade_stamp_s<h.stamp||h.start==null){
         h.unavailable++;return;
       }
       h.stamp=s.fut_trade_stamp_s;
@@ -181,7 +195,7 @@
           altNet:null,delta:alt?money(alt.altNet-r.net):null,
           ...alt,peak:h.peak,peakAt:h.peakAt??null,checks:h.checks,unavailable:h.unavailable});
       };
-      emit('exit_pair',early,!r?reason:!early?'No verifiable adaptive comparison':
+      emit('exit_pair',early,!r?reason:h.pathGap?'Interrupted futures path':!early?'No verifiable adaptive comparison':
         h.signal?'Adaptive sale':'Unchanged control sale');
       emit('execution_pair',late,!r?reason:h.miss||(late?'First delayed ask':'Full exit bid unavailable'),!!r&&!!h.miss);
       emit('limit_pair',h.limitSale,!r?reason:h.limitMiss||(h.limitSale?'Spread recapture':'Full exit bid unavailable'),
@@ -192,10 +206,10 @@
       if(!same(r,c)||r.t_out!==t||!positive(r.exit)||!finite(r.sellTrigger)||r.sellTrigger<c.t_in||
           !fresh(r.sellQuote,t,r.sellTrigger)||!fresh(r.sellDepth,t,r.sellTrigger))
         return finish(h,events,null,'Unmatched control receipt');
-      const {fees,net}=costs(c.entry,c.qty,c.buyFee,r.exit,c.slice);
+      const verified=costs(c.entry,c.qty,c.buyFee,r.exit,c.slice);
       const q=quote(s,h,r.sellTrigger,c.qty);
       if(!q||q.price!==r.exit||q.quoteAt!==r.sellQuote||q.depthAt!==r.sellDepth||
-          fees!==r.fees||net!==r.net)return finish(h,events,null,'Control sale failed verification');
+          verified.fees!==r.fees||verified.net!==r.net)return finish(h,events,null,'Control sale failed verification');
       fillProtection(s,h,events);
       // Comparison anchor is the control's actual exit decision and later sale
       // publication. Reprice the whole delayed quantity, even if it has changed.
@@ -210,17 +224,18 @@
         if(alt)h.limitSale=sale(c,h.limit,t,r.sellTrigger,alt);
       }
       if(!h.limit&&!h.limitMiss)h.limitMiss='Control sold before price cap met';
-      const early=h.signal?h.early:h.checks?sale(c,original(c),t,r.sellTrigger,q):null;
+      // An unchanged control sale uses precisely the receipt verified above.
+      const early=h.signal?h.early:h.checks&&!h.pathGap?sale(c,original(c),t,r.sellTrigger,q,verified):null;
       finish(h,events,r,'',early,late);
     }
-    function step(s,frame,accounts,terminal=false){
+    function step(s,frame,accounts,terminal=false,futures=true,heroes=null){
       const t=s.published_s,events=[];
       if(!terminal&&finite(t)&&t<=last)return {events,status:'Duplicate or older publication',active:active.size};
       const id=[s.now?.slice(0,10),s.w0,s.reconnects,s.blackout?.gaps_today,s.lot_size,s.slice_limit].join('/');
       const interrupted=terminal||!positive(t)||typeof s.now!=='string'||s.mode!=='live'||s.phase!=='CTS'||s.feed!=='LIVE'||
         s.blackout?.on||s.conductor?.inputs?.paused||!finite(s.health?.lag_s)||Math.abs(s.health.lag_s)>5||
-        !units(s.lot_size)||!units(s.slice_limit)||last&&(id!==stream||t-last>4.5);
-      cache.clear();ladders=null;last=t;stream=id;
+        !units(s.lot_size)||!units(s.slice_limit)||active.size&&last&&(id!==stream||t-last>4.5);
+      cache.clear();ladders=null;futurePrice=undefined;last=t;stream=id;
       if(interrupted){
         for(const h of active.values())finish(h,events,null,'Observation ended or interrupted');
       }else for(const book of books){
@@ -228,10 +243,19 @@
         if(!h&&!a?.pos)continue;
         if(!a||a.at!==t||a.disabled||a.ended||a.day!==s.now.slice(0,10)){
           if(h)finish(h,events,null,'Source unavailable');
-        }else if(!h)open(s,book,a,events);
+        }else if(!h){
+          open(s,book,a,events,heroes??=root.ApexFlows.heroRows(s));
+          const opened=active.get(book);
+          if(opened&&(!futures||opened.start==null))opened.pathGap=true;
+        }
+        // No re-entry or sale on a reused strike with a different identifier.
+        // A genuine move outside the published band can still use keyed depth.
+        else if((heroes??=root.ApexFlows.heroRows(s)).get(h.code)?.id!==h.c.instrument&&
+            (heroes.has(h.code)||!units(s.atm)||Math.abs(s.atm-h.leg.strike)<=100))
+          finish(h,events,null,'Instrument unverified');
         else if(!a.pos)close(s,h,a.trades?.[0],events);
         else if(!same(a.pos,h.c)||a.cash!==h.c.cash)finish(h,events,null,'Source position changed');
-        else{delayed(s,h,a,events);protect(s,frame,h,a,events);}
+        else{delayed(s,h,a,events);protect(s,frame,h,a,events,futures);}
       }
       ladders=null;
       return {events,active:active.size,status:active.size?'Tracking '+active.size+' paper fills':

@@ -1,0 +1,557 @@
+{
+  "kind": "generated worker timing",
+  "utc": "2027-01-01T18:26:51.143Z",
+  "node": "v24.22.1",
+  "command": "node tests/timing254.cjs --doc257 1 --profile257",
+  "hz": 1,
+  "order": [
+    "off",
+    "on",
+    "on",
+    "off"
+  ],
+  "total": 232,
+  "warmup": 10,
+  "enter": 40,
+  "sell": 130,
+  "notes": [
+    "1 generated publications per second. Last publication is terminal. No exchange or engine ticks.",
+    "Worker includes generated pipe delivery, JSON serialization and synchronous temporary-disk writes. Initialization excluded.",
+    "Control removes ApexLearning254 after startup. Study measures its step only, excluding external journal writes.",
+    "Times in milliseconds. Warm excludes first ten. Peak indices are zero-based within each slice."
+  ],
+  "runs": [
+    {
+      "width": 8,
+      "enabled": false,
+      "phases": {
+        "slowestWarmIndex": 60,
+        "workerMs": 52.2904,
+        "learningAtSameIndexMs": null,
+        "observerTiming": [
+          "work over 3 s: 464 publications, 231 rows · elapsed ms a second: parse 17.3, files 28.2, calc 365.4, sample 65.7, row 58.5, snapshot 405.9, all 944.9 · slowest publication 92 ms · peak seq 2 stages ms 0/7/59/12/5/8 (encode/write/swap 6/1/1) · after first 51.6 ms · peak seq 122 stages ms 0/1/39/2/3/7 (encode/write/swap 2/2/3) · states >=20/40/200 ms 5/2/0 · first held 15.03 ms (8 rows) · peak seq 82 stages ms 0/0/11/1/1/3 (encode/write/swap 1/1/1) scores/books/record 3.98/5.57/0.89 · continuing 51.55 ms (8 rows) · peak seq 122 stages ms 0/1/39/2/3/7 (encode/write/swap 2/2/3) scores/books/record 37.18/0.88/0.47"
+        ]
+      },
+      "accepted": 232,
+      "gaps": 0,
+      "skipped": 0,
+      "failures": 0,
+      "legacyBooksClosed": 8,
+      "unchangedVsControl": true,
+      "worker": {
+        "firstMs": 93.987,
+        "allMs": {
+          "n": 232,
+          "p50": 9.2939,
+          "p95": 17.8906,
+          "p99": 24.5035,
+          "max": 93.987,
+          "maxIndex": 0
+        },
+        "warmMs": {
+          "n": 222,
+          "p50": 9.2326,
+          "p95": 17.5455,
+          "p99": 22.7509,
+          "max": 52.2904,
+          "maxIndex": 50
+        },
+        "holdingMs": {
+          "n": 90,
+          "p50": 10.0082,
+          "p95": 20.0666,
+          "p99": 52.2904,
+          "max": 52.2904,
+          "maxIndex": 20
+        }
+      },
+      "learning254": null,
+      "evidence": null
+    },
+    {
+      "width": 8,
+      "enabled": true,
+      "phases": {
+        "slowestWarmIndex": 40,
+        "workerMs": 35.4759,
+        "learningAtSameIndexMs": 4.2366,
+        "observerTiming": [
+          "work over 2 s: 464 publications, 231 rows · elapsed ms a second: parse 17.6, files 26.9, calc 391.7, sample 59.2, row 54.3, snapshot 416.0, all 970.0 · slowest publication 46 ms · peak seq 2 stages ms 0/4/28/4/3/6 (encode/write/swap 4/1/1) · after first 34.9 ms · peak seq 82 stages ms 0/0/23/2/2/7 (encode/write/swap 3/2/2) · states >=20/40/200 ms 4/1/0 · first held 34.92 ms (8 rows) · peak seq 82 stages ms 0/0/23/2/2/7 (encode/write/swap 3/2/2) scores/books/record 4.69/13.98/3.52 · continuing 23.00 ms (8 rows) · peak seq 84 stages ms 0/1/13/2/1/7 (encode/write/swap 2/3/2) scores/books/record 2.49/8.98/0.51"
+        ]
+      },
+      "accepted": 232,
+      "gaps": 0,
+      "skipped": 0,
+      "failures": 0,
+      "legacyBooksClosed": 8,
+      "unchangedVsControl": true,
+      "worker": {
+        "firstMs": 48.9827,
+        "allMs": {
+          "n": 232,
+          "p50": 7.8391,
+          "p95": 13.4898,
+          "p99": 23.7501,
+          "max": 48.9827,
+          "maxIndex": 0
+        },
+        "warmMs": {
+          "n": 222,
+          "p50": 7.7373,
+          "p95": 13.1082,
+          "p99": 21.3555,
+          "max": 35.4759,
+          "maxIndex": 30
+        },
+        "holdingMs": {
+          "n": 90,
+          "p50": 6.066,
+          "p95": 10.9472,
+          "p99": 35.4759,
+          "max": 35.4759,
+          "maxIndex": 0
+        }
+      },
+      "learning254": {
+        "firstMs": 4.6928,
+        "allMs": {
+          "n": 232,
+          "p50": 0.3007,
+          "p95": 1.0656,
+          "p99": 4.5353,
+          "max": 5.7772,
+          "maxIndex": 41
+        },
+        "warmMs": {
+          "n": 222,
+          "p50": 0.2989,
+          "p95": 0.9488,
+          "p99": 4.2366,
+          "max": 5.7772,
+          "maxIndex": 31
+        },
+        "holdingMs": {
+          "n": 90,
+          "p50": 0.3244,
+          "p95": 1.6663,
+          "p99": 5.7772,
+          "max": 5.7772,
+          "maxIndex": 1
+        }
+      },
+      "evidence": {
+        "rows": 29,
+        "bytes": 25188,
+        "closedAccounts": 4,
+        "allInUnits": 975,
+        "branchKeys": [
+          "apex_edge"
+        ],
+        "closedBranches": 2,
+        "marks": 36,
+        "samples": 1155,
+        "breaks": 0,
+        "method": "581aed1bbab317e2457cc38a321b2204a73b9e7e6ec9106bc5c752dc3357512d"
+      }
+    },
+    {
+      "width": 8,
+      "enabled": true,
+      "phases": {
+        "slowestWarmIndex": 41,
+        "workerMs": 36.3108,
+        "learningAtSameIndexMs": 3.9734,
+        "observerTiming": [
+          "work over 2 s: 464 publications, 231 rows · elapsed ms a second: parse 18.9, files 25.9, calc 400.6, sample 61.0, row 56.1, snapshot 407.7, all 974.1 · slowest publication 36 ms · peak seq 84 stages ms 0/0/32/1/0/3 (encode/write/swap 1/1/1) · states >=20/40/200 ms 6/0/0 · first held 17.99 ms (8 rows) · peak seq 82 stages ms 0/0/13/1/1/3 (encode/write/swap 1/1/1) scores/books/record 1.44/11.39/0.42 · continuing 36.10 ms (8 rows) · peak seq 84 stages ms 0/0/32/1/0/3 (encode/write/swap 1/1/1) scores/books/record 23.36/8.03/0.07"
+        ]
+      },
+      "accepted": 232,
+      "gaps": 0,
+      "skipped": 0,
+      "failures": 0,
+      "legacyBooksClosed": 8,
+      "unchangedVsControl": true,
+      "worker": {
+        "firstMs": 33.5159,
+        "allMs": {
+          "n": 232,
+          "p50": 7.1712,
+          "p95": 15.7095,
+          "p99": 28.7421,
+          "max": 36.3108,
+          "maxIndex": 41
+        },
+        "warmMs": {
+          "n": 222,
+          "p50": 7.1712,
+          "p95": 14.9623,
+          "p99": 25.0453,
+          "max": 36.3108,
+          "maxIndex": 31
+        },
+        "holdingMs": {
+          "n": 90,
+          "p50": 6.3174,
+          "p95": 17.7968,
+          "p99": 36.3108,
+          "max": 36.3108,
+          "maxIndex": 1
+        }
+      },
+      "learning254": {
+        "firstMs": 1.0041,
+        "allMs": {
+          "n": 232,
+          "p50": 0.2542,
+          "p95": 1.1123,
+          "p99": 2.302,
+          "max": 3.9734,
+          "maxIndex": 41
+        },
+        "warmMs": {
+          "n": 222,
+          "p50": 0.2548,
+          "p95": 1.1123,
+          "p99": 2.302,
+          "max": 3.9734,
+          "maxIndex": 31
+        },
+        "holdingMs": {
+          "n": 90,
+          "p50": 0.3899,
+          "p95": 1.5241,
+          "p99": 3.9734,
+          "max": 3.9734,
+          "maxIndex": 1
+        }
+      },
+      "evidence": {
+        "rows": 29,
+        "bytes": 25188,
+        "closedAccounts": 4,
+        "allInUnits": 975,
+        "branchKeys": [
+          "apex_edge"
+        ],
+        "closedBranches": 2,
+        "marks": 36,
+        "samples": 1155,
+        "breaks": 0,
+        "method": "581aed1bbab317e2457cc38a321b2204a73b9e7e6ec9106bc5c752dc3357512d"
+      }
+    },
+    {
+      "width": 8,
+      "enabled": false,
+      "phases": {
+        "slowestWarmIndex": 144,
+        "workerMs": 13.1715,
+        "learningAtSameIndexMs": null,
+        "observerTiming": [
+          "work over 2 s: 464 publications, 231 rows · elapsed ms a second: parse 19.4, files 27.5, calc 362.8, sample 64.9, row 56.4, snapshot 438.3, all 973.7 · slowest publication 41 ms · peak seq 2 stages ms 0/1/21/3/2/13 (encode/write/swap 6/6/1) · after first 17.6 ms · peak seq 4 stages ms 0/0/9/3/2/4 (encode/write/swap 2/1/1) · states >=20/40/200 ms 1/1/0 · first held 10.87 ms (8 rows) · peak seq 82 stages ms 0/0/6/1/1/3 (encode/write/swap 1/1/1) scores/books/record 1.55/3.46/0.58 · continuing 12.93 ms (8 rows) · peak seq 122 stages ms 0/0/9/0/0/3 (encode/write/swap 1/1/1) scores/books/record 8.07/0.44/0.09"
+        ]
+      },
+      "accepted": 232,
+      "gaps": 0,
+      "skipped": 0,
+      "failures": 0,
+      "legacyBooksClosed": 8,
+      "unchangedVsControl": true,
+      "worker": {
+        "firstMs": 40.8816,
+        "allMs": {
+          "n": 232,
+          "p50": 6.2536,
+          "p95": 10.1603,
+          "p99": 13.1715,
+          "max": 40.8816,
+          "maxIndex": 0
+        },
+        "warmMs": {
+          "n": 222,
+          "p50": 6.2116,
+          "p95": 9.789,
+          "p99": 12.0771,
+          "max": 13.1715,
+          "maxIndex": 134
+        },
+        "holdingMs": {
+          "n": 90,
+          "p50": 5.3358,
+          "p95": 8.3705,
+          "p99": 13.1354,
+          "max": 13.1354,
+          "maxIndex": 20
+        }
+      },
+      "learning254": null,
+      "evidence": null
+    },
+    {
+      "width": 150,
+      "enabled": false,
+      "phases": {
+        "slowestWarmIndex": 15,
+        "workerMs": 73.7265,
+        "learningAtSameIndexMs": null,
+        "observerTiming": [
+          "work over 2 s: 464 publications, 231 rows · elapsed ms a second: parse 43.1, files 25.4, calc 344.5, sample 57.6, row 51.1, snapshot 429.3, all 955.0 · slowest publication 71 ms · peak seq 32 stages ms 3/2/21/5/5/36 (encode/write/swap 13/11/12) · states >=20/40/200 ms 15/2/0 · first held 8.21 ms (150 rows) · peak seq 82 stages ms 0/0/4/0/1/3 (encode/write/swap 1/1/1) scores/books/record 1.12/2.95/0.29 · continuing 16.83 ms (150 rows) · peak seq 174 stages ms 0/0/5/1/1/10 (encode/write/swap 8/1/2) scores/books/record 4.08/0.37/0.06 · wide 71.00 ms (150 rows) · peak seq 32 stages ms 3/2/21/5/5/36 (encode/write/swap 13/11/12) scores/books/record 18.02/2.17/0.16"
+        ]
+      },
+      "accepted": 232,
+      "gaps": 0,
+      "skipped": 0,
+      "failures": 0,
+      "legacyBooksClosed": 8,
+      "unchangedVsControl": true,
+      "worker": {
+        "firstMs": 35.2823,
+        "allMs": {
+          "n": 232,
+          "p50": 6.9076,
+          "p95": 21.883,
+          "p99": 35.2823,
+          "max": 73.7265,
+          "maxIndex": 15
+        },
+        "warmMs": {
+          "n": 222,
+          "p50": 6.6787,
+          "p95": 17.8324,
+          "p99": 34.5515,
+          "max": 73.7265,
+          "maxIndex": 5
+        },
+        "holdingMs": {
+          "n": 90,
+          "p50": 5.5387,
+          "p95": 8.173,
+          "p99": 17.4476,
+          "max": 17.4476,
+          "maxIndex": 46
+        }
+      },
+      "learning254": null,
+      "evidence": null
+    },
+    {
+      "width": 150,
+      "enabled": true,
+      "phases": {
+        "slowestWarmIndex": 187,
+        "workerMs": 24.7635,
+        "learningAtSameIndexMs": 0.9619,
+        "observerTiming": [
+          "work over 2 s: 464 publications, 231 rows · elapsed ms a second: parse 42.4, files 28.0, calc 377.7, sample 58.9, row 49.8, snapshot 397.8, all 958.5 · slowest publication 45 ms · peak seq 2 stages ms 0/2/34/3/1/5 (encode/write/swap 3/1/1) · after first 23.7 ms · peak seq 376 stages ms 2/1/7/2/2/10 (encode/write/swap 5/2/2) · states >=20/40/200 ms 11/1/0 · first held 12.15 ms (150 rows) · peak seq 82 stages ms 1/1/7/0/0/2 (encode/write/swap 1/1/1) scores/books/record 1.92/4.99/0.27 · continuing 22.89 ms (150 rows) · peak seq 152 stages ms 1/1/11/1/1/8 (encode/write/swap 2/3/3) scores/books/record 6.98/1.94/0.12 · wide 44.83 ms (150 rows) · peak seq 2 stages ms 0/2/34/3/1/5 (encode/write/swap 3/1/1) scores/books/record 21.90/11.65/0.04"
+        ]
+      },
+      "accepted": 232,
+      "gaps": 0,
+      "skipped": 0,
+      "failures": 0,
+      "legacyBooksClosed": 8,
+      "unchangedVsControl": true,
+      "worker": {
+        "firstMs": 45.2815,
+        "allMs": {
+          "n": 232,
+          "p50": 7.9886,
+          "p95": 20.9919,
+          "p99": 24.0135,
+          "max": 45.2815,
+          "maxIndex": 0
+        },
+        "warmMs": {
+          "n": 222,
+          "p50": 7.8648,
+          "p95": 20.7046,
+          "p99": 22.295,
+          "max": 24.7635,
+          "maxIndex": 177
+        },
+        "holdingMs": {
+          "n": 90,
+          "p50": 7.4673,
+          "p95": 20.9919,
+          "p99": 24.0135,
+          "max": 24.0135,
+          "maxIndex": 35
+        }
+      },
+      "learning254": {
+        "firstMs": 0.7579,
+        "allMs": {
+          "n": 232,
+          "p50": 0.2847,
+          "p95": 1.0701,
+          "p99": 1.7781,
+          "max": 2.008,
+          "maxIndex": 74
+        },
+        "warmMs": {
+          "n": 222,
+          "p50": 0.2854,
+          "p95": 1.0701,
+          "p99": 1.7781,
+          "max": 2.008,
+          "maxIndex": 64
+        },
+        "holdingMs": {
+          "n": 90,
+          "p50": 0.4039,
+          "p95": 1.6232,
+          "p99": 2.008,
+          "max": 2.008,
+          "maxIndex": 34
+        }
+      },
+      "evidence": {
+        "rows": 29,
+        "bytes": 25188,
+        "closedAccounts": 4,
+        "allInUnits": 975,
+        "branchKeys": [
+          "apex_edge"
+        ],
+        "closedBranches": 2,
+        "marks": 36,
+        "samples": 1155,
+        "breaks": 0,
+        "method": "581aed1bbab317e2457cc38a321b2204a73b9e7e6ec9106bc5c752dc3357512d"
+      }
+    },
+    {
+      "width": 150,
+      "enabled": true,
+      "phases": {
+        "slowestWarmIndex": 165,
+        "workerMs": 33.2956,
+        "learningAtSameIndexMs": 0.7167,
+        "observerTiming": [
+          "work over 2 s: 464 publications, 231 rows · elapsed ms a second: parse 40.8, files 25.3, calc 386.5, sample 54.4, row 46.3, snapshot 404.2, all 961.4 · slowest publication 31 ms · peak seq 332 stages ms 1/1/14/2/1/12 (encode/write/swap 4/4/5) · states >=20/40/200 ms 23/0/0 · first held 11.06 ms (150 rows) · peak seq 82 stages ms 0/0/7/0/0/2 (encode/write/swap 1/1/1) scores/books/record 1.98/4.95/0.22 · continuing 17.39 ms (150 rows) · peak seq 152 stages ms 0/0/4/0/1/11 (encode/write/swap 1/10/1) scores/books/record 2.80/0.70/0.04 · wide 30.63 ms (150 rows) · peak seq 332 stages ms 1/1/14/2/1/12 (encode/write/swap 4/4/5) scores/books/record 9.79/3.58/0.05"
+        ]
+      },
+      "accepted": 232,
+      "gaps": 0,
+      "skipped": 0,
+      "failures": 0,
+      "legacyBooksClosed": 8,
+      "unchangedVsControl": true,
+      "worker": {
+        "firstMs": 30.5994,
+        "allMs": {
+          "n": 232,
+          "p50": 8.2838,
+          "p95": 25.087,
+          "p99": 29.5131,
+          "max": 33.2956,
+          "maxIndex": 165
+        },
+        "warmMs": {
+          "n": 222,
+          "p50": 8.2838,
+          "p95": 24.7068,
+          "p99": 28.283,
+          "max": 33.2956,
+          "maxIndex": 155
+        },
+        "holdingMs": {
+          "n": 90,
+          "p50": 6.7512,
+          "p95": 10.6988,
+          "p99": 17.8513,
+          "max": 17.8513,
+          "maxIndex": 35
+        }
+      },
+      "learning254": {
+        "firstMs": 1.035,
+        "allMs": {
+          "n": 232,
+          "p50": 0.2996,
+          "p95": 0.8803,
+          "p99": 1.3884,
+          "max": 2.3567,
+          "maxIndex": 8
+        },
+        "warmMs": {
+          "n": 222,
+          "p50": 0.3004,
+          "p95": 0.8202,
+          "p99": 1.2547,
+          "max": 2.258,
+          "maxIndex": 151
+        },
+        "holdingMs": {
+          "n": 90,
+          "p50": 0.3424,
+          "p95": 0.8528,
+          "p99": 1.0739,
+          "max": 1.0739,
+          "maxIndex": 46
+        }
+      },
+      "evidence": {
+        "rows": 29,
+        "bytes": 25188,
+        "closedAccounts": 4,
+        "allInUnits": 975,
+        "branchKeys": [
+          "apex_edge"
+        ],
+        "closedBranches": 2,
+        "marks": 36,
+        "samples": 1155,
+        "breaks": 0,
+        "method": "581aed1bbab317e2457cc38a321b2204a73b9e7e6ec9106bc5c752dc3357512d"
+      }
+    },
+    {
+      "width": 150,
+      "enabled": false,
+      "phases": {
+        "slowestWarmIndex": 15,
+        "workerMs": 69.0209,
+        "learningAtSameIndexMs": null,
+        "observerTiming": [
+          "work over 3 s: 464 publications, 231 rows · elapsed ms a second: parse 45.1, files 26.0, calc 343.6, sample 64.7, row 52.0, snapshot 418.6, all 953.5 · slowest publication 66 ms · peak seq 32 stages ms 3/2/22/4/5/30 (encode/write/swap 11/10/9) · states >=20/40/200 ms 24/3/0 · first held 7.17 ms (150 rows) · peak seq 82 stages ms 0/0/4/0/0/2 (encode/write/swap 1/1/1) scores/books/record 1.08/2.71/0.15 · continuing 22.82 ms (150 rows) · peak seq 178 stages ms 1/0/6/3/4/8 (encode/write/swap 3/3/2) scores/books/record 3.72/1.10/1.06 · wide 66.11 ms (150 rows) · peak seq 32 stages ms 3/2/22/4/5/30 (encode/write/swap 11/10/9) scores/books/record 17.57/2.55/0.35"
+        ]
+      },
+      "accepted": 232,
+      "gaps": 0,
+      "skipped": 0,
+      "failures": 0,
+      "legacyBooksClosed": 8,
+      "unchangedVsControl": true,
+      "worker": {
+        "firstMs": 32.6114,
+        "allMs": {
+          "n": 232,
+          "p50": 8.2241,
+          "p95": 24.3585,
+          "p99": 56.6608,
+          "max": 69.0209,
+          "maxIndex": 15
+        },
+        "warmMs": {
+          "n": 222,
+          "p50": 8.0843,
+          "p95": 23.0536,
+          "p99": 56.6608,
+          "max": 69.0209,
+          "maxIndex": 5
+        },
+        "holdingMs": {
+          "n": 90,
+          "p50": 6.2569,
+          "p95": 18.4733,
+          "p99": 23.6067,
+          "max": 23.6067,
+          "maxIndex": 48
+        }
+      },
+      "learning254": null,
+      "evidence": null
+    }
+  ]
+}

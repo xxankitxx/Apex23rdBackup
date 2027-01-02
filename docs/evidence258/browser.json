@@ -1,0 +1,897 @@
+[
+  {
+    "options": 8,
+    "source": "workspace",
+    "timing": {
+      "count": 40,
+      "nowCorrect": 40,
+      "sync": 40,
+      "firstFrame": 40,
+      "rollback": 0,
+      "headlineDomMs": [
+        1.6,
+        4,
+        15.7
+      ],
+      "frameMs": [
+        30.4,
+        76,
+        142.9
+      ],
+      "slow": [
+        [
+          16,
+          6123.29999999702,
+          142.90000000596046
+        ],
+        [
+          19,
+          6356.29999999702,
+          76
+        ],
+        [
+          24,
+          6648.9000000059605,
+          76
+        ],
+        [
+          28,
+          6893.79999999702,
+          53.5
+        ],
+        [
+          29,
+          6976.20000000298,
+          52.29999999701977
+        ],
+        [
+          37,
+          7435.100000008941,
+          64.19999998807907
+        ]
+      ],
+      "traces": [
+        {
+          "start": 2396.2999999970198,
+          "duration": 1610.300000011921,
+          "render": 610,
+          "scripts": [
+            [
+              "Response.json.then",
+              "",
+              "app.js",
+              9098,
+              14,
+              0
+            ],
+            [
+              "http://127.0.0.1:43826/static/commentary.js",
+              "",
+              "commentary.js",
+              0,
+              6,
+              0
+            ],
+            [
+              "TimerHandler:setInterval",
+              "checkStale",
+              "app.js",
+              30330,
+              25,
+              0
+            ],
+            [
+              "http://127.0.0.1:43826/static/session-panel.js",
+              "",
+              "session-panel.js",
+              0,
+              10,
+              0
+            ],
+            [
+              "http://127.0.0.1:43826/static/insights.js",
+              "",
+              "insights.js",
+              0,
+              19,
+              0
+            ],
+            [
+              "http://127.0.0.1:43826/static/live-card.js",
+              "",
+              "live-card.js",
+              0,
+              41,
+              0
+            ],
+            [
+              "#document.onDOMContentLoaded",
+              "start",
+              "panels.js",
+              89155,
+              21,
+              0
+            ],
+            [
+              "TimerHandler:setInterval",
+              "checkStale",
+              "app.js",
+              30330,
+              17,
+              0
+            ],
+            [
+              "#document.onapex:trade",
+              "",
+              "live-card.js",
+              101996,
+              21,
+              0
+            ],
+            [
+              "#document.onapex:view",
+              "",
+              "live-card.js",
+              101605,
+              6,
+              0
+            ],
+            [
+              "ResizeObserverCallback",
+              "",
+              "score-trail.js",
+              14257,
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 4097.29999999702,
+          "duration": 1251,
+          "render": 15,
+          "scripts": [
+            [
+              "TimerHandler:setInterval",
+              "checkStale",
+              "app.js",
+              30330,
+              6,
+              0
+            ],
+            [
+              "TimerHandler:setInterval",
+              "checkStale",
+              "app.js",
+              30330,
+              6,
+              0
+            ],
+            [
+              "TimerHandler:setInterval",
+              "take",
+              "live-card.js",
+              100843,
+              11,
+              0
+            ],
+            [
+              "TimerHandler:setInterval",
+              "checkStale",
+              "app.js",
+              30330,
+              14,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 5356.20000000298,
+          "duration": 84,
+          "render": 47,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              33,
+              0
+            ],
+            [
+              "FrameRequestCallback",
+              "",
+              "app.js",
+              18577,
+              12,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 5619,
+          "duration": 54.400000005960464,
+          "render": 19,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              35,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 6055.100000008941,
+          "duration": 52.79999999701977,
+          "render": 14,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              38,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 6118.100000008941,
+          "duration": 156.69999998807907,
+          "render": 15,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              5,
+              0
+            ],
+            [
+              "FrameRequestCallback",
+              "",
+              "app.js",
+              18577,
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 6356,
+          "duration": 86,
+          "render": 15,
+          "scripts": []
+        },
+        {
+          "start": 6450.100000008941,
+          "duration": 58.3999999910593,
+          "render": 20,
+          "scripts": [
+            [
+              "FrameRequestCallback",
+              "",
+              "app.js",
+              18577,
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 6648.70000000298,
+          "duration": 83.20000000298023,
+          "render": 11,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 6829.4000000059605,
+          "duration": 51.29999999701977,
+          "render": 21,
+          "scripts": [
+            [
+              "FrameRequestCallback",
+              "",
+              "app.js",
+              18577,
+              7,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 6893.4000000059605,
+          "duration": 68.09999999403954,
+          "render": 23,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              6,
+              0
+            ],
+            [
+              "FrameRequestCallback",
+              "",
+              "app.js",
+              18577,
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 6975.9000000059605,
+          "duration": 66.20000000298023,
+          "render": 22,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              5,
+              0
+            ],
+            [
+              "FrameRequestCallback",
+              "",
+              "app.js",
+              18577,
+              7,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 7293.79999999702,
+          "duration": 60.30000001192093,
+          "render": 12,
+          "scripts": [
+            [
+              "TimerHandler:setInterval",
+              "checkStale",
+              "app.js",
+              30330,
+              8,
+              0
+            ],
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              40,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 7368.29999999702,
+          "duration": 52.1000000089407,
+          "render": 25,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              11,
+              0
+            ],
+            [
+              "FrameRequestCallback",
+              "",
+              "app.js",
+              18577,
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 7434.9000000059605,
+          "duration": 79.29999999701977,
+          "render": 25,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              6,
+              0
+            ],
+            [
+              "FrameRequestCallback",
+              "",
+              "app.js",
+              18577,
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 7530.5,
+          "duration": 56,
+          "render": 18,
+          "scripts": [
+            [
+              "TimerHandler:setInterval",
+              "checkStale",
+              "app.js",
+              30330,
+              8,
+              0
+            ],
+            [
+              "FrameRequestCallback",
+              "",
+              "app.js",
+              18577,
+              7,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 7787.79999999702,
+          "duration": 102.90000000596046,
+          "render": 8,
+          "scripts": []
+        }
+      ]
+    },
+    "initial": {
+      "money": "+₹2,424",
+      "tile": "+₹2,424",
+      "basis": "IF SOLD · AFTER FEES",
+      "now": "₹105.00",
+      "mark": "Last price P&L +₹2,552 (+4.9%) before exit fee",
+      "tag": "2.8 s ago",
+      "detail": "Top bid ₹105.00 · 520 units · 10:10:02"
+    },
+    "depthOnly": [
+      "+₹3,072",
+      "+₹2,683"
+    ],
+    "mark": "Last price P&L +₹7,232 (+13.9%) before exit fee",
+    "hints": [
+      "held:12:3",
+      "held:12:-1",
+      "held:12:3"
+    ],
+    "health": "LIVE price updates in this tab · 50 · full bids 45 · dated bids 4 · price only 1 · maximum gateway sample to page update 16 ms · oldest live bid input 13 ms. Includes browser delivery and writing the number. Excludes screen refresh."
+  },
+  {
+    "options": 150,
+    "source": "workspace",
+    "timing": {
+      "count": 40,
+      "nowCorrect": 40,
+      "sync": 40,
+      "firstFrame": 40,
+      "rollback": 0,
+      "headlineDomMs": [
+        1.5,
+        5.2,
+        8.3
+      ],
+      "frameMs": [
+        23,
+        78.4,
+        96.5
+      ],
+      "slow": [
+        [
+          5,
+          3434,
+          78.40000000596046
+        ],
+        [
+          6,
+          3590.5,
+          60.29999999701977
+        ],
+        [
+          9,
+          3772.5999999940395,
+          66.30000001192093
+        ],
+        [
+          11,
+          3869.4000000059605,
+          90.79999999701977
+        ],
+        [
+          17,
+          4203.5999999940395,
+          63
+        ],
+        [
+          19,
+          4373.0999999940395,
+          51.1000000089407
+        ],
+        [
+          20,
+          4438.9000000059605,
+          96.5
+        ],
+        [
+          21,
+          4547.5,
+          64.5
+        ],
+        [
+          38,
+          5100.5999999940395,
+          51.30000001192093
+        ],
+        [
+          39,
+          5183.20000000298,
+          59.3999999910593
+        ]
+      ],
+      "traces": [
+        {
+          "start": 2388.7000000029802,
+          "duration": 679.8999999910593,
+          "render": 214,
+          "scripts": [
+            [
+              "#document.onapex:trade",
+              "",
+              "live-card.js",
+              101996,
+              14,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 3129.9000000059605,
+          "duration": 74.29999999701977,
+          "render": 5,
+          "scripts": []
+        },
+        {
+          "start": 3433.5999999940395,
+          "duration": 111.5,
+          "render": 41,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              70,
+              0
+            ],
+            [
+              "FrameRequestCallback",
+              "",
+              "app.js",
+              18577,
+              7,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 3560.0999999940395,
+          "duration": 119.30000001192093,
+          "render": 38,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "app.js",
+              72204,
+              29,
+              0
+            ],
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              31,
+              0
+            ],
+            [
+              "TimerHandler:setInterval",
+              "checkStale",
+              "app.js",
+              30330,
+              13,
+              0
+            ],
+            [
+              "FrameRequestCallback",
+              "",
+              "app.js",
+              18577,
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 3772.4000000059605,
+          "duration": 72.19999998807907,
+          "render": 9,
+          "scripts": []
+        },
+        {
+          "start": 3869,
+          "duration": 98.70000000298023,
+          "render": 11,
+          "scripts": []
+        },
+        {
+          "start": 4203.29999999702,
+          "duration": 78.20000000298023,
+          "render": 22,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              8,
+              0
+            ],
+            [
+              "FrameRequestCallback",
+              "",
+              "app.js",
+              18577,
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 4297.0999999940395,
+          "duration": 59,
+          "render": 21,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              16,
+              0
+            ],
+            [
+              "TimerHandler:setInterval",
+              "checkStale",
+              "app.js",
+              30330,
+              20,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 4372.5,
+          "duration": 58.79999999701977,
+          "render": 14,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              7,
+              0
+            ],
+            [
+              "FrameRequestCallback",
+              "",
+              "app.js",
+              18577,
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 4438.79999999702,
+          "duration": 104.20000000298023,
+          "render": 11,
+          "scripts": []
+        },
+        {
+          "start": 4547.4000000059605,
+          "duration": 67.69999998807907,
+          "render": 5,
+          "scripts": []
+        },
+        {
+          "start": 5091.70000000298,
+          "duration": 76.29999999701977,
+          "render": 24,
+          "scripts": [
+            [
+              "TimerHandler:setInterval",
+              "checkStale",
+              "app.js",
+              30330,
+              8,
+              0
+            ],
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              8,
+              0
+            ],
+            [
+              "FrameRequestCallback",
+              "",
+              "app.js",
+              18577,
+              7,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 5182.79999999702,
+          "duration": 80.1000000089407,
+          "render": 30,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              9,
+              0
+            ],
+            [
+              "FrameRequestCallback",
+              "",
+              "app.js",
+              18577,
+              9,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 5277.70000000298,
+          "duration": 82,
+          "render": 23,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              6,
+              0
+            ],
+            [
+              "TimerHandler:setInterval",
+              "checkStale",
+              "app.js",
+              30330,
+              18,
+              0
+            ],
+            [
+              "FrameRequestCallback",
+              "",
+              "app.js",
+              18577,
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 5378.5999999940395,
+          "duration": 305.5,
+          "render": 12,
+          "scripts": [
+            [
+              "TimerHandler:setTimeout",
+              "",
+              "",
+              -1,
+              7,
+              0
+            ],
+            [
+              "TimerHandler:setInterval",
+              "checkStale",
+              "app.js",
+              30330,
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 5689.9000000059605,
+          "duration": 218.59999999403954,
+          "render": 10,
+          "scripts": []
+        },
+        {
+          "start": 6224.5,
+          "duration": 59.900000005960464,
+          "render": 10,
+          "scripts": [
+            [
+              "FrameRequestCallback",
+              "",
+              "dashboard-health.js",
+              8144,
+              9,
+              0
+            ]
+          ]
+        },
+        {
+          "start": 6037.79999999702,
+          "duration": 149.40000000596046,
+          "render": 141,
+          "scripts": [
+            [
+              "FrameRequestCallback",
+              "",
+              "",
+              -1,
+              50,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "initial": {
+      "money": "+₹2,424",
+      "tile": "+₹2,424",
+      "basis": "IF SOLD · AFTER FEES",
+      "now": "₹105.00",
+      "mark": "Last price P&L +₹2,552 (+4.9%) before exit fee",
+      "tag": "1.0 s ago",
+      "detail": "Top bid ₹105.00 · 520 units · 10:10:01"
+    },
+    "depthOnly": [
+      "+₹3,072",
+      "+₹2,683"
+    ],
+    "mark": "Last price P&L +₹7,232 (+13.9%) before exit fee",
+    "hints": [
+      "held:12:3",
+      "held:12:-1",
+      "held:12:3"
+    ],
+    "health": "LIVE price updates in this tab · 50 · full bids 45 · dated bids 4 · price only 1 · maximum gateway sample to page update 9 ms · oldest live bid input 17 ms. Includes browser delivery and writing the number. Excludes screen refresh."
+  }
+]

@@ -1,5 +1,11 @@
 import pickle, numpy as np
-T={k:pickle.load(open(f"D:/ApexOptions/research/box1jan/{k}.pkl","rb")) for k in("older","recent")}
+from pathlib import Path
+from noise import stall, paired
+T={k:pickle.loads(Path(__file__).with_name(k+".pkl").read_bytes()) for k in("older","recent")}
+for v in T.values():
+    for d, _, q in v:
+        if any(not t.get("f") for t in q):
+            raise ValueError(f"Missing completed pre-entry bars on {d}. Study is incomplete.")
 for v in T.values():
     for d,x,q in v:
         pv=None; n=0
@@ -45,20 +51,16 @@ row('ended at the 30 min limit',lambda t:'TIME' in t['why'].upper());
 for k in pb: print('reasons',k,{w:s([t['ret'] for t in pb[k] if t['why'].split()[0]==w]) for w in {t['why'].split()[0] for t in pb[k]}})
 print('\nOPENING RANGE'); row('all',lambda t:1,orb)
 row('bought by 10:30',lambda t:t['f']['m']<75,orb); row('10:30-12',lambda t:75<=t['f']['m']<165,orb); row('after 12',lambda t:t['f']['m']>=165,orb)
-print('\nSELL A TRADE THAT DOES NOT MOVE (Pullback, each trade paired with its own exit)')
-def stall(t,T0,g,mode):
-    i=t['i']//60; k=i+T0
-    if k>=t['o']//60 or k>=375: return t['ret']
-    w=t['bar'][i+1:k+1]
-    if not np.isfinite(w[:,0]).any() or not np.isfinite(t['bar'][k,2]): return t['ret']
-    best=np.nanmax(w[:,0]); now=t['bar'][k,2]
-    hit = best<g if mode=='best' else now<g
-    return now-.51 if hit else t['ret']
+print('\nSTALL PRICE PROXY (Pullback, last complete bar by deadline, execution unverified)')
 for mode in('best','now'):
   for T0 in(5,10,15,20,25):
     for g in((0,3,5,8) if mode=='best' else (-5,0,3)):
         o=[]
         for k in pb:
-            a=np.array([t['ret'] for t in pb[k]]); b=np.array([stall(t,T0,g,mode) for t in pb[k]]); z=b-a; c=z!=0
-            o.append(f"cut {c.sum():3} change {z.mean():+5.2f} ±{1.96*z.std()/len(z)**.5:4.2f} lost {100*(b<=0).mean():3.0f}% avg {b.mean():+5.2f}")
+            a,b=paired([t['ret'] for t in pb[k]], [stall(t,T0,g,mode,.51 if k=='older' else .50) for t in pb[k]])
+            if not len(a):
+                o.append("no complete pairs")
+                continue
+            z=b-a; c=z!=0
+            o.append(f"cut {c.sum():3} change {z.mean():+5.2f} ±{1.96*z.std()/len(z)**.5:4.2f} lost {100*(b<=0).mean():3.0f}% avg {b.mean():+5.2f} unpaired {len(pb[k])-len(a)}")
         print(f"min {T0:2} {'best so far' if mode=='best' else 'price now'} < {g:+} %".ljust(34),' | '.join(o))

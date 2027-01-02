@@ -130,16 +130,20 @@
     }
     return { net:tag ? null : quote.net, tag };
   }
+  function lastPriceLine(t,live){
+    const mark=num(t?.netRs)?rs(t.netRs)+(num(t.netPct)?' ('+sg(+t.netPct.toFixed(1))+'%)':''):DASH;
+    return (live?'Last price P&L ':'Last known P&L ')+mark+' before exit fee';
+  }
   function saleDisplay(t, quote, M, priceLive) {
     const {net:sale,tag} = saleStatus(t,quote,priceLive);
     const full = quote?.of === t.units && quote?.full;
     const historical = sale == null && num(full?.net) && num(full.at);
     const value = historical ? full.net : sale;
-    const age = num(quote?.ageMs) ? span(quote.ageMs / 1000) + ' ago' : '';
+    const age = num(quote?.ageMs) && quote.ageMs>=0 ? (quote.ageMs<1000 ?
+      Math.round(quote.ageMs)+' ms' : (quote.ageMs/1000).toFixed(1)+' s')+' ago' : '';
     const at = full ? clock(full.at) : '';
     const basis = full?.basis === 'top' ? 'Top bid' : 'Bid sweep';
     const detail = full ? [basis, num(full.avg) ? rup(full.avg) : '', '·', unitsOf(t.units), '·', at].filter(Boolean).join(' ') : '';
-    const mark = num(t?.netRs) ? rs(t.netRs) + (num(t.netPct) ? ' (' + sg(+t.netPct.toFixed(1)) + '%)' : '') : DASH;
     // A best that never paid its costs (tradeBackRs null) is a loser, not a gain given back.
     const peak = num(t.tradeBackRs) && num(t.bestRs) && t.bestRs > 0 ? t.bestRs : null;
     const back = peak ? Math.max(0, t.tradeBackRs) : null;
@@ -153,7 +157,7 @@
         'Latest estimate for ' + unitsOf(t.units) + ' at observed bids, after both fees. A paper estimate, not a guaranteed fill.',
       a: historical ? tag + ' · ' + at + ' · no live estimate' : sale == null ? 'No current full-size estimate' :
         detail || (quote.est ? 'Estimated entry' : 'Paper estimate') + ' · ' + unitsOf(t.units),
-      b: (priceLive ? 'Last price P&L ' : 'Last known P&L ') + mark + ' before exit fee',
+      b: lastPriceLine(t,priceLive),
       peak: peak ? 'Peak before exit fee ' + rs(peak) : 'No positive peak recorded', lost:priceLive ? lost : 'Price paused',
       fraction: back == null ? null : Math.max(0, Math.min(1, 1 - back / peak)),
       rs: sale, cost: num(full?.fees) ? (historical ? 'Prior fees ' : 'Fees ') + rup(full.fees) +
@@ -216,11 +220,16 @@
       const e = +paisaUp(k.even);
       out.push(tile('even', 'BREAK-EVEN', '₹' + paisaUp(k.even), '', lines([k.est ? 'About' : '', 'after charges', now ? now >= e ? 'now ' + rup(now - e) + ' above' : 'now ' + rup(e - now) + ' below' : ''])));
     } else out.push(tile('even', 'BREAK-EVEN', NONE, '', 'Charges not known yet'));
-    const sold = num(cash?.rs) ? cash.rs : null, put = paid && num(t.units) && t.units > 0 ? paid * t.units : null;
-    out.push(cash?.historical ? tile('sold', 'LAST FULL BID', cash.text, '', cash.at + ' · past') :
-      sold != null ? tile('sold', 'IF SOLD NOW', rs(sold), put ? pc(100 * sold / put) : '', 'after all charges', cash.tone === 'even' ? '' : cash.tone) :
-      tile('sold', 'IF SOLD NOW', NONE, '', txt(cash?.tag) || 'No bid for the whole quantity'));
+    out.push(soldTile(t,cash));
     return out;
+  }
+  function soldTile(t,cash){
+    const put=t.paid>0&&t.units>0?t.paid*t.units:null,live=num(cash?.rs);
+    return {k:'sold',label:cash?.historical?'LAST FULL BID':'IF SOLD NOW',
+      text:cash?.historical?cash.text:live?rs(cash.rs):NONE,
+      tag:live&&put?pc(100*cash.rs/put):'',
+      sub:cash?.historical?cash.at+' · past':live?'after all charges':txt(cash?.tag)||'No bid for the whole quantity',
+      tone:live&&cash.tone!=='even'?cash.tone:''};
   }
   // Price position only. The last trade drives the option triggers. Bids belong to the sale estimate.
   function reach(t, live) {
@@ -740,12 +749,14 @@
         css(B.oddsBand,'left',(a.low ?? a.rate) + '%');
         css(B.oddsBand,'width',num(a.low) && num(a.high) ? (a.high-a.low) + '%' : '0%');
       }
-      const cash = m.cash;
+      drawBack(m.cash);
+      if (!matrix.hidden) explainMatrix(m);
+    }
+    function drawBack(cash) {
       put(B.estimate,cash?.a || ''); put(B.peak,cash?.peak || ''); put(B.surrendered,cash?.lost || '');
       tip(B.back, 'Peak and giveback use last traded prices before the exit fee. Green shows what remains of the peak gain. Amber shows the part given back.');
       data(B.back,'priced',num(cash?.fraction) ? 'yes' : 'no');
       css(B.retained,'width', Math.round((cash?.fraction ?? 0)*100)+'%');
-      if (!matrix.hidden) explainMatrix(m);
     }
     let selected = -1;
     function explain(i) {
@@ -807,11 +818,22 @@
       const xs = spread(r.marks, r.left, r.right, wide, ch);
       for (let i = 0; i < 2; i++) { const q = r.marks[i]; put(labels[i], q ? q.text : ''); tip(labels[i], q && q.k === 'PAID' ? m.paidTip || '' : ''); css(marks[i], 'visibility', q ? 'inherit' : 'hidden'); if (q) { css(marks[i], 'transform', `translateX(${q.at.toFixed(2)}%)`); css(labels[i], 'transform', `translateX(${xs[i]}px)`); data(marks[i], 'k', q.k); data(labels[i], 'k', q.k); } }
     }
+    function drawAmount(M) {
+      put(N.mlabel, M.label); tip(N.rs, M.tip || ''); put(N.mtag, M.tag); put(N.rs, M.text);
+      cls(N.rs, 'lc-rs t-' + M.tone + (M.hollow ? ' hollow' : ''));
+    }
+    function drawMark(t,sale) {
+      if (!sale) { put(N.mc,lastPriceLine(t,true)); return null; }
+      const cash=saleDisplay(t,sale,last?.money||{},true),tile=soldTile(t,cash);
+      drawAmount(cash);drawBack(cash);
+      put(N.mc,cash.b);put(N.md,cash.cost);
+      drawTile(price[price.length-1],tile,'');
+      return {cash,tile};
+    }
     function drawMarket(m) {
       last = m;
       const M = m.cash || m.money;
-      put(N.mlabel, M.label); tip(N.rs, M.tip || ''); put(N.mtag, M.tag); put(N.rs, M.text);
-      cls(N.rs, 'lc-rs t-' + M.tone + (M.hollow ? ' hollow' : ''));
+      drawAmount(M);
       put(N.ma, m.cash ? '' : M.a); cls(N.ma, 'lc-ma t-' + (M.aTone || ''));
       put(N.mb, m.cash ? '' : M.b); tip(N.mb, /▼/.test(M.b) ? 'This trade only: its best, and how much of that is gone.' : '');
       put(N.mc, m.cash ? M.b : M.c); put(N.md, m.cash ? M.cost : M.d || '');
@@ -845,7 +867,7 @@
       m.small.forEach((q, i) => { const [e, a, b, s] = smalls[i]; put(a, q.label); put(b, q.text); cls(b, q.long ? 'lc-two' : q.tone ? 't-' + q.tone : ''); put(s, q.more); tip(e, q.tip); });
       if (m.say !== said && (now - saidAt >= LIM.say || m.status !== draw.was)) { said = m.say; saidAt = now; draw.was = m.status; put(N.sr, m.say); }
     }
-    return { draw, drawQuote, drawMarket };
+    return { draw, drawQuote, drawMarket, drawMark };
   }
 
   // ---- what is remembered: the last score of this purchase, for a pause, a reload and the sale -------------------------
@@ -916,7 +938,8 @@
           t.floor!==p.t.floor || !num(t.now) || !num(t.ageMs) || t.ageMs>3000) return null;
       const now=clock1(), dt=now-p.now;
       if (dt<0 || dt>=.2 || p.until<=wall() || (p.age<=3 && p.age+dt>3)) return null;
-      const q=p.bid, bid=q && num(q.ageMs)?{...q,ageMs:q.ageMs+1000*dt}:q;
+      const q=p.bid, bid=root.ApexTrade?.currentSale?.(t.key) ??
+        (q && num(q.ageMs)?{...q,ageMs:q.ageMs+1000*dt}:q);
       const cash=saleDisplay(t,bid,p.m.money,true);
       // Preserve every premium extreme, even if the tab closes before the
       // next state. No score samples are created by a quote.
@@ -1012,7 +1035,8 @@
       m.brief = brief(m,t,comp,fresh,priceLive,mine && num(vAge) && vAge <= LIM.tag ? stop.rs : null);
       // A missing score frame is not a sale. Keep only a dated bid for
       // exactly this purchase while the independent view reconnects.
-      let bid = mine ? v.sale : null;
+      let bid = live && t?.key ? root.ApexTrade?.currentSale?.(t.key) : null;
+      bid ??= mine ? v.sale : null;
       if (!live || !t?.key || !num(t.fill) || lastBid?.key !== t.key ||
           lastBid?.qty !== t.units || lastBid?.paid !== t.paid || v && !mine) lastBid = null;
       if (bid?.full && bid.of===t?.units && t?.key && num(t.fill)) {
@@ -1044,8 +1068,9 @@
     return { step, prices, save() { trail?.save(); mem.save(); archive.save(); peakSave(); } };
   }
 
-  let paintQuote;
+  let paintQuote,paintMark;
   function quote(key, px, bid, ask, at) { paintQuote?.(key, px, bid, ask, at); }
+  function mark(t,sale,at) { return paintMark?.(t,sale,at); }
   function start() {
     const host = root.document.getElementById('liveCard'); if (!host || host._live) return;
     host._live = true;
@@ -1060,11 +1085,15 @@
       const q = ready; ready = null; drawn = null;
       // An age or insight refresh may start either before OR after the
       // packet, while ApexTrade still has the previous frame's snapshot.
-      // Only its NOW tile may lag behind. Retire this override as soon as
+      // The price and cash must agree. Retire this override as soon as
       // the model changes, including a pause or sale on the same contract.
       if (direct) {
         if (sameBoard(q, direct.key) && root.ApexTrade?.quotePending?.(direct.key, direct.at)) {
           q.m.board[1] = direct.tile; q.m.printAt = direct.title;
+          if(direct.mark){
+            q.m.cash=direct.mark.cash;
+            q.m.board[q.m.board.length-1]=direct.mark.tile;
+          }
         } else direct = null;
       }
       ui.draw(q.m, q.line, q.now);
@@ -1076,6 +1105,18 @@
       if (doc.hidden || !key || drawn?.key !== key) return;
       if (ready && !sameBoard(ready, key)) return;
       direct = ui.drawQuote(ready?.trade || drawn, px, bid, ask, at);
+    };
+    paintMark = (t,sale,at) => {
+      if(doc.hidden || !t.key || drawn?.key!==t.key || ready&&!sameBoard(ready,t.key))return;
+      const value=ui.drawMark(t,sale);
+      // A depth-only revision may have no newer last trade. Keep the same
+      // purchase's queued frame in sync even without a pending price tile.
+      if (value && ready) {
+        ready.m.cash = value.cash;
+        ready.m.board[ready.m.board.length-1] = value.tile;
+      }
+      if (value && direct?.key===t.key && (at===null || direct.at===at)) direct.mark=value;
+      return value?.cash || null;
     };
     // Taken in at every publication, also in a hidden tab, so the line has no hole. Drawn once a frame, only when seen.
     const take = (immediate = false, priceFrame = false, current = null, insight = null) => {
@@ -1107,6 +1148,6 @@
     root.setInterval(take, 1000);      // ages count on when nothing arrives
     take();
   }
-  root.ApexLiveCard = Object.freeze({ LIM, NINE, model, tradeRange, parts, rail, spread, board, reach, control, mount, start, quote });
+  root.ApexLiveCard = Object.freeze({ LIM, NINE, model, tradeRange, parts, rail, spread, board, reach, control, mount, start, quote, mark });
   if (root.document) { if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', start); else start(); }
 })(typeof window !== 'undefined' ? window : globalThis);

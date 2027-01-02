@@ -48,7 +48,7 @@ def test_missing_flagged_day_restores_exactly_and_does_not_launder(tmp_path,monk
 
 
 def test_two_round_semantics_survive_explanatory_field_only(tmp_path):
-    spec,ds=er.window("2027-01-25")
+    spec,ds=er.window("2027-02-01")  # first full 20-session comparison after Doc 252
     base=er.folder(tmp_path)
     rows={}
     for d in ds:
@@ -61,7 +61,7 @@ def test_two_round_semantics_survive_explanatory_field_only(tmp_path):
     path=base/"closed"/(ds[-1]+".json")
     prior["rows"][0]["tooltip"]="Explanation added later"
     er.write(path,prior)
-    spec2,ds2=er.window("2027-02-23")
+    spec2,ds2=er.window("2027-03-01")
     next_round=er.assess(spec2,ds2,{d:dict(row,day=d) for d,row in zip(ds2,rows.values())})
     ev._confirm(base,spec2,next_round)
     assert next_round["confirmed"]==["conductor_pp"]

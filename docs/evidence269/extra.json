@@ -1,0 +1,130 @@
+[
+ {
+  "name": "alt2Reverse",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "alt2Reverse",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "alt2Reverse",
+   "150@2@1r",
+   "150@2r"
+  ]
+ },
+ {
+  "name": "image2Reverse",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "image2Reverse",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "image2Reverse",
+   "150@2@1r",
+   "150@2r"
+  ]
+ },
+ {
+  "name": "alt4Reverse",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "alt4Reverse",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "alt4Reverse",
+   "150@4r",
+   "150@4@1r"
+  ]
+ },
+ {
+  "name": "image4Reverse",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "image4Reverse",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "image4Reverse",
+   "150@4r",
+   "150@4@1r"
+  ]
+ },
+ {
+  "name": "alt2Control",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "alt2Control",
+   "node",
+   "tests/twins269.cjs",
+   "$env:APEX_ORIG",
+   "alt2Control",
+   "150@2r",
+   "150@2@1r"
+  ]
+ },
+ {
+  "name": "image5Control",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "image5Control",
+   "node",
+   "tests/twins269.cjs",
+   "$env:APEX_ORIG",
+   "image5Control",
+   "150@5",
+   "150@5@1"
+  ]
+ },
+ {
+  "name": "imageSeq2Reverse",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "imageSeq2Reverse",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "imageSeq2Reverse",
+   "150@2@1r",
+   "150@2r"
+  ]
+ },
+ {
+  "name": "imageSeq5Reverse",
+  "command": [
+   "py",
+   "-3.13",
+   "-B",
+   "research/audits/host269.py",
+   "imageSeq5Reverse",
+   "node",
+   "tests/bench269.cjs",
+   "$env:APEX_ORIG",
+   "imageSeq5Reverse",
+   "150@5@1",
+   "150@5"
+  ]
+ }
+]

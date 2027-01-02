@@ -1,0 +1,82 @@
+{
+ "account": {
+  "name": "Account and depth calculations",
+  "started": 1798893499.0228982,
+  "ended": 1798893704.9586437,
+  "status": "done",
+  "detail": "No new trading blocker identified. Existing rounded-cash hold reproduced.",
+  "progress": "6 sources verified, 360 generated comparisons matched"
+ },
+ "flow": {
+  "name": "Pressure and seller computations",
+  "started": 1798893499.1779532,
+  "ended": 1798893987.7279885,
+  "status": "done",
+  "detail": "All estimates retained. Full routine entries 1,440 to 180. 4,860 temporary check arrays avoided.",
+  "progress": "3 reference passes, 1,458 cases and 1,440 views each"
+ },
+ "launch": {
+  "name": "Cold launch and CPU costs",
+  "started": 1798893499.7151742,
+  "ended": 1798894101.3563206,
+  "status": "done",
+  "detail": "Verified 7 control hashes and both launchers, compiled clock harness without starting workers.",
+  "progress": "69/69 malformed records rejected, 2 valid cases accepted"
+ },
+ "matrix": {
+  "name": "Independent release verification",
+  "started": 1798893500.237501,
+  "ended": 1798895170.596238,
+  "status": "done",
+  "detail": "Reported 5 Hz tail, run order, paced vector and CPU caveats",
+  "progress": "Verified original 16 isolated groups, 2,020 deliveries, CPU and hashes"
+ },
+ "research": {
+  "name": "Forecast and target projections",
+  "started": 1798893499.3962243,
+  "ended": 1798894105.3436415,
+  "status": "done",
+  "detail": "Scenarios 8588 to 4708 projection calls. Matched Doc 268 and passed generated regression tests.",
+  "progress": "240 scenario sets, 104 integrated samples, 1800 edge sets and eight guarded grids passed"
+ },
+ "runtime": {
+  "name": "Prepared runtime and memory",
+  "started": 1798893499.8790762,
+  "ended": 1798894179.692076,
+  "status": "done",
+  "detail": "Verified 24 Doc 268 memory pairs and 10 unchanged driver dependencies. No benchmark launched.",
+  "progress": "16 recovery assertions passed on in-memory fix. 21,734 payload bytes now retain 21,734 bytes."
+ },
+ "stock": {
+  "name": "Stock aggregation and price evidence",
+  "started": 1798893499.5541215,
+  "ended": 1798893922.4643419,
+  "status": "done",
+  "detail": "Generated evidence only \u2022 8,848,760 ordered bytes each run",
+  "progress": "2/2 final runs matched 562 stock reads \u2022 halved paired scale lookups \u2022 eliminated second points map"
+ },
+ "tail": {
+  "name": "5 Hz matched tail audit",
+  "started": 1798893498.6934876,
+  "ended": 1798893739.4778032,
+  "status": "done",
+  "detail": "Reported repeated write tails, order effects, host samples and GC correlations",
+  "progress": "Checked 2,664 sequential 2 Hz pairs twice across six trials"
+ },
+ "transport": {
+  "name": "Delivery, draining and recovery",
+  "started": 1798893500.0550535,
+  "ended": 1798894369.204395,
+  "status": "done",
+  "detail": "Reported UI timing boundaries, unchanged-row behavior, quote validity and exact cash-rounding case.",
+  "progress": "Reviewed three transport paths and Docs 251\u2013257"
+ },
+ "wire": {
+  "name": "Snapshot allocation and encoding",
+  "started": 1798893498.8478882,
+  "ended": 1798893859.5949566,
+  "status": "done",
+  "detail": "No correctness blocker found. Mixed 2 Hz and 5 Hz writing tails reported.",
+  "progress": "Verified both patch hunks, 9 paired groups and cache recovery evidence"
+ }
+}

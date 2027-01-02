@@ -1,0 +1,124 @@
+[
+  {
+    "build": "before",
+    "sent": 211,
+    "accepted": 211,
+    "health": {
+      "failures": 0,
+      "detailFailures": 0,
+      "snapshotFailures": 0,
+      "skipped": 0,
+      "gaps": 0,
+      "ageRejected": 0,
+      "reordered": 0,
+      "seqResets": 0,
+      "inputRejected": 0,
+      "restoreFailures": 0,
+      "buildChanges": 0,
+      "detailLogged": false,
+      "lagValid": true,
+      "starts": 1,
+      "capped": false,
+      "bytes": 223969,
+      "sequence": 422
+    },
+    "streams": 8,
+    "pressure": 211,
+    "peakPublisherLatenessMs": 127,
+    "journalRows": 29,
+    "fills": [
+      [
+        "A0",
+        1,
+        975
+      ],
+      [
+        "B",
+        1,
+        975
+      ],
+      [
+        "C",
+        1,
+        975
+      ],
+      [
+        "D",
+        1,
+        975
+      ],
+      [
+        "apex_edge_base",
+        1,
+        975
+      ],
+      [
+        "apex_edge_test",
+        1,
+        975
+      ]
+    ],
+    "summary": "work over 45 s: 422 publications, 44 rows · elapsed ms a second: parse 8.1, files 1.2, calc 39.7, sample 4.7, row 1.4, snapshot 9.0, all 64.4 · whole process CPU 88 ms · slowest publication 222 ms · peak seq 252 stages ms 10/4/57/39/18/93 (encode/write/swap 60/21/13) · states >=20/40/200 ms 25/15/1 · heap 18 MB of 71 MB · first held 19.77 ms (150 rows) · peak seq 148 stages ms 1/0/14/2/1/2 (encode/write/swap 1/1/1) scores/books/record 4.78/7.76/1.34 · continuing 221.55 ms (150 rows) · peak seq 252 stages ms 10/4/57/39/18/93 (encode/write/swap 60/21/13) scores/books/record 24.99/27.73/0.33 · wide 221.55 ms (150 rows) · peak seq 252 stages ms 10/4/57/39/18/93 (encode/write/swap 60/21/13) scores/books/record 24.99/27.73/0.33"
+  },
+  {
+    "build": "after",
+    "sent": 211,
+    "accepted": 211,
+    "health": {
+      "failures": 0,
+      "detailFailures": 0,
+      "snapshotFailures": 0,
+      "skipped": 0,
+      "gaps": 0,
+      "ageRejected": 0,
+      "reordered": 0,
+      "seqResets": 0,
+      "inputRejected": 0,
+      "restoreFailures": 0,
+      "buildChanges": 0,
+      "detailLogged": false,
+      "lagValid": true,
+      "starts": 1,
+      "capped": false,
+      "bytes": 223957,
+      "sequence": 422
+    },
+    "streams": 8,
+    "pressure": 211,
+    "peakPublisherLatenessMs": 99,
+    "journalRows": 29,
+    "fills": [
+      [
+        "A0",
+        1,
+        975
+      ],
+      [
+        "B",
+        1,
+        975
+      ],
+      [
+        "C",
+        1,
+        975
+      ],
+      [
+        "D",
+        1,
+        975
+      ],
+      [
+        "apex_edge_base",
+        1,
+        975
+      ],
+      [
+        "apex_edge_test",
+        1,
+        975
+      ]
+    ],
+    "summary": "work over 44 s: 422 publications, 44 rows · elapsed ms a second: parse 4.3, files 0.8, calc 21.4, sample 3.0, row 0.9, snapshot 4.7, all 35.3 · whole process CPU 60 ms · slowest publication 121 ms · peak seq 2 stages ms 1/11/85/13/4/8 (encode/write/swap 6/1/2) · GC overlap 1.2 ms · after first 78.3 ms · peak seq 292 stages ms 3/3/28/15/8/21 (encode/write/swap 9/8/5) · states >=20/40/200 ms 10/4/0 · heap 24 MB of 94 MB · first held 19.25 ms (150 rows) · peak seq 148 stages ms 0/0/12/3/1/3 (encode/write/swap 1/1/1) scores/books/record 3.36/7.84/0.95 (books include learning 1.58 ms) pack/serialize 0.02/1.10 · continuing 78.34 ms (150 rows) · peak seq 292 stages ms 3/3/28/15/8/21 (encode/write/swap 9/8/5) scores/books/record 20.52/4.32/1.85 (books include learning 2.72 ms) pack/serialize 0.09/8.45 · wide 121.37 ms (150 rows) · peak seq 2 stages ms 1/11/85/13/4/8 (encode/write/swap 6/1/2) · GC overlap 1.2 ms scores/books/record 54.01/29.60/0.62 (books include learning 4.49 ms) pack/serialize 0.13/5.39"
+  }
+]

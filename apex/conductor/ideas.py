@@ -57,12 +57,12 @@ LEDGER = [
     dict(id="L-expiry-room", day="2027-01-01", who="Claude", status="lead",
          where="counted nightly in data/learning/leads_1jan.md, from 4 Jan 2027",
          idea="Pullback on expiry day: sell at -20 % / +40 % in place of -10 % / +20 %",
-         result="Older minute bars 118 lost for 128 of 197, gain not proven; worse on the recorded prices of 22 and 29 Dec, 7 lost for 5 of 9",
+         result="Older minute-bar estimates show 118 losses versus 128 in 197 trades. The nine-trade comparison lacks a saved price audit.",
          measure="Judged once at 30 trades: fewer losers, a better average, and still better without the trade it helped most."),
     dict(id="L-orb-vix", day="2027-01-01", who="Claude", status="lead",
          where="counted nightly in data/learning/leads_1jan.md, from 4 Jan 2027",
          idea="Opening range loses more often when India VIX is above 14.82",
-         result="Lost 63 % and 61 % in the two older years against 52 % and 54 % when it was low; not seen in the live weeks",
+         result="High VIX lost 63% and 61% in two older samples. Low VIX depended on the cutoff. The recent sample had no low-VIX comparison.",
          measure="Judged once at 30 such trades: 60 % or more lost, average below zero, also without the worst one."),
 
     # --- waiting, tied to a figure measured every night ----------------------------------------------------------------

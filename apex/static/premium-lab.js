@@ -5,11 +5,15 @@
   const num=Number.isFinite,pos=n=>num(n)&&n>0,round=n=>Math.round(n*100)/100;
   const fresh=(age,max=3)=>num(age)&&age>=0&&age<=max;
   const side=p=>p.rr==='CE'?1:-1, key=p=>p.strike+'|'+p.rr;
-  const median=a=>{const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m]+b[m-1])/2;};
+  const midpoint=b=>{const m=b.length>>1;return b.length%2?b[m]:(b[m]+b[m-1])/2;};
+  const ascending=(x,y)=>x-y;
+  const validCutoff=value=>typeof value==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+  const peerKeys=['BANKNIFTY|FUT','BANKNIFTY|SPOT','FINNIFTY|SPOT'];
   const modes=['expansion','continuation','protection'];
   function until(s){
-    for(const value of [s.conductor?.buys_until,s.voice?.buys_until])
-      if(typeof value==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value))return value;
+    const first=s.conductor?.buys_until,second=s.voice?.buys_until;
+    if(validCutoff(first))return first;
+    if(validCutoff(second))return second;
     return s.champion==='conductor'&&s.conductor?.policy==='pair'?'14:45':null;
   }
   function context(s){
@@ -36,24 +40,30 @@
       num(h.delta)&&side(p)*h.delta>0&&Math.abs(h.delta)<=1&&num(h.gamma)&&h.gamma>=0&&
       num(h.theta)&&h.theta<=0&&pos(h.bid)&&num(h.ask)&&h.ask>=h.bid?h:null;
   }
-  function sample(s,heroes){
+  function sample(s,heroes,replacement){
     const t=s.published_s, a=root.ApexLevels?.source?.(s)?.a;
     const markets=a?.day===s.now.slice(0,10)&&a.expiry===s.w0&&a.generation===s.reconnects&&
       pos(a.made)&&fresh(t-a.made,3.5)?a.context?.markets:null;
     const peers={};
-    for(const k of ['BANKNIFTY|FUT','BANKNIFTY|SPOT','FINNIFTY|SPOT']){
+    let hasPeer=false,hasIV=false;
+    for(const k of peerKeys){
       const v=markets?.[k];
-      if(pos(v?.[0])&&pos(v[1])&&v[1]<=a.made&&fresh(t-v[1],5))peers[k]=v[0];
+      if(pos(v?.[0])&&pos(v[1])&&v[1]<=a.made&&fresh(t-v[1],5)){peers[k]=v[0];hasPeer=true;}
     }
+    // A second sample can only replace the first when complete. Without
+    // peers it cannot qualify, regardless of the option rows.
+    if(replacement&&!hasPeer)return null;
     const iv={};
     // Use the same identity and duplicate checks as the execution ladder.
     // A mismatched expiry or duplicate token must not enter subsequent IV blocks.
-    if(fresh(s.greek_age_s,2))for(const h of heroes.values()){
+    const frame=root.observerInputs;
+    const band=frame?.state===s&&frame.heroes===heroes&&frame.heroActive;
+    if(fresh(s.greek_age_s,2))for(const h of (band||heroes).values()){
       if(!h||!fresh(h.age_s)||!pos(h.iv))continue;
-      iv[key(h)]=h.iv;
+      iv[key(h)]=h.iv;hasIV=true;
     }
     return {t,f:s.fut_ltp,hi:s.fut_ltp,lo:s.fut_ltp,peers,iv,
-      incomplete:!Object.keys(peers).length||!Object.keys(iv).length};
+      incomplete:!hasPeer||!hasIV};
   }
   function evidence(frame,s,p){
     const a=[frame?.current,frame?.other,frame?.candidates?.get?.(p.key)]
@@ -71,7 +81,7 @@
     const quotes=new Map(), checks=new Map();
     let heroRows,observation,publication;
     const heroes=s=>heroRows??=root.ApexFlows.heroRows(s);
-    const current=s=>observation??=sample(s,heroes(s));
+    const current=(s,replacement=false)=>observation??=sample(s,heroes(s),replacement);
     function quote(s,p,after,cash){
       const id=[p.key,p.qty,after,cash].join('/');
       if(!quotes.has(id))quotes.set(id,api.shadowQuote(s,p,after,cash));
@@ -140,7 +150,8 @@
         end=start;
       }
       if(moves.length<4)return {...entry,why:'Need four same-contract price and IV changes'};
-      const center=median(moves.map(z=>z[0])), cap=median(moves.map(z=>Math.abs(z[0])));
+      // Sort only fresh projection arrays. The paired price/IV moves stay ordered.
+      const center=midpoint(moves.map(z=>z[0]).sort(ascending)), cap=midpoint(moves.map(z=>Math.abs(z[0])).sort(ascending));
       const drift=d*Math.min(cap,Math.max(0,d*(s.fut_ltp-a.f)),Math.max(0,d*(s.fut_ltp-b60.f)/2));
       // Stress a minute with one capped 30s impulse plus sqrt(2) innovations.
       // This is a scenario range. No probability or fitted confidence is implied.
@@ -148,9 +159,9 @@
         const px=Math.max(0,b.price+api.move(h,dx,1,Math.max(-h.iv,iv)));
         return (px-q.price)*q.qty-entry.buyFee-api.fees(q.qty,px*q.qty,false,s.slice_limit);
       };
-      const pnl=moves.map(([df,iv])=>value(drift+Math.SQRT2*(df-center),Math.SQRT2*iv)).sort((a,b)=>a-b);
+      const pnl=moves.map(([df,iv])=>value(drift+Math.SQRT2*(df-center),Math.SQRT2*iv)).sort(ascending);
       if(!pnl.every(num))return {...entry,why:'Invalid premium estimate'};
-      const mid=round(median(pnl)), neutral=round(value(drift,0));
+      const mid=round(midpoint(pnl)), neutral=round(value(drift,0));
       const range={...entry,bid:b.price,blocks:moves.length,drift:round(drift),low:round(pnl[0]),mid,
         high:round(pnl.at(-1)),stableIV:neutral,delta:h.delta,gamma:h.gamma,theta:h.theta,vega:h.vega,iv:h.iv};
       return {...range,why:mid<=0?'Median scenario fails costs':neutral<=0?'Requires IV expansion to cover costs':''};
@@ -182,16 +193,17 @@
       publication=s;
       const t=s.published_s;
       if(!x||t<=x.at||x.disabled||x.ended)return;
-      const gen=[s.w0,s.reconnects,s.blackout?.gaps_today].join('/');
+      const gen=`${s.w0??''}/${s.reconnects??''}/${s.blackout?.gaps_today??''}`;
       const ok=!terminal&&healthy(s);
       const good=ok&&usable(s)&&(gen!==stream||!x.lastStamp||s.fut_trade_stamp_s>=x.lastStamp);
       const gap=x.at&&(t-x.at>4.5||stream!==gen||healthyBefore!==ok||lastGood&&t-lastGood>4.5);
       frame=f;op=null;x.at=t;x.seen++;stream=gen;active=good;healthyBefore=ok;
       const live=context(s),state=terminal?'closed':live.state;
+      const signature=live.books.map(b=>b.state).join('/');
       if(!minute||gap||minute.state!==state||minute.minute!==Math.floor(t/60)||
-          minute.last.refusals!==live.refusals||minute.signature!==live.books.map(b=>b.state).join('/')){
+          minute.last.refusals!==live.refusals||minute.signature!==signature){
         flush();minute={minute:Math.floor(t/60),state,first:t,count:0,valid:0,ready:0,gapBefore:!!gap,
-          signature:live.books.map(b=>b.state).join('/')};
+          signature};
       }
       minute.count++;minute.last=live;minute.lastAt=t;x.live=live;
       if(!ok||gap){
@@ -219,8 +231,8 @@
         // Only replace it with a complete, coherent sample at the later
         // publication time. Keep all actual highs/lows, never backdate IV.
         if(prev.incomplete){
-          const next=current(s);
-          if(!next.incomplete){
+          const next=current(s,true);
+          if(next&&!next.incomplete){
             next.hi=prev.hi;next.lo=prev.lo;history[history.length-1]=next;
           }
         }
