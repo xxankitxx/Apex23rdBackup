@@ -152,14 +152,15 @@ def test_menu_pass_confirmation_rotation_and_no_auto_change():
     for order in lab._ORDERS.values():
         assert len(order)==len(lab.MENU) and set(order)==set(lab.MENU)
     source=dict(valid=True,missed=0,lost=0,runners=1,net=0,drawdown=0)
-    ds=[dict(branches=dict(srPaper=dict(mode="protect",base=source,test=dict(source,net=20))))]*8
-    future,rows=lab._book_choices(ds,{},True,state=state,through="one")
+    ds=[dict(day=d,branches=dict(srPaper=dict(mode="protect",base=source,test=dict(source,net=20)))) for d in dates(8)]
+    future,rows=lab._book_choices(ds,{},True,state=state,through=dates(20)[-1])
     assert state["srPaper"]["phase"]=="confirm" and future["srPaper"]=="protect"
     assert future["spot_orb45"]=="premium"
-    future,rows=lab._book_choices(ds,future,True,state=state,through="two")
-    assert state["srPaper"]["phase"]=="review" and state["srPaper"]["first"]=="one"
-    future,_=lab._book_choices([],future,True,state=state,through="three")
-    assert state["srPaper"]["phase"]=="review" and state["srPaper"]["through"]=="two"
+    follow=[dict(r,day=d) for r,d in zip(ds,dates(40)[20:])]
+    future,rows=lab._book_choices(follow,future,True,state=state,through=dates(40)[-1])
+    assert state["srPaper"]["phase"]=="review" and state["srPaper"]["first"]==dates(20)[-1]
+    future,_=lab._book_choices([],future,True,state=state,through=dates(60)[-1])
+    assert state["srPaper"]["phase"]=="review" and state["srPaper"]["through"]==dates(40)[-1]
     assert all("deploy" not in r for r in rows)
     assert lab._passes("structure",dict(stocks=20,structure=2))
     assert lab._passes("premium",dict(aggression=1,bid=99,ask=100))

@@ -151,18 +151,64 @@
     const refuse=why=>increment(coverage.refusals,why);
     const invalid=why=>{coverage.failures++;refuse(why);};
     const refusedNews=why=>increment(coverage.external.refused,why);
+    function addBranch(book){
+      if(!sources.includes(book)||branches.has(book))throw Error('Unexpected research book');
+      const test=plan.variants[book]??'protect';
+      const variants={};
+      for(const v of ['base','test'])variants[book+'_'+v]={entries:true,includePair:false,
+        adaptive:v==='test'&&test==='protect',accept:d=>v==='base'||test==='protect'||
+          test==='confirm'&&d.features.flow>0&&d.features.stocks>0||
+          test==='structure'&&d.features.structure>0&&d.features.stocks>0||
+          test==='anchor'&&d.features.confirmed===true&&d.features.flow>0||
+          test==='premium'&&d.features.aggression>0&&d.features.bid>=.99*d.features.ask};
+      const suite=root.ApexAccounts254.create(settings,plan,{variants});
+      branches.set(book,{suite,stats:Object.values(suite.x.books),busy:false});
+    }
+    // Attached only to the last receipt of an existing append. A partial
+    // path cannot become a return. Leave completed horizons untouched.
+    let recovery=null;
+    function checkpoint(){
+      return {first,previous,seq,n,breaks,pulse,counted,coverage,last:[...last],seen:[...seen],
+        refusals:[...lastStudy].filter(([,t])=>previous-t<180),
+        pending:probes.filter(u=>!u.far).map(u=>u.d.id),extended,
+        main:suite.checkpoint(),branches:[...branches].map(([k,b])=>[k,b.suite.checkpoint()])};
+    }
+    function restore(saved,through){
+      if(first||saved.main.x.day!==day||saved.main.x.at!==saved.previous||through<saved.previous)
+        throw Error('Invalid research recovery point');
+      ({first,seq,n,breaks,pulse,counted}=saved);
+      Object.assign(coverage,saved.coverage);
+      previous=through;
+      for(const id of saved.seen)seen.add(id);
+      for(const pair of saved.last)last.set(...pair);
+      for(const pair of saved.refusals)lastStudy.set(...pair);
+      recovery=saved;
+    }
     function step(s,f,{terminal=false,sequenceBreak=false,heroes,events=[],external=[],unavailable=false}={}){
       const rows=[],t=s.published_s,hh=s.now.slice(11,16);
       const emit=(kind,x)=>rows.push({...x,kind});
       const read=()=>heroes??=root.ApexFlows.heroRows(s);
       const generation=s.reconnects+'/'+s.blackout?.gaps_today+'/'+s.w0;
+      if(recovery&&t<=previous)return rows;
       const changed=!!previous&&stream!==generation;
-      const gap=!terminal&&!!previous&&(sequenceBreak||t-previous>4.5||changed);
+      const gap=!!recovery||!terminal&&!!previous&&(sequenceBreak||t-previous>4.5||changed);
       if(!first){
         first=t;
         emit('start',{method,build,settings,plan,prior:progress?.day??null,close:s.fo_close||'15:45'});
       }
-      if(gap){breaks++;emit('break',{previous,why:changed?'generation':sequenceBreak?'sequence':'elapsed'});}
+      if(recovery){
+        breaks++;
+        const unknown=suite.restore(recovery.main,t);
+        for(const [book,state] of recovery.branches){
+          addBranch(book);
+          unknown.push(...branches.get(book).suite.restore(state,t));
+        }
+        emit('resumed',{previous,checkpoint:recovery.previous,seconds:t-previous,
+          unknown:recovery.pending.length,unknownAccounts:unknown.length,unfinishedHorizons:recovery.extended});
+        for(const id of recovery.pending)emit('path',{id,reason:'interrupted',outcome:'unknown',marks:[]});
+        rows.push(...unknown);
+        recovery=null;
+      }else if(gap){breaks++;emit('break',{previous,why:changed?'generation':sequenceBreak?'sequence':'elapsed'});}
       if(!previous&&sequenceBreak)refuse('initialSequence');
       if(unavailable)coverage.missingBook++;
       const active=!terminal&&s.mode==='live'&&s.phase==='CTS'&&s.feed==='LIVE'&&!s.blackout?.on&&
@@ -457,7 +503,7 @@
           const tags=z.tags.sort((a,b)=>lower(b)-lower(a));
           const d=proposal('idle',tags[0],h,h,tags,z.view.x);
           d.baseline=z.view.b;
-          if(t-(last.get(d.key)??-Infinity)<180){decline(z,'cooldown');continue;}
+          if(t-(last.get(d.expiry+'/'+d.rr)??-Infinity)<180){decline(z,'cooldown');continue;}
           candidates.push({z,d,spread:(h.ask-h.bid)/h.ask,distance:validSpot?Math.abs(h.strike-s.spot):0});
         }
         candidates.sort((a,b)=>(b.d.forecast?.lower??0)-(a.d.forecast?.lower??0)||
@@ -482,7 +528,7 @@
             decline(z,blocked);
             if(!emitRefusal)continue;
           }else{
-            d.eligible=true;last.set(d.key,t);coverage.external.accepted+=z.news;
+            d.eligible=true;last.set(d.expiry+'/'+d.rr,t);coverage.external.accepted+=z.news;
           }
           d.conflict=conflict;
           if(d.eligible)(idle??=[]).push(d);
@@ -491,19 +537,7 @@
       }
       const main=suite.step(s,f,{signals:idle,terminal,sequenceBreak:gap,heroes,decision});
       rows.push(...main.rows);
-      if(branchSignals)for(const book of branchSignals.keys())if(!branches.has(book)){
-        const test=plan.variants[book]??'protect';
-        const variants={};
-        for(const v of ['base','test'])variants[book+'_'+v]={entries:true,includePair:false,
-          adaptive:v==='test'&&test==='protect',accept:d=>v==='base'||test==='protect'||
-            test==='confirm'&&d.features.flow>0&&d.features.stocks>0||
-            test==='structure'&&d.features.structure>0&&d.features.stocks>0||
-            test==='anchor'&&d.features.confirmed===true&&d.features.flow>0||
-            test==='premium'&&d.features.aggression>0&&d.features.bid>=.99*d.features.ask};
-        const suite=root.ApexAccounts254.create(settings,plan,{variants});
-        // Accounts update these same stats objects throughout the branch.
-        branches.set(book,{suite,stats:Object.values(suite.x.books),busy:false});
-      }
+      if(branchSignals)for(const book of branchSignals.keys())if(!branches.has(book))addBranch(book);
       const results=terminal?{}:null;
       for(const [book,b] of branches){
         const signals=branchSignals?.get(book);
@@ -515,7 +549,7 @@
       if(terminal)emit('finish',{accounts:main.x,branches:results,breaks,first,publications:n,coverage});
       return rows;
     }
-    return {step};
+    return {step,checkpoint,restore};
   }
   root.ApexLearning254=Object.freeze({create,patterns,choose,policy,regime});
 })(window);

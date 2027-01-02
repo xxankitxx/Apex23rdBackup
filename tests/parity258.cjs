@@ -15,17 +15,20 @@ const money=v=>Math.round((v+Number.EPSILON)*100)/100;
 
 // Recompute each permitted differing identity from source. Reject unknown versions.
 function versions(dir){
-  function hash(names,seed='',prefix=''){
+  function hash(names,seed='',prefix='',suffix=''){
     const h=sha().update(seed);
     for(const k of names){
       const body=fs.readFileSync(path.join(dir,'apex','static',prefix+k+'.js'),'utf8');
       h.update(k+'\0'+body.replace(/\r\n/g,'\n')+'\0');
     }
-    return h.digest('hex');
+    return h.update(suffix).digest('hex');
   }
   const scoreBuild=hash(['levels','stocks','flows','model','research'],'','insight-').slice(0,24);
   const study=hash(['entry253','exit253','studies253'],scoreBuild).slice(0,24);
-  const lab=hash(['accounts254','learning254','sr-paper','sr-level-books','premium-lab','discovery234','forward234','execution234'],study);
+  const worker=fs.readFileSync(path.join(dir,'apex/session_evidence.cjs'),'utf8');
+  const suffix=dir===root||worker.includes("digest.update('session_evidence.cjs")
+    ?'session_evidence.cjs\0'+worker.replace(/\r\n/g,'\n')+'\0':'';
+  const lab=hash(['accounts254','learning254','sr-paper','sr-level-books','premium-lab','discovery234','forward234','execution234'],study,'',suffix);
   return {scoreBuild,study,lab};
 }
 function generated(width,rr,gap){

@@ -13,16 +13,21 @@ def previous(key):
     return json.loads((FROZEN/(key+'.json')).read_bytes())
 
 
-def method(root):
-    def stamp(names, prefix='', seed=''):
+def method(root, *, legacy=False):
+    """Current identity by default. Only pre-273 receipts omit the worker."""
+    def stamp(names, prefix='', seed='', worker=False):
         text=seed
         for key in names.split():
-            text+=key+'\0'+(root/'apex/static'/(prefix+key+'.js')).read_text(encoding='utf8')+'\0'
+            raw=(root/'apex/static'/(prefix+key+'.js')).read_bytes()
+            text+=key+'\0'+raw.decode('utf8').replace('\r\n','\n')+'\0'
+        if worker:
+            raw=(root/'apex/session_evidence.cjs').read_bytes()
+            text+='session_evidence.cjs\0'+raw.decode('utf8').replace('\r\n','\n')+'\0'
         return hashlib.sha256(text.encode()).hexdigest()
     score=stamp('levels stocks flows model research','insight-')
     studies=stamp('entry253 exit253 studies253',seed=score[:24])
     return stamp('accounts254 learning254 sr-paper sr-level-books premium-lab discovery234 forward234 execution234',
-                 seed=studies[:24])
+                 seed=studies[:24],worker=not legacy)
 
 
 def observations(run):
@@ -144,7 +149,7 @@ def verify(load,host):
     for k in items:
         assert timings[k]['status']=='done'
     methods=load('concurrent')['runs'][0]['methods']
-    assert methods[1]==method(ROOT)
+    assert methods[1]==method(ROOT,legacy=True)
     for name in ['concurrent','swap','sustained','normal','opposite','exit8','loadA','loadB','rich','packed','packedflat','same']:
         for run in load(name)['runs']:
             observations(run)

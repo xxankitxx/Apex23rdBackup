@@ -430,6 +430,12 @@ def _estimated(row):
                 or trades and (row.get("touch_legs") is None or row.get("full_depth_trades") != trades))
 
 
+def _account_issue(item):
+    if not item.get("valid") or item.get("net_rs") is None or item.get("coverage_issues"):
+        return ", ".join(item.get("reasons") or item.get("coverage_issues") or ["Missing or incomplete journal"])
+    return None
+
+
 def assess(spec, dates, records):
     """Apply the original six screens on valid matched days. Partial data cannot qualify."""
     live = spec["live"]
@@ -453,23 +459,29 @@ def assess(spec, dates, records):
         if defects:
             problems[live].append(d + " · " + ", ".join(defects))
             continue
-        if mark and rec.get("rebaseline") and baseline not in (None, mark):
+        # A verified rule mark still reveals later drift, even if that day's
+        # lead is unusable. It cannot set or move the baseline on its own.
+        problem = _account_issue(accounts.get(live) or {})
+        if problem is not None:
+            defects.append(problem)
+        elif rec.get("rebaseline") and baseline not in (None, mark):
             baseline = mark
             moved.append(d + " · " + str(rec["rebaseline"]))
-        if mark and baseline is None:
+        elif baseline is None:
             baseline = mark
-        if mark and mark != baseline:
+        if baseline is not None and mark != baseline:
             drift.append(d)
             defects.append("Trading rules differ from the round's start")
         if defects:
             problems[live].append(d + " · " + ", ".join(defects))
             continue
-        for a in participants:
+        slim[live][d] = accounts[live]
+        for a in spec["challengers"]:
             item = accounts.get(a) or {}
-            if not item.get("valid") or item.get("net_rs") is None or item.get("coverage_issues"):
-                why = ", ".join(item.get("reasons") or item.get("coverage_issues") or ["Missing or incomplete journal"])
+            why = _account_issue(item)
+            if why is not None:
                 problems[a].append(d + " · " + why)
-            elif a == live or d in slim[live]:
+            else:
                 slim[a][d] = item
 
     result = rounds.standing(spec, slim, dates[-1] if dates else spec["from"])

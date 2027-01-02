@@ -177,10 +177,17 @@ def summarize(events, frozen):
             lo = [r["original"] for r in good if r["vix"] <= VIX_CUT]
             n = len(hi)
             parts = vix(hi, lo)
-        if n == N and not unknown.get("unclassified VIX"):
+        # Cohort membership is fixed by qualifying signals, not by successful
+        # pricing. Missing comparator prices below VIX_CUT do not consume any
+        # of the 30 high-VIX slots.
+        if count[k] == N or k in frozen:
             frozen.setdefault(k, sample)
-        elif n == N:
-            parts[-1] = "   NOT SETTLED YET: first 30 cannot be identified"
+            if unknown.get("unclassified VIX") or n < N:
+                verdict = ("INCONCLUSIVE: first 30 cannot be identified" if unknown.get("unclassified VIX")
+                           else f"INCONCLUSIVE: cohort full, {N - n} missing")
+                if n:
+                    parts.pop()  # Replace a provisional or priced-only verdict.
+                parts.append("   " + verdict)
         if unknown:
             parts.append("   Missing evidence " + ", ".join(f"{reason} ({number})" for reason, number in unknown.items()))
         lines += parts

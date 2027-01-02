@@ -2,12 +2,12 @@
 // Generated data only. A reference root changes the flow module alone.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {input}=require('./premium232.cjs'),{enrich}=require('./rich258.cjs');
-const root=path.resolve(__dirname,'..'),ref=process.argv[2];
+const root=path.resolve(__dirname,'..'),ref=require('./control273.js');
 function load(folder){
   const w={evidenceObserver:true,ApexLevels:{source:()=>({a:w.anchors}),cross:()=>null}};
   const work={tables:0,estimates:0,checkArrays:0};
   for(const name of ['flows','research']){
-    const dir=name==='flows'?folder:ref||root;
+    const dir=name==='flows'?folder:ref;
     let source=fs.readFileSync(path.join(dir,'apex/static/insight-'+name+'.js'),'utf8');
     if(name==='flows')source=source
       .replace(/function queueFacts\([^)]*\) \{/,'$&work.tables++;')
@@ -18,7 +18,7 @@ function load(folder){
   }
   return {w,work};
 }
-const current=load(root),before=ref&&load(ref);
+const current=load(root),before=load(ref);
 let views=0,full=0,orders=0,unknown=0,restored=0;
 function compare(a,b){
   assert.deepStrictEqual(a,b);
@@ -48,7 +48,7 @@ for(const rr of ['CE','PE'])for(let seed=0;seed<243;seed++)for(const mode of [0,
     polls[1].pairs.set(price,[10,10]);
   }
   const args=[now,old,path,polls,ivs],out=current.w.tell(...args);
-  if(before)compare(out,before.w.tell(...args));
+  compare(out,before.w.tell(...args));
   const record=out.facts.record;
   assert.equal(record.sell_stressed_legs,onsets.length);
   const seen=pattern.slice(0,pattern.lastIndexOf(2)+1);
@@ -78,7 +78,7 @@ for(let i=0;i<90;i++){
   if(i%13===0)s.fut_depth_age_s=null;
   prior=s.heroes[0];
   const actual=read(current.w,s,packet);
-  if(before)compare(actual,read(before.w,s,packet));
+  compare(actual,read(before.w,s,packet));
   for(const [j,flow] of actual.entries()){
     assert.equal(!!flow.facts,j<5);views++;
     if(j<2)full++;
@@ -87,8 +87,6 @@ for(let i=0;i<90;i++){
 assert.equal(current.work.estimates,views);
 assert.equal(current.work.tables,full);
 assert.equal(current.work.checkArrays,0);
-if(before){
-  assert.equal(before.work.estimates,views);assert.equal(before.work.tables,views);
-  assert.ok(before.work.checkArrays>0);
-}
-console.log(JSON.stringify({views,full,restored,orders,unknown,before:before?.work,after:current.work}));
+assert.equal(before.work.estimates,views);assert.equal(before.work.tables,views);
+assert.ok(before.work.checkArrays>0);
+console.log(JSON.stringify({views,full,restored,orders,unknown,before:before.work,after:current.work}));

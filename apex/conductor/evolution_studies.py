@@ -208,11 +208,13 @@ def review(path, day, trades):
     """Validate both event streams in declared order. No buying or selling logic runs here."""
     opening, finish = None, None
     entries, controls, used, last, booked, waits, reasons = {}, [], set(), {}, {}, set(), Counter()
-    previous, n, breaks = 0, 0, 0
+    previous, n, breaks, last_event = 0, 0, 0, 0
     for n, r in enumerate(_rows(path, require_newline=True), 1):
         k, t = r["kind"], r["at"]
         check(not finish and r["v"] == 1 and r["seq"] == n and r["day"] == day and
               _pos(t) and t >= previous and datetime.fromtimestamp(t, IST).date().isoformat() == day)
+        if k == "finish":
+            last_event = previous
         previous = t
         if n == 1:
             check(k == "start" and r["policy"] == POLICY and r["partial"] is False and
@@ -278,25 +280,33 @@ def review(path, day, trades):
     exits, details = _protect(booked, trades)
     check(finish["exit"]["opened"] == len(booked) and
           finish["exit"]["matched"] == exits.get("matched", 0)+exits.get("segmented", 0))
+    after_close = finish.get("afterCloseGaps", 0)
+    check(all(type(n) is int and n >= 0 for n in (finish["broken"], after_close)))
+    if after_close:
+        final, gap = finish.get("finalizedAt"), finish.get("firstAfterCloseGap")
+        check(_pos(final) and _pos(gap) and max(last_event, _time(day, "15:30")) <= final < gap <= previous)
     clean = (not breaks and not finish["broken"] and bool(opening.get("build")) and
              _time(day, "09:15")-2 <= opening["at"] <= _time(day, "09:15")+5 and
              previous >= _time(day, opening["close"])-5)
     check(isinstance(opening["method"], str) and len(opening["method"]) == 24)
     return dict(day=day, policy=POLICY, method=opening["method"], clean=clean, events=n,
-                trial=opening["trial"], build=opening["build"],
+                trial=opening["trial"], build=opening["build"], afterCloseGaps=after_close,
                 proof=opening["proof"], cash=opening["cash"], settings=opening["settings"], signals=probes, positions=details, exits=exits,
                 minutes=len(waits), states=dict(reasons), refused=closing["refused"], counts=closing["counts"])
 
 
 def _assess(cohort, incomplete):
     counts = Counter(r["verdict"] for r in cohort)
-    pairs = [r for r in cohort if _number(r["pct"]) and _number(r["controlPct"]) and not r["overlap"]]
-    summary = dict(enrolled=len(cohort), paired=len(pairs), counts=dict(counts), status="Collecting")
+    priced = [r for r in cohort if _number(r["pct"]) and _number(r["controlPct"])]
+    pairs = [r for r in priced if not r["overlap"]]
+    missing, overlapping = len(cohort)-len(priced), len(priced)-len(pairs)
+    summary = dict(enrolled=len(cohort), paired=len(pairs), missing=missing, overlapping=overlapping,
+                   counts=dict(counts), status="Collecting")
     if incomplete:
         summary["status"] = "Inconclusive · interrupted evidence"
     elif len(cohort) == 30:
         if len(pairs) != 30:
-            summary["status"] = "Inconclusive · missing or overlapping pairs"
+            summary["status"] = f"Inconclusive · {missing} missing prices, {overlapping} overlapping pairs"
         else:
             returns = [r["pct"] for r in pairs]
             gaps = [r["pct"]-r["controlPct"] for r in pairs]
@@ -309,7 +319,7 @@ def _assess(cohort, incomplete):
 
 
 def close_studies(data, snapshot, paths, previous, evidence):
-    """Freeze first 30 before checking results. A failure never improves a later cohort."""
+    """Take the first 30 signals on verified days, including every unknown outcome."""
     day = snapshot["day"]
     if day < FIRST:
         return
@@ -319,6 +329,8 @@ def close_studies(data, snapshot, paths, previous, evidence):
     check(len(frozen) <= 30)
     before = len(frozen)
     broken = prior.get("interrupted", False)
+    excluded = True
+    mark = prior.get("mark") if proof else snapshot.get("mark")
     ledger = snapshot["accounts"].get("conductor", {})
     account_ok = (ledger.get("valid") and not ledger.get("coverage_issues") and
                   not snapshot.get("issues") and snapshot.get("mark") and len(paths) == ledger.get("trades"))
@@ -334,14 +346,15 @@ def close_studies(data, snapshot, paths, previous, evidence):
         if cash is None or not proof:
             cash = report["cash"]
             method = report["method"]
-        check(method == report["method"], "Study rules changed")
-        check(cash == report["cash"] and report["trial"] == bool(proof) and proof == report["proof"])
-        if not report["clean"]:
-            evidence.setdefault("issues", []).append("Decision evidence is partial. No conclusions from this session.")
-        if proof and before < 30:
-            if (not report["clean"] or prior.get("mark") != snapshot["mark"]):
+        # An interrupted session can be skipped. Mixing methods, capital or
+        # trading versions in the same prospective study remains forbidden.
+        if (method != report["method"] or cash != report["cash"] or report["trial"] != bool(proof)
+                or proof != report["proof"] or (proof and before < 30 and mark != snapshot["mark"])):
+            if proof and before < 30:
                 broken = True
-            frozen.extend(report["signals"][:30-before])
+            raise ValueError("Study identity changed")
+        if not report["clean"]:
+            evidence.setdefault("issues", []).append("Decision evidence is partial. This day is excluded from the entry test.")
         a, v = report["counts"], report["exits"]
         totals.update(v)
         why = ", ".join(f"{k} × {n}" for k,n in Counter(report["refused"]).most_common(3)) or "No refusals logged"
@@ -360,19 +373,23 @@ def close_studies(data, snapshot, paths, previous, evidence):
         op = snapshot.get("opportunity234", {})
         # Admission tests that the recorder worked on a verified purchase.
         # Gaps elsewhere are reported separately and never earn trial credit.
-        if (not proof and op.get("starts")==1 and op.get("build") and op["build"] == report["build"]
+        if (report["clean"] and not proof and op.get("starts")==1 and op.get("build") and op["build"] == report["build"]
                 and op.get("settings") == report["settings"] and op.get("paired_horizons", 0) > 0
                 and op["due"] >= op["measured"] >= 2 * op["paired_horizons"]):
             proof = day
+        elif report["clean"] and proof and before < 30 and not broken:
+            frozen.extend(report["signals"][:30-before])
+        excluded = not report["clean"] or broken
     except (ValueError, OSError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
-        if proof and before < 30:
-            broken = True
         evidence.setdefault("issues", []).append(f"Decision journal unavailable or inconsistent ({type(exc).__name__}). Results withheld.")
     summary = _assess(frozen, broken)
-    snapshot["study253"] = dict(policy=POLICY, method=method, proof=proof, cash=cash, mark=snapshot.get("mark"),
+    excluded_days = prior.get("excludedDays", 0) + int(excluded and before < 30)
+    snapshot["study253"] = dict(policy=POLICY, method=method, proof=proof, cash=cash, mark=mark,
+                                excluded=excluded, excludedDays=excluded_days,
                                 first30=frozen, interrupted=broken, exits=dict(totals), summary=summary)
+    skipped = f"Excluded sessions: {excluded_days}. " if excluded_days else ""
     metrics.append(dict(label="Entry test · first 30", value=f'{len(frozen)}/30 enrolled · {summary["paired"]} complete pairs',
-                        note=(summary["status"]+f' · both horizons verified {proof}. No automatic promotion.' if proof
+                        note=skipped+(summary["status"]+f' · both horizons verified {proof}. No automatic promotion.' if proof
                               else "Calibration. Waiting for both 60 and 180 second bids on a verified ledger.")))
     if totals.get("purchases"):
         metrics.append(dict(label="Protection · same trading version",

@@ -19,6 +19,7 @@ import arrival269
 from channel259 import COUNTERS
 import channel269
 import attribution269
+import seal273
 
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'docs/evidence269'
@@ -39,10 +40,11 @@ def recover(d,target):
         assert filename.startswith('apex/') and '..' not in filename
         file=target/filename
         assert digest(file)==entry['after'],filename
-    subprocess.run(['git','apply','--no-index','--whitespace=nowarn',str(d/'restore-control.patch')],cwd=target,check=True)
+    patch=(d/'restore-control.patch').read_bytes().replace(b'\r\n',b'\n')
+    subprocess.run(['git','apply','--no-index','--whitespace=nowarn','-'],input=patch,cwd=target,check=True)
     for filename,entry in current.items():
         assert digest(target/filename)==entry['before'],filename
-    return method(target)
+    return method(target,legacy=True)
 
 def control():
     audit=load('since01Jan')
@@ -60,7 +62,7 @@ def control():
             dst.write_bytes((ROOT/name).read_text(encoding='utf8').encode())
         prev=recover(OUT,scratch)
         assert read(OLD,'concurrent')['runs'][0]['methods']==[recover(OLD,scratch),prev]
-        return [prev,method(ROOT)]
+        return [prev,method(ROOT,legacy=True)]
 
 def host(name):
     v=load('host-'+name)
@@ -414,6 +416,8 @@ def profiles(methods):
     return output
 
 def report():
+    # Historical input integrity is independent of today's application source.
+    seal273.verify(OUT)
     methods=control()
     assert methods[0]!=methods[1]
     jobs={j['name']:j for j in load('jobs')}
@@ -450,8 +454,7 @@ if __name__=='__main__':
     opt=parser.parse_args()
     data=report()
     raw=json.dumps(data,allow_nan=False,indent=1)+'\n'
+    assert load('summary')==json.loads(raw)
     if opt.save:
-        (OUT/'summary.json').write_bytes(raw.encode())
-    else:
-        assert load('summary')==json.loads(raw)
+        print('Matching summary already sealed. No files changed.')
     print('Verified previous source, 42 current files, 38 stress trials, 24 independent groups, 384 cold launches, 96 launches including runtime checks and 2,864 paced updates.')

@@ -56,6 +56,23 @@ def test_independent_verifier_reads_real_js_events(tmp_path, exits, side):
     assert v["signals"][0]["control"]
 
 
+def test_auction_exemption_requires_finalized_prior_frame(tmp_path, calls, exits):
+    rows = observations(calls, exits)
+    day = calls["day"]
+    closing = studies._time(day, "15:30")
+    summary = rows[-1]["summary"]
+    summary.update(afterCloseGaps=2, finalizedAt=closing, firstAfterCloseGap=closing+30)
+    assert studies.review(journal(tmp_path, rows), day, exits["trades"])["clean"]
+    for field, bad in [("finalizedAt", None), ("finalizedAt", closing-1),
+                       ("firstAfterCloseGap", closing), ("firstAfterCloseGap", closing+901),
+                       ("afterCloseGaps", -1)]:
+        old = summary[field]
+        summary[field] = bad
+        with pytest.raises(ValueError):
+            studies.review(journal(tmp_path, rows), day, exits["trades"])
+        summary[field] = old
+
+
 @pytest.mark.parametrize("kind,key,value", [
     ("fbSignal", "control", None), ("fbSignal", "rank", "1"), ("fbSignal", "spread", 9),
     ("fbSignal", "spot", 1), ("fbSignal", "supportNow", 0), ("fbSignal", "level", 1),
@@ -147,6 +164,67 @@ def test_freeze_first_thirty_before_outcomes_and_coverage_gate(tmp_path, monkeyp
     assert day("2027-01-07", full)["study253"]["first30"] == full["study253"]["first30"]
 
 
+@pytest.mark.parametrize("fault", ["gap", "missing", "account", "unmarked", "restart"])
+def test_skip_only_interrupted_study_day(tmp_path, monkeypatch, fault):
+    proof = "2027-01-04"
+    frozen = [probe(i) for i in range(29)]
+    prior = dict(proof=proof, first30=frozen, cash=100000, method="a"*24, mark="v")
+    report = dict(trial=True, proof=proof, clean=fault != "gap", method=prior["method"], cash=100000,
+                  signals=[probe(111)], exits={}, counts=dict(breaches=1,recoveries=1,signals=1),
+                  refused={}, states={}, minutes=1)
+    def review(*args):
+        if fault in ("missing", "restart"):
+            raise FileNotFoundError if fault == "missing" else ValueError
+        return report
+    monkeypatch.setattr(studies, "review", review)
+    def day(d, previous):
+        snapshot = dict(day=d, mark=None if fault == "unmarked" else "v",
+                        accounts=dict(conductor=dict(valid=fault != "account", trades=0)))
+        evidence = {}
+        studies.close_studies(tmp_path, snapshot, [], previous, evidence)
+        return snapshot, evidence
+    skipped, evidence = day("2027-01-05", {"study253":prior, "mark":"v"})
+    first = skipped["study253"]
+    assert evidence["issues"] and first["first30"] == frozen and not first["interrupted"]
+    assert first["excluded"] and first["excludedDays"] == 1
+    fault = None
+    report.update(clean=True, signals=[dict(probe(222), verdict="unknown", pct=None), probe(333)])
+    later, evidence = day("2027-01-06", skipped)
+    last = later["study253"]
+    assert not evidence.get("issues") and not last["excluded"] and last["excludedDays"] == 1
+    assert not last["interrupted"] and last["first30"] == frozen + report["signals"][:1]
+    assert "missing" in last["summary"]["status"]
+
+
+@pytest.mark.parametrize("change", ["method", "mark", "cash", "proof"])
+def test_changed_trial_identity_stays_blocked(tmp_path, monkeypatch, change):
+    prior = dict(proof="2027-01-04", first30=[probe(1)], cash=100000, method="a"*24, mark="v")
+    report = dict(trial=True, proof=prior["proof"], clean=True, method=prior["method"], cash=100000,
+                  signals=[probe(2)], exits={}, counts=dict(breaches=1,recoveries=1,signals=1),
+                  refused={}, states={}, minutes=1)
+    snapshot = dict(day="2027-01-05", mark="w" if change=="mark" else "v",
+                    accounts=dict(conductor=dict(valid=True, trades=0)))
+    if change != "mark":
+        report[change] = {"method":"b"*24,"cash":1,"proof":"2027-01-03"}[change]
+    monkeypatch.setattr(studies, "review", lambda *args: report)
+    evidence = {}
+    studies.close_studies(tmp_path, snapshot, [], {"study253":prior}, evidence)
+    s = snapshot["study253"]
+    assert s["interrupted"] and s["first30"] == prior["first30"] and evidence["issues"]
+
+
+def test_partial_calibration_cannot_arm_trial(tmp_path, monkeypatch):
+    report = dict(trial=False, proof=None, clean=False, method="a"*24, cash=100000,
+                  signals=[], exits={}, counts=dict(breaches=0,recoveries=0,signals=0), build="v",
+                  settings={"start":100000}, refused={}, states={}, minutes=1)
+    snapshot = dict(day="2027-01-05", mark="v", accounts=dict(conductor=dict(valid=True, trades=0)),
+                    opportunity234=dict(starts=1, due=2, measured=2, build="v", paired_horizons=1,
+                                        settings=report["settings"]))
+    monkeypatch.setattr(studies, "review", lambda *args: report)
+    studies.close_studies(tmp_path, snapshot, [], {}, {})
+    assert snapshot["study253"]["proof"] is None
+
+
 def test_calibration_seal_to_next_session(tmp_path, monkeypatch):
     """Verify the actual public/private handoff, with generated dated accounting inputs."""
     from datetime import datetime
@@ -187,3 +265,23 @@ def test_calibration_seal_to_next_session(tmp_path, monkeypatch):
         sealed = cycle.read(cycle.folder(tmp_path)/"reviews"/(day+".json"))
         assert sealed["evidence"]["decisions253"]["trial"] == bool(proof)
         proof = view["studyGate"]["proof"]
+    # The same session may never be silently excluded or reinstated on review.
+    path = folder/("decisions-"+day+".jsonl")
+    rows[-1]["summary"]["broken"] = 1
+    journal(folder, rows).replace(path)
+    with pytest.raises(ValueError, match="sealed entry study"):
+        ev.publish(tmp_path, card)
+    day = "2027-01-06"
+    cycle.capture_open(tmp_path, datetime.fromisoformat(day+"T09:01"))
+    path = folder/("decisions-"+day+".jsonl")
+    card["day"] = day
+    for row, clock in zip(rows, ("09:15","15:45")):
+        row.update(day=day, at=studies._time(day, clock))
+    rows[-1]["summary"].update(day=day, at=rows[-1]["at"])
+    journal(folder, rows).replace(path)
+    ev.publish(tmp_path, card)
+    assert cycle.read(cycle.folder(tmp_path)/"days"/(day+".json"))["study253"]["excluded"]
+    rows[-1]["summary"]["broken"] = 0
+    journal(folder, rows).replace(path)
+    with pytest.raises(ValueError, match="sealed entry study"):
+        ev.publish(tmp_path, card)

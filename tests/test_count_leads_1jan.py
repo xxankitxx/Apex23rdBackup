@@ -104,6 +104,21 @@ def test_expiry_price_is_capped_at_book_flatten_and_broken_quotes_are_explicit()
         q[0, first+offset, column] = original
 
 
+def test_full_unpriced_cohorts_are_terminal_and_never_backfilled():
+    rows = [dict(group="E", t=i, missing="gap") for i in range(30)]
+    highs = [dict(group="V", vix=15., original=-1., t=i) for i in range(29)]
+    low = dict(group="V", vix=14., missing="gap")
+    extra = [dict(group="E", original=-1., wider=1.), dict(group="V", vix=15., original=-1.)]
+    assert "INCONCLUSIVE" not in C.summarize([*rows[:29], *highs, low], {})
+    frozen = {}
+    text = C.summarize([*rows, *highs, low, dict(group="V", vix=15., missing="gap"), *extra], frozen)
+    assert "INCONCLUSIVE: cohort full, 30 missing" in text
+    assert "INCONCLUSIVE: cohort full, 1 missing" in text
+    assert "NOT SETTLED" not in text and "PASS" not in text and "FAIL" not in text
+    assert frozen["E"] == rows and len(frozen["V"]) == 31
+    assert C.summarize(extra * 30, frozen) == text
+
+
 def test_first_30_slots_precede_price_filter_and_settled_results_are_pinned():
     rows = [dict(group="E", t=i, original=-1., wider=1.) for i in range(31)]
     low = dict(group="V", original=9., vix=14.82)
@@ -111,7 +126,10 @@ def test_first_30_slots_precede_price_filter_and_settled_results_are_pinned():
     frozen = {}
     text = C.summarize([dict(group="E", missing="gap"), *rows, low,
                         dict(group="V", missing="unclassified VIX"), *hi], frozen)
-    assert not frozen and "PASS" not in text and "29 of 30" in text and "first 30" in text
+    assert set(frozen) == {"E", "V"} and "PASS" not in text and "29 of 30" in text
+    assert "INCONCLUSIVE: first 30 cannot be identified" in text
+    assert C.summarize([*rows, low, *hi], frozen) == text
+    frozen = {}
     text = C.summarize([*rows, low, *hi], frozen)
     assert text.count("PASS") == 2 and "1 at or below" in text
     assert frozen["E"] == rows[:30] and frozen["V"] == [low, *hi[:30]]

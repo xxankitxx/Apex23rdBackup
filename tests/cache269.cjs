@@ -7,7 +7,7 @@ const row={...Object.fromEntries(keys.map(k=>[k,null])),id:'flow',items:['x']};
 const pack=r=>({candidates:[['CE',{rows:[r]}]]});
 const expected=Buffer.from(JSON.stringify(pack(row)));
 let checks=0;
-for(const root of [process.argv[2],path.join(__dirname,'..')].filter(Boolean)){
+for(const root of [require('./control273.js'),path.join(__dirname,'..')]){
   const {encoder}=require(path.resolve(root,'apex/session_evidence.cjs'));
   for(const changed of [null,undefined,'x',{0:'x',length:1}]){
     const encode=encoder();

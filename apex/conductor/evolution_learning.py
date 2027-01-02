@@ -50,16 +50,19 @@ TARGETS = model257.TARGETS
 def method_id():
     """Reconstruct the observer's normalized score, study and comparison versions."""
     static = Path(__file__).resolve().parents[1]/"static"
-    def version(names, seed="", prefix=""):
+    def version(names, seed="", prefix="", *, worker=False):
         h = sha256(seed.encode())
         for name in names:
             source = (static / (prefix+name+".js")).read_bytes().replace(b"\r\n",b"\n")
             h.update(name.encode()+b"\0"+source+b"\0")
+        if worker:
+            recorder = (static.parent/"session_evidence.cjs").read_bytes().replace(b"\r\n", b"\n")
+            h.update(b"session_evidence.cjs\0"+recorder+b"\0")
         return h.hexdigest()
     score = version(("levels","stocks","flows","model","research"), prefix="insight-")[:24]
     study = version(("entry253","exit253","studies253"), score)[:24]
     return version(("accounts254","learning254","sr-paper","sr-level-books","premium-lab",
-                    "discovery234","forward234","execution234"), study)
+                    "discovery234","forward234","execution234"), study, worker=True)
 
 
 def _settings():
@@ -176,6 +179,8 @@ def read(path, day):
     header = end = None
     previous = 0
     intervals, completed, cooled = [], {}, {}
+    resumptions, interrupted, unknown_orders, outstanding = [], set(), set(), set()
+    before_restart = set()
     ideas, bought, finished, obs = {}, {}, set(), []
     main, extra, lead, variants = [], [], [], []
     branches, idle = defaultdict(list), defaultdict(list)
@@ -183,7 +188,7 @@ def read(path, day):
         t, kind = r["at"], r["kind"]
         check(not end and r["v"] == 1 and r["day"] == day and r["seq"] == i and
               _pos(t) and t >= previous and datetime.fromtimestamp(t, IST).date().isoformat() == day)
-        previous = t
+        prior, previous = previous, t
         if i == 1:
             check(kind == "start" and re.fullmatch("[0-9a-f]{64}", r["method"]) and r["method"] == method_id() and
                   r["settings"] == _settings() and
@@ -193,7 +198,24 @@ def read(path, day):
             check(plan == EMPTY or plan["method"] == r["method"] and
                   plan["asOf"] <= r["prior"] < day <= plan["until"])
             continue
-        if kind == "break":
+        if interrupted:
+            check(kind == "path" and r["id"] in interrupted and r["at"] == resumptions[-1]["at"])
+        elif unknown_orders:
+            check(kind in ("account_fault","account_miss") and r["at"] == resumptions[-1]["at"]
+                  and r.get("outcome") == "unknown" and (r["book"],r["id"]) in unknown_orders)
+            unknown_orders.remove((r["book"],r["id"]))
+        if kind == "resumed":
+            interrupted = set(ideas) - finished
+            before_restart.update(ideas)
+            unknown_orders = outstanding.copy()
+            check(prior == r["checkpoint"] <= r["previous"] < t and
+                  isclose(r["seconds"], t-r["previous"], rel_tol=0, abs_tol=1e-6) and
+                  r["unknown"] == len(interrupted) and r["unknownAccounts"] == len(unknown_orders)
+                  and type(r["unfinishedHorizons"]) is int and 0 <= r["unfinishedHorizons"] <= 48)
+            intervals.append((r["previous"],t))
+            resumptions.append({k:r[k] for k in ("previous","at","checkpoint","seconds","unknown",
+                                                 "unknownAccounts","unfinishedHorizons")})
+        elif kind == "break":
             check(header["at"] <= r["previous"] < t and (not intervals or intervals[-1][1]<=r["previous"]))
             intervals.append((r["previous"],t))
         elif kind == "idea":
@@ -222,8 +244,9 @@ def read(path, day):
                       r["features"]["bid"] >= .98*r["features"]["ask"]-1e-9)
                 idle[t].append(r)
                 if r["eligible"]:
-                    check(t-cooled.get(r["key"],0)>=180)
-                    cooled[r["key"]] = t
+                    side = (r["expiry"],r["rr"])
+                    check(t-cooled.get(side,0)>=180)
+                    cooled[side] = t
                     extra.append(r)
             else:
                 check(r["book"] in BOOKS[2:] and r["family"] == r["book"] and r["eligible"])
@@ -235,12 +258,17 @@ def read(path, day):
         elif kind == "path":
             ident = r["id"]
             check(ident in ideas and ident not in finished)
+            if ident in interrupted:
+                check(r["reason"] == "interrupted" and r.get("outcome") == "unknown" and r["marks"] == [])
+                interrupted.remove(ident)
+            else:
+                check(r["reason"] != "interrupted")
             obs.append(_observation(ideas[ident], bought.get(ident), r))
             completed[ident] = obs[-1]
             finished.add(ident)
         elif kind == "horizon":
             ident = r["id"]
-            check(ident in finished and ident in bought and r["grid"] in (60,120,360) and
+            check(ident in finished and ident in bought and ident not in before_restart and r["grid"] in (60,120,360) and
                   type(r["grid"]) is int and r["at"]==r["t"] and r["offer"] is None)
             case, buy = completed[ident], bought[ident]
             seconds = r["grid"]*5
@@ -250,6 +278,11 @@ def read(path, day):
             if net>=.2*buy["debit"]:
                 case["laterRunner"] = True
         elif kind.startswith("account_"):
+            identity = (r["book"],r.get("id"))
+            if kind == "account_signal":
+                outstanding.add(identity)
+            elif kind in ("account_sell","account_miss","account_fault"):
+                outstanding.discard(identity)
             (main if r["book"] in ("A0","B","C","D") else variants).append(r)
         else:
             check(kind == "finish")
@@ -271,10 +304,11 @@ def read(path, day):
         check(all(rank(a) >= rank(b) for a,b in zip(group, group[1:])))
         pick = None if conflict else next((d for d in group if (d["forecast"] or {}).get("action") != "avoid"), None)
         check(all(d["conflict"] is conflict and d["eligible"] is (d is pick) for d in group))
-    proof = (_time(day, "09:15")-2 <= header["at"] <= _time(day, "09:15")+5 and
+    proof = (not resumptions and _time(day, "09:15")-2 <= header["at"] <= _time(day, "09:15")+5 and
              end["at"] >= _time(day, header["close"])-5 and header["build"] and
              end["publications"] >= (end["at"]-header["at"])/4.5)
     return dict(header=header, end=end, clean=bool(proof), rows=main, lead=lead, extra=extra, obs=obs,
+                resumptions=resumptions,
                 interruptions=intervals, branches=_branch(day, end, header["settings"], variants, branches, plan, intervals))
 
 
@@ -333,6 +367,12 @@ def _book_choices(records, current, release, *, state=None, through=None, advanc
     future, display = {}, []
     if state is None:
         state = {}
+    dates = [r.get("day") for r in records]
+    try:
+        valid_dates = all(date.fromisoformat(d).isoformat()==d and d<=through for d in dates)
+    except (ValueError, TypeError):
+        valid_dates = False
+    unique = valid_dates and len(set(dates))==len(dates)
     for book in BOOKS:
         mode = current.get(book, "protect")
         order = _ORDERS[book]
@@ -347,11 +387,16 @@ def _book_choices(records, current, release, *, state=None, through=None, advanc
                 if _paise(r["test"]["net"])!=_paise(r["base"]["net"])]
         action, next_mode = "Collecting", mode
         phase = prior["phase"]
+        adjusted = None
         reason = "Results sealed. Rule held through the comparison."
         state[book] = prior
         if phase=="review":
             action = "Owner review"
             reason = f"Replicated through {prior['through']}. No live change."
+        elif release and (not unique or phase=="confirm" and
+                          (not prior.get("through") or any(d<=prior["through"] for d in dates))):
+            action = "Held fixed"
+            reason = "Duplicate, invalid or overlapping test dates. Independent evidence required."
         elif release:
             losses = sum(d["test"]["lost"]-d["base"]["lost"] for d in valid)
             fallen = sum(d["test"]["runners"]<d["base"]["runners"] for d in valid)
@@ -360,13 +405,21 @@ def _book_choices(records, current, release, *, state=None, through=None, advanc
             reason = (f"Losses {losses:+}, net ₹{sum(diff)/100:+,.2f}, fewer runners on {fallen} days. "
                       f"{len(valid)}/{len(sources)} verified source dates, {len(diff)} different.")
             attempts = prior["attempts"] + 1
+            # One paired net difference per changed session. Use all ten
+            # predeclared sources, even when some books had no activity.
+            # Apply the same test in discovery and independent confirmation.
+            raw = cycle._sign_flip_pct([v/100 for v in diff]) if len(diff)>=8 else None
+            if raw is not None:
+                adjusted = min(100, raw * len(BOOKS))
+                reason += f" Sign-flip across {len(BOOKS)} books · adjusted {adjusted:.3f}% (limit 5%)."
             if not advance:
                 action = "Held fixed"
                 reason += " Comparison frozen or coverage insufficient. No promotion."
             elif len(valid)<.9*len(sources):
                 action = "Incomplete · retry"
                 state[book] = dict(mode=mode, attempts=attempts,phase="first",through=through)
-            elif len(diff)>=8 and sum(diff)>max(diff) and losses<=0 and not fallen and not worse:
+            elif (adjusted is not None and adjusted<=5 and sum(diff)>max(diff) and
+                  losses<=0 and not fallen and not worse):
                 confirmed = phase=="confirm"
                 action = "Owner review" if confirmed else "Registered for confirmation"
                 state[book] = dict(mode=mode, attempts=attempts, phase="review" if confirmed else "confirm",
@@ -382,6 +435,8 @@ def _book_choices(records, current, release, *, state=None, through=None, advanc
             action = "Confirming independently"
         future[book] = next_mode
         display.append(dict(book=book, name=MENU[mode], status=action, reason=reason))
+        if adjusted is not None:
+            display[-1]["adjustedPct"] = adjusted
     return future, display
 
 
@@ -606,6 +661,11 @@ def close(data, snapshot, lead, history):
     else:
         header, end = proof["header"], proof["end"]
         ledger = snapshot["accounts"].get("conductor", {})
+        for span in proof["resumptions"]:
+            start, stop = (datetime.fromtimestamp(span[k], IST).strftime("%H:%M:%S") for k in ("previous","at"))
+            issues.append(f"Observer restarted · {start} to {stop} IST ({span['seconds']:.2f}s). "
+                          f"{span['unknown']} paths and {span['unknownAccounts']} account orders unknown, "
+                          f"{span['unfinishedHorizons']} longer observations interrupted.")
         if not proof["clean"]:
             issues.append("Observer start, end or publication coverage was incomplete.")
         if not mark or snapshot.get("issues") or snapshot.get("late") or not ledger.get("valid") or ledger.get("coverage_issues"):
@@ -624,6 +684,8 @@ def close(data, snapshot, lead, history):
             earlier, version=version, clean=not issues,decisions=proof["extra"], pairDecisions=proof["lead"],
             adoptions=adoption,interruptions=proof["interruptions"])
         coverage = dict(end["coverage"],breaks=end["breaks"])
+        if proof["resumptions"]:
+            coverage["resumptions"] = proof["resumptions"]
     late_close = bool(snapshot.get("late") and accounts["released"])
     if late_close:
         _retrospective(accounts)

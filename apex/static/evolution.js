@@ -245,6 +245,27 @@
     return `<div class="ev-coverage"><span>${label}</span><strong>${known?n(done)+' / '+n(total):'Pending'}</strong>${track}<small>${detail}</small></div>`;
   }
 
+  function depthDates(a){
+    const closed=released(a);
+    const rows=candidates.flatMap(id=>{
+      const p=a.books?.[id]?.depthProgress;
+      if(!p||!num(n(p.required))||!p.required)return [];
+      const cell=ref=>{
+        const s=p[ref];
+        if(!num(n(s?.dates))||!num(n(a.days))||s.dates>a.days)return 'Pending';
+        const actual=s.dates+' of '+p.required;
+        if(closed)return actual;
+        return actual+(num(s.projected)&&s.projected>=0&&s.projected<=a.required
+          ?' · projected '+s.projected.toFixed(1):' · projection pending');
+      };
+      return [[id+' · '+accounts[id],cell('A'),cell('A0')]];
+    });
+    const why='A date counts once per comparison when the result differs using full order-book depth, in either direction.';
+    const pace=' Projection uses all completed scheduled dates, including missed dates, to estimate the final count at this pace. It does not predict profit.';
+    return rows.length?block('Full-depth dates',table('Full-depth dates by reference',
+      ['Candidate','Against A','Against A0'],rows)+note(why+(closed?'':pace))):'';
+  }
+
   function trial(a){
     const rows=objects(a.rows);
     const cards=ids.map(id=>{
@@ -258,7 +279,7 @@
     const state=[validDay(a.day)&&day(a.day),a.phase&&txt(a.phase),a.status&&txt(a.status),
       candidates.includes(a.testing)&&'Testing '+a.testing+' for confirmation',a.comparable===false&&'Latest session incomplete'].filter(Boolean);
     return `<div class="ev-guide"><h3>Four all-in accounts and one mirror</h3><strong>${seal}</strong></div>${state.length?note(state.join(' · ')):''}
-      <ul class="ev-accounts">${cards}</ul>`+note('A0 checks the effect of the observer’s delay. B, C and D must beat both A and A0 after charges. Each uses its own full balance. Never add their profits.');
+      <ul class="ev-accounts">${cards}</ul>`+note('A0 checks the effect of the observer’s delay. B, C and D must beat both A and A0 after charges. Each uses its own full balance. Never add their profits.')+depthDates(a);
   }
 
   function outcome(a){

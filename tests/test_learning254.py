@@ -142,9 +142,10 @@ def test_unchanged_during_each_trial_and_confirmation():
 @pytest.mark.parametrize("net,runner,expected", [(100,1,"protect"),(100,0,"confirm"),(-2,1,"confirm"),(0,1,"confirm")])
 def test_one_variant_at_a_time(net,runner,expected):
     base = dict(valid=True, missed=0, lost=0, runners=1, drawdown=0, net=0)
-    ds = [dict(branches=dict(srPaper=dict(mode="protect",base=base,test=dict(base,net=net,runners=runner))))]*8
+    ds = [dict(day=f"2027-01-{i:02}",branches=dict(srPaper=dict(mode="protect",base=base,
+               test=dict(base,net=net,runners=runner)))) for i in range(4,12)]
     assert lab._book_choices(ds,{},False)[0]["srPaper"]=="protect"
-    assert lab._book_choices(ds,{},True)[0]["srPaper"]==expected
+    assert lab._book_choices(ds,{},True,through="2027-01-29")[0]["srPaper"]==expected
 
 
 def test_publish_seals_journal_and_hides_portfolios(tmp_path, generated, monkeypatch):

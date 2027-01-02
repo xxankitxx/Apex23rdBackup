@@ -1,7 +1,6 @@
 'use strict';
 const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
-const control=path.resolve(process.argv[2]),root=path.resolve(__dirname,'..');
-assert.notEqual(root,control);
+const control=require('./control273.js'),root=path.resolve(__dirname,'..');
 function load(folder,candidate){
   const w={};
   const code=fs.readFileSync(path.join(folder,'apex/static/insight-levels.js'),'utf8');

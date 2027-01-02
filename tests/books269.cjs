@@ -3,7 +3,7 @@
 // every step, counting work only inside the private test copies.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {input,settings}=require('./premium232.cjs'),{day}=require('./observer187.cjs');
-const root=path.resolve(__dirname,'..'),reference=process.argv[2]||root;
+const root=path.resolve(__dirname,'..'),reference=require('./control273.js');
 function load(dir){
   const w={evidenceObserver:true},work={keys:0,lists:0,emptySearches:0,details:0,quotes:0,fees:0};
   for(const name of ['insight-levels','insight-flows','insight-research','accounts254']){
@@ -57,9 +57,7 @@ function trial(hz,rr,start,mode){
     });
     assert.deepStrictEqual(b,a);assert.equal(JSON.stringify(b),JSON.stringify(a));steps++;
     if(i===2*hz+1){
-      // Preserve the pre-existing disagreement between rounded and raw
-      // affordability on the exact boundary, including the pending order.
-      if(start===13061.97)assert.ok(b[0].x.books.A0.pending);
+      if(start===5000)assert.ok(b[0].x.books.A0.pending);
       else assert.equal(b[0].rows[0].qty,start===13061.96?65:start===13061.98?130:975);
     }
     const seen=new Set();
@@ -78,11 +76,34 @@ function trial(hz,rr,start,mode){
   }
 }
 for(const hz of [2,4,5])for(const rr of ['CE','PE']){
-  for(const cash of [13061.96,13061.97,13061.98,100000])trial(hz,rr,cash,'normal');
+  // Exercise a legitimate no-fill in both builds when even one lot costs too much.
+  for(const cash of [5000,13061.96,13061.98,100000])trial(hz,rr,cash,'normal');
   for(const mode of ['interrupt','token'])trial(hz,rr,100000,mode);
 }
 const [before,after]=arms.map(r=>r.work);
+// At the exact one-paisa boundary Doc 268 refuses the affordable lot.
+// Separate this intentional change from the unmodified work-count fixture.
+for(const hz of [2,4,5])for(const rr of ['CE','PE'])for(const dir of [reference,root]){
+  const {w}=load(dir), suite=w.ApexAccounts254.create({...settings,start:13061.97},{});
+  const journal=[];
+  let p;
+  for(let i=0;i<=8*hz;i++){
+    const {s,packet}=input(i/hz-2101,{rr,price:100,f:0,qty:5000,extra:{champion:'conductor'}});
+    if(i===2*hz)p={key:'NIFTY|OPT|'+day+'|25000|'+rr,rr,strike:25000,expiry:day,id:2,src:'apex_edge',t_in:s.published_s};
+    s.pos=p;s.trades=[];
+    w.observerInputs={state:s};w.niftyBreadth=[packet];
+    const result=suite.step(s,null,{heroes:w.ApexFlows.heroRows(s)});
+    journal.push(...result.rows.filter(r=>r.book==='A0'));
+    if(i===2*hz+1)assert.equal(result.x.books.A0.pending,dir===reference);
+  }
+  const buys=journal.filter(r=>r.kind==='account_buy'),misses=journal.filter(r=>r.kind==='account_miss');
+  if(dir===reference){
+    assert.equal(buys.length,0);assert.equal(misses.length,1);assert.equal(misses[0].reason,'No full ask');
+  }else{
+    assert.equal(misses.length,0);assert.deepEqual(buys.map(r=>[r.qty,r.price]),[[65,100.25]]);
+  }
+}
 for(const k of ['quotes','fees'])assert.equal(after[k],before[k]);
 assert.ok(after.keys&&after.lists&&delayed&&interruptions&&events.account_fault&&events.account_miss);
-if(process.argv[2])for(const k of ['keys','lists','emptySearches','details'])assert.ok(after[k]<before[k],k);
+for(const k of ['keys','lists','emptySearches','details'])assert.ok(after[k]<before[k],k);
 console.log(JSON.stringify({steps,rows,events,delayed,interruptions,before,after}));

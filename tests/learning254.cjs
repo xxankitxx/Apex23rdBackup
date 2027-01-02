@@ -10,7 +10,8 @@ for(const file of ['insight-levels','insight-flows','insight-research','accounts
 function methodId(names,seed='',prefix=''){
   const digest=require('node:crypto').createHash('sha256').update(seed);
   for(const name of names){
-    const file=require('node:path').join(__dirname,'../apex/static',prefix+name+'.js');
+    const file=require('node:path').join(__dirname,'../apex',
+      name==='session_evidence.cjs'?name:'static/'+prefix+name+'.js');
     digest.update(name+'\0'+require('node:fs').readFileSync(file,'utf8').replace(/\r\n/g,'\n')+'\0');
   }
   return digest.digest('hex');
@@ -18,7 +19,7 @@ function methodId(names,seed='',prefix=''){
 const score=methodId(['levels','stocks','flows','model','research'],'','insight-').slice(0,24);
 const study=methodId(['entry253','exit253','studies253'],score).slice(0,24);
 const method=methodId(['accounts254','learning254','sr-paper','sr-level-books','premium-lab',
-  'discovery234','forward234','execution234'],study);
+  'discovery234','forward234','execution234','session_evidence.cjs'],study);
 const api=window.ApexLearning254,build='deadbeef';
 const day='2027-01-04',expiry='2027-01-05',start=Date.parse(day+'T09:15:00+05:30')/1000;
 const key=rr=>'NIFTY|OPT|'+expiry+'|25000|'+rr;
@@ -145,6 +146,20 @@ function journal(withLead=false){
   return {rows,lead};
 }
 function detectors(){
+  // Four neighbouring calls cannot turn the same move into four proposals.
+  {
+    const {send,rows}=fixture();
+    const event=(i,rr,strike,instrument)=>({...news('cover',i,rr),strike,instrument});
+    for(let i=600;i<616;i++){
+      const j=(i-600)/5;
+      send(i,{band:{},external:Number.isInteger(j)?[event(i,'CE',[25000,24950,24900,25050][j],2+j*2)]:[]});
+    }
+    assert.equal(rows.filter(r=>r.kind==='idea'&&r.eligible).length,1,'one move across four strikes');
+    assert.ok(send(616,{band:{},external:[event(616,'PE',25000,3)]}).some(r=>r.kind==='idea'&&r.eligible));
+    for(let i=617;i<780;i+=2)send(i,{band:{}});
+    assert.ok(!send(779.9,{band:{},external:[event(779.9,'CE',24950,4)]}).some(r=>r.kind==='idea'&&r.eligible));
+    assert.ok(send(780,{band:{},external:[event(780,'CE',24950,4)]}).some(r=>r.kind==='idea'&&r.eligible));
+  }
   assert.equal(api.regime([{t:0,f:1},{t:59,f:100}]),'unknown');
   const series=list=>list.map((f,index)=>({t:index*7,f}));
   assert.equal(api.regime(series([50,50,50,51,51,51,51,51])),'quiet');

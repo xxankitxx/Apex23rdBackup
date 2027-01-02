@@ -26,6 +26,10 @@ NEEDS_ARGUMENTS = set("""
     startup264.cjs startup265.cjs startup266.cjs startup267.cjs startup268.cjs stocks267.cjs
     twins269.cjs zones266.cjs
 """.split())
+# The seven generated Doc 269 comparisons live in test_audit273.py. Its
+# fixture supplies the verified prior code and checks control rejection.
+NEEDS_ARGUMENTS.update({"books269.cjs","cache269.cjs","flow269.cjs","levels269.cjs",
+                        "research269.cjs","stocks269.cjs","wire269.cjs"})
 
 
 def _named_elsewhere():
@@ -38,7 +42,9 @@ def _named_elsewhere():
 
 
 SCRIPTS = sorted(f for f in os.listdir(HERE) if f.endswith(".cjs"))
-OWN = [f for f in SCRIPTS if f not in MEASURING | NEEDS_ARGUMENTS and f not in _named_elsewhere()]
+# Discover Python-owned tests once. Every entry uses the same inventory.
+PYTHON_OWNED = _named_elsewhere()
+OWN = [f for f in SCRIPTS if f not in MEASURING | NEEDS_ARGUMENTS | PYTHON_OWNED]
 
 
 @pytest.mark.parametrize("script", OWN)
@@ -55,3 +61,4 @@ def test_page_script(script):
 
 def test_the_list_is_not_empty():
     assert len(OWN) >= 30 and not (MEASURING | NEEDS_ARGUMENTS) - set(SCRIPTS)
+    assert set(SCRIPTS) == set(OWN) | MEASURING | NEEDS_ARGUMENTS | (PYTHON_OWNED & set(SCRIPTS))

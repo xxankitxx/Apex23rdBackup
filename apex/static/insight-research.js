@@ -457,7 +457,7 @@
     return rows;
   }
   // Both clocks are needed. A print, quote receipt and ladder are distinct.
-  const aligned=(d,t,made=t)=>d&&age(t,d.stamp,3)&&age(t,d.received,3)&&d.received<=made&&d.stamp<=made;
+  const aligned=(d,t,made=t,limit=3)=>d&&age(t,d.stamp,limit)&&age(t,d.received,limit)&&d.received<=made&&d.stamp<=made;
   // A queue event also needs order counts. A sale estimate only needs
   // the prices and sizes. Never reject the latter on a count alone.
   function ladderOK(book,buy,sums){
@@ -490,8 +490,8 @@
     if(verified)verified.set(d,sums);
     return sums;
   }
-  function matchesDepth(depth,t,made,h){
-    if(!aligned(depth,t,made))return false;
+  function matchesDepth(depth,t,made,h,limit=3){
+    if(!aligned(depth,t,made,limit))return false;
     const frame=window.observerInputs;
     if(!(frame?.state?.published_s===t&&frame.verifiedDepth?.has(depth))&&
        (!ladderOK(depth.asks,true)||!ladderOK(depth.bids,false)||depth.asks[0][0]<depth.bids[0][0]))return false;
@@ -1677,9 +1677,13 @@ micro:microView,pivots:distinct,common:source?.common||[],
       const common={k,qty:n,held:true,bid:tick.bid,quoteAt:at,depthAt:stamp};
       const reject=(why,shown=0)=>({...common,why,topUnits:shown,
         exit:{verdict:'unknown',quoteAt:at,depthAt:stamp}});
-      if(!age(now,at,3)||!age(now,stamp,3)||stamp>sample||stamp<=p.t_in||
+      // Only the browser may recognise a repeat of a previously priced
+      // bid within the card's retention window. Never price an aged book.
+      const repeat=!age(now,at,3)||!age(now,stamp,3);
+      const limit=repeat?window.ApexEvidence?.SALE?.fresh_s??3:3;
+      if(stamp>sample||stamp<=p.t_in||
          !positive(tick.bid)||!positive(tick.ask)||tick.ask<tick.bid||!units(tick.bq)||
-         !matchesDepth({bids:d.bids,asks:d.asks,stamp,received:at},now,sample,tick))
+         !matchesDepth({bids:d.bids,asks:d.asks,stamp,received:at},now,sample,tick,limit))
         return reject('Waiting for matching bid depth');
       const bids=capped(d.bids,tick.bq),top=bids[0][1];
       // Never retain cheaper levels across a reduction or a price change.
@@ -1687,6 +1691,7 @@ micro:microView,pivots:distinct,common:source?.common||[],
         return reject('Awaiting new depth',top<n?top:0);
       const w=walk(bids,n,false);
       if(!w||w.left)return reject('Depth short',w?.filled);
+      if(repeat)return {...reject('Waiting for matching bid depth'),repeatAvg:w.money/n,repeatTop:Math.min(top,n)};
       return {...common,price:w.money/n,topUnits:Math.min(top,n),gross:w.money};
     }
     window.ApexHeldSale=function(s,tick,d,sample,now){

@@ -22,6 +22,8 @@
       gate.proof>='2027-01-04'&&gate.cash===settings.start&&gate.proof&&
       !progress.round?.review_pending);
     const entry=root.ApexEntry253.create(settings),exit=root.ApexExit253.create();
+    const auctionAt=Date.parse(day+'T15:30:00+05:30')/1000;
+    let auctionSeen=false,finalizedAt=0,firstAfterCloseGap=0,afterCloseGaps=0;
     let first=true,last=tail?.at||0,minute='',minutes=0,unknown=0,broken=0;
     const resumed=tail?exit.resume(tail.exitCarry):[];
     let latest=null;
@@ -29,7 +31,6 @@
       const at=s.published_s,rows=[];
       if(at<=last)return {rows};
       const interrupted=!!(last&&(sequenceBreak||at-last>4.5));
-      if(interrupted)broken++;
       if(first){
         rows.push({kind:'start',policy,method,build,cash:settings.start,settings,trial:ready,
           proof:ready?gate.proof:null,partial:!!(partial||tail),close:s.fo_close||'15:45'},...resumed);
@@ -48,11 +49,31 @@
       }
       const a=entry.step(s,f,{terminal,sequenceBreak:interrupted,ready,heroes});
       const b=exit.step(s,f,terminal,interrupted,heroes);
+      // Both observers always see the real interruption. Exempt a gap only
+      // *after* a healthy auction handoff and final outcomes on the prior frame.
+      // A gap into the auction, or while a sale is settling, still costs the day.
+      if(a.auction&&at>=auctionAt&&s.now.slice(11,16)>='15:30')auctionSeen=true;
+      if(s.phase==='CTS')auctionSeen=false;
+      const done=auctionSeen&&!s.pos&&!s.pos_pending&&!a.x.waiting&&!b.x.active&&
+        b.x.opened===b.x.matched+b.x.unchanged+b.x.unknown;
+      if(!done&&finalizedAt){
+        // If work reopens, the prior gaps no longer qualify for exemption.
+        broken+=afterCloseGaps;
+        finalizedAt=firstAfterCloseGap=afterCloseGaps=0;
+      }
+      if(interrupted){
+        if(finalizedAt){afterCloseGaps++;firstAfterCloseGap||=at;}
+        else broken++;
+      }
+      if(done)finalizedAt||=at;
       rows.push(...a.rows,...b.rows);
       const x={day,at,trial:ready,proof:ready?gate.proof:null,prior:ready?gate.enrolled:0,
         changed:!!(gate?.proof&&method!==gate.method),partial:!!(partial||tail),ended:terminal,
-        entry:a.x,exit:b.x,minutes,unknown,broken,latest};
-      if(terminal)rows.push({kind:'finish',summary:x});
+        entry:a.x,exit:b.x,minutes,unknown,broken,afterCloseGaps,latest};
+      if(terminal){
+        if(afterCloseGaps)Object.assign(x,{finalizedAt,firstAfterCloseGap});
+        rows.push({kind:'finish',summary:x});
+      }
       else if(rows.length)rows.at(-1).exitCarry=exit.checkpoint();
       return {rows,x};
     }

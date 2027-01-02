@@ -51,16 +51,19 @@ for(const root of roots)for(const capture of typeof mod.registerHooks==='functio
     assert.deepEqual(fs.readdirSync(box),['probe.json']);
     const {hashes,loaded}=JSON.parse(fs.readFileSync(path.join(box,'probe.json')));
     assert.deepEqual(loaded,capture?files:[]);
-    function expected(names,seed='',prefix=''){
+    function expected(names,seed='',prefix='',suffix=''){
       const text=names.map(name=>{
         const id=prefix+name;
         const raw=fs.readFileSync(path.join(root,'apex/static',id+'.js'),'utf8')+(capture?extra(id):'');
         return name+'\0'+raw.replace(/\r\n/g,'\n')+'\0';
       }).join('');
-      return crypto.createHash('sha256').update(seed+text).digest('hex');
+      return crypto.createHash('sha256').update(seed+text+suffix).digest('hex');
     }
     const score=expected(core,'','insight-'),study=expected(studies,score.slice(0,24));
-    assert.deepEqual(hashes,[score,study,expected(accounts,study.slice(0,24))]);
+    const worker=fs.readFileSync(path.join(root,'apex/session_evidence.cjs'),'utf8');
+    const suffix=root===path.resolve(__dirname,'..')||worker.includes("digest.update('session_evidence.cjs")
+      ?'session_evidence.cjs\0'+worker.replace(/\r\n/g,'\n')+'\0':'';
+    assert.deepEqual(hashes,[score,study,expected(accounts,study.slice(0,24),'',suffix)]);
     runs++;
   }finally{fs.rmSync(box,{recursive:true,force:true});}
 }

@@ -10,15 +10,37 @@ function snapshotWriter(io,primary,prepare){
   const stem=primary.slice(0,-4),spare=stem+'.ready.tmp';
   let opening=false,closed=false,ready=null,staged=null,collisions=0;
   const native=typeof io.openSync==='function';
-  const info={bigint:true};
+  let info={bigint:true};
+  // Some providers ignore or reject the bigint stat option. A Number is
+  // usable only when it represents an exact integer. Never infer ownership
+  // just from a path, length, or two equally missing identifiers.
+  function metadata(stat,arg){
+    if(!info)return stat(arg);
+    try{return stat(arg,info);}
+    catch(err){
+      if(!['ENOTSUP','EOPNOTSUPP','ERR_INVALID_ARG_TYPE','ERR_INVALID_ARG_VALUE'].includes(err.code))throw err;
+      info=null;
+      return stat(arg);
+    }
+  }
+  const integer=v=>typeof v==='bigint'?v:Number.isSafeInteger(v)?BigInt(v):null;
+  function birthMatches(x,y){
+    if(typeof x.birthtimeNs==='bigint'&&typeof y.birthtimeNs==='bigint')return x.birthtimeNs===y.birthtimeNs;
+    if(typeof x.birthtimeMs==='number'&&typeof y.birthtimeMs==='number')
+      return Number.isFinite(x.birthtimeMs)&&x.birthtimeMs===y.birthtimeMs;
+    // BigInt stats express birthtimeMs in whole milliseconds.
+    const a=typeof x.birthtimeMs==='number'?Math.trunc(x.birthtimeMs):x.birthtimeMs;
+    const b=typeof y.birthtimeMs==='number'?Math.trunc(y.birthtimeMs):y.birthtimeMs;
+    return integer(a)!==null&&integer(a)===integer(b);
+  }
   // Never truncate a stale or replaced staging file. A prepared handle
   // can span many ticks, and a refused swap can span several retries.
   function owned(file,checkSize=false,placing=false){
     if(!file)return false;
     try{
-      const x=io.lstatSync(file.name,info),y=file.key;
-      return x.dev===y.dev&&x.ino===y.ino&&x.birthtimeNs===y.birthtimeNs&&
-        x.nlink===1n&&(!checkSize||x.size===BigInt(file.size));
+      const x=metadata(io.lstatSync,file.name),y=file.key,dev=integer(y.dev),ino=integer(y.ino);
+      return dev!==null&&ino>0n&&integer(x.dev)===dev&&integer(x.ino)===ino&&birthMatches(x,y)&&
+        integer(x.nlink)===1n&&(!checkSize||integer(x.size)===BigInt(file.size));
     }catch(err){
       // Preserve the Windows lock code for the bounded placement retry.
       // Cleanup must always leave an unverifiable path alone.
@@ -40,7 +62,7 @@ function snapshotWriter(io,primary,prepare){
     remove(file);
   }
   function identify(fd,name){
-    try{return {name,fd,key:io.fstatSync(fd,info),size:0};}
+    try{return {name,fd,key:metadata(io.fstatSync,fd),size:0};}
     catch(e){try{io.closeSync(fd);}catch{}throw e;}
   }
   function warm(){
@@ -503,16 +525,14 @@ function main(dir,live,suffix='',timers=null,sources=null) {
       if(terminal)forward=null;
     }catch(e){stopForward(day,at,e);}
   }
-  function open254(day){
+  let seal254;
+  function open254(day,previous,now){
     lab254=null;retry254=false;index254=seq254=fault254=errors254=0;
     if(!method254||!win.ApexLearning254)return;
     try{
       file254=path.join(dir,'evolution-'+day+'.jsonl');
-      // A second worker cannot reconstruct unobserved positions or a broken price path.
-      if(fs.existsSync(file254)){
-        if(checkpoint(file254).kind!=='finish')note('Evolution evidence incomplete after restart');
-        return;
-      }
+      const tail=fs.existsSync(file254)?checkpoint(file254):null;
+      if(tail?.kind==='finish')return;
       const base=path.join(dir,'..','conductor','evolution');
       const last=suffix?null:get(path.join(base,'latest.json'));
       let prev=null;
@@ -528,8 +548,24 @@ function main(dir,live,suffix='',timers=null,sources=null) {
           if(!prev)note('Evolution plan failed its digest check');
         }else prev=get(path.join(base,'days',last.day+'.json'));
       }
-      lab254=win.ApexLearning254.create(researchSettings,day,method254,gatewayBuild,
-        prev?.day===last?.day?prev:null);
+      const progress=prev?.day===last?.day?prev:null;
+      const lab=win.ApexLearning254.create(researchSettings,day,method254,gatewayBuild,progress);
+      const sha=text=>require('node:crypto').createHash('sha256').update(text).digest('hex');
+      const identity=sha(JSON.stringify([day,method254,gatewayBuild,researchSettings,progress]));
+      seal254=row=>sha(identity+JSON.stringify(row));
+      if(tail){
+        const {seal,...row}=tail;
+        if(!row.recovery||row.day!==day||row.v!==1||!Number.isSafeInteger(row.seq)||row.seq<=0||
+           !Number.isFinite(row.at)||ist(row.at)!==day||row.at>now+.25||seal!==seal254(row))
+          throw Error('Unverified Evolution checkpoint');
+        // A newer, same-worker-build snapshot can narrow the reported outage.
+        // Only the journal determines settled balances and outstanding work.
+        const through=previous?.gatewayBuild===gatewayBuild&&previous?.srObserver?.lastAt===previous?.at&&
+          previous?.at>row.at?previous.at:row.at;
+        lab.restore(row.recovery,through);
+        index254=row.seq;
+      }
+      lab254=lab;
     }catch(e){note('Evolution comparison withheld · '+where(e));}
   }
   function step254(s,f,terminal,details){
@@ -557,8 +593,17 @@ function main(dir,live,suffix='',timers=null,sources=null) {
         if(coverage){coverage.frameFailures=errors254;coverage.failures=(coverage.failures||0)+errors254;}
       }
       if(rows.length){
-        const lines=rows.map(row=>JSON.stringify({...row,day:s.now.slice(0,10),at:s.published_s,v:1,seq:++index254})).join('\n')+'\n';
+        const batch=rows.map(row=>({...row,day:s.now.slice(0,10),at:s.published_s,v:1,seq:++index254}));
+        let lines=batch.map(r=>JSON.stringify(r)).join('\n')+'\n';
         if(Buffer.byteLength(lines)>524288)throw Error('Oversized research batch');
+        if(!terminal){
+          const tail={...batch.at(-1),recovery:lab254.checkpoint()};
+          const saved=JSON.stringify({...tail,seal:seal254(tail)})+'\n';
+          const prefix=lines.slice(0,lines.lastIndexOf('\n',lines.length-2)+1);
+          // Do not sacrifice an earned receipt for a checkpoint.
+          if(Buffer.byteLength(saved)<65536&&Buffer.byteLength(prefix+saved)<=524288)lines=prefix+saved;
+          else note('Evolution checkpoint too large · restart unavailable for this batch');
+        }
         fs.appendFileSync(file254,lines,{flag:rows[0].kind==='start'?'wx':'a'});
       }
       if(terminal)lab254=null;
@@ -570,7 +615,7 @@ function main(dir,live,suffix='',timers=null,sources=null) {
     receiptDue=true;
     openForward(day,previous,now);
     openStudies(day,previous,now);
-    open254(day);
+    open254(day,previous,now);
     // A process may have been interrupted between appending a book event
     // and swapping the dashboard snapshot. Recover each ledger separately.
     function coverage(o,at){
@@ -736,6 +781,10 @@ function main(dir,live,suffix='',timers=null,sources=null) {
     for(const name of ['accounts254','learning254','sr-paper','sr-level-books','premium-lab','discovery234','forward234','execution234']){
       addSource(digest,name,name);
     }
+    // The recorder itself controls what each funded trial sees. Stamp it
+    // once, before consuming stdin, using the reader's newline convention.
+    const worker=fs.readFileSync(__filename,'utf8');
+    digest.update('session_evidence.cjs\0').update(worker.replace(/\r\n/g,'\n')).update('\0');
     method254=digest.digest('hex');
   }catch(e){note('Evolution method unavailable');}
   const calc=win.ApexEvidence.create(), history=win.ApexResearch.create(), extremes=win.ApexExtremes.create();

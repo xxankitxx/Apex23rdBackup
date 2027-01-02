@@ -102,4 +102,39 @@ test('the browser-only estimator agrees with the five-level observer independent
     assert.equal(browser.ApexHeldSale({...s,pos:{...s.pos,expiry:'2026-12-22'}})?.result,undefined);
   }
 });
+test('273 · stale tick cannot create or renew a sale but a repeat does not cancel an unchanged full estimate',()=>{
+  const H=helpers('ideas184_research',"test('the charges in the worked example",'window,heldCase');
+  const browser={ApexEvidence:E};
+  require('node:vm').runInNewContext(fs.readFileSync(path.resolve(__dirname,'../apex/static/insight-research.js'),'utf8'),
+    {window:browser,document:{currentScript:{hasAttribute:k=>k==='data-sale-only'}}});
+  for(const side of ['CE','PE']){
+    const s=H.heldCase(side);s.phase='CTS';s.pos.expiry=s.w0;
+    const at=s.published_s;
+    const price=(age,prev=null,{bid=99,top=650,t=at,depth=at,low=98.5,revised=at,bids}={})=>{
+      const tick={bid,ask:99.5,bq:top,time:t,revised,sample:at+age};
+      const book={id:s.pos.id,quote_s:t,depth_s:depth,bids:bids??[[bid,top],[low,325]],asks:[[99.5,500]]};
+      tick.preview=browser.ApexHeldSale(s,tick,book,tick.sample,tick.sample);
+      if(age>3)assert.equal(tick.preview?.result,undefined);
+      return E.saleLine(prev,s,null,tick.sample,null,tick);
+    };
+    const valid=price(3);
+    assert.equal(valid.state,'live');
+    assert.equal(price(3.01).view.full,null);
+    for(const age of [3.01,4,6]){
+      const retained=price(age,valid.keep);
+      assert.equal(retained.state,'live');
+      assert.equal(retained.view.at,at);
+      assert.equal(retained.view.net,valid.view.net);
+      assert.equal(retained.view.ageMs,Math.ceil((at+age-at)*1000));
+    }
+    assert.equal(price(4,valid.keep,{t:at+4}).view.at,at);
+    assert.equal(price(6.01,valid.keep).state,'old');
+    for(const edit of [{top:600},{bid:98.9},{low:98.4},{bids:[[99,650]]},{depth:at-.1},{revised:at+.1}]){
+      const missing=price(4,valid.keep,edit);
+      assert.equal(missing.state,'old');
+      assert.equal(missing.view.net,null);
+      assert.equal(price(4.1,missing.keep).state,'old');
+    }
+  }
+});
 console.log(n-bad+' of '+n);process.exitCode=bad?1:0;

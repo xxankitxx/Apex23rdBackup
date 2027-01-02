@@ -1,8 +1,8 @@
 'use strict';
-// Generated publications only. Optional argv[2] is the frozen Doc 268 root.
+// Generated publications only. Argument 2 is the frozen Doc 268 root.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const {input}=require('./premium232.cjs'),{enrich,day}=require('./rich258.cjs');
-const root=path.resolve(__dirname,'..'),ref=process.argv[2],far='2027-01-12',monthly='2027-01-26';
+const root=path.resolve(__dirname,'..'),ref=require('./control273.js'),far='2027-01-12',monthly='2027-01-26';
 const source=dir=>fs.readFileSync(path.join(dir,'apex/static/insight-research.js'),'utf8');
 function rig(dir){
   const w={evidenceObserver:true,ApexLevels:{cross:()=>null},
@@ -17,9 +17,8 @@ function rig(dir){
     return history.sample(s,f,p);
   }};
 }
-const next=rig(root),old=ref&&rig(ref);
+const next=rig(root),old=rig(ref);
 function match(a,b){
-  if(!old)return;
   assert.deepStrictEqual(a,b);
   assert.equal(JSON.stringify(a),JSON.stringify(b));
 }
@@ -53,17 +52,17 @@ for(let i=0;i<240;i++){
   if(i%11===10)map.delete('25000|CE');
   const args=[s,map,null,{px:s.fut_ltp+(i%2?5:-5),t:s.published_s-60}];
   const a=next.R.scenarios(...args);
-  match(a,old?.R.scenarios(...args));
+  match(a,old.R.scenarios(...args));
   if(!i){
     assert.equal(next.work.projects,24);
     assert.equal(next.work.keys,6);
-    if(old)assert.equal(old.work.projects,44);
+    assert.equal(old.work.projects,44);
   }
   bounded+=a.result.filter(r=>r.why==='Projection outside spread bounds').length;
   partial+=a.result.filter(r=>r.why==='Missing fresh leg').length;
 }
 assert.ok(bounded&&partial);
-const scenarios={before:old&&{...old.work},after:{...next.work}};
+const scenarios={before:{...old.work},after:{...next.work}};
 let held=0,sold=0,shifts=0,calendars=0,malformed=0,position=null;
 for(let i=0;i<104;i++){
   const {s,packet}=input(i,{price:100+Math.sin(i/4)});
@@ -90,10 +89,10 @@ for(let i=0;i<104;i++){
   const f={current:{at:t,side:h.rr,strike:h.strike,qty:975,coverage:90,net:10,
     rows:[15,20,30,12,15,8].map(budget=>({quality:1,budget,value:10}))}};
   const a=next.sample(s,f,packet);
-  match(a,old?.sample(s,f,packet));
+  match(a,old.sample(s,f,packet));
   assert.equal(a.market.stocks.length,i%9===3?49:50);
   shifts+=a.matched.shifts.length;calendars+=a.matched.calendars.length;
 }
 assert.ok(shifts&&calendars&&held&&sold&&malformed);
-if(old)for(const k of ['projects','keys'])assert.ok(next.work[k]<old.work[k]);
-console.log(JSON.stringify({scenarios,bounded,partial,held,sold,shifts,calendars,malformed,before:old?.work,after:next.work}));
+for(const k of ['projects','keys'])assert.ok(next.work[k]<old.work[k]);
+console.log(JSON.stringify({scenarios,bounded,partial,held,sold,shifts,calendars,malformed,before:old.work,after:next.work}));

@@ -1,9 +1,10 @@
 """WP-5 checks (gateway and dashboard): python tests/test_wp5.py
 
-The gateway tests need fastapi + httpx (TestClient); without them they are skipped with a
+The gateway tests need FastAPI and its TestClient transport (httpx2 on Starlette 1.3). Without them they are skipped with a
 printed note, so a numpy-only run still passes. The static app.js check always runs.
 """
 import asyncio
+from contextlib import ExitStack
 import json
 import os
 import re
@@ -60,6 +61,17 @@ def _ws(c, path, headers=None):
     return c.websocket_connect(f"ws://127.0.0.1:{config.PORT}{path}", headers=headers or {})
 
 
+def _disconnect(sockets, channel):
+    # Deliver the disconnect while the ASGI portal still runs. The client
+    # context cancels that portal immediately on exit, racing the pump drain.
+    for ws in sockets:
+        ws.close()
+    deadline = time.monotonic() + 2
+    while gateway.CONN[channel] and time.monotonic() < deadline:
+        time.sleep(0.01)
+    assert gateway.CONN[channel] == 0
+
+
 def _refused(c, path, headers=None):
     """Close code if the gateway refused the websocket, else None."""
     try:
@@ -95,9 +107,10 @@ def test_ws_origin():
         with _ws(c, "/ws/state", h) as ws:
             d = json.loads(ws.receive_text())
             assert d.get("now") == "x", (origin, d)
+            _disconnect([ws], "state")
     with c.websocket_connect(f"ws://localhost:{config.PORT}/ws/ticks",
-                             headers={"Origin": f"http://localhost:{config.PORT}"}):
-        pass                                               # localhost Host + Origin accepted
+                             headers={"Origin": f"http://localhost:{config.PORT}"}) as ws:
+        _disconnect([ws], "ticks")
     assert gateway.CONN["state"] == 0                      # slots released on close
 
 
@@ -106,22 +119,14 @@ def test_ws_connection_cap():
     b.write({"now": "x"})
     c = _client()
     h = {"Origin": f"http://localhost:{config.PORT}"}
-    opened = []
-    try:
-        for _ in range(gateway.MAX_CONN):
-            cm = _ws(c, "/ws/state", h)
-            opened.append((cm, cm.__enter__()))
+    with ExitStack() as clients:
+        opened = [clients.enter_context(_ws(c, "/ws/state", h)) for _ in range(gateway.MAX_CONN)]
         deadline = time.time() + 2
         while gateway.CONN["state"] < gateway.MAX_CONN and time.time() < deadline:
             time.sleep(0.01)
         assert gateway.CONN["state"] == gateway.MAX_CONN
         assert _refused(c, "/ws/state", h) == 1013
-    finally:
-        for cm, _ in opened:
-            cm.__exit__(None, None, None)
-    deadline = time.time() + 2
-    while gateway.CONN["state"] and time.time() < deadline:
-        time.sleep(0.01)
+        _disconnect(opened, "state")
     assert gateway.CONN["state"] == 0
 
 
@@ -160,6 +165,7 @@ def test_ws_state_heartbeat_frame():
         assert hb.get("hb") == 1 and "now" not in hb, hb
         assert hb["engine_age_ms"] >= 3000 and "feed_age_ms" in hb and hb["engine_ok_s"] == 12.0
         assert 0.5 <= time.monotonic() - t0 <= 2.5
+        _disconnect([ws], "state")
 
 
 # ── torn-read re-check in the tick diff loop (C-40) ───────────────────────

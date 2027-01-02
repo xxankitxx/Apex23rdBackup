@@ -1,0 +1,294 @@
+{
+  "date": "2027-01-02",
+  "parents": {
+    "operating": "359cefdaac46e8f8b1e3c60db345cd0fae92dc3a",
+    "mirror": "86776924cbfb6f5b775cb70e947d00a2ea210ec3"
+  },
+  "build": "69b5fab1",
+  "method254": "99bb30c47f82afe3d5c7b05a75bd181d76f55f8f780007c253420ac0427c84af",
+  "decisionLogic": "bbd65ffdd07309786fc9a77f41b97b00528c0c5010712682d479a7efec72e83b",
+  "inputs": "Closed paper exit records and existing worker summary lines. No replay or new elapsed-time comparisons.",
+  "paper": {
+    "columns": [
+      "day",
+      "losses",
+      "closed",
+      "net_after_fees",
+      "both_legs_swept"
+    ],
+    "days": [
+      [
+        "2026-12-24",
+        2,
+        4,
+        "18631.08",
+        1
+      ],
+      [
+        "2026-12-28",
+        2,
+        4,
+        "13870.18",
+        0
+      ],
+      [
+        "2026-12-29",
+        0,
+        2,
+        "35958.18",
+        1
+      ],
+      [
+        "2026-12-30",
+        2,
+        5,
+        "3220.05",
+        0
+      ],
+      [
+        "2026-12-31",
+        6,
+        8,
+        "-40058.46",
+        3
+      ],
+      [
+        "2027-01-01",
+        1,
+        3,
+        "20674.81",
+        1
+      ]
+    ],
+    "net": "52295.84",
+    "less_three": "-12560.04",
+    "three": [
+      "20810.44",
+      "21046.55",
+      "22998.89"
+    ]
+  },
+  "worker20270101": {
+    "thresholds_ms_greater_or_equal": [
+      20,
+      40,
+      200
+    ],
+    "selection": "all, wholly inside 09:15–15:30, wholly inside 09:15–15:45, or window ending inside 09:15–15:45",
+    "all": {
+      "start": "08:19:08",
+      "end": "15:50:06",
+      "windows": 31,
+      "total": 48995,
+      "peak_ms": 4869,
+      "counts": [
+        37840,
+        28862,
+        3286
+      ],
+      "percent": [
+        77.232,
+        58.908,
+        6.707
+      ]
+    },
+    "continuous": {
+      "start": "09:19:08",
+      "end": "15:19:08",
+      "windows": 24,
+      "total": 38713,
+      "peak_ms": 4869,
+      "counts": [
+        35037,
+        26586,
+        2866
+      ],
+      "percent": [
+        90.504,
+        68.675,
+        7.403
+      ]
+    },
+    "till_close": {
+      "start": "09:19:08",
+      "end": "15:34:08",
+      "windows": 25,
+      "total": 40292,
+      "peak_ms": 4869,
+      "counts": [
+        36560,
+        27911,
+        3151
+      ],
+      "percent": [
+        90.738,
+        69.272,
+        7.82
+      ]
+    },
+    "end_only": {
+      "start": "09:04:08",
+      "end": "15:34:08",
+      "windows": 26,
+      "total": 42069,
+      "peak_ms": 4869,
+      "counts": [
+        36733,
+        27968,
+        3151
+      ],
+      "percent": [
+        87.316,
+        66.481,
+        7.49
+      ]
+    }
+  },
+  "checks": {
+    "restart_cases": 7,
+    "standalone_observer_passes": 14,
+    "page_widths": [
+      320,
+      1920
+    ],
+    "width_count": 12,
+    "views": 6,
+    "frozen_receipts": 148,
+    "control_files": 6
+  },
+  "scope": "Group totals overlap. Join by pytest node id in the listed order, taking the last result. The full-folder inventory digest is of sorted node IDs, one LF-terminated ID per line. Source hashes normalize CRLF to LF.",
+  "groups": {
+    "pages": {
+      "total": 183,
+      "passed": 183,
+      "exceptions": {}
+    },
+    "early": {
+      "total": 1383,
+      "passed": 1381,
+      "exceptions": {
+        "tests/test_c5_cmt_basket.py::test_extend_facts_never_raises_and_is_fast": "xfail",
+        "tests/test_c5_cmt_hold.py::test_performance": "xfail"
+      }
+    },
+    "late": {
+      "total": 1504,
+      "passed": 1493,
+      "exceptions": {
+        "tests/test_plan19.py::test_d115_signal_recorded_on_the_trade_and_in_the_learning_record": "failure",
+        "tests/test_revprob_7dec.py::test_the_fitted_model_on_file_is_calibrated_out_of_sample": "failure",
+        "tests/test_wp5.py::test_host_allowlist": "skipped",
+        "tests/test_wp5.py::test_ws_origin": "skipped",
+        "tests/test_wp5.py::test_ws_connection_cap": "skipped",
+        "tests/test_wp5.py::test_state_has_ages": "skipped",
+        "tests/test_wp5.py::test_with_ages_empty_and_odd_blobs": "skipped",
+        "tests/test_wp5.py::test_ws_state_heartbeat_frame": "skipped",
+        "tests/test_wp5.py::test_ticks_torn_row_skipped": "skipped",
+        "tests/test_wp5.py::test_log_throttle": "skipped",
+        "tests/test_wp6.py::test_ci_runs_every_package_suite": "xfail"
+      }
+    },
+    "final273": {
+      "total": 118,
+      "passed": 118,
+      "exceptions": {}
+    },
+    "ordered": {
+      "total": 44,
+      "passed": 44,
+      "exceptions": {}
+    },
+    "wsclose": {
+      "total": 9,
+      "passed": 9,
+      "exceptions": {}
+    },
+    "wsrepeat": {
+      "total": 9,
+      "passed": 9,
+      "exceptions": {}
+    }
+  },
+  "ports": {
+    "pages": 51810,
+    "early": 51811,
+    "late": 51812,
+    "final273": 51818,
+    "ordered": 51823,
+    "wsclose": 51830,
+    "wsrepeat": 51831,
+    "inventory": 51824
+  },
+  "collected": 3072,
+  "test_modules": 249,
+  "passed": 3068,
+  "exceptions": {
+    "tests/test_c5_cmt_basket.py::test_extend_facts_never_raises_and_is_fast": "xfail",
+    "tests/test_c5_cmt_hold.py::test_performance": "xfail",
+    "tests/test_revprob_7dec.py::test_the_fitted_model_on_file_is_calibrated_out_of_sample": "failure",
+    "tests/test_wp6.py::test_ci_runs_every_package_suite": "xfail"
+  },
+  "inventory_sha256": "8866c69e5ab3fdd6f5b72ac4e761385655e339f0fd4946ab631ea880d22a0400",
+  "source_sha256_lf": {
+    "apex/conductor/challenge254.py": "25cb539c1d717fe61b28d80f42ec7862c0a24fbd61a9bba629b4acd6ff886fff",
+    "apex/conductor/evolution.py": "b63b9243ad820d4f26e01ef8b9f2432c001bfc91b747fc9792f5fe80c4fc85bb",
+    "apex/conductor/evolution_learning.py": "8cad35e8a960615db0a45dc9ab5d940b5dcf2e6043c21b367a0f13b7e09a3812",
+    "apex/conductor/evolution_round.py": "f1c3ee0d11b42e81e0fd244e5f016748ea32d91edaf1644bf742bfcf2a2b7a2f",
+    "apex/conductor/evolution_studies.py": "12a2b68ebfdaea097f22584580dd41c89f006d38706c2dee75c0c86e63993755",
+    "apex/session_evidence.cjs": "2611ac9f82a6299a801a93b93a7653ea69a816d6ef75c345720e9da600232a72",
+    "apex/static/accounts254.js": "e4947052f4d5bda920e2135d2bb5ac7e950a9c23be60cfb7aca4f1697a5573cb",
+    "apex/static/entry253.js": "3f1c596ae040c503e851782f3a998db67445a8337930557d061499ee66fe965a",
+    "apex/static/evolution.js": "7826dfaa1db755c3c831a69898bc45371414f5bbb801b5c7c39122d776124c6d",
+    "apex/static/insight-model.js": "24b7992db0aa1361f5be8b16e65d67ead1ba589aca685fc010b17093d5b88202",
+    "apex/static/insight-research.js": "7683cb3e86f6e0dcb41dc9fc789e842334e71d5a1dd54f2c14a3af2d84850f1b",
+    "apex/static/learning254.js": "36e18502859fc890009bcda2a1d43755f9113d8ee64b0aada8949bc184f5e9ec",
+    "apex/static/studies253.js": "c8fa734b771cac738e28716a6fe7c52f7f377f212b6b17240ce1aef70586eae5",
+    "research/audits/seal273.py": "9fbf2193888250c58d0596729aa2485fc71f90b749a6a6266b6e0651546148ce",
+    "research/audits/supplement268.py": "42ac1121ec3c4a1d56e2b36c8dfb7ee69031d1316d3dd0187c6fec964db768b2",
+    "research/audits/verify269.py": "a31e477e36071eaa584f861b8a2557f0060793e891358f362b326bec6cd47c74",
+    "research/box1jan/count_leads.py": "99c4e9c2b2c507e4ad35d5d14874d8a5ea6f649aa5d8f5605de7e222109b806c",
+    "tests/books269.cjs": "3531ef06b670dc3467504360c9e598841a3703cfbe6176786a5aa2ae42605af6",
+    "tests/cache269.cjs": "41d04f8a514fb1baefd9606dc0e2aaf95e0657134480783262de4795e3ae5818",
+    "tests/control273.js": "395493925d6b964fa16064ca43d0831b52d759a78e4191c32e4bddf5c46173ed",
+    "tests/control273.py": "fa790789ce810a950aeb4f06561ef0c002133efeee441dad614935d69ed1b0d8",
+    "tests/entry253.cjs": "4ffe1588622b41b3bcfd5ade0eabaee13a4e0a2c89748830eb532bc44a77362d",
+    "tests/evolution254.cjs": "c508a856d84d17a63490da4a694f3a150da32016b52e6305ded0714e104f1a3f",
+    "tests/flow269.cjs": "537811a0da43347009bb1cfb49dc2c78ff2fe9ac5c3373a931f4ac4c55f8c1c3",
+    "tests/handoff254.cjs": "43596c441bd1f630e9603fbb30b198c160fdfa9bac9244390b95bd453641e80f",
+    "tests/learning254.cjs": "6da926185efd515dde593aaf5cb5e57ee06d816b417997971aa0cdbc857599de",
+    "tests/levels269.cjs": "5c1e52ba58bf2a5004ffdc66577a3f3e05b5fdabbc89f94f944cc54bfae2004c",
+    "tests/loader265.cjs": "222173a16848371fc4b6116e04f4f57fbab2049d1f6cf68d6b69eb160fa5dc28",
+    "tests/observer187.cjs": "9b62d22628c9d0cb78eb57316f4af54385248237ce9b3504451c92e56baf43bc",
+    "tests/parity258.cjs": "5abec38a9ce40839e38a45bdeb9bbafc359cc1967607b91b1b72770822ba311e",
+    "tests/research269.cjs": "73cb616af1d8080e3ed9d2a69f5ab351746231bf746d10e8e2d9904671d97aad",
+    "tests/resume273.cjs": "8e74385e3321c7db7752ae762b4c50fbcf540a5088ca59503e450a12ee21801d",
+    "tests/sale_line_25dec.cjs": "01684a57128557917a47a3257a403741374cd374fb3aa4b430a10b7f5bfd095a",
+    "tests/session253.cjs": "f601a4c02fd9106dd8cedd792038b29f6d1db969070c2dc552f8a884968c7b1e",
+    "tests/snapshot273.cjs": "7e1360fae03c72d0a4bb65f274c3d7b8ff9487c7503f9e27b2da5f89343ccb71",
+    "tests/stocks269.cjs": "8a4e768cbdce2dbd16d6d5569cb5e4d0179c1f4b3abd60947a0527e27b8bffa8",
+    "tests/test_audit273.py": "8affadf2e2e616cbd880a2320ab7cb96bc74d5d88f27bbcc25a60b35748b8e06",
+    "tests/test_challenge254.py": "99b8494f5931964bbf7875db121c5dc4cbf4469406ddfbce4673924ee0726ecc",
+    "tests/test_count_leads_1jan.py": "7e9082bb755de2bbe6ad3ce813e294b9a2b7bad49889e0b05059a903e688ab69",
+    "tests/test_evolution257.py": "3da1677478305eac7f4ff5359a73358a066bfd9a1baa7d314054f8aeab4110cb",
+    "tests/test_learning254.py": "df46de27510b74ee3c451cdaa8040f46e8ea489e98f105ef3ad7f48505348e83",
+    "tests/test_page_scripts.py": "563d6c8a5bce405f9bff3e369fb7d7021bff4f642e05f6933d72424e314159ad",
+    "tests/test_plan19.py": "40f9e59629535692779578957c54bf091d3cb5e8faea742d8bd2cb38a14eda87",
+    "tests/test_recovery273.py": "d00cbe266c1b95e5924c71cc58e0f45dba4da4a5bf18a9895486981614c21895",
+    "tests/test_round253.py": "741108ce427b0430914bec147c4aa1bae96790df25014ac3f2a59ed784b18a36",
+    "tests/test_studies253.py": "c669d5141bf674876842c6e92dc0a72e6f149349e096e376d247c0c4ef303810",
+    "tests/test_wp5.py": "d737ab9d8cb9f24c2dd8c8330475e687aecf3dc2723b8dd92cdf76cbc817e629",
+    "tests/wire269.cjs": "5216b391e4b8cd09939983fbe4189a932ef43a74aca9be2d3fccff019e8d110b"
+  },
+  "xfail_expected": 3,
+  "xpass_in_passed": 1,
+  "plain_passed": 3067,
+  "skipped_after_reruns": 0,
+  "xpass": "tests/test_wp1.py::test_h_snapshot_retries_a_row_held_odd",
+  "standalone_integration": "Reproduced November-before-October test interaction. Both pass after the exact date match. Initial test client skipped. After adding a temporary isolated httpx2 2.18.4, context close raced in 2 tests. Retest of 9 cases passed twice after explicit disconnect and drain.",
+  "preparedImage": {
+    "build": "69b5fab1",
+    "files": 19,
+    "verifiedRuntime": true,
+    "builtinBytes": 14358174
+  }
+}

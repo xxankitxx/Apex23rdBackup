@@ -91,7 +91,9 @@
     if(buy){
       if(api.affordable(cash,a.lot,a.slice,levels)!==q.qty)return null;
       const more=q.qty+a.lot,avg=api.sweep(levels,more,true);
-      if(positive(avg)&&money(more*avg+money(api.fees(more,more*avg,true,a.slice)))<=cash)return null;
+      // Match affordable() and the audit reader. Round only the booked fee,
+      // never the decision whether another full lot would fit.
+      if(positive(avg)&&more*avg+api.fees(more,more*avg,true,a.slice)<=cash+1e-8)return null;
     }
     const fee=money(api.fees(q.qty,q.qty*q.price,buy,a.slice));
     if(request.api){
@@ -509,7 +511,41 @@
       if(terminal)x.ended=true;
       return {rows,x};
     }
-    return {step,x};
+    // Only closed cash and order identities are durable. Never carry a live
+    // quote or reconstruct a fill across an observer outage. Extra IDs are
+    // monotone in the parent journal, so only pair IDs need deduplication.
+    function checkpoint(){
+      const books={};
+      for(const c of accounts){
+        const values={};
+        for(const [key,value] of Object.entries(c.stats)){
+          if(key!=='status'&&(value||key==='cash'))values[key]=value;
+        }
+        books[c.book]=[values,c.high,c.order||c.held?.a||null];
+      }
+      return {x:{...x,books},seen:pairSuite?[...seen].filter(id=>id.startsWith('pair:')):[]};
+    }
+    function restore(saved,t){
+      const rows=[],state=saved.x;
+      if(state.version!==x.version||state.ended||state.at>=t||
+         Object.keys(state.books).length!==accounts.length)throw Error('Wrong research checkpoint');
+      Object.assign(x,state,{books:x.books});
+      for(const id of saved.seen)seen.add(id);
+      for(const c of accounts){
+        const [values,high,order]=state.books[c.book];
+        const b=Object.assign(c.stats,values);
+        c.high=high;
+        if(!order||b.invalid)continue;
+        // Cash held in an interrupted position cannot be spent again.
+        // An unfilled order can be cancelled without changing cash.
+        if(b.holding){b.invalid=true;b.status='Interrupted holding · outcome unknown';}
+        else{b.pending=false;b.missed++;b.status='Signal interrupted';}
+        rows.push({...order,at:t,book:c.book,cash:b.cash,reason:b.status,
+          outcome:'unknown',kind:b.holding?'account_fault':'account_miss'});
+      }
+      return rows;
+    }
+    return {step,x,checkpoint,restore};
   }
   root.ApexAccounts254=Object.freeze({create});
 })(window);

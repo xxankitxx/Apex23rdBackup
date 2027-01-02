@@ -765,6 +765,13 @@ def publish(data, card, *, late=False, defer_close=False):
                                             history[-2] if len(history)>1 else {}, evidence)
         except Exception as exc:
             evidence.setdefault("issues", []).append(f"Entry and exit review unavailable ({type(exc).__name__}).")
+        if old := previous.get("study253"):
+            # Re-running the close must not reinstate a skipped session,
+            # remove an enrolled signal or replace an unpriced outcome.
+            study = snapshot.get("study253", {})
+            if any(old.get(k) != study.get(k) for k in
+                   ("excluded", "excludedDays", "proof", "first30", "interrupted", "method", "mark", "cash")):
+                raise ValueError("Cannot change a sealed entry study by rerunning the review.")
         try:
             from . import evolution_learning
             automation = evolution_learning.close(data, snapshot, lead, history)

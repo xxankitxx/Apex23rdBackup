@@ -1,8 +1,7 @@
 'use strict';
-// Generated stock publications. With no frozen source argument the control
-// reads each direction independently, so paired scale reuse is still tested.
+// Generated stock publications against the verified Doc 268 source.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const root=path.resolve(__dirname,'..'),ref=process.argv[2];
+const root=path.resolve(__dirname,'..'),ref=require('./control273.js');
 const work=()=>({scales:0,back:0,pointWrites:0});
 function load(folder,observer){
   const w={evidenceObserver:observer},counts={warm:work(),held:work(),paired:work()};
@@ -39,10 +38,10 @@ function input(t,i,held){
 }
 const results=[];
 for(const observer of [false,true]){
-  const before=load(ref||root,observer),after=load(root,observer);
+  const before=load(ref,observer),after=load(root,observer);
   let reads=0,mutations=0,briefs=0,votes=0,full=0,bytes=0;
   function check(row,i,phase){
-    const raw=JSON.stringify(row),a=before.start(raw,phase,!ref),b=after.start(raw,phase,false);
+    const raw=JSON.stringify(row),a=before.start(raw,phase,false),b=after.start(raw,phase,false);
     for(const side of row.s.pos?['PE']:i%2?['PE','CE']:['CE','PE']){
       const brief=phase==='paired'&&(i%6===0||i%6===2&&side==='CE');
       const prior=a(side,brief),next=b(side,brief),note=[observer,i,side].join(' ');
@@ -93,10 +92,8 @@ for(const observer of [false,true]){
   assert.equal(now.held.scales,old.held.scales);
   for(const phase of ['held','paired']){
     assert.equal(now[phase].pointWrites,0);
-    if(ref){
-      assert.ok(old[phase].pointWrites>0);
-      assert.ok(now[phase].back<old[phase].back);
-    }
+    assert.ok(old[phase].pointWrites>0);
+    assert.ok(now[phase].back<old[phase].back);
   }
   results.push({observer,reads,briefs,full,votes,mutations,bytes,old,now});
 }

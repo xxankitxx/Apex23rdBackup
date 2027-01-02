@@ -66,6 +66,20 @@ function check(){
   assert.match(show(sample,'trial'),/Day 4 of 20 · 3 counted · 1 missed · Can still qualify on coverage/);
   assert.match(show(sample,'trial'),/2 interruptions · 1 excluded source/);
   assert.match(show(sample,'trial'),/6 of 8 external signals accepted/);
+  const progress={required:8,A:{dates:1,projected:5},A0:{dates:2,projected:10}};
+  const card=show({...sample,automation:{...automation,accounts:{...accounts,books:{
+    ...accounts.books,D:{...accounts.books.D,depthProgress:progress}}}}},'trial');
+  assert.match(card,/Full-depth dates/);
+  assert.match(card,/1 of 8 · projected 5\.0/);
+  assert.match(card,/2 of 8 · projected 10\.0/);
+  assert.match(card,/completed scheduled dates/);
+  assert.doesNotMatch(card,/₹9,87,654|₹951\.86|Adjusted p/);
+  const incomplete={...progress,A:{dates:0,projected:null},A0:{dates:4,projected:20}};
+  const gated={...accounts,books:{...accounts.books,D:{...accounts.books.D,depthProgress:incomplete}}};
+  assert.match(show({...sample,automation:{...automation,accounts:gated}},'trial'),/0 of 8 · projection pending/);
+  const done=show({...sample,automation:{...automation,accounts:{...gated,released:true,days:20}}},'trial');
+  assert.match(done,/4 of 8/);
+  assert.doesNotMatch(done,/projected|projection pending/);
   assert.match(show(sample,'trial'),/Spread above 2% · 2/);
   assert.match(show(sample,'trial'),/Inputs incomplete · 2/);
   const failed={...sample,automation:{...automation,accounts:{...accounts,days:9,canPass:false,counted:false,issues:['A0 · Mirror evidence missing']}}};
@@ -175,6 +189,7 @@ async function browserCheck(fixture){
       assert.equal(await btn.getAttribute('aria-current'),'true');
       assert.ok(await btn.evaluate(b=>b===document.activeElement));
     };
+    const sizes=[320,360,390,480,600,768,820,996,1101,1366,1536,1920];
     if(fixture){
       const a=fixture.automation;
       // A prior dated report must arrive before the generated 5 January case.
@@ -185,6 +200,18 @@ async function browserCheck(fixture){
       for(const view of views){
         await select(view);
         const root=page.locator('#ev-step');
+        if(view==='trial'){
+          const gate=root.locator('table[aria-label="Full-depth dates by reference"]');
+          assert.equal(await gate.locator('tbody tr').count(),3);
+          assert.match(await gate.innerText(),/of 8 · projected/);
+          for(const width of sizes){
+            await page.setViewportSize({width,height:980});
+            assert.ok(await gate.evaluate(el=>el.clientWidth>0&&el.scrollWidth<=el.clientWidth+2&&
+              el.getBoundingClientRect().right<=innerWidth+2&&[...el.querySelectorAll('td')].every(
+                cell=>cell.clientWidth>0&&cell.scrollWidth<=cell.clientWidth+2)),width+'px depth table');
+          }
+          await page.setViewportSize({width:1366,height:1740});
+        }
         const expected={learning:a.learning.forecasts.length,opportunities:10,variants:34,regimes:5}[view];
         if(expected)assert.equal(await root.locator('tbody tr,.ev-targets li').count(),expected);
         if(view==='learning'){
@@ -222,7 +249,6 @@ async function browserCheck(fixture){
     await refresh({...sample,day:'2027-01-04'});
     assert.match(await page.locator('#evolution').innerText(),/Older review/);
     assert.match(await page.locator('#ev-step').innerText(),/Review D/);
-    const sizes=[320,360,390,480,600,768,820,996,1101,1366,1536,1920];
     for(const width of sizes){
       await page.setViewportSize({width,height:980});
       for(const view of views){

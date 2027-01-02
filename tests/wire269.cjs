@@ -1,14 +1,14 @@
 'use strict';
-// Generated snapshots, no worker or market files. An optional Doc 268
+// Generated snapshots, no worker or market files. The verified Doc 268
 // control sees exactly the same objects, including deliberate mutations.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {input}=require('./premium232.cjs'),{enrich}=require('./rich258.cjs');
-const root=path.resolve(__dirname,'..'),ref=process.argv[2],w={evidenceObserver:true};
+const root=path.resolve(__dirname,'..'),ref=require('./control273.js'),w={evidenceObserver:true};
 for(const name of ['levels','stocks','flows','model','research']){
   const file=path.join(root,'apex/static/insight-'+name+'.js');
   new Function('window',fs.readFileSync(file,'utf8'))(w);
 }
-const arms=[ref,root].filter(Boolean).map(folder=>{
+const arms=[ref,root].map(folder=>{
   const m=require(path.resolve(folder,'apex/session_evidence.cjs'));
   return {encode:m.encoder(w.ApexResearch.origin),bound:m.boundedSnapshot,calls:0,chars:0};
 });
@@ -48,7 +48,7 @@ for(const rich of [false,true])for(const width of [8,150]){
     if(i%7===0)check({...p,candidates:[],held:f.current});
   }
   const calls=arms.map(a=>a.calls),chars=arms.map(a=>a.chars);
-  if(ref&&!rich)assert.ok(calls[1]<calls[0]&&chars[1]<chars[0]);
+  if(!rich)assert.ok(calls[1]<calls[0]&&chars[1]<chars[0]);
   work.push({rich,width,calls,chars});
 }
 const row={...example,items:['₹\n"\\\ud800']};

@@ -786,6 +786,17 @@ def _watch(past, day, adoptions):
     return watch
 
 
+def _paired_day(session):
+    """Only a covered official account with a reconciled mirror can open discovery."""
+    rec = session.get("today") or {}
+    faults, values = rec.get("faults", {}), rec.get("values", {})
+    version = session.get("version")
+    return (session.get("leadClean") is True and isinstance(version, str)
+            and bool(re.fullmatch("[0-9a-f]{64}", version))
+            and not any(k in faults for k in ("A", "A0", "session"))
+            and all(k in values for k in ("A", "A0")))
+
+
 def evaluate(day, rows, x, lead, settings, prior, *, version, clean=True, adoptions=(),
              decisions=(), pairDecisions=(), interruptions=(), missingReason=None):
     """Consume already-sealed summaries, plus today's observer and official ledgers.
@@ -808,7 +819,7 @@ def evaluate(day, rows, x, lead, settings, prior, *, version, clean=True, adopti
     # No observation on the last date must not erase 19 reconciled days.
     # Carry only the tested identity, never cash or an invented zero result.
     if missingReason is not None and version is None:
-        version = next((past[d]["version"] for d in dates[:-1] if past.get(d, {}).get("version")), None)
+        version = next((past[d]["version"] for d in dates[:-1] if _paired_day(past.get(d, {}))), None)
     valid_version = isinstance(version, str) and bool(re.fullmatch("[0-9a-f]{64}", version))
     if missingReason is not None:
         clean = False
@@ -837,21 +848,22 @@ def evaluate(day, rows, x, lead, settings, prior, *, version, clean=True, adopti
     changed_registration = any("testing" in r and r["testing"] != nominee for _, r in sessions)
     if changed_registration:
         result["issues"].append("Confirmation registration unavailable or changed.")
-    baseline = previous.get("version") if nominee else next(
-        (r.get("version") for _, r in sessions if r.get("version")), None)
-    drift = [d for d, r in sessions if r.get("version") and baseline != r["version"]]
+    # Rejected opening dates consume their slots but cannot freeze the version.
+    # Once frozen, even a failed date can reveal drift. Confirmation is frozen
+    # from the previous nomination before its first scheduled date.
+    start = 0 if nominee else next((i for i, (_, r) in enumerate(sessions) if _paired_day(r)), len(sessions))
+    frozen = sessions[start:]
+    baseline = previous.get("version") if nominee else (frozen[0][1]["version"] if frozen else None)
+    drift = [d for d, r in frozen if r.get("version") and baseline != r["version"]]
     if drift:
         result["issues"].append("Frozen version changed on " + drift[0] + ". No recommendation.")
     result.update(baseline=baseline, dates=dates, changed=drift)
     common, missing = [], []
     for d, r in sessions:
-        rec = r.get("today") or {}
-        problems, values = rec.get("faults", {}), rec.get("values", {})
-        if (not r.get("leadClean") or not baseline or r.get("version") != baseline or
-                any(k in problems for k in ("A", "A0", "session")) or not all(k in values for k in ("A","A0"))):
+        if not _paired_day(r) or not baseline or r.get("version") != baseline:
             missing.append(d)
             continue
-        common.append((d, rec))
+        common.append((d, r["today"]))
     result.update(clean=len(common), comparable=active and day not in missing and not today["faults"],
                   excluded=missing, interruptions=today["interruptions"],
                   excludedSources=today["excludedSources"], counted=active and day not in missing)
@@ -864,21 +876,26 @@ def evaluate(day, rows, x, lead, settings, prior, *, version, clean=True, adopti
     eligible = (nominee,) if nominee else TESTS
     # Coverage and version feasibility only. Never expose account rankings,
     # return signs, or preliminary hypothesis tests while the block is open.
-    def enough_dates(k):
-        if not all(k in rec["values"] and k not in rec["faults"] for _,rec in common):
-            return False
+    subsets = {k: [(d, r["values"]) for d, r in common if k in r["values"] and k not in r["faults"]]
+               for k in NAMES}
+    depth_needed = cycle.review_policy()["depth_different_needed"]
+    progress, possible_by_book = {}, {}
+    for k in TESTS:
+        subset = subsets[k]
+        progress[k] = {"required": depth_needed}
+        possible_by_book[k] = len(subset) == len(common)
         for reference in ("A","A0"):
             differing = depth = 0
-            for _, rec in common:
-                row = rec["values"][k]
-                differing += int(row["net"] != rec["values"][reference]["net"])
+            for _, values in subset:
+                row = values[k]
+                differing += int(row["net"] != values[reference]["net"])
                 depth += int(bool(row.get("evidence", {}).get(reference, {}).get("depthDelta")))
-            if (differing + remaining < rounds.MIN_DIFFERENT or
-                    depth + remaining < cycle.review_policy()["depth_different_needed"]):
-                return False
-        return True
+            # Descriptive pace includes missed dates. It never affects eligibility.
+            progress[k][reference] = dict(dates=depth, projected=round(depth*BLOCK/len(dates), 1) if subset else None)
+            if differing + remaining < rounds.MIN_DIFFERENT or depth + remaining < depth_needed:
+                possible_by_book[k] = False
 
-    coverage = any(enough_dates(k) for k in eligible)
+    coverage = any(possible_by_book[k] for k in eligible)
     result["canPass"] = bool(active and not drift and not changed_registration and
                              possible >= rounds.MIN_CLEAN and coverage)
     if possible < rounds.MIN_CLEAN:
@@ -887,8 +904,10 @@ def evaluate(day, rows, x, lead, settings, prior, *, version, clean=True, adopti
         result["issues"].append("Incomplete accounts or too few dates left for eight fully evidenced differences.")
     passed = []
     for k in NAMES:
-        subset = [(d, r["values"]) for d, r in common if k in r["values"] and k not in r["faults"]]
+        subset = subsets[k]
         book = dict(days=len(subset), issues=[], status="Collecting")
+        if k in TESTS:
+            book["depthProgress"] = progress[k]
         result["books"][k] = book
         if len(subset) < len(common):
             book["issues"].append("Incomplete on a matching date.")
@@ -970,4 +989,11 @@ def public(accounts):
     if accounts["released"]:
         keys.extend(("totals", "mirror"))
     result["books"] = {k: {field: b[field] for field in keys if field in b} for k, b in accounts["books"].items()}
+    for k in TESTS:
+        p = accounts["books"].get(k, {}).get("depthProgress")
+        if p:
+            progress = {"required": p["required"]}
+            for ref in ("A", "A0"):
+                progress[ref] = {field: p[ref][field] for field in ("dates", "projected")}
+            result["books"][k]["depthProgress"] = progress
     return result

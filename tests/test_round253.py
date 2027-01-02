@@ -65,7 +65,8 @@ def test_sealed_gap_and_drift_stay_in_old_dates_and_cannot_confirm(tmp_path):
     history = {d: session(d, "old" if i == 0 else "different") for i, d in enumerate(dates)}
     history[dates[0]]["accounts"]["conductor"]["coverage_issues"] = ["Journal gap"]
     before = er.assess(old, dates, history)
-    assert before["eligible_days"] == 0 and before["rules_changed"] == dates[1:]
+    assert before["eligible_dates"] == dates[1:] and before["rules_changed"] == []
+    assert before["mark"] == "different" and before["issues"] == [dates[0] + " · Journal gap"]
     assert not before["over"] and not before["passed"]
     base = er.folder(tmp_path)
     unchanged = {}
@@ -87,6 +88,46 @@ def test_sealed_gap_and_drift_stay_in_old_dates_and_cannot_confirm(tmp_path):
     assert not report["confirmed"]
     assert all(p.read_bytes() == content for p, content in unchanged.items())
     assert not er.rebaselines(tmp_path)
+
+
+@pytest.mark.parametrize("defect", ["missing", "invalid", "unpriced", "gap"])
+def test_only_a_covered_lead_can_set_the_rule_version(defect):
+    spec, dates = er.window("2027-02-01")
+    assert len(dates) == 20
+    rows = {d: session(d, "B") for d in dates}
+    first = rows[dates[0]]
+    first["mark"] = "A"
+    lead = first["accounts"][spec["live"]]
+    if defect == "missing":
+        del first["accounts"][spec["live"]]
+    elif defect == "invalid":
+        lead.update(valid=False, reasons=["Broken journal"])
+    elif defect == "unpriced":
+        lead.update(net_rs=None)
+    else:
+        lead.update(coverage_issues=["Journal gap 631.5s"])
+    opening = er.assess(spec, dates[:1], rows)
+    assert opening["mark"] is None and opening["policy_id"] is None
+    report = er.assess(spec, dates, rows)
+    assert report["done"] == 20 and report["eligible_days"] == 19
+    assert report["eligible_dates"] == dates[1:] and report["dropped_days"] == 1
+    assert report["policy_id"] == "B" and report["rules_changed"] == []
+    assert report["issues"] == opening["issues"] and len(opening["issues"]) == 1
+    assert report["live_net_rs"] == 1900
+
+
+def test_uncovered_lead_cannot_move_an_existing_baseline():
+    spec, dates = er.window("2027-02-01")
+    rows = {d: session(d) for d in dates}
+    rows[dates[1]].update(mark="uncovered", rebaseline="manual")
+    rows[dates[1]]["accounts"][spec["live"]]["coverage_issues"] = ["Broken close"]
+    rows[dates[2]].update(mark="new")
+    report = er.assess(spec, dates, rows)
+    assert report["policy_id"] == "same" and not report["rebaselined"]
+    # The recorded change remains visible even though its broken lead
+    # prevents the requested rebaseline from taking effect.
+    assert report["rules_changed"] == dates[1:3]
+    assert report["eligible_dates"] == dates[:1] + dates[3:]
 
 
 @pytest.mark.parametrize("changed", [False, True])

@@ -18,11 +18,17 @@ try{
   assert.ok(all.find(r=>r.kind==='idea'),JSON.stringify(r.err));
   const buys=all.filter(r=>r.kind==='account_buy');
   assert.ok(buys.every(r=>r.qty===975));
-  const before=fs.statSync(file).size;
+  const before=fs.readFileSync(file);
   r.start();
   const {s}=input(3);
   r.send(8,3,s);
-  assert.equal(fs.statSync(file).size,before,'no second portfolio after restart');
+  const after=fs.readFileSync(file);
+  assert.deepEqual(after.subarray(0,before.length),before);
+  const resumed=after.subarray(before.length).toString().trim().split('\n').map(JSON.parse);
+  assert.equal(resumed[0].kind,'resumed');
+  assert.equal(resumed.filter(r=>r.kind==='account_fault').length,buys.length);
+  assert.ok(!resumed.some(r=>['start','account_signal','account_buy','account_sell'].includes(r.kind)),
+    'no second portfolio after restart');
   console.log(JSON.stringify({method:all[0].method,plan:all[0].plan,books:buys.map(b=>b.book),
     withheld:all.filter(r=>r.kind==='account_displaced').map(x=>x.book)}));
 }finally{r.stop();}

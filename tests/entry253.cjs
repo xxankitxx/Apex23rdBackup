@@ -348,4 +348,22 @@ for(const [name,first,breaks] of [
   const s=f.of('Signal')[0];
   assert.equal(f.of('Result').find(r=>r.id===s.id).verdict,'unknown',name);   // never given a price it did not have
 }
+// A filled signal whose outcome is not yet due still gets a final unknown
+// disposition. No later gap or receipt may make that observation a winner.
+{
+  const f=warm('CE',350);
+  recover(f,{},350);
+  const {id}=f.of('Signal')[0];
+  assert.ok(f.send(352,{}).x.waiting>0);
+  assert.ok(f.of('Fill').some(r=>r.id===id));
+  const closing=f.send(353,{extra:{phase:'CAS-ENTRY'}});
+  assert.equal(closing.auction,true);
+  assert.equal(closing.x.waiting,0);
+  f.send(419,{price:150,sequenceBreak:true,extra:{phase:'CAS-MATCH'}});
+  const outcomes=f.of('Result').filter(r=>r.id===id);
+  assert.equal(outcomes.length,1);
+  assert.equal(outcomes[0].verdict,'unknown');
+  assert.equal(outcomes[0].net,null);
+  assert.equal(outcomes[0].returnPct,null);
+}
 console.log('PASS strict AVWAP, weighted basket, both recoveries, matching, all-in fees, first prices, invalidations, calibration');

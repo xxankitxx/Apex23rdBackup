@@ -545,3 +545,47 @@ def test_coverage_warning_when_too_few_dates_remain_for_depth(fixture):
     assert latest["counted"] and latest["clean"]==13 and not latest["canPass"]
     assert any("eight fully evidenced" in note for note in latest["issues"])
     assert '"delta"' not in json.dumps(latest)
+
+
+@pytest.mark.parametrize("opening", ["bad_lead", "bad_mirror"])
+def test_funded_discovery_first_covered_pair_sets_baseline(fixture, opening):
+    def change(i, case):
+        if not i:
+            case["version"] = "b"*64
+            if opening == "bad_lead":
+                case["clean"] = False
+            else:
+                case["x"]["books"]["A0"]["cash"] -= 1
+    out = blocks(fixture, 20, change)
+    assert not out[0]["counted"] and out[0]["baseline"] is None
+    assert out[-1]["baseline"] == "a"*64 and not out[-1]["changed"]
+    assert out[-1]["clean"] == 19 and out[-1]["nomination"] == "D"
+    # A missing last day can carry the established identity but not the
+    # version from the rejected opening day.
+    last = audit.evaluate(dates(20)[-1], [], {}, [], {}, out[:-1], clean=False,
+                          version=None, missingReason="Interrupted")
+    assert last["version"] == "a"*64 and last["clean"] == 18 and last["nomination"] == "D"
+    # Drift after the first verified pair still blocks the whole block.
+    out[5] = dict(out[5], version="c"*64, leadClean=False)
+    last = audit.evaluate(**dict(sample(fixture,dates(20)[-1]), prior=out[:-1]))
+    assert last["changed"] == dates(20)[5:6] and not last["nomination"]
+
+
+def test_funded_depth_progress_tracks_each_reference_without_return_leak(fixture):
+    first, second, third = dates(3)
+    one = audit.evaluate(**sample(fixture, first))
+    # Treat an earlier day as a full-depth difference only against A.
+    one["today"]["values"]["D"]["evidence"]["A0"]["depthDelta"] = 0
+    two = audit.evaluate(**dict(empty(fixture, second), prior=[one], clean=False))
+    result = audit.evaluate(**dict(empty(fixture, third), prior=[one,two]))
+    # A future private field must not expose return direction in the public file.
+    result["books"]["D"]["depthProgress"]["A"]["delta"] = 42
+    result["books"]["D"]["depthProgress"]["net"] = 123
+    view = audit.public(result)
+    progress = view["books"]["D"]["depthProgress"]
+    assert progress == {"required":8, "A":{"dates":1,"projected":6.7}, "A0":{"dates":0,"projected":0.0}}
+    assert "depthProgress" not in view["books"]["A"] and not view["released"]
+    assert all(k not in json.dumps(view) for k in ('"totals"', '"mirror"', '"today"', '"net"', '"delta"', '"depthDelta"'))
+    # No matched day is an unavailable projection, not a projection of zero.
+    bad = audit.evaluate(**dict(empty(fixture, first),clean=False))
+    assert audit.public(bad)["books"]["B"]["depthProgress"]["A"]["projected"] is None

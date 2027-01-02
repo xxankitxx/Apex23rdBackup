@@ -864,6 +864,13 @@
       const at=num(x?.quoteAt)&&num(x?.depthAt)?Math.min(x.quoteAt,x.depthAt):null;
       const asof=num(stamp)?stamp:at;
       if(!num(asof)||asof<seen||asof>now+.001||asof<p.t_in)return;
+      // Keep the original age, only for the same verified full sale. A
+      // repeat cannot revive a lost bid or supply an estimate on its own.
+      if(direct&&full&&!reason&&num(q.repeatAvg)&&q.repeatAvg===full.avg&&
+         q.repeatTop===full.top&&q.bid===full.bid&&q.depthAt===full.depthAt&&q.quoteAt>=full.quoteAt){
+        seen=asof;
+        return;
+      }
       const leg=x?.verdict==='top'?x.top:x?.sweep, n=leg?.units??x?.top?.units??q.topUnits;
       const coherent=s.mode!=='live' || (num(r?.proceeds)&&r.proceeds>0&&num(r.sellFees)&&r.sellFees>=0&&
         Math.abs(r.proceeds-r.sellFees-r.debit-r.netRs)<.005 && num(leg?.avg)&&leg.avg>0&&

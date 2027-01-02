@@ -100,6 +100,35 @@ function gateChecks(){
     return true;
   });
 }
+function auctionChecks(){
+  return session(()=>{
+    function run({skip=false,offset=0,hold=null,after=null,lag=.1}={}){
+      const lab=window.ApexStudies253.create(settings,day,'build',null,null,false,'a'.repeat(24));
+      const step=(i,phase,extra,terminal=false,drop=false)=>{
+        const {s}=input(19800+offset+i,{extra:{phase,champion:'conductor',...extra}});
+        return lab.step(s,{},terminal,drop);
+      };
+      step(-1,'CTS');
+      const closing=step(0,'CAS-ENTRY',{health:{lag_s:lag},...hold},false,skip);
+      step(15,'CAS-MATCH',after);
+      const end=step(900,'CLOSED',{},true,true);
+      return {...end.rows.at(-1).summary,broke:closing.rows.some(r=>r.kind==='fbBreak')};
+    }
+    const clean=run();
+    assert.equal(clean.broken,0,'Gaps after all studies finished at the auction');
+    assert.equal(clean.afterCloseGaps,2);
+    assert.equal(clean.finalizedAt,base+19800);
+    assert.equal(clean.firstAfterCloseGap,base+19815);
+    assert.equal(clean.broke,false);
+    for(const opts of [{skip:true},{lag:6},{offset:-20},{hold:{pos_pending:true}},
+      {hold:{pos:held}},{after:{pos_pending:true}},{after:{pos:held}}]){
+      const x=run(opts);
+      assert.ok(x.broken>0,JSON.stringify(opts));
+      if(opts.skip||opts.lag)assert.equal(x.broke,true);
+    }
+    return true;
+  });
+}
 function speed(width,study){
   return session(({r,send})=>{
     const rows=Array.from({length:width},(_,i)=>({strike:25000+Math.floor(i/2)*50,rr:i%2?'PE':'CE',id:i+2,
@@ -135,5 +164,5 @@ if(process.argv.includes('--timing')){
   console.log(JSON.stringify(results));
 }else{
   const out=['clean','gap','restart','damaged'].map(exercise);
-  console.log(JSON.stringify({runs:out.filter(Boolean),damagedWithheld:true,allEightClosed:true,gateChecks:gateChecks()}));
+  console.log(JSON.stringify({runs:out.filter(Boolean),damagedWithheld:true,allEightClosed:true,gateChecks:gateChecks(),auctionChecks:auctionChecks()}));
 }

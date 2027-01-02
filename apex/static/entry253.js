@@ -144,10 +144,10 @@
         }
         emit('fbResult',item);
       }
-      function done(msg){
+      function done(msg,auction=false){
         x.waiting=pending.length;
         x.status=(x.trial?'Prospective · ':'Calibration only · ')+msg;
-        return {rows,x};
+        return {rows,x,auction};
       }
       const tag=[day,s.w0,s.reconnects,s.blackout?.gaps_today,s.lot_size,s.slice_limit].join('/');
       // At 15:30 the phase leaves CTS for the closing auction while the feed stays
@@ -169,7 +169,7 @@
           clear();
         }
         if(terminal){x.ended=true;return done('Day closed');}
-        if(!stateOK)return done(healthy?'Trading hours over':'Waiting for reliable market data');
+        if(!stateOK)return done(healthy?'Trading hours over':'Waiting for reliable market data',over);
       }
       stream=tag;
       watchFrom=Math.min(watchFrom,t);

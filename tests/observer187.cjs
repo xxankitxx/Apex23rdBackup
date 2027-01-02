@@ -17,7 +17,7 @@ function rig({script=current,env={},timers=false,hrtime=null,disk=null,structure
       if(path.extname(p)==='.jsonl')return {size:Buffer.byteLength(r.logs)};
       return {size:r.stored.has(p)?Buffer.byteLength(r.stored.get(p)):Infinity};
     },
-    readFileSync:(p,...args)=>path.dirname(p)===path.join(apex,'static')?fs.readFileSync(p,...args):r.stored.get(p),
+    readFileSync:(p,...args)=>p===script||path.dirname(p)===path.join(apex,'static')?fs.readFileSync(p,...args):r.stored.get(p),
     writeFileSync:(p,data)=>r.stored.set(p,String(data)),
     appendFileSync(p,data){r.appendCalls++;r.logs+=data;},
     renameSync(p,to){
@@ -57,7 +57,7 @@ function rig({script=current,env={},timers=false,hrtime=null,disk=null,structure
       return library;
     };
     Date.now=()=>r.now*1000;
-    new Function('require','module','__dirname','process',fs.readFileSync(script,'utf8'))(load,m,apex,proc);
+    new Function('require','module','__dirname','process','__filename',fs.readFileSync(script,'utf8'))(load,m,apex,proc,script);
     m.exports.main(r.dir,r.dir,suffix,tm);
   };
   r.send=(sequence,offset,extra={},received=offset)=>{
